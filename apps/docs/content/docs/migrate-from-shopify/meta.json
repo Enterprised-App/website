@@ -1,0 +1,11 @@
+{
+  "title": "Migrate from Shopify",
+  "pages": [
+    "before-you-start",
+    "export-from-shopify",
+    "run-the-importer",
+    "redirects-and-seo-checklist",
+    "switch-your-domain",
+    "after-you-switch"
+  ]
+}

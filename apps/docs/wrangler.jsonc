@@ -1,0 +1,10 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "enterprised-docs",
+	"compatibility_date": "2025-10-08",
+	"compatibility_flags": ["nodejs_compat"],
+	"main": "./workers/app.ts",
+	"routes": [{ "pattern": "docs.enterprised.app", "custom_domain": true }],
+	"observability": { "enabled": true },
+	"upload_source_maps": true
+}

@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "index",
+    "getting-started",
+    "payments",
+    "gst-and-invoices",
+    "orders-and-shipping",
+    "email-and-whatsapp",
+    "migrate-from-shopify",
+    "data-and-backups",
+    "account-and-billing",
+    "developers",
+    "trust"
+  ]
+}

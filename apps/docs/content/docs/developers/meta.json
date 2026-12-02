@@ -1,0 +1,11 @@
+{
+  "title": "Developers",
+  "pages": [
+    "api-overview",
+    "authentication-and-scopes",
+    "webhooks",
+    "rate-limits",
+    "errors",
+    "changelog"
+  ]
+}

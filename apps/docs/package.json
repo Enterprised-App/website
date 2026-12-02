@@ -1,0 +1,35 @@
+{
+	"name": "enterprised-docs",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"postinstall": "fumadocs-mdx",
+		"dev": "react-router dev --port 5191 --strictPort",
+		"build": "react-router typegen && react-router build",
+		"deploy": "npm run build && wrangler deploy --config wrangler.jsonc"
+	},
+	"dependencies": {
+		"fumadocs-core": "latest",
+		"fumadocs-mdx": "latest",
+		"fumadocs-ui": "latest",
+		"isbot": "5.1.32",
+		"react": "19.2.1",
+		"react-dom": "19.2.1",
+		"react-router": "7.18.5"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "1.52.1",
+		"@cloudflare/workers-types": "^5.20261102.1",
+		"@react-router/dev": "7.18.5",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/mdx": "^2.0.13",
+		"@types/node": "24.10.1",
+		"@types/react": "19.2.7",
+		"@types/react-dom": "19.2.3",
+		"tailwindcss": "^4.3.5",
+		"typescript": "5.9.3",
+		"vite": "^7.0.0",
+		"vite-tsconfig-paths": "5.1.4",
+		"wrangler": "4.136.1"
+	}
+}

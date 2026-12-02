@@ -1,0 +1,10 @@
+{
+  "title": "Email and WhatsApp",
+  "pages": [
+    "verify-your-sending-domain",
+    "edit-email-templates",
+    "set-up-whatsapp",
+    "email-limits-and-top-ups",
+    "bounces-and-unsubscribes"
+  ]
+}

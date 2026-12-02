@@ -1,0 +1,10 @@
+{
+  "title": "Orders and shipping",
+  "pages": [
+    "order-lifecycle",
+    "shiprocket",
+    "delhivery",
+    "pincode-serviceability",
+    "returns-and-rto"
+  ]
+}

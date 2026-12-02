@@ -1,0 +1,11 @@
+{
+  "title": "Payments",
+  "pages": [
+    "connect-razorpay",
+    "connect-cashfree",
+    "upi-cards-netbanking-and-wallets",
+    "cash-on-delivery",
+    "refunds",
+    "settlements-and-reconciliation"
+  ]
+}

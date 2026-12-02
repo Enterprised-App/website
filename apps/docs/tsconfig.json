@@ -1,0 +1,12 @@
+{
+	"include": ["**/*", ".react-router/types/**/*", ".source/**/*"],
+	"exclude": ["node_modules", "build"],
+	"compilerOptions": {
+		"strict": true, "skipLibCheck": true, "noEmit": true, "jsx": "react-jsx", "verbatimModuleSyntax": true,
+		"target": "ES2022", "lib": ["DOM", "DOM.Iterable", "ES2022"], "module": "ES2022", "moduleResolution": "bundler",
+		"types": ["@cloudflare/workers-types", "vite/client", "node"],
+		"rootDirs": [".", "./.react-router/types"],
+		"baseUrl": ".",
+		"paths": { "~/*": ["./app/*"], "collections/*": ["./.source/*"] }
+	}
+}

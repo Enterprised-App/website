@@ -2,7 +2,7 @@ import { useState } from "react";
 import { data } from "react-router";
 import type { Route } from "./+types/theme";
 import { site } from "../config/site";
-import { getTheme, themes } from "../lib/themes";
+import { frameworks, getTheme, themes } from "../lib/themes";
 import { ScreenshotPlaceholder } from "../components/bits";
 import { ThemeCard, themeUrl } from "../components/themes";
 import { Button, Card, Chip, TextLink } from "../components/ui";
@@ -20,6 +20,7 @@ export const meta = ({ data }: Route.MetaArgs) => data ? [
 
 export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 	const [i, setI] = useState(0);
+	const [fw, setFw] = useState(t.frameworks[0]);
 	const s = t.styles[i];
 	const india = ["COD and pincode check on the product page", "UPI-first checkout layout", "GST price display", "WhatsApp share button"];
 	return (
@@ -35,10 +36,21 @@ export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 							<span aria-hidden className="size-4 rounded-full border border-line" style={{ background: x.colors.accent }} />{x.name}</button>
 					))}
 				</div>
+				<div className="mt-4" role="group" aria-label="Framework">
+					<p className="mb-2 text-sm text-muted">Choose your framework</p>
+					<div className="flex flex-wrap gap-2">
+						{frameworks.filter((f) => t.frameworks.includes(f.id)).map((f) => (
+							<button key={f.id} type="button" aria-pressed={fw === f.id} onClick={() => { setFw(f.id); track("theme_framework_change", { theme: t.slug, framework: f.id }); }}
+								className="inline-flex min-h-10 items-center gap-2 rounded-full bg-surface px-4 aria-pressed:bg-brand aria-pressed:text-white">
+								<span className="inline-flex size-5 items-center justify-center rounded-full bg-white"><img src={f.logo} alt="" width="14" height="14" /></span>{f.name}
+							</button>
+						))}
+					</div>
+				</div>
 				<div className="mt-6"><ScreenshotPlaceholder label={`${t.name} – ${s.name} style`} tone={s.colors.bg} /></div>
 				<div className="mt-6 flex flex-wrap gap-3">
 					<Button href={`/themes/${t.slug}/preview`}>Live preview</Button>
-					<a href={themeUrl(t.slug)} onClick={() => track("theme_use_click", { theme: t.slug })} className="btn btn-paper px-5 ">Use this theme</a>
+					<a href={themeUrl(t.slug, fw)} onClick={() => track("theme_use_click", { theme: t.slug })} className="btn btn-paper px-5 ">Use this theme</a>
 				</div>
 			</section>
 			<section className="wrap grid gap-8 pb-14 md:grid-cols-2">
@@ -55,7 +67,7 @@ export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 				<p className="prose-w">Shopify themes cannot be imported directly. We rebuild your look in a theme here. See the <TextLink href="/pricing">₹4,999 assisted migration</TextLink> or <TextLink href="/migrate-from-shopify">how migration works</TextLink>.</p></section>
 			<section className="wrap pb-24"><h2 className="mb-4 text-2xl font-bold">Related themes</h2>
 				<ul className="grid gap-3 grid-cols-2 md:grid-cols-3">{themes.filter((x) => x.slug !== t.slug).slice(0, 3).map((x) => <li key={x.slug} className="flex"><ThemeCard t={x} /></li>)}</ul>
-				<div className="mt-8"><a href={themeUrl(t.slug)} className="btn btn-light px-6">Start free trial with {t.name}</a></div></section>
+				<div className="mt-8"><a href={themeUrl(t.slug, fw)} className="btn btn-light px-6">Start free trial with {t.name}</a></div></section>
 		</>
 	);
 }

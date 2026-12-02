@@ -59,5 +59,11 @@
     }
   ],
   "price": "free",
-  "priceInr": null
+  "priceInr": null,
+  "frameworks": [
+    "nextjs",
+    "astro",
+    "sveltekit",
+    "react-router"
+  ]
 }

@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type ComponentProps } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type ComponentProps } from "react";
 import { Link } from "react-router";
 
 export function Button({
@@ -110,5 +110,63 @@ export function CodeBlock({ code, lang }: { code: string; lang: string }) {
 			</figcaption>
 			<pre className="overflow-x-auto p-4 text-sm"><code>{code}</code></pre>
 		</figure>
+	);
+}
+
+// Custom dropdown (replaces the native <select>): button + listbox with keyboard support.
+// Renders a hidden input so it still posts with plain forms.
+export function Select({ name, label, options, defaultValue, onChange, required, className = "" }: {
+	name?: string; label: string; options: [string, string][]; defaultValue?: string; onChange?: (value: string) => void; required?: boolean; className?: string;
+}) {
+	const id = useId();
+	const [open, setOpen] = useState(false);
+	const [value, setValue] = useState(defaultValue ?? options[0][0]);
+	const [active, setActive] = useState(0);
+	const root = useRef<HTMLDivElement>(null);
+	const list = useRef<HTMLUListElement>(null);
+	const current = options.find(([v]) => v === value) ?? options[0];
+
+	useEffect(() => {
+		if (!open) return undefined;
+		const away = (e: MouseEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+		document.addEventListener("mousedown", away);
+		return () => document.removeEventListener("mousedown", away);
+	}, [open]);
+	useEffect(() => { if (open) list.current?.focus(); }, [open]);
+
+	const pick = (v: string) => { setValue(v); setOpen(false); onChange?.(v); root.current?.querySelector("button")?.focus(); };
+	const openList = () => { setActive(Math.max(0, options.findIndex(([v]) => v === value))); setOpen(true); };
+
+	return (
+		<div ref={root} className={`relative ${className}`}>
+			{name && <input type="hidden" name={name} value={value} required={required} />}
+			<button type="button" id={`${id}-btn`} aria-haspopup="listbox" aria-expanded={open} aria-label={`${label}: ${current[1]}`}
+				onClick={() => (open ? setOpen(false) : openList())}
+				onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); openList(); } }}
+				className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg bg-surface px-3 text-left font-normal">
+				<span>{current[1]}</span>
+				<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={`shrink-0 transition-transform ${open ? "rotate-180" : ""}`}><path d="M5 8l5 5 5-5" /></svg>
+			</button>
+			{open && (
+				<ul ref={list} role="listbox" tabIndex={-1} aria-labelledby={`${id}-btn`} aria-activedescendant={`${id}-o${active}`}
+					onKeyDown={(e) => {
+						if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(options.length - 1, a + 1)); }
+						else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
+						else if (e.key === "Home") { e.preventDefault(); setActive(0); }
+						else if (e.key === "End") { e.preventDefault(); setActive(options.length - 1); }
+						else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(options[active][0]); }
+						else if (e.key === "Escape") { e.preventDefault(); setOpen(false); root.current?.querySelector("button")?.focus(); }
+						else if (e.key === "Tab") setOpen(false);
+					}}
+					className="absolute z-30 mt-1 max-h-60 w-full overflow-auto rounded-lg bg-white p-1 shadow-float outline-none">
+					{options.map(([v, l], i) => (
+						<li key={v} id={`${id}-o${i}`} role="option" aria-selected={v === value} onMouseEnter={() => setActive(i)} onClick={() => pick(v)}
+							className={`flex min-h-10 cursor-pointer items-center justify-between rounded-md px-3 ${i === active ? "bg-black/[0.06]" : ""}`}>
+							{l}{v === value && <span aria-hidden>✓</span>}
+						</li>
+					))}
+				</ul>
+			)}
+		</div>
 	);
 }

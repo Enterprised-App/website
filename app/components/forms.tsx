@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouteLoaderData } from "react-router";
+import { Select } from "./ui";
 
 export type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea" | "select" | "url"; required?: boolean; options?: string[] };
 
@@ -42,7 +43,7 @@ export function ApiForm({ kind, fields, submit = "Send", extra }: { kind: string
 				<label key={f.name} className="block font-medium">
 					{f.label}{f.required ? "" : " (optional)"}
 					{f.type === "textarea" ? <textarea name={f.name} required={f.required} rows={4} className={input} />
-					: f.type === "select" ? <select name={f.name} required={f.required} className={input}>{f.options!.map((o) => <option key={o}>{o}</option>)}</select>
+					: f.type === "select" ? <Select name={f.name} label={f.label} required={f.required} options={f.options!.map((o) => [o, o] as [string, string])} className="mt-1" />
 					: <input name={f.name} type={f.type ?? "text"} required={f.required} className={input} />}
 				</label>
 			))}

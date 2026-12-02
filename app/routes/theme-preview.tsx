@@ -5,6 +5,7 @@ import { getTheme } from "../lib/themes";
 import { themeUrl } from "../components/themes";
 import { ScreenshotPlaceholder } from "../components/bits";
 import { track } from "../lib/analytics";
+import { Select } from "../components/ui";
 
 export function loader({ params }: Route.LoaderArgs) {
 	const t = getTheme(params.slug);
@@ -28,7 +29,7 @@ export default function Preview({ loaderData: { t } }: Route.ComponentProps) {
 				<Link to={`/themes/${t.slug}`} className="font-medium">← Back</Link>
 				<strong>{t.name}</strong>
 				<div role="group" aria-label="Device" className="flex gap-1">{(Object.keys(widths) as (keyof typeof widths)[]).map((d) => <button key={d} className={`${btn} capitalize`} aria-pressed={dev === d} onClick={() => setDev(d)}>{d}</button>)}</div>
-				<label className="text-sm">Style <select value={style} onChange={(e) => { setStyle(+e.target.value); track("theme_style_change", { theme: t.slug }); }} className="min-h-11 rounded-lg border border-line bg-bg px-2">{t.styles.map((s, i) => <option key={s.name} value={i}>{s.name}</option>)}</select></label>
+				<div className="flex items-center gap-2 text-sm">Style <Select label="Style" defaultValue="0" options={t.styles.map((x, i) => [String(i), x.name] as [string, string])} onChange={(v) => { setStyle(+v); track("theme_style_change", { theme: t.slug }); }} className="w-40" /></div>
 				<a href={themeUrl(t.slug)} className="ml-auto btn btn-dark px-5 ">Use this theme</a>
 			</div>
 			<div className="flex flex-1 justify-center overflow-auto bg-bg p-4">

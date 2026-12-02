@@ -5,6 +5,7 @@ import { themes } from "../lib/themes";
 import { site } from "../config/site";
 import { plans, inr } from "../config/plans";
 import { en } from "../../content/en";
+import { categories, slugOf } from "../../content/compare";
 
 const origin = `https://${site.domain}`;
 const pages = ["", "/pricing", "/gst", "/themes", "/docs", "/integrations", "/migrate", "/migrate-from-shopify", "/contact", "/about", "/legal/terms", "/legal/privacy", "/legal/refunds"];
@@ -17,7 +18,7 @@ export function loader({ request }: Route.LoaderArgs) {
 		case "search.json": return h("application/json", JSON.stringify(docs.map((d) => ({ slug: d.slug, title: d.title, group: d.group, text: strip(d.description + " " + d.body) }))));
 		case "llms.txt": return h("text/plain; charset=utf-8", `# ${site.name}\n\n> Online store builder for Indian sellers. 0% platform transaction fee.\n\n## Docs\n${docs.map((d) => `- [${d.title}](${origin}/docs/${d.slug}.md): ${d.description}`).join("\n")}\n`);
 		case "sitemap.xml": {
-			const urls = [...pages, ...themes.map((t) => `/themes/${t.slug}`), ...docs.map((d) => `/docs/${d.slug}`)];
+			const urls = [...pages, "/compare", ...categories.map((c) => `/compare/${slugOf(c)}`), ...themes.map((t) => `/themes/${t.slug}`), ...docs.map((d) => `/docs/${d.slug}`)];
 			return h("application/xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${origin}${u}</loc></url>`).join("")}</urlset>`);
 		}
 		case "index.md": return h("text/markdown; charset=utf-8", `# ${site.name}: online store builder for India

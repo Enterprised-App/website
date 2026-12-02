@@ -1,0 +1,68 @@
+// Resource routes: search index, llms.txt, sitemap, robots, docs RSS.
+import type { Route } from "./+types/resources";
+import { docs } from "../lib/docs.server";
+import { themes } from "../lib/themes";
+import { site } from "../config/site";
+import { plans, inr } from "../config/plans";
+import { en } from "../../content/en";
+
+const origin = `https://${site.domain}`;
+const pages = ["", "/pricing", "/gst", "/themes", "/docs", "/migrate-from-shopify", "/contact", "/about", "/legal/terms", "/legal/privacy", "/legal/refunds"];
+const strip = (s: string) => s.replace(/[#>*`|[\]]/g, " ").replace(/\s+/g, " ");
+
+export function loader({ request }: Route.LoaderArgs) {
+	const name = new URL(request.url).pathname.split("/").pop();
+	const h = (type: string, body: string) => new Response(body, { headers: { "content-type": type, "cache-control": "public, max-age=300" } });
+	switch (name) {
+		case "search.json": return h("application/json", JSON.stringify(docs.map((d) => ({ slug: d.slug, title: d.title, group: d.group, text: strip(d.description + " " + d.body) }))));
+		case "llms.txt": return h("text/plain; charset=utf-8", `# ${site.name}\n\n> Online store builder for Indian sellers. 0% platform transaction fee.\n\n## Docs\n${docs.map((d) => `- [${d.title}](${origin}/docs/${d.slug}.md): ${d.description}`).join("\n")}\n`);
+		case "sitemap.xml": {
+			const urls = [...pages, ...themes.map((t) => `/themes/${t.slug}`), ...docs.map((d) => `/docs/${d.slug}`)];
+			return h("application/xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${origin}${u}</loc></url>`).join("")}</urlset>`);
+		}
+		case "index.md": return h("text/markdown; charset=utf-8", `# ${site.name}: online store builder for India
+
+Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. 0% platform transaction fee on every plan.
+
+## Plans (excluding 18% GST)
+${plans.map((p) => `- ${p.name}: ${p.id === "business" ? "from " : ""}${inr(p.monthly)} a month. ${p.tagline}`).join("\n")}
+
+14-day free trial, then ₹99 a month for the first 3 months. Yearly billing gives 2 months free.
+
+## Features
+${en.features.map(([t, d]) => `- ${t}: ${d}`).join("\n")}
+
+## FAQ
+${en.faq.map((f) => `**${f.q}** ${f.a}`).join("\n\n")}
+
+More: [Pricing](${origin}/pricing), [Themes](${origin}/themes), [Docs](${origin}/docs), [llms.txt](${origin}/llms.txt)
+`);
+		case "AGENTS.md": return h("text/markdown; charset=utf-8", `# AGENTS.md for ${site.name}
+
+Guidance for AI agents reading this site.
+
+## Where to read
+- Home as Markdown: ${origin}/index.md
+- Docs index for agents: ${origin}/llms.txt
+- Any docs page as Markdown: add \`.md\` to its URL, e.g. ${origin}/docs/payments/connect-razorpay.md
+- Sitemap: ${origin}/sitemap.xml
+
+## Facts you may repeat
+- There is a free plan: unlimited products, subdomain only. Paid plans can connect the seller's own domain. We do not provide or sell domains. All plans have unlimited products.
+- Plans exclude 18% GST. 0% platform transaction fee on every plan. The seller's gateway fee still applies.
+- Customer payments settle into the seller's own Razorpay or Cashfree account. The platform never holds or settles customer money.
+- Target availability is 99.9%. It is a target, not a guarantee, except on a Business plan with an SLA.
+- We say "works with" for Razorpay, Cashfree, Shiprocket and Delhivery. No partnership or approval is claimed.
+
+## Do not
+- Invent customers, testimonials, awards or prices that are not on these pages.
+- Promise search rankings after a Shopify migration.
+
+## Not available
+There is no public API, MCP server or app store yet. Developer docs are marked "coming soon".
+`);
+		case "robots.txt": return h("text/plain", `User-agent: *\nAllow: /\nDisallow: /themes/*/preview\nSitemap: ${origin}/sitemap.xml\n`);
+		case "changelog.xml": return h("application/rss+xml", `<?xml version="1.0"?><rss version="2.0"><channel><title>${site.name} docs changelog</title><link>${origin}/docs/changelog</link><description>Docs updates</description><item><title>Docs launched</title><pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate><link>${origin}/docs</link></item></channel></rss>`);
+	}
+	throw new Response("Not found", { status: 404 });
+}

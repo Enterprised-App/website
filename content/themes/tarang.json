@@ -1,0 +1,63 @@
+{
+  "slug": "tarang",
+  "name": "Tarang",
+  "tagline": "Dense, spec-led electronics and gadgets storefront",
+  "category": "Electronics",
+  "bestFor": "An electronics seller with a large catalogue, specs and warranty questions.",
+  "tags": [
+    "Large catalogue",
+    "Mega menu",
+    "Quick view"
+  ],
+  "exampleProducts": [
+    "Earbuds",
+    "Chargers",
+    "Smart watches"
+  ],
+  "popularity": 1,
+  "styles": [
+    {
+      "name": "Slate",
+      "colors": {
+        "bg": "#f4f6f8",
+        "ink": "#101828",
+        "accent": "#2563eb"
+      },
+      "fonts": "Plus Jakarta Sans / Inter"
+    },
+    {
+      "name": "Night",
+      "colors": {
+        "bg": "#0d1117",
+        "ink": "#e6edf3",
+        "accent": "#58a6ff"
+      },
+      "fonts": "Plus Jakarta Sans / Inter"
+    }
+  ],
+  "sections": [
+    "Hero",
+    "Collection grid",
+    "Banner",
+    "Testimonials",
+    "FAQ",
+    "Footer",
+    "Spec tables",
+    "Comparison tool",
+    "EMI badge slot",
+    "Warranty block",
+    "Dense filters"
+  ],
+  "screenshots": [],
+  "previewUrl": "https://demo-tarang.enterprised.app",
+  "performance": null,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-02",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "note": "First release."
+    }
+  ]
+}

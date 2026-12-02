@@ -1,0 +1,25 @@
+// Fill these before launch. Every [BRACKET] in copy reads from here.
+export const site = {
+	name: "Enterprised",
+	domain: "enterprised.app",
+	signupUrl: "https://app.example.com/signup", // [APP_SIGNUP_URL]
+	bookingUrl: "https://example.com/book", // [BOOKING_URL]
+	docsRepoUrl: "https://github.com/example/docs", // [DOCS_REPO_URL]
+	legalName: "Gray Cup Enterprises Private Limited",
+	supportEmail: "support@example.com", // [CONFIRM]
+};
+
+export const nav = [
+	{ label: "Features", href: "/#features" },
+	{ label: "Themes", href: "/themes" },
+	{ label: "Pricing", href: "/pricing" },
+	{ label: "Docs", href: "/docs" },
+	{ label: "Migrate", href: "/migrate-from-shopify" },
+];
+
+export const footerCols = [
+	{ title: "Product", links: [["Features", "/#features"], ["Pricing", "/pricing"], ["GST and invoices", "/gst"], ["Themes", "/themes"], ["Docs", "/docs"]] },
+	{ title: "Switch", links: [["Migrate from Shopify", "/migrate-from-shopify"], ["Book a free call", site.bookingUrl]] },
+	{ title: "Company", links: [["About", "/about"], ["Contact", "/contact"]] },
+	{ title: "Legal", links: [["Terms", "/legal/terms"], ["Privacy", "/legal/privacy"], ["Refunds", "/legal/refunds"]] },
+] as const;

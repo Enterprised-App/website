@@ -1,0 +1,8 @@
+import type { Route } from "./+types/docs-changelog";
+import { site } from "../config/site";
+export const meta = (_: Route.MetaArgs) => [{ title: `Docs changelog – ${site.name}` }];
+export default function C() {
+	return <section className="section wrap prose-w"><h1 className="text-4xl font-bold">Docs changelog</h1>
+		<ul className="mt-4 list-disc pl-5"><li><strong>2 Dec 2026</strong>: Docs launched. Three full articles, the rest are drafts.</li></ul>
+		<p className="mt-4"><a className="underline" href="/docs/changelog.xml">RSS feed</a></p></section>;
+}

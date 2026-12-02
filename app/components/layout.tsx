@@ -1,0 +1,90 @@
+import { useState } from "react";
+import { Link, useLocation } from "react-router";
+import { site, nav, footerCols } from "../config/site";
+import { Button } from "./ui";
+import { Rail } from "./bits";
+
+export function Header() {
+	const [open, setOpen] = useState(false);
+	return (
+		<header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
+			<div className="wrap flex h-16 items-center justify-between gap-4">
+				<Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold"><img src="/logo.svg" alt="" width="32" height="32" />{site.name}</Link>
+				<nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+					{nav.map((n) => <Link key={n.href} to={n.href} className="font-medium hover:text-accent-text">{n.label}</Link>)}
+				</nav>
+				<div className="hidden items-center gap-4 md:flex">
+					<a href={site.signupUrl} className="font-medium">Log in</a>
+					<Button href={site.signupUrl}>Start free trial</Button>
+				</div>
+				<button
+					type="button"
+					className="min-h-11 min-w-11 rounded-full border border-line md:hidden"
+					aria-expanded={open}
+					aria-controls="mobile-menu"
+					onClick={() => setOpen(!open)}
+				>
+					{open ? "Close" : "Menu"}
+				</button>
+			</div>
+			{open && (
+				<nav id="mobile-menu" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 flex flex-col gap-2 overflow-auto bg-bg p-4 md:hidden">
+					{nav.map((n) => (
+						<Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-2xl font-display">{n.label}</Link>
+					))}
+					<a href={site.signupUrl} className="flex min-h-11 items-center text-xl">Log in</a>
+					<Button href={site.signupUrl}>Start free trial</Button>
+				</nav>
+			)}
+		</header>
+	);
+}
+
+export function Footer() {
+	const { pathname } = useLocation();
+	// Per-page Markdown exists for the home page and every docs page.
+	const md = pathname === "/" ? "/index.md" : pathname.startsWith("/docs/") ? `${pathname.replace(/\/$/, "")}.md` : null;
+	const home = pathname === "/";
+	const a = "underline underline-offset-2 hover:text-ink";
+	return (
+		<>
+			<div className={`relative bg-white ${home ? "sheet-end" : ""}`}>
+				{home && <Rail />}
+				<div className="px-4 pb-14 pt-6"><p className="mx-auto max-w-[960px] rounded-2xl bg-surface px-6 py-4 text-center text-sm text-muted">
+					For agents: {md && <><a className={a} href={md}>this page as Markdown</a> at {md}, plus </>}
+					<a className={a} href="/llms.txt">/llms.txt</a> and <a className={a} href="/AGENTS.md">/AGENTS.md</a>.
+				</p></div>
+			</div>
+			<div className={home ? "footer-rings" : ""}>
+			<footer className={`relative bg-brand text-white ${home ? "home-footer" : ""}`}>
+				<div className="wrap flex flex-wrap items-end justify-between gap-6 py-14">
+					<div>
+						<h2 className="text-3xl font-medium md:text-4xl">Start selling online today</h2>
+						<p className="mt-2 text-white/70">A GST-ready store on your own domain. 0% platform transaction fee.</p>
+					</div>
+					<div className="flex flex-wrap gap-3">
+						<Button href={site.signupUrl} variant="light">Start free trial</Button>
+						<Button href={site.bookingUrl} variant="ghost">Book a free migration call</Button>
+					</div>
+				</div>
+				<div className="wrap grid gap-8 border-t border-white/15 py-10 sm:grid-cols-2 lg:grid-cols-4">
+					{footerCols.map((c) => (
+						<div key={c.title}>
+							<h3 className="mb-3 text-[14px] font-medium text-white/60">{c.title}</h3>
+							<ul className="space-y-1.5">
+								{c.links.map(([label, href]) => (
+									<li key={label}>{/^https?:/.test(href) ? <a href={href} className="hover:underline">{label}</a> : <Link to={href} className="hover:underline">{label}</Link>}</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</div>
+				<div className="wrap flex flex-wrap justify-between gap-2 border-t border-white/15 py-5 text-sm text-white/60">
+					<p>© {new Date().getFullYear()} {site.legalName} · GSTIN [GSTIN] · [REGISTERED ADDRESS]</p>
+					<p className="flex flex-wrap gap-x-4"><Link to="/legal/privacy" className="hover:underline">Privacy</Link><Link to="/legal/terms" className="hover:underline">Terms</Link><Link to="/legal/refunds" className="hover:underline">Refunds</Link><span>{site.name} is run by {site.legalName}.</span></p>
+				</div>
+			</footer>
+			</div>
+		</>
+	);
+}

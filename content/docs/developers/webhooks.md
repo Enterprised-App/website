@@ -1,0 +1,38 @@
+---
+title: Webhooks
+description: Webhooks for your store. Coming soon.
+group: Developers
+order: 3
+lastReviewed: 2026-12-02
+tags: [developers]
+---
+
+[COMING SOON] [CONFIRM LABELS WITH PRODUCT]
+
+## What you will do
+
+Webhooks: one sentence to be written once the product behaviour is final.
+
+## Before you start
+
+- [ ] To be listed.
+
+## Steps
+
+1. To be written. Use the exact button labels in **bold**.
+
+[SCREENSHOT: describe the screen]
+
+## Check that it worked
+
+To be written.
+
+## If something goes wrong
+
+- To be written (3 to 5 common problems with fixes).
+
+## Related
+
+- [Documentation home](/docs)
+- [Contact support](/docs/trust/contact-support)
+- [Pricing](/pricing)

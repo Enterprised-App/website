@@ -1,0 +1,62 @@
+{
+  "slug": "kora",
+  "name": "Kora",
+  "tagline": "Clean, airy skincare and beauty storefront",
+  "category": "Beauty",
+  "bestFor": "A skincare or cosmetics brand with routines, ingredients and repeat buyers.",
+  "tags": [
+    "Mobile-first",
+    "Single-product",
+    "Hindi-ready"
+  ],
+  "exampleProducts": [
+    "Serums",
+    "Face wash",
+    "Hair oil"
+  ],
+  "popularity": 4,
+  "styles": [
+    {
+      "name": "Cloud",
+      "colors": {
+        "bg": "#f7f9f8",
+        "ink": "#1c2b2a",
+        "accent": "#2f7d6d"
+      },
+      "fonts": "Plus Jakarta Sans / Inter"
+    },
+    {
+      "name": "Blush",
+      "colors": {
+        "bg": "#fbf3f1",
+        "ink": "#3a2326",
+        "accent": "#b4506a"
+      },
+      "fonts": "Plus Jakarta Sans / Inter"
+    }
+  ],
+  "sections": [
+    "Hero",
+    "Collection grid",
+    "Banner",
+    "Testimonials",
+    "FAQ",
+    "Footer",
+    "Ingredients",
+    "Routine builder",
+    "Before/after slot",
+    "Subscription-ready product page"
+  ],
+  "screenshots": [],
+  "previewUrl": "https://demo-kora.enterprised.app",
+  "performance": null,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-02",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "note": "First release."
+    }
+  ]
+}

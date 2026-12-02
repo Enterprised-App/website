@@ -1,0 +1,28 @@
+import type { Route } from "./+types/migrate";
+import { site } from "../config/site";
+import { en } from "../../content/en";
+import { Accordion, Card, ComparisonTable } from "../components/ui";
+import { ApiForm } from "../components/forms";
+import { JsonLd, faqLd } from "../lib/seo";
+
+export const meta = (_: Route.MetaArgs) => [{ title: `Move from Shopify – ${site.name}` }, { name: "description", content: "Move products, customers, orders and URLs from Shopify. Old links redirect so search traffic survives." }];
+
+export default function Migrate() {
+	return (
+		<section className="section wrap">
+			<JsonLd data={faqLd(en.migrateFaq)} />
+			<h1 className="max-w-3xl text-5xl font-bold">Move from Shopify without losing a thing</h1>
+			<ol className="mt-8 grid gap-4 md:grid-cols-4">{en.migrateSteps.map(([t, d], i) => <li key={t}><Card><span className="tabular text-2xl font-bold text-accent-text">{i + 1}</span><h2 className="text-[20px] font-bold">{t}</h2><p className="text-muted">{d}</p></Card></li>)}</ol>
+			<h2 className="mt-12 mb-4 text-3xl font-bold">What moves, and what you rebuild</h2>
+			<ComparisonTable head={["Item", "What happens"]} rows={en.migrateMoves.map((r) => [...r])} />
+			<p className="mt-3 text-muted">Shopify themes cannot be imported directly. We are honest about the limits: no one can promise your rankings.</p>
+			<h2 className="mt-12 mb-4 text-3xl font-bold">SEO checklist</h2>
+			<ul className="list-disc pl-5">{en.migrateSeo.map((s) => <li key={s}>{s}</li>)}</ul>
+			<div className="mt-12 grid gap-8 md:grid-cols-2">
+				<Card><h2 className="mb-3 text-2xl font-bold">Book a free migration call</h2>
+					<ApiForm kind="migration_call" submit="Request a call" fields={[{ name: "name", label: "Name", required: true }, { name: "email", label: "Email", type: "email", required: true }, { name: "phone", label: "Phone", type: "tel" }, { name: "shopifyUrl", label: "Your Shopify store URL", type: "url" }]} /></Card>
+				<div><h2 className="mb-3 text-2xl font-bold">Questions</h2><Accordion items={en.migrateFaq.map((f) => ({ q: f.q, a: <p>{f.a}</p> }))} /></div>
+			</div>
+		</section>
+	);
+}

@@ -1,0 +1,61 @@
+{
+  "slug": "zari",
+  "name": "Zari",
+  "tagline": "Editorial fashion and ethnic wear storefront",
+  "category": "Fashion",
+  "bestFor": "A seller of sarees, kurtas or streetwear who wants large, editorial pictures.",
+  "tags": [
+    "Mobile-first",
+    "Quick view",
+    "Large catalogue"
+  ],
+  "exampleProducts": [
+    "Sarees",
+    "Kurta sets",
+    "Dupattas"
+  ],
+  "popularity": 5,
+  "styles": [
+    {
+      "name": "Ivory",
+      "colors": {
+        "bg": "#fbf6ee",
+        "ink": "#2a1a14",
+        "accent": "#9c2a2a"
+      },
+      "fonts": "Plus Jakarta Sans / Inter"
+    },
+    {
+      "name": "Midnight",
+      "colors": {
+        "bg": "#14171f",
+        "ink": "#f1ece4",
+        "accent": "#d9a441"
+      },
+      "fonts": "Plus Jakarta Sans / Inter"
+    }
+  ],
+  "sections": [
+    "Hero",
+    "Collection grid",
+    "Banner",
+    "Testimonials",
+    "FAQ",
+    "Footer",
+    "Lookbook",
+    "Size and colour swatches",
+    "Quick view"
+  ],
+  "screenshots": [],
+  "previewUrl": "https://demo-zari.enterprised.app",
+  "performance": null,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-02",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "note": "First release."
+    }
+  ]
+}

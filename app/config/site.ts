@@ -21,6 +21,6 @@ export const nav = [
 export const footerCols = [
 	{ title: "Product", links: [["Features", "/#features"], ["Pricing", "/pricing"], ["GST and invoices", "/gst"], ["Themes", "/themes"], ["Compare", "/compare"], ["Integrations", "/integrations"], ["Docs", "/docs"]] },
 	{ title: "Switch", links: [["How to migrate", "/migrate"], ["Migrate from Shopify", "/migrate-from-shopify"], ["Book a free call", site.bookingUrl]] },
-	{ title: "Company", links: [["About", "/about"], ["Contact", "/contact"]] },
+	{ title: "Company", links: [["About", "/about"], ["Blog", "/blog"], ["Contact", "/contact"]] },
 	{ title: "Legal", links: [["Terms", "/legal/terms"], ["Privacy", "/legal/privacy"], ["Refunds", "/legal/refunds"]] },
 ] as const;

@@ -6,6 +6,7 @@ import { site } from "../config/site";
 import { plans, inr } from "../config/plans";
 import { en } from "../../content/en";
 import { categories, slugOf } from "../../content/compare";
+import { posts } from "../lib/blog.server";
 
 const origin = `https://${site.domain}`;
 const pages = ["", "/pricing", "/gst", "/themes", "/docs", "/integrations", "/migrate", "/migrate-from-shopify", "/contact", "/about", "/legal/terms", "/legal/privacy", "/legal/refunds"];
@@ -16,9 +17,9 @@ export function loader({ request }: Route.LoaderArgs) {
 	const h = (type: string, body: string) => new Response(body, { headers: { "content-type": type, "cache-control": "public, max-age=300" } });
 	switch (name) {
 		case "search.json": return h("application/json", JSON.stringify(docs.map((d) => ({ slug: d.slug, title: d.title, group: d.group, text: strip(d.description + " " + d.body) }))));
-		case "llms.txt": return h("text/plain; charset=utf-8", `# ${site.name}\n\n> Online store builder for Indian sellers. 0% platform transaction fee.\n\n## Docs\n${docs.map((d) => `- [${d.title}](${origin}/docs/${d.slug}.md): ${d.description}`).join("\n")}\n`);
+		case "llms.txt": return h("text/plain; charset=utf-8", `# ${site.name}\n\n> Online store builder for Indian sellers. 0% platform transaction fee.\n\n## Blog\n${posts.map((p) => `- [${p.title}](${origin}/blog/${p.slug}): ${p.description}`).join("\n")}\n\n## Docs\n${docs.map((d) => `- [${d.title}](${origin}/docs/${d.slug}.md): ${d.description}`).join("\n")}\n`);
 		case "sitemap.xml": {
-			const urls = [...pages, "/compare", ...categories.map((c) => `/compare/${slugOf(c)}`), ...themes.map((t) => `/themes/${t.slug}`), ...docs.map((d) => `/docs/${d.slug}`)];
+			const urls = [...pages, "/blog", ...posts.map((p) => `/blog/${p.slug}`), "/compare", ...categories.map((c) => `/compare/${slugOf(c)}`), ...themes.map((t) => `/themes/${t.slug}`), ...docs.map((d) => `/docs/${d.slug}`)];
 			return h("application/xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${origin}${u}</loc></url>`).join("")}</urlset>`);
 		}
 		case "index.md": return h("text/markdown; charset=utf-8", `# ${site.name}: online store builder for India
@@ -60,7 +61,7 @@ Guidance for AI agents reading this site.
 - Promise search rankings after a Shopify migration.
 
 ## Not available
-There is no public API, MCP server or app store yet. Developer docs are marked "coming soon".
+Enterprised helps sellers build agent-friendly stores and an MCP for their store. There is no public developer API or app store yet, and developer docs are marked "coming soon". [CONFIRM MCP availability]
 `);
 		case "robots.txt": return h("text/plain", `User-agent: *\nAllow: /\nDisallow: /themes/*/preview\nSitemap: ${origin}/sitemap.xml\n`);
 		case "changelog.xml": return h("application/rss+xml", `<?xml version="1.0"?><rss version="2.0"><channel><title>${site.name} docs changelog</title><link>${origin}/docs/changelog</link><description>Docs updates</description><item><title>Docs launched</title><pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate><link>${origin}/docs</link></item></channel></rss>`);

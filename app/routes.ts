@@ -3,7 +3,10 @@ import { type RouteConfig, index, route } from "@react-router/dev/routes";
 export default [
 	index("routes/home.tsx"),
 	route("gst", "routes/gst.tsx"),
+	route("blog/rss.xml", "routes/resources.ts", { id: "r-blog-rss" }),
 	route("blog", "routes/blog.tsx"),
+	route("learn", "routes/learn.tsx"),
+	route("learn/:slug", "routes/learn-page.tsx"),
 	route("blog/:slug", "routes/blog-post.tsx"),
 	route("compare", "routes/compare.tsx"),
 	route("compare/:slug", "routes/compare-page.tsx"),

@@ -19,7 +19,7 @@ We looked at what matters to a seller in India:
 - How much of the work you handle yourself.
 - Whether you own your data and can leave.
 
-## 1. Enterprised
+## <img src="/logos/enterprised.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:8px"> 1. Enterprised
 
 [Enterprised](/) is an online store builder for Indian sellers. Plans are flat monthly prices, and we take **0% of your sales**. Customers pay straight into your own Razorpay or Cashfree account, and we never hold the money. Your gateway still charges its own fee, as it would on any platform.
 
@@ -36,7 +36,7 @@ We looked at what matters to a seller in India:
 
 See the [pricing](/pricing) or [compare costs for your kind of store](/compare).
 
-## 2. WooCommerce
+## <img src="/logos/woocommerce.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:8px"> 2. WooCommerce
 
 WooCommerce is a free, open-source plugin that turns a WordPress site into a store. It is very flexible and has a huge ecosystem of plugins and themes.
 
@@ -46,7 +46,7 @@ WooCommerce is a free, open-source plugin that turns a WordPress site into a sto
 
 **Best for:** sellers who already know WordPress or have a developer.
 
-## 3. Zoho Commerce
+## <img src="/logos/zoho.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:8px"> 3. Zoho Commerce
 
 Zoho Commerce is an online store builder from Zoho. It works best if you already use other Zoho products.
 
@@ -55,7 +55,7 @@ Zoho Commerce is an online store builder from Zoho. It works best if you already
 
 **Best for:** businesses already using Zoho Books or Zoho CRM.
 
-## 4. Wix eCommerce
+## <img src="/logos/wix.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:8px"> 4. Wix eCommerce
 
 Wix is a website builder with store features, known for its drag-and-drop editor.
 
@@ -64,7 +64,7 @@ Wix is a website builder with store features, known for its drag-and-drop editor
 
 **Best for:** small stores that care most about design freedom.
 
-## 5. Medusa
+## <img src="/logos/medusa.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:8px"> 5. Medusa
 
 [Medusa](https://medusajs.com) is an open-source commerce platform for developers, built to be flexible and friendly to agents.
 

@@ -36,17 +36,23 @@ export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 							<span aria-hidden className="size-4 rounded-full border border-line" style={{ background: x.colors.accent }} />{x.name}</button>
 					))}
 				</div>
-				<div className="mt-4" role="group" aria-label="Framework">
-					<p className="mb-2 text-sm text-muted">Choose your framework</p>
-					<div className="flex flex-wrap gap-2">
-						{frameworks.filter((f) => t.frameworks.includes(f.id)).map((f) => (
-							<button key={f.id} type="button" aria-pressed={fw === f.id} onClick={() => { setFw(f.id); track("theme_framework_change", { theme: t.slug, framework: f.id }); }}
-								className="inline-flex min-h-10 items-center gap-2 rounded-full bg-surface px-4 aria-pressed:bg-brand aria-pressed:text-white">
-								<span className="inline-flex size-5 items-center justify-center rounded-full bg-white"><img src={f.logo} alt="" width="14" height="14" /></span>{f.name}
-							</button>
-						))}
-					</div>
-				</div>
+				{(() => {
+					const list = frameworks.filter((f) => t.frameworks.includes(f.id));
+					const chip = "inline-flex min-h-10 items-center gap-2 rounded-full bg-surface px-4";
+					const logo = (f: (typeof list)[number]) => <span className="inline-flex size-5 items-center justify-center rounded-full bg-white"><img src={f.logo} alt="" width="14" height="14" /></span>;
+					// A theme can be built in one framework or several. One: just say so. Several: let the buyer pick.
+					return list.length === 1 ? (
+						<p className="mt-4 text-sm text-muted">Built with <span className={`${chip} ml-1 font-medium text-ink`}>{logo(list[0])}{list[0].name}</span></p>
+					) : (
+						<div className="mt-4" role="group" aria-label="Framework">
+							<p className="mb-2 text-sm text-muted">Choose your framework</p>
+							<div className="flex flex-wrap gap-2">{list.map((f) => (
+								<button key={f.id} type="button" aria-pressed={fw === f.id} onClick={() => { setFw(f.id); track("theme_framework_change", { theme: t.slug, framework: f.id }); }}
+									className={`${chip} aria-pressed:bg-brand aria-pressed:text-white`}>{logo(f)}{f.name}</button>
+							))}</div>
+						</div>
+					);
+				})()}
 				<div className="mt-6"><ScreenshotPlaceholder label={`${t.name} – ${s.name} style`} tone={s.colors.bg} /></div>
 				<div className="mt-6 flex flex-wrap gap-3">
 					<Button href={`/themes/${t.slug}/preview`}>Live preview</Button>

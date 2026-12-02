@@ -41,7 +41,7 @@ export default function Home() {
 
 			<Section id="features" eyebrow="Built for India" title="Everything an Indian store needs" lead="GST, UPI, COD, shipping and backups are built in, so you are not hunting for apps.">
 				<div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">{[...en.features, ...en.dataCards, en.export].map(([t, d], i) => <Card key={t} tone={(["purple", "orange", "gray", "sand", "purple", "orange", "gray", "sand", "purple"] as const)[i % 9]}><h3 className="text-[20px] font-bold">{t}</h3><p className="mt-2 text-muted">{d}</p></Card>)}</div>
-			<LearnRow links={[["GST and invoices", "/gst"], ["Backups and export", "/docs/data-and-backups/how-backups-work"], ["Connect Razorpay", "/docs/payments/connect-razorpay"], ["Cash on delivery", "/docs/payments/cash-on-delivery"], ["More", "/docs"]]} />
+			<LearnRow links={[["GST and invoices", "/gst"], ["Backups and export", "https://docs.enterprised.app/docs/data-and-backups/how-backups-work"], ["Connect Razorpay", "https://docs.enterprised.app/docs/payments/connect-razorpay"], ["Cash on delivery", "https://docs.enterprised.app/docs/payments/cash-on-delivery"], ["More", "https://docs.enterprised.app/docs"]]} />
 			</Section>
 
 			<Section eyebrow="Three steps" title="How it works">

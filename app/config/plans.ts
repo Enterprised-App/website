@@ -1,7 +1,7 @@
 // Single source of truth for prices and limits. Excludes GST. Feeds pricing, landing teaser, calculator.
 export type PlanId = "free" | "starter" | "growth" | "scale" | "business";
 export const GST_PERCENT = 18;
-export const PRICES_CHECKED_ON = "[DATE]"; // Shopify prices check date; recheck quarterly
+export const PRICES_CHECKED_ON = "2 December 2026"; // Shopify prices check date; recheck quarterly
 export const SHOPIFY_SOURCE = "https://www.shopify.com/in/pricing";
 
 export const plans = [

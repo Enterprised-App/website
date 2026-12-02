@@ -27,6 +27,14 @@ app.use(
 	}),
 );
 
+// Docs moved to docs.enterprised.app. Permanent redirect keeps old links and rankings (the docs changelog stays here).
+app.all("*", async (c, next) => {
+	const { pathname, search } = new URL(c.req.url);
+	const moved = (pathname === "/docs" || pathname.startsWith("/docs/")) && !pathname.startsWith("/docs/changelog");
+	if (moved) return c.redirect(`https://docs.enterprised.app${pathname}${search}`, 301);
+	return next();
+});
+
 // Form endpoint: honeypot, validation, rate limit, Turnstile, then store + notify. Never drops a submission silently.
 const hits = new Map<string, number[]>(); // ponytail: per-isolate rate limit; use a Durable Object or the Rate Limiting binding for a global cap
 const KINDS: Record<string, string[]> = { contact: ["name", "email", "message"], migration_call: ["name", "email"], theme_request: ["category", "email"], docs_feedback: ["page"] };

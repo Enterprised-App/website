@@ -61,9 +61,6 @@
   "price": "paid",
   "priceInr": null,
   "frameworks": [
-    "nextjs",
-    "astro",
-    "sveltekit",
-    "react-router"
+    "nextjs"
   ]
 }

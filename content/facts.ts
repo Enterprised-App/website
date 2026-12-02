@@ -1,0 +1,30 @@
+// One source of truth for "what is Enterprised", reused by the About page, llms.txt, index.md, AGENTS.md and JSON-LD.
+// Only facts confirmed by the team belong here. Anything unconfirmed stays out or is marked [CONFIRM].
+import { plans, inr } from "../app/config/plans";
+
+export const facts = {
+	name: "Enterprised",
+	legalName: "Gray Cup Enterprises Private Limited",
+	oneLine: "Enterprised is an online store builder for Indian sellers: a GST-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account and 0% platform fee on sales.",
+	audience: [
+		"Instagram and WhatsApp sellers who want a real store",
+		"D2C brand founders who are tired of percentage fees and app costs",
+		"Shopify India merchants who want to move without losing products, orders and search traffic",
+	],
+	does: [
+		"GST invoices: HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and GSTR-1 export",
+		"Checkout for India: UPI first, then cards, netbanking and wallets, plus cash on delivery with fees, order limits and pincode rules",
+		"Shipping with Shiprocket and Delhivery: rates, labels, tracking and RTO status",
+		"Order, shipping and delivery updates on WhatsApp and email",
+		"Your own domain with SSL on any paid plan, and a subdomain on the Free plan",
+		"Unlimited products and unlimited staff accounts on every plan, and a blog CMS on Growth and Scale",
+		"Themes for fashion, beauty, food, home and gifts, and electronics, built in different frameworks",
+		"A Shopify importer that brings products, variants, collections, customers and orders, with redirects for old URLs",
+		"Daily backups, point-in-time restore, a weekly encrypted off-platform copy and one-click export of everything",
+		"Agent-friendly stores: Markdown pages, llms.txt, AGENTS.md and an MCP for your store",
+	],
+	payments: "Customers pay straight into the seller's own Razorpay or Cashfree account. Enterprised never holds, collects or settles customer money. The payment gateway still charges its own fee (Razorpay's standard domestic rate is 2% plus GST).",
+	notYet: ["No app store of thousands of apps", "No point-of-sale", "No multi-currency stores", "No custom-code apps"],
+	pricingLine: () => plans.map((p) => `${p.name} ${p.id === "business" ? "from " : ""}${p.monthly === 0 ? "₹0" : inr(p.monthly)}${p.monthly === 0 ? "" : " a month"}`).join(", ") + ". Prices exclude 18% GST.",
+	links: { site: "https://enterprised.app", app: "https://app.enterprised.app", docs: "https://docs.enterprised.app", blog: "https://enterprised.app/blog", compare: "https://enterprised.app/compare", glossary: "https://enterprised.app/learn", llms: "https://enterprised.app/llms.txt", agents: "https://enterprised.app/AGENTS.md" },
+};

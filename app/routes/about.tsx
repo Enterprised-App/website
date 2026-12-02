@@ -1,12 +1,73 @@
 import type { Route } from "./+types/about";
 import { site } from "../config/site";
-import { Page } from "../components/page";
-export const meta = (_: Route.MetaArgs) => [{ title: `About – ${site.name}` }];
+import { facts } from "../../content/facts";
+import { plans, inr } from "../config/plans";
+import { Eyebrow } from "../components/bits";
+import { Heading, Card as Box, Th, Td } from "../components/compare-ui";
+import { Button, TextLink } from "../components/ui";
+import { JsonLd } from "../lib/seo";
+
+export const meta = (_: Route.MetaArgs) => [
+	{ title: `About ${site.name}: online store builder for Indian sellers` },
+	{ name: "description", content: facts.oneLine.slice(0, 155) },
+	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/about` },
+];
+
 export default function About() {
-	return <Page title="About">
-		<p>[WHY THIS EXISTS — paragraph 1. Indian sellers pay a fee on every sale and juggle apps for GST and COD. We think a flat price and your own payment account is simpler.]</p>
-		<p>[WHO RUNS IT — paragraph 2. FOUNDER NAMES]</p>
-		<h2>Company details</h2>
-		<ul><li>Legal name: {site.legalName}</li><li>Registered address: [REGISTERED ADDRESS]</li><li>GSTIN: [GSTIN]</li></ul>
-	</Page>;
+	const ld = { "@context": "https://schema.org", "@graph": [
+		{ "@type": "Organization", "@id": `https://${site.domain}/#org`, name: facts.name, legalName: facts.legalName, url: `https://${site.domain}`, logo: `https://${site.domain}/logo.svg`, description: facts.oneLine, areaServed: "IN" },
+		{ "@type": "SoftwareApplication", name: facts.name, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: facts.oneLine,
+		  offers: plans.map((p) => ({ "@type": "Offer", name: p.name, price: String(p.monthly), priceCurrency: "INR" })) },
+		{ "@type": "AboutPage", url: `https://${site.domain}/about`, about: { "@id": `https://${site.domain}/#org` } },
+	] };
+	return (
+		<article className="mx-auto max-w-[720px] px-4 py-10 md:py-16">
+			<JsonLd data={ld} />
+			<Eyebrow>About</Eyebrow>
+			<h1 className="text-3xl font-semibold tracking-tight md:text-4xl">About {site.name}</h1>
+			<p className="mt-4 text-lg">{facts.oneLine}</p>
+
+			<Heading title="Who it is for" />
+			<ul className="list-disc space-y-1 pl-5">{facts.audience.map((a) => <li key={a}>{a}</li>)}</ul>
+
+			<Heading title="What you get" />
+			<ul className="list-disc space-y-1 pl-5">{facts.does.map((d) => <li key={d}>{d}</li>)}</ul>
+
+			<Heading title="How payments work" />
+			<p>{facts.payments}</p>
+
+			<Heading title="Pricing at a glance" sub="Flat monthly plans. Prices exclude 18% GST." />
+			<Box><table className="w-full border-collapse">
+				<thead><tr><Th>Plan</Th><Th>Price</Th><Th>For</Th></tr></thead>
+				<tbody>{plans.map((p) => <tr key={p.id}><Td className="font-medium">{p.name}</Td><Td className="tabular">{p.monthly === 0 ? "₹0" : `${p.id === "business" ? "From " : ""}${inr(p.monthly)} a month`}</Td><Td className="text-sm">{p.tagline}</Td></tr>)}</tbody>
+			</table></Box>
+			<p className="mt-2 text-sm text-muted">See <TextLink href="/pricing">full pricing and comparison</TextLink>. We take 0% of your sales on every plan.</p>
+
+			<Heading title="What we do not do yet" />
+			<ul className="list-disc space-y-1 pl-5">{facts.notYet.map((n) => <li key={n}>{n}</li>)}</ul>
+
+			<Heading title="Where to go next" />
+			<ul className="space-y-1">
+				<li><a className="underline" href={facts.links.app}>Start free</a>: create an account</li>
+				<li><a className="underline" href={facts.links.docs}>Documentation</a>: setup guides for payments, GST, shipping and migration</li>
+				<li><a className="underline" href="/compare">Compare with Shopify</a> for your kind of store</li>
+				<li><a className="underline" href="/blog">Blog</a> and the <a className="underline" href="/learn">seller glossary</a></li>
+				<li><a className="underline" href="/migrate">How to migrate</a> from Shopify or another platform</li>
+			</ul>
+
+			<Heading title="Company" />
+			<ul className="space-y-1">
+				<li>Legal name: {facts.legalName}</li>
+				<li>Country: India</li>
+				<li>GSTIN: [GSTIN]</li>
+				<li>Registered address: [REGISTERED ADDRESS]</li>
+				<li>Contact: <a className="underline" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>, or use the <a className="underline" href="/contact">contact form</a></li>
+			</ul>
+
+			<Heading title="For AI agents" />
+			<p>Machine-readable versions of this site: <a className="underline" href="/llms.txt">/llms.txt</a>, <a className="underline" href="/AGENTS.md">/AGENTS.md</a>, <a className="underline" href="/index.md">/index.md</a> and <a className="underline" href="/about.md">/about.md</a>.</p>
+
+			<div className="mt-10"><Button href={site.signupUrl} size="lg">Start free</Button></div>
+		</article>
+	);
 }

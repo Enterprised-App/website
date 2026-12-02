@@ -64,6 +64,7 @@ export function Footer() {
 					<div>
 						<h2 className="text-xl sm:text-3xl font-medium md:text-4xl">Start selling online today</h2>
 						<p className="mt-2 text-white/70">A GST-ready store on your own domain. 0% platform transaction fee.</p>
+						<p className="mt-3 max-w-xl text-sm text-white/60">{site.name} is an online store builder for Indian sellers: GST invoices, UPI and COD checkout, Shiprocket and Delhivery shipping, and payments straight into your own Razorpay or Cashfree account. <a className="underline" href="/about">About us</a></p>
 					</div>
 					<div className="flex flex-wrap gap-3">
 						<Button href={site.signupUrl} variant="light">Start free trial</Button>

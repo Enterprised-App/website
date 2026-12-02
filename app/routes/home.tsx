@@ -1,6 +1,7 @@
 import type { Route } from "./+types/home";
 import { site } from "../config/site";
 import { en } from "../../content/en";
+import { facts } from "../../content/facts";
 import { Accordion, Button, Card, Chip, TextLink } from "../components/ui";
 import { Calculator } from "../components/calculator";
 import { Eyebrow, LearnRow, Marquee, NoFeeSection, MeetPanel, Rail, RibbonArt, RotatingWord, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
@@ -15,7 +16,7 @@ export const meta = (_: Route.MetaArgs) => [
 const cta = (loc: string) => () => track("cta_click", { location: loc });
 
 export default function Home() {
-	const org = { "@context": "https://schema.org", "@graph": [{ "@type": "Organization", name: site.name, url: `https://${site.domain}` }, { "@type": "WebSite", name: site.name, url: `https://${site.domain}` }] };
+	const org = { "@context": "https://schema.org", "@graph": [{ "@type": "Organization", name: site.name, legalName: site.legalName, url: `https://${site.domain}`, logo: `https://${site.domain}/logo.svg`, description: facts.oneLine, areaServed: "IN" }, { "@type": "WebSite", name: site.name, url: `https://${site.domain}` }] };
 	return (
 		<>
 			<JsonLd data={org} /><JsonLd data={faqLd(en.faq)} />

@@ -29,5 +29,6 @@ export default [
 	route("migrate-from-shopify", "routes/migrate.tsx"),
 	route("contact", "routes/contact.tsx"),
 	route("about", "routes/about.tsx"),
+	route("about.md", "routes/resources.ts", { id: "r-about-md" }),
 	route("legal/:doc", "routes/legal.tsx"),
 ] satisfies RouteConfig;

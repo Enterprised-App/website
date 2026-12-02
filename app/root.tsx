@@ -11,6 +11,11 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { Header, Footer } from "./components/layout";
 
+export const links: Route.LinksFunction = () => [
+	{ rel: "preload", href: "/fonts/inter-latin.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+	{ rel: "preload", href: "/fonts/inter-latin-ext.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+];
+
 export function loader({ context }: Route.LoaderArgs) {
 	return { turnstileSiteKey: (context as { cloudflare: { env: { TURNSTILE_SITE_KEY?: string } } }).cloudflare.env.TURNSTILE_SITE_KEY };
 }

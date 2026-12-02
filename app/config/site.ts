@@ -14,12 +14,12 @@ export const nav = [
 	{ label: "Themes", href: "/themes" },
 	{ label: "Pricing", href: "/pricing" },
 	{ label: "Docs", href: "/docs" },
-	{ label: "Migrate", href: "/migrate-from-shopify" },
+	{ label: "Migrate", href: "/migrate" },
 ];
 
 export const footerCols = [
-	{ title: "Product", links: [["Features", "/#features"], ["Pricing", "/pricing"], ["GST and invoices", "/gst"], ["Themes", "/themes"], ["Docs", "/docs"]] },
-	{ title: "Switch", links: [["Migrate from Shopify", "/migrate-from-shopify"], ["Book a free call", site.bookingUrl]] },
+	{ title: "Product", links: [["Features", "/#features"], ["Pricing", "/pricing"], ["GST and invoices", "/gst"], ["Themes", "/themes"], ["Integrations", "/integrations"], ["Docs", "/docs"]] },
+	{ title: "Switch", links: [["How to migrate", "/migrate"], ["Migrate from Shopify", "/migrate-from-shopify"], ["Book a free call", site.bookingUrl]] },
 	{ title: "Company", links: [["About", "/about"], ["Contact", "/contact"]] },
 	{ title: "Legal", links: [["Terms", "/legal/terms"], ["Privacy", "/legal/privacy"], ["Refunds", "/legal/refunds"]] },
 ] as const;

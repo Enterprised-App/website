@@ -3,11 +3,8 @@ import { site } from "../config/site";
 import { en } from "../../content/en";
 import { Accordion, Button, Card, Chip, TextLink } from "../components/ui";
 import { Calculator } from "../components/calculator";
-import { PlanCards } from "../components/pricing";
 import { Eyebrow, LearnRow, Marquee, NoFeeSection, MeetPanel, Rail, RibbonArt, RotatingWord, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
-import { ThemeCard } from "../components/themes";
 import { JsonLd, faqLd } from "../lib/seo";
-import { themes } from "../lib/themes";
 import { track } from "../lib/analytics";
 
 export const meta = (_: Route.MetaArgs) => [
@@ -52,29 +49,25 @@ export default function Home() {
 				<p className="mt-6 text-lg">Most of the work is the products. The rest is a few clicks.</p>
 			</Section>
 
-			<Section dark eyebrow="Switching" title="Leaving Shopify without losing anything">
-				<ul className="grid gap-3 md:grid-cols-2">{en.shopifyPoints.map((p) => <li key={p} className="flex gap-2"><span aria-hidden>✓</span>{p}</li>)}</ul>
-				<p className="mt-4 text-sm opacity-80">Designed to import up to 5,000 products in about 30 minutes (target).</p>
-				<div className="mt-6 flex flex-wrap gap-3"><Button href="/migrate-from-shopify" variant="light">How migration works</Button><Button href={site.bookingUrl} variant="ghost">Book a free migration call</Button></div>
-			</Section>
-
-			<Section eyebrow="Themes" title="Start from a theme that already sells">
-				<ul className="flex snap-x gap-4 overflow-x-auto pb-4">{themes.map((t) => <li key={t.slug} className="snap-start"><ThemeCard t={t} /></li>)}</ul>
-				<div className="mt-4"><Button href="/themes">Browse all themes</Button></div>
-			</Section>
-
 			<NoFeeSection points={en.noFee} />
-
-			<Section eyebrow="Pricing" title="Simple pricing. No fee on your sales.">
-				<PlanCards ids={["free", "starter", "growth", "scale"]} yearly={false} compact />
-				<p className="mt-4"><TextLink href="/pricing">See the full comparison</TextLink> <span className="ml-3 text-sm text-muted">+ 18% GST</span></p>
-			</Section>
 
 			<SocialProof />
 
-			<Section eyebrow="Integrations" title="Works with the tools you already use" lead="Connect your own accounts. We say works with: these are not partnerships.">
-				<ToolGrid tools={en.worksWith} />
-				<LearnRow links={[["Connect Razorpay", "/docs/payments/connect-razorpay"], ["Connect Cashfree", "/docs/payments/connect-cashfree"], ["Shiprocket", "/docs/orders-and-shipping/shiprocket"], ["More", "/docs"]]} />
+			<Section eyebrow="Explore" title="Find your way around">
+				<div className="grid gap-4 sm:grid-cols-2">
+					{[
+						["Integrations", "Works with Razorpay, Cashfree, Shiprocket, Delhivery, WhatsApp, Tally and Zoho Books.", "View all integrations", "/integrations", "purple"],
+						["Themes", "Free and paid themes, mobile-first and built for Indian checkout.", "View all themes", "/themes", "orange"],
+						["Moving to Enterprised?", "Bring your products, customers and orders. Old links redirect so search traffic stays.", "Book a free migration call", site.bookingUrl, "sand"],
+						["How to migrate", "Tell us where you are coming from and we will show you the steps.", "How to migrate", "/migrate", "gray"],
+					].map(([t, d, cta, href, tone]) => (
+						<Card key={t} tone={tone as "gray"} className="flex flex-col items-start gap-2">
+							<h3 className="text-[20px] font-medium">{t}</h3>
+							<p className="text-muted">{d}</p>
+							<div className="mt-auto pt-4"><Button href={href}>{cta}</Button></div>
+						</Card>
+					))}
+				</div>
 			</Section>
 
 			<Section eyebrow="Facts" title="What you get, in numbers" lead="Facts about the plans, not customer claims.">

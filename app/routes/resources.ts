@@ -7,7 +7,7 @@ import { plans, inr } from "../config/plans";
 import { en } from "../../content/en";
 
 const origin = `https://${site.domain}`;
-const pages = ["", "/pricing", "/gst", "/themes", "/docs", "/migrate-from-shopify", "/contact", "/about", "/legal/terms", "/legal/privacy", "/legal/refunds"];
+const pages = ["", "/pricing", "/gst", "/themes", "/docs", "/integrations", "/migrate", "/migrate-from-shopify", "/contact", "/about", "/legal/terms", "/legal/privacy", "/legal/refunds"];
 const strip = (s: string) => s.replace(/[#>*`|[\]]/g, " ").replace(/\s+/g, " ");
 
 export function loader({ request }: Route.LoaderArgs) {

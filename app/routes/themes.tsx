@@ -1,40 +1,60 @@
-import { useSearchParams, Form } from "react-router";
+import { Form, useSearchParams, useSubmit } from "react-router";
 import type { Route } from "./+types/themes";
 import { site } from "../config/site";
 import { categories, themes } from "../lib/themes";
 import { ThemeCard } from "../components/themes";
 import { ApiForm } from "../components/forms";
-import { Card, Chip } from "../components/ui";
+import { Card } from "../components/ui";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `Store themes for Indian sellers – ${site.name}` },
-	{ name: "description", content: "Mobile-first, GST-ready store themes built for Indian checkout. Preview one, then make it yours." },
+	{ name: "description", content: "Free and paid store themes built for Indian checkout. Search, filter and preview." },
 ];
+
+const prices = [["free", "Free"], ["paid", "Paid"]] as const;
 
 export default function Themes() {
 	const [sp] = useSearchParams();
-	const cat = sp.get("category");
-	const list = cat ? themes.filter((t) => t.category === cat) : themes;
+	const submit = useSubmit();
+	const q = (sp.get("q") ?? "").toLowerCase();
+	const price = sp.getAll("price");
+	const cat = sp.getAll("category");
+	const sort = sp.get("sort") ?? "popular";
+	const list = themes
+		.filter((t) => (!price.length || price.includes(t.price)) && (!cat.length || cat.includes(t.category)) && (!q || `${t.name} ${t.tagline} ${t.tags.join(" ")}`.toLowerCase().includes(q)))
+		.sort((a, b) => (sort === "newest" ? b.updatedAt.localeCompare(a.updatedAt) : b.popularity - a.popularity));
+	const count = (f: (t: (typeof themes)[number]) => boolean) => themes.filter(f).length;
 	const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: themes.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `https://${site.domain}/themes/${t.slug}` })) };
+	const box = "size-4 accent-[var(--brand)]";
 	return (
-		<section className="section wrap">
+		<section className="section mx-auto max-w-[1200px] px-4">
 			<JsonLd data={ld} />
-			<h1 className="text-5xl font-bold">Themes that already sell</h1>
-			<p className="prose-w mt-4 text-lg text-muted">Every theme is mobile-first, GST-ready and built for Indian checkout. Try one, then make it yours.</p>
-			{/* Plain links: filters work without JavaScript. Tag filters and sort appear once there are 9 or more themes. */}
-			<nav aria-label="Categories" className="mt-6 flex flex-wrap gap-2">
-				{[null, ...categories].map((c) => (
-					<a key={c ?? "all"} href={c ? `?category=${encodeURIComponent(c)}` : "?"} aria-current={cat === c || (!cat && !c) ? "true" : undefined}
-						onClick={() => track("theme_filter", { category: c ?? "All" })}
-						className="inline-flex min-h-11 items-center rounded-full border border-line px-4 font-medium aria-[current=true]:bg-brand aria-[current=true]:text-white">{c ?? "All"}</a>
-				))}
-			</nav>
-			{list.length ? (
-				<ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{list.map((t) => <li key={t.slug} className="flex"><ThemeCard t={t} /></li>)}</ul>
-			) : <p className="mt-8">No themes in this category yet. Ask for one below.</p>}
-			<Card className="mt-12 max-w-xl"><h2 className="mb-3 text-2xl font-bold">Request a theme</h2>
+			<h1 className="text-4xl font-medium md:text-5xl">Themes</h1>
+			<p className="mt-3 max-w-xl text-lg text-muted">Mobile-first, GST-ready and built for Indian checkout. Free and paid. Try one, then make it yours.</p>
+			{/* A plain GET form: filters work without JavaScript and update the URL; JS just submits on change. */}
+			<Form method="get" onChange={(e) => { submit(e.currentTarget, { preventScrollReset: true }); track("theme_filter"); }} className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
+				<aside className="space-y-6">
+					<label className="block"><span className="sr-only">Search themes</span>
+						<input type="search" name="q" defaultValue={sp.get("q") ?? ""} placeholder="Search themes" className="min-h-11 w-full rounded-full bg-surface px-4" /></label>
+					<fieldset><legend className="mb-2 font-semibold">Price</legend>
+						{prices.map(([v, l]) => <label key={v} className="flex min-h-9 items-center gap-2"><input type="checkbox" name="price" value={v} defaultChecked={price.includes(v)} className={box} />{l} <span className="text-muted">{count((t) => t.price === v)}</span></label>)}</fieldset>
+					<fieldset><legend className="mb-2 font-semibold">Category</legend>
+						{categories.map((c) => <label key={c} className="flex min-h-9 items-center gap-2"><input type="checkbox" name="category" value={c} defaultChecked={cat.includes(c)} className={box} />{c} <span className="text-muted">{count((t) => t.category === c)}</span></label>)}</fieldset>
+					<label className="block font-semibold">Sort
+						<select name="sort" defaultValue={sort} className="mt-2 block min-h-11 w-full rounded-lg bg-surface px-3 font-normal"><option value="popular">Popular</option><option value="newest">Newest</option></select></label>
+					<noscript><button className="btn btn-dark">Apply</button></noscript>
+					<a href="/themes" className="block text-muted underline">Clear filters</a>
+				</aside>
+				<div>
+					<p className="mb-4 text-muted" aria-live="polite">{list.length} {list.length === 1 ? "theme" : "themes"}</p>
+					{list.length ? (
+						<ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{list.map((t) => <li key={t.slug} className="flex"><ThemeCard t={t} /></li>)}</ul>
+					) : <p className="rounded-card bg-surface p-6">No themes match. <a className="underline" href="/themes">Clear filters</a> or request one below.</p>}
+				</div>
+			</Form>
+			<Card className="mt-16 max-w-xl"><h2 className="mb-3 text-2xl font-medium">Request a theme</h2>
 				<ApiForm kind="theme_request" submit="Request theme" fields={[
 					{ name: "category", label: "Your category", required: true },
 					{ name: "storeUrl", label: "Example store URL", type: "url" },

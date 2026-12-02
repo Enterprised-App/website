@@ -196,3 +196,16 @@ export function NoFeeSection({ points }: { points: string[] }) {
 		</Section>
 	);
 }
+
+// Logo row: grayscale until hovered or focused. Names are shown to say what works with the product, not to claim partnerships.
+export function LogoStrip({ items }: { items: { name: string; src: string }[] }) {
+	return (
+		<ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4" aria-label="Works with">
+			{items.map((l) => (
+				<li key={l.name}>
+					<img src={l.src} alt={l.name} height="24" className="h-6 w-auto opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 focus-visible:opacity-100 focus-visible:grayscale-0" tabIndex={0} />
+				</li>
+			))}
+		</ul>
+	);
+}

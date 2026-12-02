@@ -4,7 +4,7 @@ import { en } from "../../content/en";
 import { facts } from "../../content/facts";
 import { Accordion, Button, Card, Chip, TextLink } from "../components/ui";
 import { Calculator } from "../components/calculator";
-import { Eyebrow, LearnRow, Marquee, NoFeeSection, MeetPanel, Rail, RibbonArt, RotatingWord, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
+import { Eyebrow, LearnRow, LogoStrip, NoFeeSection, MeetPanel, Rail, RibbonArt, RotatingWord, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
 import { JsonLd, faqLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
@@ -31,7 +31,10 @@ export default function Home() {
 				</div>
 				<p className="mt-4 text-sm text-muted">14 days free, then ₹99 a month for 3 months.</p>
 			</section>
-			<div className="relative z-10 mx-auto max-w-[960px] px-4 pb-4"><Marquee items={en.worksWith} /></div>
+			<div className="relative z-10 mx-auto max-w-[960px] px-4 pb-6 pt-2">
+				<p className="mb-4 text-center text-sm text-muted">Works with</p>
+				<LogoStrip items={[{ name: "Razorpay", src: "/logos/razorpay.svg" }, { name: "Cashfree", src: "/logos/cashfree.svg" }, { name: "PayU", src: "/logos/payu.svg" }, { name: "Tally", src: "/logos/tally.svg" }]} />
+			</div>
 
 			<MeetPanel name={site.name} line="Your counterpart for selling" text="Selling online means fees, apps and paperwork. Enterprised gives you a GST-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account." />
 			</div>

@@ -22,7 +22,7 @@ export default function Home() {
 			<div className="ribbon-zone">
 			<RibbonArt />
 			<section className="wrap relative z-10 pb-6 pt-16 text-center md:pt-24">
-				<h1 className="mx-auto max-w-3xl text-5xl font-medium md:text-6xl">Your store. Your <RotatingWord words={["Razorpay", "Cashfree", "PayU"]} />. Zero platform fee.</h1>
+				<h1 className="mx-auto max-w-3xl text-xl sm:text-3xl sm:text-5xl font-medium md:text-6xl">Your store. Your <RotatingWord words={["Razorpay", "Cashfree", "PayU"]} />. Zero platform fee.</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We never take a cut.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>
@@ -40,7 +40,7 @@ export default function Home() {
 			<Section eyebrow="Compare" title="See what the 2% fee costs you"><Calculator /></Section>
 
 			<Section id="features" eyebrow="Built for India" title="Everything an Indian store needs" lead="GST, UPI, COD, shipping and backups are built in, so you are not hunting for apps.">
-				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[...en.features, ...en.dataCards, en.export].map(([t, d], i) => <Card key={t} tone={(["purple", "orange", "gray", "sand", "purple", "orange", "gray", "sand", "purple"] as const)[i % 9]}><h3 className="text-[20px] font-bold">{t}</h3><p className="mt-2 text-muted">{d}</p></Card>)}</div>
+				<div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">{[...en.features, ...en.dataCards, en.export].map(([t, d], i) => <Card key={t} tone={(["purple", "orange", "gray", "sand", "purple", "orange", "gray", "sand", "purple"] as const)[i % 9]}><h3 className="text-[20px] font-bold">{t}</h3><p className="mt-2 text-muted">{d}</p></Card>)}</div>
 			<LearnRow links={[["GST and invoices", "/gst"], ["Backups and export", "/docs/data-and-backups/how-backups-work"], ["Connect Razorpay", "/docs/payments/connect-razorpay"], ["Cash on delivery", "/docs/payments/cash-on-delivery"], ["More", "/docs"]]} />
 			</Section>
 
@@ -54,7 +54,7 @@ export default function Home() {
 			<SocialProof />
 
 			<Section eyebrow="Explore" title="Find your way around">
-				<div className="grid gap-4 sm:grid-cols-2">
+				<div className="grid grid-cols-2 gap-3 sm:gap-4">
 					{[
 						["Integrations", "Works with Razorpay, Cashfree, Shiprocket, Delhivery, WhatsApp, Tally and Zoho Books.", "View all integrations", "/integrations", "purple"],
 						["Themes", "Free and paid themes, mobile-first and built for Indian checkout.", "View all themes", "/themes", "orange"],
@@ -73,7 +73,7 @@ export default function Home() {
 			<Section eyebrow="Facts" title="What you get, in numbers" lead="Facts about the plans, not customer claims.">
 				<StatTrio items={[
 					{ big: "Unlimited", text: "products and staff accounts on every paid plan.", href: "/pricing", cta: "See pricing" },
-					{ big: "2 months", text: "free when you pay yearly.", href: "/pricing", cta: "Compare plans" },
+					{ big: "Free", text: "plan to start with: unlimited products on a subdomain.", href: "/pricing", cta: "Compare plans" },
 					{ big: "~30 min", text: "target time to import up to 5,000 products from Shopify.", href: "/migrate-from-shopify", cta: "How migration works" },
 				]} />
 			</Section>

@@ -14,17 +14,20 @@ export function Header() {
 					{nav.map((n) => <Link key={n.href} to={n.href} className="font-medium hover:text-accent-text">{n.label}</Link>)}
 				</nav>
 				<div className="hidden items-center gap-4 md:flex">
-					<a href={site.signupUrl} className="font-medium">Log in</a>
+					<a href={site.loginUrl} className="font-medium">Log in</a>
 					<Button href={site.signupUrl}>Start free trial</Button>
 				</div>
 				<button
 					type="button"
 					className="min-h-11 min-w-11 rounded-full border border-line md:hidden"
+					aria-label={open ? "Close menu" : "Open menu"}
 					aria-expanded={open}
 					aria-controls="mobile-menu"
 					onClick={() => setOpen(!open)}
 				>
-					{open ? "Close" : "Menu"}
+					<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden className="mx-auto">
+						{open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+					</svg>
 				</button>
 			</div>
 			{open && (
@@ -32,7 +35,7 @@ export function Header() {
 					{nav.map((n) => (
 						<Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-2xl font-display">{n.label}</Link>
 					))}
-					<a href={site.signupUrl} className="flex min-h-11 items-center text-xl">Log in</a>
+					<a href={site.loginUrl} className="flex min-h-11 items-center text-xl">Log in</a>
 					<Button href={site.signupUrl}>Start free trial</Button>
 				</nav>
 			)}
@@ -59,7 +62,7 @@ export function Footer() {
 			<footer className={`relative bg-brand text-white ${home ? "home-footer" : ""}`}>
 				<div className="wrap flex flex-wrap items-end justify-between gap-6 py-14">
 					<div>
-						<h2 className="text-3xl font-medium md:text-4xl">Start selling online today</h2>
+						<h2 className="text-xl sm:text-3xl font-medium md:text-4xl">Start selling online today</h2>
 						<p className="mt-2 text-white/70">A GST-ready store on your own domain. 0% platform transaction fee.</p>
 					</div>
 					<div className="flex flex-wrap gap-3">
@@ -67,7 +70,7 @@ export function Footer() {
 						<Button href={site.bookingUrl} variant="ghost">Book a free migration call</Button>
 					</div>
 				</div>
-				<div className="wrap grid gap-8 border-t border-white/15 py-10 sm:grid-cols-2 lg:grid-cols-4">
+				<div className="wrap grid grid-cols-2 gap-6 border-t border-white/15 py-10 lg:grid-cols-4">
 					{footerCols.map((c) => (
 						<div key={c.title}>
 							<h3 className="mb-3 text-[14px] font-medium text-white/60">{c.title}</h3>

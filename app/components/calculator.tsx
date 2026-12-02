@@ -32,7 +32,7 @@ export function Calculator({ presets = false }: { presets?: boolean }) {
 	return (
 		<div className="rounded-card bg-surface p-5 md:p-8">
 			<label htmlFor="sales-range" className="text-muted">Your monthly sales</label>
-			<p className="tabular mt-1 font-display text-5xl font-medium tracking-tight md:text-6xl">{inr(sales)}</p>
+			<p className="tabular mt-1 font-display text-xl sm:text-3xl sm:text-5xl font-medium tracking-tight md:text-6xl">{inr(sales)}</p>
 			<input id="sales-range" type="range" min={50000} max={5000000} step={10000} value={sales}
 				onChange={(e) => { setSales(+e.target.value); touch(); }} className="mt-4 w-full accent-[var(--brand)]" />
 			<div className="flex justify-between text-sm text-muted"><span>₹50,000</span><span>₹50 lakh</span></div>
@@ -47,12 +47,12 @@ export function Calculator({ presets = false }: { presets?: boolean }) {
 			<div className="tabular mt-6 grid gap-3 sm:grid-cols-2" aria-live="polite">
 				<div className="rounded-card bg-white p-5">
 					<p className="text-muted">Shopify India · {r.shopify.name}</p>
-					<p className="mt-1 text-4xl font-medium tracking-tight">{inr(r.shopify.total)}<span className="text-base font-normal text-muted"> a month</span></p>
+					<p className="mt-1 text-2xl sm:text-4xl font-medium tracking-tight">{inr(r.shopify.total)}<span className="text-base font-normal text-muted"> a month</span></p>
 					<p className="mt-1 text-sm text-muted">{inr(r.shopify.monthly)} plan + {r.shopify.feePct}% fee ({inr(r.shopify.fee)})</p>
 				</div>
 				<div className="rounded-card bg-[#f3e8ff] p-5">
 					<p className="text-muted">{site.name} · {r.plan.name}</p>
-					<p className="mt-1 text-4xl font-medium tracking-tight">{inr(r.plan.monthly)}<span className="text-base font-normal text-muted"> a month</span></p>
+					<p className="mt-1 text-2xl sm:text-4xl font-medium tracking-tight">{inr(r.plan.monthly)}<span className="text-base font-normal text-muted"> a month</span></p>
 					<p className="mt-1 text-sm text-muted">Flat price, no fee on sales</p>
 				</div>
 			</div>

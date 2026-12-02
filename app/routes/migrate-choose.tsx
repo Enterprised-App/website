@@ -9,9 +9,9 @@ export default function MigrateChoose() {
 	return (
 		<section className="section mx-auto max-w-[960px] px-4">
 			<Eyebrow>Migrate</Eyebrow>
-			<h1 className="text-4xl font-medium md:text-5xl">Where are you moving from?</h1>
+			<h1 className="text-2xl sm:text-4xl font-medium md:text-5xl">Where are you moving from?</h1>
 			<p className="mt-3 max-w-2xl text-lg text-muted">Pick your platform and we will show you the steps.</p>
-			<div className="mt-8 grid gap-4 sm:grid-cols-2">
+			<div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
 				<Card tone="purple" className="flex flex-col items-start gap-2">
 					<h2 className="text-[20px] font-medium">Shopify</h2>
 					<p className="text-muted">Our importer brings across products, variants, collections, customers and past orders, and redirects your old URLs.</p>

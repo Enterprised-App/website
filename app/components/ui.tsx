@@ -27,7 +27,7 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
 
 const tones = { gray: "bg-surface", purple: "bg-[#f3e8ff]", orange: "bg-[#ffeadd]", sand: "bg-[#f1ebe6]", white: "border border-line bg-white" };
 export function Card({ children, className = "", tone = "gray" }: { children: ReactNode; className?: string; tone?: keyof typeof tones }) {
-	return <div className={`rounded-card p-6 ${tones[tone]} ${className}`}>{children}</div>;
+	return <div className={`rounded-card p-4 sm:p-6 ${tones[tone]} ${className}`}>{children}</div>;
 }
 
 // UPI, COD, GST, WhatsApp, Razorpay... Text label, so meaning never relies on colour.

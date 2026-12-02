@@ -27,7 +27,7 @@ Open a GST-ready online store on your own domain. Customers pay straight into yo
 ## Plans (excluding 18% GST)
 ${plans.map((p) => `- ${p.name}: ${p.id === "business" ? "from " : ""}${inr(p.monthly)} a month. ${p.tagline}`).join("\n")}
 
-14-day free trial, then ₹99 a month for the first 3 months. Yearly billing gives 2 months free.
+14-day free trial, then ₹99 a month for the first 3 months.
 
 ## Features
 ${en.features.map(([t, d]) => `- ${t}: ${d}`).join("\n")}

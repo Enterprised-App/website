@@ -50,7 +50,7 @@ export default function DocsPage({ loaderData: { d, html, toc, prev, next, tree 
 			<aside className="hidden lg:block"><div className="sticky top-20 max-h-[calc(100vh-6rem)] space-y-3 overflow-auto"><DocsSearchBox />{nav}</div></aside>
 			<article>
 				<p className="text-sm text-muted"><Link to="/docs" className="underline">Docs</Link> / {d.group}</p>
-				<h1 className="mt-1 text-4xl font-bold">{d.title}</h1>
+				<h1 className="mt-1 text-2xl sm:text-4xl font-bold">{d.title}</h1>
 				<p className="mt-1 text-lg text-muted">{d.description}</p>
 				<p className="mt-1 flex flex-wrap items-center gap-3 text-sm text-muted">Last reviewed {d.lastReviewed} <CopyMarkdown md={d.raw} /></p>
 				<div className="md mt-4" dangerouslySetInnerHTML={{ __html: html }} />

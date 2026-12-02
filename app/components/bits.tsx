@@ -32,7 +32,7 @@ export function Section({ id, eyebrow, title, lead, children, dark }: { id?: str
 		<section id={id} className={`section ${dark ? "bg-brand text-white" : ""}`}>
 			<div className="mx-auto max-w-[960px] px-4">
 				{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-				<h2 className="text-3xl font-medium md:text-4xl">{title}</h2>
+				<h2 className="text-xl sm:text-3xl font-medium md:text-4xl">{title}</h2>
 				{lead && <p className={`mt-3 max-w-2xl text-lg ${dark ? "text-white/70" : "text-muted"}`}>{lead}</p>}
 				<div className="mt-8">{children}</div>
 			</div>
@@ -86,11 +86,11 @@ export function MeetPanel({ name, line, text }: { name: string; line: string; te
 		<section className="section wrap">
 			<div className="relative z-10 grid items-center gap-8 rounded-[28px] bg-[var(--panel)] p-8 md:grid-cols-2 md:p-14">
 				<div>
-					<h2 className="flex flex-wrap items-center gap-3 text-4xl md:text-5xl">
+					<h2 className="flex flex-wrap items-center gap-3 text-2xl sm:text-4xl md:text-5xl">
 						Meet
 						<span className="inline-flex items-center gap-2 rounded-2xl bg-white px-3 py-1"><img src="/logo.svg" alt="" width="36" height="36" />{name}</span>
 					</h2>
-					<p className="mt-2 font-display text-4xl font-light tracking-tight md:text-5xl">{line}</p>
+					<p className="mt-2 font-display text-2xl sm:text-4xl font-light tracking-tight md:text-5xl">{line}</p>
 					<p className="mt-6 max-w-md text-lg text-muted">{text}</p>
 				</div>
 				<Shapes className="mx-auto w-56 md:absolute md:-top-8 md:right-[-24px] md:mx-0 md:w-[22rem]" />
@@ -134,7 +134,7 @@ export function StatTrio({ items }: { items: { big: string; text: string; href: 
 		<div className="grid gap-8 md:grid-cols-3">
 			{items.map((s) => (
 				<div key={s.big} className="border-t border-line pt-4">
-					<p className="tabular font-display text-5xl font-medium tracking-tight">{s.big}</p>
+					<p className="tabular font-display text-xl sm:text-3xl sm:text-5xl font-medium tracking-tight">{s.big}</p>
 					<p className="mt-2">{s.text}</p>
 					<a href={s.href} className="mt-3 inline-block text-muted hover:text-ink">{s.cta} →</a>
 				</div>
@@ -145,7 +145,7 @@ export function StatTrio({ items }: { items: { big: string; text: string; href: 
 
 export function ToolGrid({ tools }: { tools: string[] }) {
 	return (
-		<ul className="grid overflow-hidden rounded-card bg-surface sm:grid-cols-2 lg:grid-cols-3">
+		<ul className="grid overflow-hidden rounded-card bg-surface grid-cols-2 lg:grid-cols-3">
 			{tools.map((t) => <li key={t} className="flex min-h-14 items-center gap-3 border-b border-r border-white px-4 py-3 font-medium last:border-b-0"><span aria-hidden className="size-2 rounded-full bg-accent" />{t}</li>)}
 		</ul>
 	);
@@ -185,7 +185,7 @@ export function NoFeeSection({ points }: { points: string[] }) {
 		<Section eyebrow="No cut" title="We never charge a percentage per order" lead="Your plan is a flat monthly price. Whether you sell ₹50,000 or ₹50 lakh, we take nothing from each sale.">
 			<div className="grid items-center gap-6 md:grid-cols-[auto_1fr]">
 				<div className="rounded-card bg-[#f3e8ff] p-8 text-center">
-					<p className="tabular font-display text-7xl font-medium tracking-tight">0%</p>
+					<p className="tabular font-display text-xl sm:text-3xl sm:text-5xl sm:text-7xl font-medium tracking-tight">0%</p>
 					<p className="mt-1 text-muted">platform fee per order</p>
 				</div>
 				<div>

@@ -10,7 +10,7 @@ export default function Gst() {
 	return (
 		<section className="section mx-auto max-w-[960px] px-4">
 			<Eyebrow>GST</Eyebrow>
-			<h1 className="text-4xl font-medium md:text-5xl">Invoices your accountant will not argue with</h1>
+			<h1 className="text-2xl sm:text-4xl font-medium md:text-5xl">Invoices your accountant will not argue with</h1>
 			<div className="mt-10 grid gap-8 md:grid-cols-2">
 				<div className="tabular rounded-card bg-surface p-5 text-sm" aria-label="Sample invoice">
 					<p className="font-bold">Sample Store · Tax invoice INV-0001</p>

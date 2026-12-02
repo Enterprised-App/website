@@ -40,7 +40,6 @@ export const en = {
 		{ q: "Can I switch plans or cancel anytime?", a: "Yes. Upgrade or downgrade from your account. Cancel any time and your store stays up to the end of the paid period." },
 		{ q: "What happens if I go over my email limit?", a: "Marketing mail pauses at the cap. Order emails never stop. Buy top-ups at ₹99 per 1,000 emails, or upgrade." },
 		{ q: "What does \"fair use\" on orders mean?", a: "There is no order cap. If your usage is far beyond what the plan is built for, we will talk to you about a better-fitting plan before changing anything." },
-		{ q: "Can I pay yearly by invoice?", a: "Yes. Yearly billing gives 2 months free. [CONFIRM invoice and bank-transfer payment options]" },
 		{ q: "Do you charge a setup or transaction fee?", a: "No. There is no setup fee and no platform transaction fee on any plan. Your payment gateway's own fee still applies." },
 		{ q: "What are your refund terms?", a: "[CONFIRM REFUND TERMS] See the full terms on the refunds page." },
 	],

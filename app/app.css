@@ -170,3 +170,10 @@ h1, h2, h3 {
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Phones: smaller buttons and body text */
+@media (max-width: 639px) {
+	.btn { min-height: 40px; padding: 0 16px; font-size: 12.5px; }
+	.btn-lg { min-height: 42px; font-size: 13px; }
+	body { font-size: 12.5px; }
+}

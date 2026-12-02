@@ -12,10 +12,10 @@ const popular = ["payments/connect-razorpay", "gst-and-invoices/set-up-gst", "em
 export default function DocsHome() {
 	return (
 		<section className="section wrap">
-			<h1 className="text-5xl font-bold">Documentation</h1>
+			<h1 className="text-xl sm:text-3xl sm:text-5xl font-bold">Documentation</h1>
 			<p className="mt-2 text-lg text-muted">Written for sellers first. Developer docs are at the bottom.</p>
 			<div className="mt-6 max-w-xl"><DocsSearchBox /></div>
-			<ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{quick.map(([t, s]) => <li key={s}><Card><Link className="text-xl font-bold after:absolute after:inset-0" to={`/docs/${s}`}>{t}</Link></Card></li>)}</ul>
+			<ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">{quick.map(([t, s]) => <li key={s}><Card><Link className="text-xl font-bold after:absolute after:inset-0" to={`/docs/${s}`}>{t}</Link></Card></li>)}</ul>
 			<h2 className="mt-12 text-2xl font-bold">Popular articles</h2>
 			<ul className="mt-2 list-disc pl-5">{popular.map((s) => <li key={s}><Link className="text-accent-text underline" to={`/docs/${s}`}>{s.split("/")[1].replace(/-/g, " ")}</Link></li>)}</ul>
 			<Card className="mt-8"><h2 className="text-[20px] font-bold">For developers <Chip>Coming soon</Chip></h2><p className="mt-1 text-muted">API and webhooks docs will be here when they ship. <Link className="text-accent-text underline" to="/docs/developers/api-overview">Preview</Link></p></Card>

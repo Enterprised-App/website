@@ -26,7 +26,7 @@ export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 		<>
 			<section className="section wrap">
 				<p className="text-muted">{t.category}</p>
-				<h1 className="text-5xl font-bold">{t.name}</h1>
+				<h1 className="text-xl sm:text-3xl sm:text-5xl font-bold">{t.name}</h1>
 				<p className="mt-2 text-lg text-muted">{t.tagline}</p>
 				<div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Style">
 					{t.styles.map((x, n) => (
@@ -54,7 +54,7 @@ export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 			<section className="wrap pb-14"><h2 className="mb-2 text-2xl font-bold">Coming from Shopify?</h2>
 				<p className="prose-w">Shopify themes cannot be imported directly. We rebuild your look in a theme here. See the <TextLink href="/pricing">₹4,999 assisted migration</TextLink> or <TextLink href="/migrate-from-shopify">how migration works</TextLink>.</p></section>
 			<section className="wrap pb-24"><h2 className="mb-4 text-2xl font-bold">Related themes</h2>
-				<ul className="grid gap-4 md:grid-cols-3">{themes.filter((x) => x.slug !== t.slug).slice(0, 3).map((x) => <li key={x.slug} className="flex"><ThemeCard t={x} /></li>)}</ul>
+				<ul className="grid gap-3 grid-cols-2 md:grid-cols-3">{themes.filter((x) => x.slug !== t.slug).slice(0, 3).map((x) => <li key={x.slug} className="flex"><ThemeCard t={x} /></li>)}</ul>
 				<div className="mt-8"><a href={themeUrl(t.slug)} className="btn btn-light px-6">Start free trial with {t.name}</a></div></section>
 		</>
 	);

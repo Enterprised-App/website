@@ -64,7 +64,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
 	return (
 		<div className="wrap py-16">
-			<h1 className="text-4xl font-bold">{message}</h1>
+			<h1 className="text-2xl sm:text-4xl font-bold">{message}</h1>
 			<p className="mt-2">{details}</p>
 			<form action="/docs" className="mt-4"><label>Search docs <input name="q" className="ml-2 min-h-11 rounded-lg border border-line bg-surface px-3" /></label></form>
 			<p className="mt-4"><a className="underline" href="/pricing">Pricing</a> · <a className="underline" href="/themes">Themes</a> · <a className="underline" href="/docs">Docs</a></p>

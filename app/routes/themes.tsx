@@ -31,7 +31,7 @@ export default function Themes() {
 	return (
 		<section className="section mx-auto max-w-[1200px] px-4">
 			<JsonLd data={ld} />
-			<h1 className="text-4xl font-medium md:text-5xl">Themes</h1>
+			<h1 className="text-2xl sm:text-4xl font-medium md:text-5xl">Themes</h1>
 			<p className="mt-3 max-w-xl text-lg text-muted">Mobile-first, GST-ready and built for Indian checkout. Free and paid. Try one, then make it yours.</p>
 			{/* A plain GET form: filters work without JavaScript and update the URL; JS just submits on change. */}
 			<Form method="get" onChange={(e) => { submit(e.currentTarget, { preventScrollReset: true }); track("theme_filter"); }} className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
@@ -50,7 +50,7 @@ export default function Themes() {
 				<div>
 					<p className="mb-4 text-muted" aria-live="polite">{list.length} {list.length === 1 ? "theme" : "themes"}</p>
 					{list.length ? (
-						<ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{list.map((t) => <li key={t.slug} className="flex"><ThemeCard t={t} /></li>)}</ul>
+						<ul className="grid gap-4 grid-cols-2 xl:grid-cols-3">{list.map((t) => <li key={t.slug} className="flex"><ThemeCard t={t} /></li>)}</ul>
 					) : <p className="rounded-card bg-surface p-6">No themes match. <a className="underline" href="/themes">Clear filters</a> or request one below.</p>}
 				</div>
 			</Form>

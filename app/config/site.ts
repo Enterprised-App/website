@@ -2,7 +2,8 @@
 export const site = {
 	name: "Enterprised",
 	domain: "enterprised.app",
-	signupUrl: "https://app.example.com/signup", // [APP_SIGNUP_URL]
+	signupUrl: "https://app.enterprised.app/signup",
+	loginUrl: "https://app.enterprised.app/login",
 	bookingUrl: "https://example.com/book", // [BOOKING_URL]
 	docsRepoUrl: "https://github.com/example/docs", // [DOCS_REPO_URL]
 	legalName: "Gray Cup Enterprises Private Limited",

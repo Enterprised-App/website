@@ -10,7 +10,7 @@ export default function Integrations() {
 	return (
 		<section className="section mx-auto max-w-[960px] px-4">
 			<Eyebrow>Integrations</Eyebrow>
-			<h1 className="text-4xl font-medium md:text-5xl">Works with the tools you already use</h1>
+			<h1 className="text-2xl sm:text-4xl font-medium md:text-5xl">Works with the tools you already use</h1>
 			<p className="mt-3 max-w-2xl text-lg text-muted">Connect your own accounts. We say works with: these are not partnerships or endorsements.</p>
 			<div className="mt-8"><ToolGrid tools={en.worksWith} /></div>
 			<LearnRow links={[["Connect Razorpay", "/docs/payments/connect-razorpay"], ["Connect Cashfree", "/docs/payments/connect-cashfree"], ["Shiprocket", "/docs/orders-and-shipping/shiprocket"], ["More", "/docs"]]} />

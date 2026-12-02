@@ -5,19 +5,18 @@ export const PRICES_CHECKED_ON = "[DATE]"; // Shopify prices check date; recheck
 export const SHOPIFY_SOURCE = "https://www.shopify.com/in/pricing";
 
 export const plans = [
-	{ id: "free", name: "Free", tagline: "Try it and sell on a subdomain", monthly: 0, yearly: 0, maxSales: 0,
+	{ id: "free", name: "Free", tagline: "Try it and sell on a subdomain", monthly: 0, maxSales: 0,
 	  bullets: ["Unlimited products", "Subdomain only", "Razorpay and Cashfree checkout"] },
-	{ id: "starter", name: "Starter", tagline: "For sellers just starting out", monthly: 499, yearly: 4990, maxSales: 200000,
+	{ id: "starter", name: "Starter", tagline: "For sellers just starting out", monthly: 499, maxSales: 200000,
 	  bullets: ["Unlimited products", "Unlimited staff accounts", "Connect your own domain", "2,000 emails a month", "7-day restore window", "Email support"] },
-	{ id: "growth", name: "Growth", tagline: "For brands growing on their own domain", monthly: 1499, yearly: 14990, maxSales: 1000000,
+	{ id: "growth", name: "Growth", tagline: "For brands growing on their own domain", monthly: 1499, maxSales: 1000000,
 	  bullets: ["Unlimited products", "Unlimited staff accounts", "Connect your own domain", "Blog CMS", "10,000 emails a month", "30-day restore window", "Chat support"] },
-	{ id: "scale", name: "Scale", tagline: "For busy stores and small teams", monthly: 4999, yearly: 49990, maxSales: Infinity,
+	{ id: "scale", name: "Scale", tagline: "For busy stores and small teams", monthly: 4999, maxSales: Infinity,
 	  bullets: ["Unlimited products", "Unlimited staff accounts", "Connect your own domain", "Blog CMS", "50,000 emails a month", "90-day restore window", "Priority chat and phone"] },
-	{ id: "business", name: "Business", tagline: "For high volume and custom needs", monthly: 14999, yearly: null, from: true, maxSales: Infinity,
+	{ id: "business", name: "Business", tagline: "For high volume and custom needs", monthly: 14999, from: true, maxSales: Infinity,
 	  bullets: ["Unlimited products", "Unlimited staff accounts", "Multiple domains", "200,000 or more emails a month", "Custom restore window", "Named manager, contractual SLA"] },
 ] as const;
 
-export const yearlySaving = (p: (typeof plans)[number]) => (p.yearly ? p.monthly * 12 - p.yearly : 0);
 
 export const shopifyTiers = [
 	{ name: "Basic", monthly: 1499, feePct: 2 },

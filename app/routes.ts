@@ -13,7 +13,6 @@ export default [
 	route("pricing", "routes/pricing.tsx"),
 	route("themes", "routes/themes.tsx"),
 	route("themes/:slug", "routes/theme.tsx"),
-	route("themes/:slug/preview", "routes/theme-preview.tsx"),
 	route("docs", "routes/docs-home.tsx"),
 	route("docs/changelog", "routes/docs-changelog.tsx"),
 	route("docs/search.json", "routes/resources.ts", { id: "r-search" }),

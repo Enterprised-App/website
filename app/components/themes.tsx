@@ -14,7 +14,7 @@ export function ThemeCard({ t }: { t: Theme }) {
 					<Link to={`/themes/${t.slug}`} onClick={() => track("theme_card_click", { theme: t.slug })} className="after:absolute after:inset-0">{t.name}</Link>
 				</h3>
 				<p className="text-sm text-muted">{t.tagline}</p>
-				<p className="mt-1 flex items-center gap-2 text-sm"><span className="text-muted">{t.category}</span><span className="rounded-full bg-black/[0.06] px-2 py-0.5 font-medium">{t.price === "free" ? "Free" : t.priceInr ? `₹${t.priceInr.toLocaleString("en-IN")}` : "Paid"}</span></p>
+				<p className="mt-1 text-sm text-muted">{t.category}</p>
 			</div>
 			<div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
 				<a href={themeUrl(t.slug)} onClick={() => track("theme_use_click", { theme: t.slug })} className="btn btn-dark w-full px-3 sm:w-auto sm:px-5">Use this theme</a>

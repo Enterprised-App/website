@@ -23,7 +23,10 @@ export default function Home() {
 			<JsonLd data={org} /><JsonLd data={faqLd(en.faq)} />
 			<div className="ribbon-zone">
 			<RibbonArt />
-			<section className="wrap relative z-10 pb-6 pt-16 text-center md:pt-24">
+			<div className="relative z-10 mx-auto max-w-[calc(760px+8*var(--sw)+48px)] px-[calc(4*var(--sw)+24px)] pt-10 md:pt-16">
+				<HeroBoard className="block w-full" />
+			</div>
+			<section className="wrap relative z-10 pb-6 pt-8 text-center md:pt-12">
 				<h1 className="mx-auto max-w-3xl text-4xl font-medium sm:text-5xl md:text-6xl">Your store. Your payments. Zero platform fee.</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We never take a cut.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -32,9 +35,6 @@ export default function Home() {
 				</div>
 				<p className="mt-4 text-sm text-muted">14 days free, then ₹99 a month for 3 months.</p>
 			</section>
-			<div className="wrap relative z-10 pb-10">
-				<HeroBoard className="mx-auto block w-full max-w-[760px]" />
-			</div>
 			<div className="relative z-10 mx-auto max-w-[960px] px-4 pb-6 pt-2">
 				<p className="mb-4 text-center text-sm text-muted">Works with</p>
 				<LogoStrip items={[{ name: "Razorpay", src: "/logos/razorpay.svg" }, { name: "Cashfree", src: "/logos/cashfree.svg" }, { name: "PayU", src: "/logos/payu.svg" }, { name: "Tally", src: "/logos/tally.svg" }]} />

@@ -59,7 +59,7 @@ const glyph = { fill: "none", stroke: INK, strokeWidth: 5, strokeLinecap: "round
 
 export function HeroBoard({ className = "" }: { className?: string }) {
 	return (
-		<svg viewBox="0 0 2228 1152" className={className} role="img" aria-label="Your Enterprised dashboard, your own payment gateway and your own domain, side by side" style={{ fontFamily: "inherit" }}>
+		<svg viewBox="0 0 2228 1152" className={`pointer-events-none select-none ${className}`} role="img" aria-label="Your Enterprised dashboard, your own payment gateway and your own domain, side by side" style={{ fontFamily: "inherit" }}>
 			<Column x={0} title="Dashboard" rows={[
 				{ y: 264, label: "Orders today", value: "12" },
 				{ y: 376, label: "Products", value: "48" },

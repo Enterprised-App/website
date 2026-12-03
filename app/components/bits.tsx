@@ -23,7 +23,7 @@ export function Section({ id, eyebrow, title, lead, children, dark }: { id?: str
 		<section id={id} className={`section ${dark ? "bg-brand text-white" : ""}`}>
 			<div className="mx-auto max-w-[960px] px-4">
 				{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-				<h2 className="text-xl sm:text-3xl font-medium md:text-4xl">{title}</h2>
+				<h2 className="text-2xl sm:text-3xl font-medium md:text-4xl">{title}</h2>
 				{lead && <p className={`mt-3 max-w-2xl text-lg ${dark ? "text-white/70" : "text-muted"}`}>{lead}</p>}
 				<div className="mt-8">{children}</div>
 			</div>

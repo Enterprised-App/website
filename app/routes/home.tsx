@@ -23,7 +23,7 @@ export default function Home() {
 			<div className="ribbon-zone">
 			<RibbonArt />
 			<section className="wrap relative z-10 pb-6 pt-16 text-center md:pt-24">
-				<h1 className="mx-auto max-w-3xl text-xl sm:text-3xl sm:text-5xl font-medium md:text-6xl">Your store. Your <RotatingWord words={["Razorpay", "Cashfree", "PayU"]} />. Zero platform fee.</h1>
+				<h1 className="mx-auto max-w-3xl text-xl sm:text-3xl sm:text-5xl font-medium md:text-6xl">Your store. Your <RotatingWord words={[{ word: "Razorpay", logo: "/logos/marks/razorpay.svg" }, { word: "Cashfree", logo: "/logos/marks/cashfree.png" }, { word: "PayU", logo: "/logos/marks/payu.png" }]} />. Zero platform fee.</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We never take a cut.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>

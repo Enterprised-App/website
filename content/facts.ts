@@ -18,7 +18,7 @@ export const facts = {
 		"Order, shipping and delivery updates on WhatsApp and email",
 		"Your own domain with SSL on any paid plan, and a subdomain on the Free plan",
 		"Unlimited products and unlimited staff accounts on every plan, and a blog CMS on Growth and Scale",
-		"Themes for fashion, beauty, food, home and gifts, and electronics, built in different frameworks",
+		"Free themes with product pages, a cart, Buy now and an Indian checkout, each a Cloudflare Worker you can edit",
 		"A Shopify importer that brings products, variants, collections, customers and orders, with redirects for old URLs",
 		"Daily backups, point-in-time restore, a weekly encrypted off-platform copy and one-click export of everything",
 		"Agent-friendly stores: Markdown pages, llms.txt, AGENTS.md and an MCP for your store",

@@ -1,0 +1,63 @@
+{
+  "slug": "noir",
+  "name": "Noir",
+  "tagline": "Bold, dark storefront with a featured product",
+  "category": "Fashion",
+  "bestFor": "Fashion and lifestyle labels that lead with one hero product and big imagery.",
+  "tags": [
+    "Mobile-first",
+    "Dark",
+    "Featured product"
+  ],
+  "exampleProducts": [
+    "Jackets",
+    "Bags",
+    "Accessories"
+  ],
+  "popularity": 1,
+  "sections": [
+    "Featured product hero",
+    "Product grid",
+    "Product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delhivery delivery check and order tracking"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/noir-home.jpg",
+      "alt": "Noir home page on desktop"
+    },
+    {
+      "src": "/themes/noir-product.jpg",
+      "alt": "Noir product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/noir-checkout.jpg",
+      "alt": "Noir checkout page with contact and delivery address"
+    },
+    {
+      "src": "/themes/noir-mobile.jpg",
+      "alt": "Noir home page on a phone"
+    }
+  ],
+  "previewUrl": "https://enterprised-theme-noir.graycup-enterprises.workers.dev",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-03",
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-03",
+      "note": "Product pages, cart, Buy now and a full checkout page."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "note": "First release."
+    }
+  ]
+}

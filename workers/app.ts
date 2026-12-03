@@ -18,7 +18,7 @@ app.use(
 			styleSrc: ["'self'", "'unsafe-inline'"],
 			imgSrc: ["'self'", "data:"],
 			fontSrc: ["'self'"],
-			frameSrc: ["https://challenges.cloudflare.com"],
+			frameSrc: ["https://challenges.cloudflare.com", ...["enterprised", "kraft", "noir"].map((t) => `https://enterprised-theme-${t}.graycup-enterprises.workers.dev`)], // Turnstile, and the live theme previews on /themes/:slug/preview
 			connectSrc: ["'self'"],
 			objectSrc: ["'none'"],
 			baseUri: ["'self'"],

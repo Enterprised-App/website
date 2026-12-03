@@ -1,15 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
-export function ScreenshotPlaceholder({ label, ratio = "16 / 10", tone }: { label: string; ratio?: string; tone?: string }) {
-	return (
-		<div role="img" aria-label={`${label} (placeholder screenshot)`} style={{ aspectRatio: ratio, background: tone }}
-			className="flex items-center justify-center rounded-lg bg-white p-4 text-center text-sm text-muted">
-			[REPLACE WITH REAL SCREENSHOT]
-		</div>
-	);
-}
-
 // Renders nothing when there is no real content. Dev placeholders sit behind a flag that is off in production.
 export const SHOW_PLACEHOLDER_PROOF = false;
 type Quote = { quote: string; name: string; store: string };

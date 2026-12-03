@@ -1,0 +1,63 @@
+{
+  "slug": "kraft",
+  "name": "Kraft",
+  "tagline": "Warm, editorial rows with serif type",
+  "category": "Food",
+  "bestFor": "Coffee, tea, food and craft brands with a few products and a story to tell.",
+  "tags": [
+    "Mobile-first",
+    "Editorial",
+    "Serif type"
+  ],
+  "exampleProducts": [
+    "Coffee",
+    "Tea",
+    "Spices"
+  ],
+  "popularity": 2,
+  "sections": [
+    "Tagline hero",
+    "Editorial product rows",
+    "Product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delhivery delivery check and order tracking"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/kraft-home.jpg",
+      "alt": "Kraft home page on desktop"
+    },
+    {
+      "src": "/themes/kraft-product.jpg",
+      "alt": "Kraft product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/kraft-checkout.jpg",
+      "alt": "Kraft checkout page with contact and delivery address"
+    },
+    {
+      "src": "/themes/kraft-mobile.jpg",
+      "alt": "Kraft home page on a phone"
+    }
+  ],
+  "previewUrl": "https://enterprised-theme-kraft.graycup-enterprises.workers.dev",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-03",
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-03",
+      "note": "Product pages, cart, Buy now and a full checkout page."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "note": "First release."
+    }
+  ]
+}

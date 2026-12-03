@@ -1,0 +1,64 @@
+{
+  "slug": "enterprised",
+  "name": "Enterprised",
+  "tagline": "Clean product grid with a yellow call to action",
+  "category": "General",
+  "bestFor": "Any store that wants a clear, familiar layout: product cards, a header cart and a quick checkout.",
+  "tags": [
+    "Mobile-first",
+    "Product grid",
+    "Dark mode"
+  ],
+  "exampleProducts": [
+    "Gadgets",
+    "Accessories",
+    "Gift cards"
+  ],
+  "popularity": 3,
+  "sections": [
+    "Header with cart",
+    "Product grid",
+    "Track order page",
+    "Product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delhivery delivery check and order tracking"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/enterprised-home.jpg",
+      "alt": "Enterprised home page on desktop"
+    },
+    {
+      "src": "/themes/enterprised-product.jpg",
+      "alt": "Enterprised product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/enterprised-checkout.jpg",
+      "alt": "Enterprised checkout page with contact and delivery address"
+    },
+    {
+      "src": "/themes/enterprised-mobile.jpg",
+      "alt": "Enterprised home page on a phone"
+    }
+  ],
+  "previewUrl": "https://enterprised-theme-enterprised.graycup-enterprises.workers.dev",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-03",
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-03",
+      "note": "Product pages, cart, Buy now and a full checkout page."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "note": "First release."
+    }
+  ]
+}

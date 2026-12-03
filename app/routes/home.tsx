@@ -4,7 +4,8 @@ import { en } from "../../content/en";
 import { facts } from "../../content/facts";
 import { Accordion, Button, Card, Chip, TextLink } from "../components/ui";
 import { Calculator } from "../components/calculator";
-import { Eyebrow, LearnRow, LogoStrip, NoFeeSection, MeetPanel, Rail, RibbonArt, RotatingWord, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
+import { HeroBoard } from "../components/hero-board";
+import { Eyebrow, LearnRow, LogoStrip, NoFeeSection, MeetPanel, Rail, RibbonArt, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
 import { JsonLd, faqLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
@@ -23,7 +24,7 @@ export default function Home() {
 			<div className="ribbon-zone">
 			<RibbonArt />
 			<section className="wrap relative z-10 pb-6 pt-16 text-center md:pt-24">
-				<h1 className="mx-auto max-w-3xl text-xl sm:text-3xl sm:text-5xl font-medium md:text-6xl">Your store. Your <RotatingWord words={[{ word: "Razorpay", logo: "/logos/marks/razorpay.svg" }, { word: "Cashfree", logo: "/logos/marks/cashfree.png" }, { word: "PayU", logo: "/logos/marks/payu.png" }]} />. Zero platform fee.</h1>
+				<h1 className="mx-auto max-w-3xl text-xl sm:text-3xl sm:text-5xl font-medium md:text-6xl">Your store. Your payments. Zero platform fee.</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We never take a cut.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>
@@ -31,6 +32,9 @@ export default function Home() {
 				</div>
 				<p className="mt-4 text-sm text-muted">14 days free, then ₹99 a month for 3 months.</p>
 			</section>
+			<div className="wrap relative z-10 pb-10">
+				<HeroBoard className="mx-auto block w-full max-w-[1100px]" />
+			</div>
 			<div className="relative z-10 mx-auto max-w-[960px] px-4 pb-6 pt-2">
 				<p className="mb-4 text-center text-sm text-muted">Works with</p>
 				<LogoStrip items={[{ name: "Razorpay", src: "/logos/razorpay.svg" }, { name: "Cashfree", src: "/logos/cashfree.svg" }, { name: "PayU", src: "/logos/payu.svg" }, { name: "Tally", src: "/logos/tally.svg" }]} />

@@ -32,25 +32,6 @@ export function Section({ id, eyebrow, title, lead, children, dark }: { id?: str
 }
 
 // Cycles through gateway names. All words share one grid cell, so width never shifts. Static when motion is reduced.
-export function RotatingWord({ words, ms = 2200 }: { words: { word: string; logo: string }[]; ms?: number }) {
-	const [i, setI] = useState(0);
-	useEffect(() => {
-		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-		const id = setInterval(() => setI((n) => (n + 1) % words.length), ms);
-		return () => clearInterval(id);
-	}, [words.length, ms]);
-	const w = words[i];
-	// Only the current word is rendered, so the chip is always as wide as that word (no gap after short ones like PayU).
-	return (
-		<span className="inline-flex items-center gap-[0.25em] rounded-lg bg-black/[0.06] px-[0.25em] py-[0.05em] align-baseline leading-tight text-accent-text">
-			<span className="sr-only">{words.map((x) => x.word).join(", ")}</span>
-			<span key={w.word} aria-hidden className="inline-flex items-center gap-[0.25em] transition-opacity duration-300 starting:opacity-0">
-				<img src={w.logo} alt="" className="size-[0.8em] shrink-0 rounded-[0.15em]" />{w.word}
-			</span>
-		</span>
-	);
-}
-
 // Four grainy shapes (half-pill, circle, circle, half-pill) in the logo colours. Decorative.
 export function Shapes({ className = "" }: { className?: string }) {
 	return (

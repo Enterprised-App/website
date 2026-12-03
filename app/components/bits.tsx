@@ -22,9 +22,11 @@ export function Section({ id, eyebrow, title, lead, children, dark }: { id?: str
 	return (
 		<section id={id} className={`section ${dark ? "bg-brand text-white" : ""}`}>
 			<div className="mx-auto max-w-[960px] px-4">
-				{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-				<h2 className="text-2xl sm:text-3xl font-medium md:text-4xl">{title}</h2>
-				{lead && <p className={`mt-3 max-w-2xl text-lg ${dark ? "text-white/70" : "text-muted"}`}>{lead}</p>}
+				<div className="text-center">
+					{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+					<h2 className="text-2xl sm:text-3xl font-medium md:text-4xl">{title}</h2>
+					{lead && <p className={`mx-auto mt-3 max-w-2xl text-lg ${dark ? "text-white/70" : "text-muted"}`}>{lead}</p>}
+				</div>
 				<div className="mt-8">{children}</div>
 			</div>
 		</section>
@@ -95,7 +97,7 @@ export function Rail() {
 // "Learn [chip] [chip] More →" row under a section.
 export function LearnRow({ links }: { links: [string, string][] }) {
 	return (
-		<div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+		<div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
 			<span className="text-muted">Learn</span>
 			{links.slice(0, -1).map(([t, h]) => <a key={t} href={h} className="rounded-full border border-line bg-white px-3 py-1.5 hover:bg-black/5">{t}</a>)}
 			<a href={links[links.length - 1][1]} className="px-2 py-1.5 hover:underline">{links[links.length - 1][0]} →</a>

@@ -143,6 +143,8 @@ h1, h2, h3 {
 /* Striped ribbon (Loops-style): comes down the right edge, curves left behind the panel, crosses over, curves down the left edge,
    then turns along the bottom of the footer. Stripe width = the 16px page gutter on phones, so it never covers content. */
 :root { --panel: #f4f2f0; --sw: 4px; --r: 36px; --cb: 110px; --fr: 28px; --sc: 24px; }
+/* Tablets: wider stripes, and the page gutter grows to match so they still never cover content. */
+@media (min-width: 640px) and (max-width: 1023px) { :root { --sw: 8px; --r: 64px; --cb: 130px; --fr: 36px; --sc: 30px; } .wrap, .section > div { padding-inline: calc(4 * var(--sw) + 16px); } }
 @media (min-width: 1024px) { :root { --sw: 10px; --r: 100px; --cb: 150px; --fr: 48px; --sc: 36px; } }
 @media (min-width: 1280px) { :root { --sw: 18px; --r: 150px; --cb: 170px; --fr: 60px; --sc: 48px; } }
 .ribbon-zone { position: relative; overflow-x: clip; }

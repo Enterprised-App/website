@@ -1,6 +1,8 @@
 {
   "title": "Developers",
   "pages": [
+    "mcp-server",
+    "claude-in-your-admin",
     "api-overview",
     "authentication-and-scopes",
     "webhooks",

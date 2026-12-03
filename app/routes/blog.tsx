@@ -9,7 +9,7 @@ export function loader() {
 	return { posts: posts.map(({ slug, title, description, date }) => ({ slug, title, description, date })) };
 }
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `Blog – ${site.name}` },
+	{ title: `Blog | ${site.name} online store builder` },
 	{ name: "description", content: "Guides for Indian online sellers: platforms, GST, COD, shipping and agent-friendly stores." },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/blog` },
 ];

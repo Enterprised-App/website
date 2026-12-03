@@ -11,7 +11,7 @@ export function loader({ params }: Route.LoaderArgs) {
 	return { post: { slug: p.slug, title: p.title, description: p.description, date: p.date, author: p.author }, html: renderPost(p.body) };
 }
 export const meta = ({ data }: Route.MetaArgs) => data ? [
-	{ title: data.post.title },
+	{ title: `${data.post.title} | ${site.name}` },
 	{ name: "description", content: data.post.description },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/blog/${data.post.slug}` },
 ] : [];

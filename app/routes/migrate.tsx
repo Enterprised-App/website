@@ -5,7 +5,7 @@ import { Accordion, Card, ComparisonTable } from "../components/ui";
 import { ApiForm } from "../components/forms";
 import { JsonLd, faqLd } from "../lib/seo";
 
-export const meta = (_: Route.MetaArgs) => [{ title: `How to migrate from Shopify to ${site.name}` }, { name: "description", content: "Move products, customers, orders and URLs from Shopify. Old links redirect so search traffic survives." }];
+export const meta = (_: Route.MetaArgs) => [{ title: `Migrate from Shopify to ${site.name} | Online store builder` }, { name: "description", content: "Move products, customers, orders and URLs from Shopify. Old links redirect so search traffic survives." }];
 
 export default function Migrate() {
 	return (

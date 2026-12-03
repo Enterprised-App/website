@@ -10,7 +10,7 @@ import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `Store themes for Indian sellers – ${site.name}` },
+	{ title: `Online store themes for Indian sellers | ${site.name}` },
 	{ name: "description", content: "Free and paid store themes built for Indian checkout. Search, filter and preview." },
 ];
 

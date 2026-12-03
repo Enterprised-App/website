@@ -21,7 +21,7 @@ export const meta = ({ params }: Route.MetaArgs) => {
 	if (!c) return [];
 	const r = compare(500000);
 	return [
-		{ title: `Shopify vs ${site.name} for a ${c.noun} store` },
+		{ title: `Shopify vs ${site.name} for a ${c.noun} store | Online store builder` },
 		{ name: "description", content: `Cost, GST, COD and shipping compared for a ${c.noun} store. At ₹5 lakh a month Shopify India costs about ${inr(r.shopify.total)} and ${site.name} ${inr(r.plan.monthly)}.` },
 		{ tagName: "link", rel: "canonical", href: `https://${site.domain}/compare/${params.slug}` },
 	];
@@ -41,7 +41,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 	const related = categories.filter((x) => x.slug !== c.slug && x.theme === c.theme).concat(categories.filter((x) => x.theme !== c.theme)).slice(0, 6);
 	const url = `https://${site.domain}/compare/${slugOf(c)}`;
 	const ld = { "@context": "https://schema.org", "@graph": [
-		{ "@type": "Article", headline: `Shopify vs ${site.name} for a ${c.noun} store`, mainEntityOfPage: url },
+		{ "@type": "Article", headline: `Shopify vs ${site.name} for a ${c.noun} store | Online store builder`, mainEntityOfPage: url },
 		{ "@type": "BreadcrumbList", itemListElement: [
 			{ "@type": "ListItem", position: 1, name: "Compare", item: `https://${site.domain}/compare` },
 			{ "@type": "ListItem", position: 2, name: `${c.noun} store`, item: url }] }] };

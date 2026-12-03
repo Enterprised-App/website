@@ -4,7 +4,7 @@ import { site } from "../config/site";
 import { Card, Chip } from "../components/ui";
 import { DocsSearchBox } from "../components/docs";
 
-export const meta = (_: Route.MetaArgs) => [{ title: `Documentation – ${site.name}` }, { name: "description", content: "Guides for sellers: payments, GST, shipping, email and moving from Shopify." }];
+export const meta = (_: Route.MetaArgs) => [{ title: `Documentation | ${site.name}` }, { name: "description", content: "Guides for sellers: payments, GST, shipping, email and moving from Shopify." }];
 
 const quick = [["Create your store", "getting-started/create-your-store"], ["Connect Razorpay", "payments/connect-razorpay"], ["Connect Cashfree", "payments/connect-cashfree"], ["Set up GST", "gst-and-invoices/set-up-gst"], ["Import from Shopify", "migrate-from-shopify/run-the-importer"], ["Connect your domain", "getting-started/connect-your-domain"]];
 const popular = ["payments/connect-razorpay", "gst-and-invoices/set-up-gst", "email-and-whatsapp/verify-your-sending-domain", "migrate-from-shopify/redirects-and-seo-checklist"];

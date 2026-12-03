@@ -13,7 +13,7 @@ export function loader({ params }: Route.LoaderArgs) {
 	if (!docs[params.doc]) throw data("Not found", { status: 404 });
 	return { doc: params.doc };
 }
-export const meta = ({ data }: Route.MetaArgs) => [{ title: `${docs[data?.doc ?? "terms"].title} – ${site.name}` }];
+export const meta = ({ data }: Route.MetaArgs) => [{ title: `${docs[data?.doc ?? "terms"].title} | ${site.name}` }];
 export default function Legal({ loaderData }: Route.ComponentProps) {
 	const d = docs[loaderData.doc];
 	return <Page title={d.title} banner={LEGAL_BANNER}>{d.sections.map(([h, t]) => <div key={h}><h2>{h}</h2><p>{t}</p></div>)}</Page>;

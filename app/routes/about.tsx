@@ -8,7 +8,7 @@ import { Button, TextLink } from "../components/ui";
 import { JsonLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `About ${site.name}: online store builder for Indian sellers` },
+	{ title: `About ${site.name} | Online store builder for Indian sellers` },
 	{ name: "description", content: facts.oneLine.slice(0, 155) },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/about` },
 ];

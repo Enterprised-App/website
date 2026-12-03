@@ -4,7 +4,7 @@ import { en } from "../../content/en";
 import { Button } from "../components/ui";
 import { Eyebrow } from "../components/bits";
 
-export const meta = (_: Route.MetaArgs) => [{ title: `GST and invoices – ${site.name}` }, { name: "description", content: "GST-ready invoices: HSN codes, CGST, SGST and IGST split, credit notes and GSTR-1 export." }];
+export const meta = (_: Route.MetaArgs) => [{ title: `GST invoices for online stores | ${site.name}` }, { name: "description", content: "GST-ready invoices: HSN codes, CGST, SGST and IGST split, credit notes and GSTR-1 export." }];
 
 export default function Gst() {
 	return (

@@ -7,7 +7,7 @@ import { Card } from "../components/ui";
 import { JsonLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `Shopify vs ${site.name}: compare by store type` },
+	{ title: `Shopify vs ${site.name} by store type | Online store builder` },
 	{ name: "description", content: "Compare Shopify India and Enterprised for your kind of store: coffee, fashion, jewellery, electronics and more. Costs, GST, COD and shipping." },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/compare` },
 ];

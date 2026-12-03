@@ -13,7 +13,7 @@ export function loader({ params }: Route.LoaderArgs) {
 export const meta = ({ params }: Route.MetaArgs) => {
 	const t = termBySlug(params.slug);
 	return t ? [
-		{ title: `What is ${t.term}? – ${site.name}` },
+		{ title: `What is ${t.term}? | ${site.name}` },
 		{ name: "description", content: t.answer.slice(0, 155) },
 		{ tagName: "link", rel: "canonical", href: `https://${site.domain}/learn/${params.slug}` },
 	] : [];

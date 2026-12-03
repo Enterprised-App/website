@@ -6,7 +6,7 @@ import { Accordion, Button, Card, TextLink } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `How to migrate your online store to ${site.name}` },
+	{ title: `How to migrate your online store | ${site.name}` },
 	{ name: "description", content: "Step-by-step guide to moving your online store to Enterprised from Shopify or another platform, or opening a new store from Instagram or WhatsApp." },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/migrate` },
 ];
@@ -55,7 +55,7 @@ function Steps({ steps }: { steps: [string, string][] }) {
 }
 
 export default function MigrateChoose() {
-	const ld = { "@context": "https://schema.org", "@type": "HowTo", name: `How to migrate your online store to ${site.name}`, step: shopifySteps.map(([t, d], i) => ({ "@type": "HowToStep", position: i + 1, name: t, text: d })) };
+	const ld = { "@context": "https://schema.org", "@type": "HowTo", name: `How to migrate your online store | ${site.name}`, step: shopifySteps.map(([t, d], i) => ({ "@type": "HowToStep", position: i + 1, name: t, text: d })) };
 	return (
 		<article className="mx-auto max-w-[760px] px-4 py-10 md:py-16">
 			<JsonLd data={ld} /><JsonLd data={faqLd(faq)} />

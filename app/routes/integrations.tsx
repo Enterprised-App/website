@@ -4,7 +4,7 @@ import { en } from "../../content/en";
 import { Eyebrow, ToolGrid } from "../components/bits";
 import { LearnRow } from "../components/bits";
 
-export const meta = (_: Route.MetaArgs) => [{ title: `Integrations – ${site.name}` }, { name: "description", content: "Works with Razorpay, Cashfree, Shiprocket, Delhivery, WhatsApp, Tally and Zoho Books." }];
+export const meta = (_: Route.MetaArgs) => [{ title: `Integrations | ${site.name} online store builder` }, { name: "description", content: "Works with Razorpay, Cashfree, Shiprocket, Delhivery, WhatsApp, Tally and Zoho Books." }];
 
 export default function Integrations() {
 	return (

@@ -10,7 +10,7 @@ import { JsonLd, faqLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `Pricing – ${site.name}: free plan, paid from ₹499 a month` },
+	{ title: `Pricing | ${site.name} online store builder, from ₹0` },
 	{ name: "description", content: "A free plan, then flat monthly plans from ₹499 plus GST. 0% platform transaction fee. Unlimited products." },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/pricing` },
 ];

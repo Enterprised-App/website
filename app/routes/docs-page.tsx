@@ -26,7 +26,7 @@ export function loader({ params }: Route.LoaderArgs) {
 		tree,
 	};
 }
-export const meta = ({ data }: Route.MetaArgs) => data ? [{ title: `${data.d.title} – ${site.name} docs` }, { name: "description", content: data.d.description }] : [];
+export const meta = ({ data }: Route.MetaArgs) => data ? [{ title: `${data.d.title} | ${site.name} Docs` }, { name: "description", content: data.d.description }] : [];
 
 export default function DocsPage({ loaderData: { d, html, toc, prev, next, tree } }: Route.ComponentProps) {
 	const [menu, setMenu] = useState(false);

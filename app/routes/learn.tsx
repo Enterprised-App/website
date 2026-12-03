@@ -7,7 +7,7 @@ import { Card } from "../components/ui";
 import { JsonLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `Seller glossary: GST, HSN, COD, RTO and more – ${site.name}` },
+	{ title: `Seller glossary: GST, HSN, COD and RTO | ${site.name}` },
 	{ name: "description", content: "Plain-English answers for Indian online sellers: GST, CGST, SGST, IGST, HSN codes, GSTIN, GSTR-1, COD, RTO, UPI and more." },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/learn` },
 ];

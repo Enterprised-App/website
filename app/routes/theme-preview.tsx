@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, data } from "react-router";
 import type { Route } from "./+types/theme-preview";
 import { getTheme } from "../lib/themes";
+import { site } from "../config/site";
 import { themeUrl } from "../components/themes";
 import { ScreenshotPlaceholder } from "../components/bits";
 import { track } from "../lib/analytics";
@@ -12,7 +13,7 @@ export function loader({ params }: Route.LoaderArgs) {
 	if (!t) throw data("Not found", { status: 404 });
 	return { t };
 }
-export const meta = ({ data }: Route.MetaArgs) => [{ title: `${data?.t.name ?? "Theme"} preview` }, { name: "robots", content: "noindex" }];
+export const meta = ({ data }: Route.MetaArgs) => [{ title: `${data?.t.name ?? "Theme"} theme preview | ${site.name}` }, { name: "robots", content: "noindex" }];
 
 const widths = { desktop: "100%", tablet: "820px", mobile: "390px" } as const;
 

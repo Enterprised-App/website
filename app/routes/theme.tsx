@@ -14,7 +14,7 @@ export function loader({ params }: Route.LoaderArgs) {
 	return { t };
 }
 export const meta = ({ data }: Route.MetaArgs) => data ? [
-	{ title: `${data.t.name} theme – ${site.name}` },
+	{ title: `${data.t.name} theme for your online store | ${site.name}` },
 	{ name: "description", content: `${data.t.tagline}. ${data.t.bestFor}` },
 ] : [];
 

@@ -15,7 +15,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 }
 
 export function meta({ data }: Route.MetaArgs) {
-	return data ? [{ title: `${data.title} – Enterprised Docs` }, { name: "description", content: data.description }] : [];
+	return data ? [{ title: `${data.title} | Enterprised Docs` }, { name: "description", content: data.description }] : [];
 }
 
 const clientLoader = browserCollections.docs.createClientLoader({

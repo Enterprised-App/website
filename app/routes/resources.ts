@@ -11,6 +11,7 @@ import { terms } from "../../content/learn";
 import { features } from "../../content/features";
 import { integrations } from "../../content/integrations";
 import { competitors } from "../../content/competitors";
+import { migrations } from "../../content/migrations";
 import { facts } from "../../content/facts";
 
 const origin = `https://${site.domain}`;
@@ -24,7 +25,7 @@ export function loader({ request }: Route.LoaderArgs) {
 		case "search.json": return h("application/json", JSON.stringify(docs.map((d) => ({ slug: d.slug, title: d.title, group: d.group, text: strip(d.description + " " + d.body) }))));
 		case "llms.txt": return h("text/plain; charset=utf-8", `# ${site.name}\n\n> ${facts.oneLine}\n\n## What it is\n${facts.does.map((d) => `- ${d}`).join("\n")}\n\nPayments: ${facts.payments}\nPricing: ${facts.pricingLine()}\nNot yet: ${facts.notYet.join("; ")}.\nCompany: ${facts.legalName}, India.\n\n## Key pages\n- [About](${origin}/about)\n- [Pricing](${origin}/pricing)\n- [Compare with Shopify](${origin}/compare)\n- [Docs](https://docs.enterprised.app/docs)\n\n## Features\n${features.map((f) => `- [${f.name}](${origin}/features/${f.slug}): ${f.description}`).join("\n")}\n\n## Compared with other platforms\n- [All alternatives](${origin}/alternatives)\n${competitors.map((c) => `- [${c.name} vs ${site.name}](${origin}/vs/${c.slug}): ${c.tagline}`).join("\n")}\n\n## Integrations\n${integrations.map((i) => `- [${i.name}](${origin}/integrations/${i.slug})${i.status === "soon" ? " (coming soon)" : ""}: ${i.lead}`).join("\n")}\n\n## Glossary\n${terms.map((t) => `- [${t.term}](${origin}/learn/${t.slug}): ${t.answer}`).join("\n")}\n\n## Blog\n${posts.map((p) => `- [${p.title}](${origin}/blog/${p.slug}): ${p.description}`).join("\n")}\n\n## Docs\n${docs.map((d) => `- [${d.title}](https://docs.enterprised.app/docs/${d.slug}): ${d.description}`).join("\n")}\n`);
 		case "sitemap.xml": {
-			const urls = [...pages, "/features", ...features.map((f) => `/features/${f.slug}`), ...integrations.map((i) => `/integrations/${i.slug}`), "/alternatives", ...competitors.map((c) => `/vs/${c.slug}`), "/blog", "/learn", ...terms.map((t) => `/learn/${t.slug}`), ...posts.map((p) => `/blog/${p.slug}`), "/compare", ...categories.map((c) => `/compare/${slugOf(c)}`), ...themes.map((t) => `/themes/${t.slug}`)];
+			const urls = [...pages, "/features", ...features.map((f) => `/features/${f.slug}`), ...integrations.map((i) => `/integrations/${i.slug}`), "/alternatives", ...competitors.map((c) => `/vs/${c.slug}`), ...migrations.filter((m) => !m.href).map((m) => `/migrate/${m.slug}`), "/blog", "/learn", ...terms.map((t) => `/learn/${t.slug}`), ...posts.map((p) => `/blog/${p.slug}`), "/compare", ...categories.map((c) => `/compare/${slugOf(c)}`), ...themes.map((t) => `/themes/${t.slug}`)];
 			const lastmod = (u: string) => posts.find((p) => u === `/blog/${p.slug}`)?.date ?? "2026-12-02"; // site-wide date; update when content changes
 			return h("application/xml", `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${origin}${u === "" ? "/" : u}</loc><lastmod>${lastmod(u)}</lastmod></url>`).join("")}</urlset>`);
 		}

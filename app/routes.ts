@@ -30,6 +30,7 @@ export default [
 	route("integrations", "routes/integrations.tsx"),
 	route("integrations/:slug", "routes/integration.tsx"),
 	route("migrate", "routes/migrate-choose.tsx"),
+	route("migrate/:slug", "routes/migrate-platform.tsx"),
 	route("migrate-from-shopify", "routes/migrate.tsx"),
 	route("contact", "routes/contact.tsx"),
 	route("about", "routes/about.tsx"),

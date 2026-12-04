@@ -1,99 +1,80 @@
+import { Link } from "react-router";
 import type { Route } from "./+types/migrate-choose";
 import { site } from "../config/site";
-import { Eyebrow } from "../components/bits";
-import { Heading } from "../components/compare-ui";
-import { Accordion, Button, Card, DiscordButton, TextLink } from "../components/ui";
+import { en } from "../../content/en";
+import { migrations } from "../../content/migrations";
+import { CompLogo } from "../components/vs";
+import { HowTag } from "../components/migrate";
+import { PostCta } from "../components/blog";
+import { Accordion, Button, DiscordButton } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `How to migrate your online store | ${site.name}` },
-	{ name: "description", content: "Step-by-step guide to moving your online store to Enterprised from Shopify or another platform, or opening a new store from Instagram or WhatsApp." },
+	{ title: `Migrate your online store to ${site.name}: Shopify, WooCommerce, Wix and more | ${site.name}` },
+	{ name: "description", content: `Move your online store to ${site.name} from Shopify, WooCommerce, Wix, Squarespace, Dukaan, Instamojo and other platforms, or start from Instagram and WhatsApp. Platform-by-platform guides.` },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/migrate` },
 ];
 
-const shopifySteps: [string, string][] = [
-	["Make a list of what matters", "Note your top products, collections and pages by traffic in Google Search Console, so you can check them after the move."],
-	["Create your Enterprised store", "Start on the Free plan. You can preview everything before you pay or change your domain."],
-	["Connect payments", "Connect your own Razorpay or Cashfree account and send a ₹1 test payment."],
-	["Run the importer", "Products, variants, collections, customers and past orders come across from Shopify."],
-	["Check the redirect report", "Every old product, collection and page URL should redirect (301) to its new page."],
-	["Rebuild your look", "Shopify themes cannot be imported. Pick a theme and recreate your brand, or ask for the ₹4,999 assisted migration with a theme rebuild."],
-	["Set up GST and shipping", "Add your GSTIN, HSN codes and rates, invoice numbering, COD rules and Shiprocket or Delhivery."],
-	["Preview and test", "Place test orders on the preview link, including COD and UPI, and check invoices."],
-	["Switch your domain", "Point your domain at Enterprised when ready, outside a sale period, and submit the new sitemap in Search Console."],
-	["Watch the first four weeks", "Check Search Console for 404s and add redirects for anything missed."],
+const EVERY: [string, string][] = [
+	["Build on a preview link", "Your old store keeps selling while you set up the new one."],
+	["Bring your data", "Products, customers and URLs come across; we help where there's no importer."],
+	["Keep your rankings", "Old URLs redirect (301) to their new pages, and you resubmit your sitemap."],
+	["Switch when ready", "Point your domain at Enterprised outside a sale. No downtime."],
 ];
-
-const newSteps: [string, string][] = [
-	["Create your store", "Sign up free. The Free plan has unlimited products on a subdomain."],
-	["Add products", "Add photos, prices, variants, and an HSN code and GST rate for each product."],
-	["Connect payments", "Connect your own Razorpay or Cashfree account. Money goes straight to you."],
-	["Set up delivery", "Add Shiprocket or Delhivery, pincode rules and, if you want, cash on delivery with a fee and order limit."],
-	["Pick a theme", "Choose a theme for your category and edit sections without code."],
-	["Go live", "Share your store link on Instagram and WhatsApp. Move to a paid plan to connect your own domain."],
-];
-
 const faq = [
-	{ q: "How long does a Shopify migration take?", a: "The importer is designed to bring in up to 5,000 products in about 30 minutes. This is a target. Theme and settings work takes longer." },
-	{ q: "Will I lose my Google ranking?", a: "Redirects protect most of it, but no one can promise rankings. Follow the checklist and watch Search Console after the switch." },
-	{ q: "Can I move from WooCommerce, Wix or another platform?", a: "We only have a one-click importer for Shopify today. For other platforms, ask us in our Discord community and we will help you plan the move." },
+	{ q: "How long does a migration take?", a: "Setting up a small store takes an afternoon. Bigger catalogues, theme work and checking redirects take longer; plan a few days and switch outside a sale." },
+	{ q: "Will I lose my Google ranking?", a: "Redirects protect most of it, but no one can promise rankings. Follow the checklist on your platform's guide and watch Search Console after the switch." },
 	{ q: "Does my store go offline during the move?", a: "No. You build and test on a preview link and switch the domain only when ready." },
-	{ q: "Do I need to pay to try it?", a: "No. Start on the Free plan. Paid plans add your own domain." },
+	{ q: "Do I need to pay to try it?", a: "No. Start on the Free plan for up to 25 orders a month. Paid plans add your own domain." },
+	{ q: "Can someone help me move?", a: "Yes. Ask in our Discord community and share your store link." },
 ];
 
-function Steps({ steps }: { steps: [string, string][] }) {
-	return (
-		<ol className="space-y-4">
-			{steps.map(([t, d], i) => (
-				<li key={t} className="flex gap-4">
-					<span className="tabular flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">{i + 1}</span>
-					<div><h3 className="font-semibold">{t}</h3><p className="text-muted">{d}</p></div>
-				</li>
-			))}
-		</ol>
-	);
-}
-
+// Platform cards (Shopify has its own page; every other platform has a guide at /migrate/:slug).
 export default function MigrateChoose() {
-	const ld = { "@context": "https://schema.org", "@type": "HowTo", name: `How to migrate your online store | ${site.name}`, step: shopifySteps.map(([t, d], i) => ({ "@type": "HowToStep", position: i + 1, name: t, text: d })) };
+	const ld = { "@context": "https://schema.org", "@type": "ItemList", name: `Migrate to ${site.name}`, itemListElement: migrations.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, url: `https://${site.domain}${m.href ?? `/migrate/${m.slug}`}` })) };
 	return (
-		<article className="mx-auto max-w-[760px] px-4 py-10 md:py-16">
+		<section className="section wrap">
 			<JsonLd data={ld} /><JsonLd data={faqLd(faq)} />
-			<Eyebrow>Migrate</Eyebrow>
-			<h1 className="text-3xl font-semibold tracking-tight md:text-4xl">How to migrate your online store to {site.name}</h1>
-			<p className="mt-4 text-lg text-muted">Whether you are leaving Shopify, moving from another platform or opening your first store from Instagram or WhatsApp, here is how to get your store running on {site.name}.</p>
+			<div className="text-center">
+				<h1 className="text-4xl font-medium md:text-6xl">Move your store to {site.name}</h1>
+				<p className="mx-auto mt-4 max-w-2xl text-lg text-muted md:text-xl">Pick where you sell today. Each guide shows what moves, how to export your data and how to switch without losing your search traffic.</p>
+			</div>
+			<ul className="mx-auto mt-12 grid max-w-[1100px] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+				{migrations.map((m) => (
+					<li key={m.slug}><Link to={m.href ?? `/migrate/${m.slug}`} className="int-card relative flex h-full flex-col rounded-card border border-line bg-white p-3">
+						<div className="grid aspect-[16/9] place-items-center rounded-xl bg-surface">
+							{m.logo ? <span className="flex items-center gap-4"><CompLogo c={m} h={40} /><span className="text-xl text-muted" aria-hidden>→</span><img src="/logo.svg" alt="" className="size-9" /></span>
+								: <span className="flex items-center gap-4"><span className="grid size-10 place-items-center rounded-xl bg-[#3a292b] text-lg font-semibold text-white">{m.name[0]}</span><span className="text-xl text-muted" aria-hidden>→</span><img src="/logo.svg" alt="" className="size-9" /></span>}
+						</div>
+						<div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+							<p className="text-xl font-semibold">From {m.name}</p>
+							<p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{m.line}</p>
+							<p className="mt-4"><HowTag how={m.how} /></p>
+						</div>
+					</Link></li>
+				))}
+			</ul>
 
-			<div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-				<Card tone="purple" className="flex flex-col gap-2"><h2 className="font-semibold">From Shopify</h2><p className="text-sm text-muted">One-click importer with redirects.</p><a href="#from-shopify" className="mt-auto text-sm font-semibold underline">See the steps</a></Card>
-				<Card tone="sand" className="flex flex-col gap-2"><h2 className="font-semibold">From another platform</h2><p className="text-sm text-muted">We plan the move with you.</p><a href="#other-platforms" className="mt-auto text-sm font-semibold underline">See how</a></Card>
-				<Card tone="orange" className="flex flex-col gap-2"><h2 className="font-semibold">Starting fresh</h2><p className="text-sm text-muted">From Instagram or WhatsApp to a real store.</p><a href="#new-store" className="mt-auto text-sm font-semibold underline">Open a store</a></Card>
+			<div className="mx-auto mt-16 max-w-[1100px]">
+				<h2 className="text-center text-3xl font-medium md:text-4xl">Every move includes</h2>
+				<ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{EVERY.map(([t, d], i) => (
+					<li key={t} className={`rounded-card p-5 ${["bg-[#f3e8ff]", "bg-[#ffeadd]", "bg-surface", "bg-[#f1ebe6]"][i]}`}>
+						<span className="grid size-8 place-items-center rounded-full bg-[#3a292b] text-sm font-semibold text-white">{i + 1}</span>
+						<p className="mt-3 font-semibold">{t}</p><p className="mt-1 text-muted">{d}</p>
+					</li>))}</ol>
 			</div>
 
-			<section id="from-shopify" className="scroll-mt-24">
-				<Heading title="Migrate from Shopify to Enterprised" sub="Ten steps. Most of the work is your theme and settings." />
-				<Steps steps={shopifySteps} />
-				<p className="mt-4"><TextLink href="/migrate-from-shopify">What moves and what you rebuild</TextLink></p>
-			</section>
-
-			<section id="other-platforms" className="scroll-mt-24">
-				<Heading title="Migrate from WooCommerce, Wix or another platform" />
-				<p>We only have a one-click importer for Shopify today. For other platforms, ask us in our Discord community. We look at your catalogue, customers, orders and URLs, and help you plan the move, including redirects for your old links.</p>
-				<div className="mt-4"><DiscordButton /></div>
-			</section>
-
-			<section id="new-store" className="scroll-mt-24">
-				<Heading title="Open a new online store" sub="Selling on Instagram or WhatsApp today? Six steps to a real store." />
-				<Steps steps={newSteps} />
-			</section>
-
-			<Heading title="Questions" />
-			<Accordion items={faq.map((f) => ({ q: f.q, a: <p>{f.a}</p> }))} />
-
-			<div className="mt-10 flex flex-wrap gap-3">
-				<Button href={site.signupUrl} size="lg">Start free</Button>
-				<Button href="/compare" variant="secondary" size="lg">Compare with Shopify</Button>
+			<div className="mx-auto mt-14 max-w-[1100px] rounded-card border border-line bg-white p-6 md:p-8">
+				<h2 className="text-2xl font-medium">SEO checklist for any move</h2>
+				<ul className="mt-4 grid gap-2 sm:grid-cols-2">{en.migrateSeo.map((s) => <li key={s} className="flex gap-2"><span className="text-[#15803d]">✓</span>{s}</li>)}</ul>
+				<p className="mt-6 flex flex-wrap gap-3"><Button href={site.signupUrl}>Start free</Button><DiscordButton>Get help on Discord</DiscordButton></p>
 			</div>
-			<p className="mt-6 text-sm text-muted">Related: <TextLink href="/blog/how-to-move-from-shopify-without-losing-seo">Move from Shopify without losing search traffic</TextLink></p>
-		</article>
+
+			<div className="mx-auto mt-14 max-w-[760px]">
+				<h2 className="text-2xl font-medium md:text-3xl">Questions</h2>
+				<div className="mt-4"><Accordion items={faq.map((f) => ({ q: f.q, a: <p>{f.a}</p> }))} /></div>
+			</div>
+			<div className="mx-auto max-w-[1100px]"><PostCta>Start your move today</PostCta></div>
+		</section>
 	);
 }

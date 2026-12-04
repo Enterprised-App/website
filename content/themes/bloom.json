@@ -1,0 +1,59 @@
+{
+  "slug": "bloom",
+  "name": "Bloom",
+  "tagline": "Soft pastels, rounded cards and a big hero",
+  "category": "Home & beauty",
+  "bestFor": "Home decor, plants, candles and self-care brands that want a gentle, gift-shop feel.",
+  "tags": [
+    "Mobile-first",
+    "Pastel",
+    "Serif headings"
+  ],
+  "exampleProducts": [
+    "Candles",
+    "Plants",
+    "Skincare"
+  ],
+  "popularity": 4,
+  "sections": [
+    "Tagline hero",
+    "Category filter pills",
+    "Rounded product cards",
+    "Product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delhivery delivery check and order tracking"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/bloom-home.jpg",
+      "alt": "Bloom home page on desktop"
+    },
+    {
+      "src": "/themes/bloom-product.jpg",
+      "alt": "Bloom product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/bloom-checkout.jpg",
+      "alt": "Bloom checkout page with contact and delivery address"
+    },
+    {
+      "src": "/themes/bloom-mobile.jpg",
+      "alt": "Bloom home page on a phone"
+    }
+  ],
+  "previewUrl": "https://bloom.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-04",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "First release."
+    }
+  ]
+}

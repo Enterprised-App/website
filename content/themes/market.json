@@ -1,0 +1,59 @@
+{
+  "slug": "market",
+  "name": "Market",
+  "tagline": "A clean catalogue with category filters",
+  "category": "Food",
+  "bestFor": "Shops with many products across a few categories, like coffee and tea, groceries or snacks.",
+  "tags": [
+    "Mobile-first",
+    "Category filters",
+    "Product grid"
+  ],
+  "exampleProducts": [
+    "Coffee",
+    "Tea",
+    "Snacks"
+  ],
+  "popularity": 5,
+  "sections": [
+    "Announcement bar",
+    "Category filter pills",
+    "Product grid with badges",
+    "Product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delhivery delivery check and order tracking"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/market-home.jpg",
+      "alt": "Market home page on desktop"
+    },
+    {
+      "src": "/themes/market-product.jpg",
+      "alt": "Market product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/market-checkout.jpg",
+      "alt": "Market checkout page with contact and delivery address"
+    },
+    {
+      "src": "/themes/market-mobile.jpg",
+      "alt": "Market home page on a phone"
+    }
+  ],
+  "previewUrl": "https://market.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-04",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "First release."
+    }
+  ]
+}

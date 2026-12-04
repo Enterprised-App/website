@@ -19,7 +19,7 @@ export default function DocsHome() {
 			<h2 className="mt-12 text-2xl font-bold">Popular articles</h2>
 			<ul className="mt-2 list-disc pl-5">{popular.map((s) => <li key={s}><Link className="text-accent-text underline" to={`/docs/${s}`}>{s.split("/")[1].replace(/-/g, " ")}</Link></li>)}</ul>
 			<Card className="mt-8"><h2 className="text-[20px] font-bold">For developers <Chip>Coming soon</Chip></h2><p className="mt-1 text-muted">API and webhooks docs will be here when they ship. <Link className="text-accent-text underline" to="/docs/developers/api-overview">Preview</Link></p></Card>
-			<Card className="mt-4"><h2 className="text-[20px] font-bold">Need a hand?</h2><p>Email <a className="underline" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> or <a className="underline" href={site.bookingUrl}>book a migration call</a>.</p></Card>
+			<Card className="mt-4"><h2 className="text-[20px] font-bold">Need a hand?</h2><p>Email <a className="underline" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> or ask in our <a className="underline" href={site.discordUrl}>Discord community</a>.</p></Card>
 		</section>
 	);
 }

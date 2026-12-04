@@ -4,7 +4,7 @@ import { site } from "../config/site";
 import { bySlug, categories, slugOf } from "../../content/compare";
 import { compare, inr, plans, PRICES_CHECKED_ON, SHOPIFY_SOURCE } from "../config/plans";
 import { Calculator } from "../components/calculator";
-import { Accordion, Button, TextLink } from "../components/ui";
+import { Accordion, Button, DiscordButton, TextLink } from "../components/ui";
 import { Card, DashMark, Dot, ENT, Heading, Heads, Logo, NotChecked, Price, SHOPIFY, Td, Th, Tick } from "../components/compare-ui";
 import { JsonLd, faqLd } from "../lib/seo";
 import { themes } from "../lib/themes";
@@ -121,7 +121,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 
 				<div className="mt-10 flex flex-wrap items-center gap-3">
 					<Button href={site.signupUrl} size="lg">Start free</Button>
-					<Button href={site.bookingUrl} variant="secondary" size="lg">Book a free migration call</Button>
+					<DiscordButton size="lg" />
 				</div>
 
 				<Heading title="Other comparisons" sub="Shopify vs Enterprised for other kinds of store." />

@@ -2,7 +2,7 @@ import type { Route } from "./+types/migrate-choose";
 import { site } from "../config/site";
 import { Eyebrow } from "../components/bits";
 import { Heading } from "../components/compare-ui";
-import { Accordion, Button, Card, TextLink } from "../components/ui";
+import { Accordion, Button, Card, DiscordButton, TextLink } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
@@ -36,7 +36,7 @@ const newSteps: [string, string][] = [
 const faq = [
 	{ q: "How long does a Shopify migration take?", a: "The importer is designed to bring in up to 5,000 products in about 30 minutes. This is a target. Theme and settings work takes longer." },
 	{ q: "Will I lose my Google ranking?", a: "Redirects protect most of it, but no one can promise rankings. Follow the checklist and watch Search Console after the switch." },
-	{ q: "Can I move from WooCommerce, Wix or another platform?", a: "We only have a one-click importer for Shopify today. For other platforms, book a free migration call and we will plan the move with you." },
+	{ q: "Can I move from WooCommerce, Wix or another platform?", a: "We only have a one-click importer for Shopify today. For other platforms, ask us in our Discord community and we will help you plan the move." },
 	{ q: "Does my store go offline during the move?", a: "No. You build and test on a preview link and switch the domain only when ready." },
 	{ q: "Do I need to pay to try it?", a: "No. Start on the Free plan. Paid plans add your own domain." },
 ];
@@ -77,8 +77,8 @@ export default function MigrateChoose() {
 
 			<section id="other-platforms" className="scroll-mt-24">
 				<Heading title="Migrate from WooCommerce, Wix or another platform" />
-				<p>We only have a one-click importer for Shopify today. For other platforms, book a free migration call. We look at your catalogue, customers, orders and URLs, and plan the move, including redirects for your old links.</p>
-				<div className="mt-4"><Button href={site.bookingUrl} variant="secondary">Book a free migration call</Button></div>
+				<p>We only have a one-click importer for Shopify today. For other platforms, ask us in our Discord community. We look at your catalogue, customers, orders and URLs, and help you plan the move, including redirects for your old links.</p>
+				<div className="mt-4"><DiscordButton /></div>
 			</section>
 
 			<section id="new-store" className="scroll-mt-24">

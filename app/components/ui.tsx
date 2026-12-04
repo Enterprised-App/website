@@ -17,6 +17,11 @@ export function Button({
 	);
 }
 
+// "Join our Discord community": replaces every "book a call" button on the site.
+export function DiscordButton({ variant = "secondary", size, children = "Join our Discord community" }: { variant?: "primary" | "secondary" | "light" | "ghost"; size?: "lg"; children?: ReactNode }) {
+	return <Button href="https://discord.gg/DUxdcCmG73" variant={variant} size={size} target="_blank" rel="noopener"><span className="inline-flex items-center gap-2"><img src="/logos/discord.svg" alt="" className="size-5" />{children}</span></Button>;
+}
+
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
 	return (
 		<Link to={href} className="font-semibold text-accent-text underline-offset-4 hover:underline">

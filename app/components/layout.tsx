@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { site, nav, footerCols } from "../config/site";
-import { Button } from "./ui";
-import { Rail } from "./bits";
+import { Button, DiscordButton } from "./ui";
+import { Rail, RibbonEnd } from "./bits";
 
 export function Header() {
 	const [open, setOpen] = useState(false);
+	// The mobile menu sits outside <header>: the header's backdrop-blur makes it the containing block for fixed children,
+	// which squashed the menu to the header's height (invisible).
 	return (
+		<>
 		<header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
 			<div className="wrap flex h-16 items-center justify-between gap-4">
 				<Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold"><img src="/logo.svg" alt="" width="32" height="32" />{site.name}</Link>
@@ -30,8 +33,9 @@ export function Header() {
 					</svg>
 				</button>
 			</div>
+		</header>
 			{open && (
-				<nav id="mobile-menu" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 flex flex-col gap-2 overflow-auto bg-bg p-4 md:hidden">
+				<nav id="mobile-menu" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col gap-2 overflow-auto bg-bg p-4 md:hidden">
 					{nav.map((n) => (
 						<Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-2xl font-display">{n.label}</Link>
 					))}
@@ -39,11 +43,12 @@ export function Header() {
 					<Button href={site.signupUrl}>Start free trial</Button>
 				</nav>
 			)}
-		</header>
+		</>
 	);
 }
 
-// Pages whose ribbon runs into the footer, and the palette (app.css) for their ribbon and footer.
+// Every page ends with the ribbon running into the footer. These pages draw their own ribbon ending (and pick a palette,
+// see app.css); every other page gets the default brown one from the footer itself.
 export const RIBBON_PAGES: Record<string, "brown" | "lilac" | "orange" | "purple"> = { "/": "brown", "/features": "orange", "/pricing": "lilac", "/themes": "purple" };
 const LIGHT_FOOTER = new Set(["lilac"]); // footers that need dark text and dark buttons
 
@@ -51,29 +56,34 @@ export function Footer() {
 	const { pathname } = useLocation();
 	// Per-page Markdown exists for the home page and every docs page.
 	const md = pathname === "/" ? "/index.md" : pathname.startsWith("/docs/") ? `${pathname.replace(/\/$/, "")}.md` : null;
-	const home = pathname in RIBBON_PAGES; // pages whose ribbon runs into the footer
+	const own = pathname in RIBBON_PAGES; // the page draws its own ribbon ending
 	const light = LIGHT_FOOTER.has(RIBBON_PAGES[pathname]);
 	const a = "underline underline-offset-2 hover:text-ink";
 	return (
 		<>
-			<div className={`relative bg-white ${home ? "sheet-end" : ""}`}>
-				{home && <Rail />}
+			{!own && (
+				<RibbonEnd title="Your online store, ready today" text="Start free on a subdomain. Charged per order, never a % of your sales. Questions? Ask us on Discord.">
+					<Button href={site.signupUrl} size="lg">Start free</Button><DiscordButton size="lg" />
+				</RibbonEnd>
+			)}
+			<div className="sheet-end relative bg-white">
+				<Rail />
 				<div className="px-4 pb-14 pt-6"><p className="mx-auto max-w-[960px] rounded-2xl bg-surface px-6 py-4 text-center text-sm text-muted">
 					For agents: {md && <><a className={a} href={md}>this page as Markdown</a> at {md}, plus </>}
 					<a className={a} href="/llms.txt">/llms.txt</a> and <a className={a} href="/AGENTS.md">/AGENTS.md</a>.
 				</p></div>
 			</div>
-			<div className={home ? "footer-rings" : ""}>
-			<footer className={`relative bg-[var(--rib-1)] text-[var(--fg)] ${home ? "home-footer" : ""}`}>
+			<div className="footer-rings">
+			<footer className={`relative bg-[var(--rib-1)] text-[var(--fg)] home-footer`}>
 				<div className="wrap flex flex-wrap items-end justify-between gap-6 py-14">
 					<div>
 						<h2 className="text-2xl sm:text-3xl font-medium md:text-4xl">Start selling online today</h2>
 						<p className="mt-2 text-[var(--fg)]/70">A GST-ready store on your own domain. Charged per order, never a % of your sales.</p>
-						<p className="mt-3 max-w-xl text-sm text-[var(--fg)]/60">{site.name} is an online store builder for Indian sellers: GST invoices, UPI and COD checkout, Shiprocket and Delhivery shipping, and payments straight into your own Razorpay or Cashfree account. <a className="underline" href="/about">About us</a></p>
+						<p className="mt-3 max-w-xl text-sm text-[var(--fg)]/60">{site.name} is an online store builder for Indian sellers: GST invoices, UPI and COD checkout, Delhivery shipping, and payments straight into your own Razorpay or Cashfree account. <a className="underline" href="/about">About us</a></p>
 					</div>
 					<div className="flex flex-wrap gap-3">
 						<Button href={site.signupUrl} variant={light ? "primary" : "light"}>Start free trial</Button>
-						<Button href={site.bookingUrl} variant={light ? "secondary" : "ghost"}>Book a free migration call</Button>
+						<DiscordButton variant={light ? "secondary" : "light"} />
 					</div>
 				</div>
 				<div className="wrap grid grid-cols-2 gap-6 border-t border-[var(--fg)]/15 py-10 lg:grid-cols-4">

@@ -83,9 +83,9 @@ export default function Home() {
 			<Section eyebrow="Explore" title="Find your way around">
 				<div className="grid grid-cols-2 gap-3 sm:gap-4">
 					{[
-						["Integrations", "Works with Razorpay, Cashfree, Shiprocket, Delhivery, WhatsApp, Tally and Zoho Books.", "View all integrations", "/integrations", "purple"],
+						["Integrations", "Works with Razorpay, Cashfree, Delhivery, Claude and Google Shopping, with PayU, Stripe, PayPal and more on the way.", "View all integrations", "/integrations", "purple"],
 						["Themes", "Free and paid themes, mobile-first and built for Indian checkout.", "View all themes", "/themes", "orange"],
-						["Moving to Enterprised?", "Bring your products, customers and orders. Old links redirect so search traffic stays.", "Book a free migration call", site.bookingUrl, "sand"],
+						["Moving to Enterprised?", "Bring your products, customers and orders. Old links redirect so search traffic stays. Ask us anything on Discord.", "Join our Discord community", site.discordUrl, "sand"],
 						["How to migrate", "Tell us where you are coming from and we will show you the steps.", "How to migrate", "/migrate", "gray"],
 					].map(([t, d, cta, href, tone]) => (
 						<Card key={t} tone={tone as "gray"} className="flex flex-col items-start gap-2">

@@ -1,8 +1,7 @@
 import type { Route } from "./+types/migrate";
 import { site } from "../config/site";
 import { en } from "../../content/en";
-import { Accordion, Card, ComparisonTable } from "../components/ui";
-import { ApiForm } from "../components/forms";
+import { Accordion, Card, ComparisonTable, DiscordButton } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [{ title: `Migrate from Shopify to ${site.name} | Online store builder` }, { name: "description", content: "Move products, customers, orders and URLs from Shopify. Old links redirect so search traffic survives." }];
@@ -21,8 +20,10 @@ export default function Migrate() {
 			<h2 className="mt-12 mb-4 text-xl sm:text-3xl font-bold">SEO checklist</h2>
 			<ul className="list-disc pl-5">{en.migrateSeo.map((s) => <li key={s}>{s}</li>)}</ul>
 			<div className="mt-12 grid gap-8 md:grid-cols-2">
-				<Card><h2 className="mb-3 text-2xl font-bold">Book a free migration call</h2>
-					<ApiForm kind="migration_call" submit="Request a call" fields={[{ name: "name", label: "Name", required: true }, { name: "email", label: "Email", type: "email", required: true }, { name: "phone", label: "Phone", type: "tel" }, { name: "shopifyUrl", label: "Your Shopify store URL", type: "url" }]} /></Card>
+				<Card><h2 className="mb-3 text-2xl font-bold">Questions about moving?</h2>
+					<p className="mb-4 text-muted">Ask us and other sellers in our Discord community. Share your Shopify store and we will help you plan the move, including redirects.</p>
+					<DiscordButton />
+				</Card>
 				<div><h2 className="mb-3 text-2xl font-bold">Questions</h2><Accordion items={en.migrateFaq.map((f) => ({ q: f.q, a: <p>{f.a}</p> }))} /></div>
 			</div>
 		</section>

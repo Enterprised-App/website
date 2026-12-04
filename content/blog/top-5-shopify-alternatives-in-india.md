@@ -23,10 +23,10 @@ We looked at what matters to a seller in India:
 
 [Enterprised](/) is an online store builder for Indian sellers. Plans are priced **per order**, from ₹499 a month for up to 300 orders, and we take **0% of the order value**. Customers pay straight into your own Razorpay or Cashfree account, and we never hold the money. Your gateway still charges its own fee, as it would on any platform.
 
-- **Free plan** with unlimited products on a subdomain. Paid plans let you connect your own domain.
+- **Free plan** for up to 25 orders a month on a subdomain. Paid plans let you connect your own domain.
 - **GST-ready:** HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and GSTR-1 export.
-- **Built for India:** UPI first, COD with fees, order limits and pincode rules, Shiprocket and Delhivery, and WhatsApp order updates.
-- **Unlimited products and staff accounts** on every plan, and a blog CMS on Growth and Scale.
+- **Built for India:** UPI first, COD with fees, order limits and pincode rules, and Delhivery shipping with labels and tracking.
+- **Unlimited products and staff accounts** on every paid plan, and a blog on Growth and Scale.
 - **Agent-friendly stores.** Enterprised also helps you build stores that AI agents can read and work with: plain Markdown versions of pages, an `llms.txt` file, an `AGENTS.md` guide, and an MCP for your store. This site is built the same way.
 - **Easy to leave:** export everything in one click, and a Shopify importer with redirects if you are moving.
 
@@ -78,7 +78,7 @@ Wix is a website builder with store features, known for its drag-and-drop editor
 
 | | Monthly pricing | Fee on sales | Effort | Good for |
 | --- | --- | --- | --- | --- |
-| Enterprised | Flat plans, free plan available | None from us | Low | Indian sellers who want GST and COD built in |
+| Enterprised | Per-order plans, free plan available | None from us | Low | Indian sellers who want GST and COD built in |
 | WooCommerce | Free software, you pay hosting | None from WooCommerce | High | WordPress users |
 | Zoho Commerce | Monthly plans | Check Zoho | Low | Zoho users |
 | Wix eCommerce | Monthly plans | Check Wix | Low | Design-led small stores |

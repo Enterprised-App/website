@@ -13,6 +13,7 @@ import { Link } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { Header, Footer, RIBBON_PAGES } from "./components/layout";
+import { site } from "./config/site";
 
 const GTM_ID = "GTM-W9G27BBS";
 const GTM_INIT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -38,6 +39,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
 				<link rel="icon" href="/logo.svg" type="image/svg+xml" />
+				{/* Share card for every page; source in scripts/og.html, render with scripts/og.sh. */}
+				<meta property="og:site_name" content={site.name} />
+				<meta property="og:image" content={`https://${site.domain}/og.png`} />
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+				<meta property="og:image:alt" content="Enterprised: your store, your payments, priced per order." />
+				<meta name="twitter:card" content="summary_large_image" />
 				<link rel="alternate" type="application/rss+xml" title="Enterprised blog" href="/blog/rss.xml" />
 				{/* Google Tag Manager with Consent Mode v2: everything denied until the visitor accepts the cookie banner. Ads storage stays denied. */}
 				<script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />

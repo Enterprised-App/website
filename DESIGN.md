@@ -227,6 +227,12 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
   - A sidebar with "On this page" and "You might also like".
 - **Not built yet:** these say "Coming soon: here's how it will work" and use a "Get notified on Discord" button.
 
+## 7c. Share image (Open Graph)
+
+- One card for every page: `public/og.png` (1200×630), set in `root.tsx`.
+- White, logo + name top left, the home headline in three lines, a muted line, the domain at the bottom. The four-stripe ribbon comes down the right edge, turns and ends in the logo in a white circle.
+- Edit `scripts/og.html`, then run `scripts/og.sh` (headless Chrome) to re-render. Don't hand-edit the PNG.
+
 ## 8. Motion
 
 - Slow and looping: about 3s per step, 9s per cycle.

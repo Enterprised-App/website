@@ -54,3 +54,19 @@ Reviews and ratings can be added too, but only real reviews from your own custom
 ## In Enterprised
 
 Every product page gets Product JSON-LD with name, description, image, SKU, brand, price in rupees and in-stock status, and the home page gets OnlineStore markup. It's written over whatever the theme outputs, so there are no duplicates. See [SEO for every store](/features/seo).
+
+[Start free](https://app.enterprised.app/signup) [SEO for every store](/features/seo) [Google Shopping guide](/blog/how-to-list-products-on-google-shopping-for-free-in-india)
+
+## Frequently asked questions
+
+### Is product schema required for Google?
+
+No, but it helps Google show price and availability in results.
+
+### Can I add reviews to product schema?
+
+Only real reviews from your own customers. Made-up ratings break Google's rules.
+
+### How do I test my product schema?
+
+Paste a product URL into Google's Rich Results Test.

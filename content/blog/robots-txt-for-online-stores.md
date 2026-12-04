@@ -51,3 +51,19 @@ Open `yourstore.in/robots.txt` in a browser. Then use the robots.txt report in G
 ## In Enterprised
 
 Every store has the safe default above. To change it, write your own rules in Settings. If you leave out the Sitemap line, it is added for you. See [SEO for every store](/features/seo).
+
+[Start free](https://app.enterprised.app/signup) [SEO for every store](/features/seo) [Sitemap guide](/blog/how-to-add-a-sitemap-to-your-online-store)
+
+## Frequently asked questions
+
+### Where is robots.txt?
+
+At /robots.txt on your domain.
+
+### Can robots.txt hide a page from Google?
+
+Not reliably. Use a noindex tag to keep a page out of search.
+
+### Should I block checkout pages?
+
+Yes. They are useless in search results.

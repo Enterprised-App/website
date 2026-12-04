@@ -37,3 +37,19 @@ Count paid orders per code, and compare their average order value and return rat
 ## In Enterprised
 
 Coupons can be limited by state, city, pincode or 3-digit prefix, products, minimum order, first order, one customer, dates and total or per-customer usage, with clear messages at checkout. There's a referral program too. See [Coupons and referrals](/features/coupons-and-referrals).
+
+[Start free](https://app.enterprised.app/signup) [Coupons and referrals](/features/coupons-and-referrals) [See pricing](/pricing)
+
+## Frequently asked questions
+
+### Can a coupon work only for one city?
+
+Yes: limit it by city, pincode or 3-digit pincode prefix.
+
+### How do I stop a coupon being shared on deal groups?
+
+Set a total usage limit, a per-customer limit or first-order only.
+
+### Do coupons work with COD?
+
+Yes, the discount applies to the order total whichever payment method the buyer picks.

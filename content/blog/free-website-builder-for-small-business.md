@@ -51,3 +51,19 @@ Enterprised's [Free plan](/pricing) is a store as well as a website:
 - [SEO](/features/seo) built in.
 
 When you grow, paid plans add your own domain and are priced per order. See [how to create an online store for free](/blog/how-to-create-an-online-store-for-free).
+
+[Start free](https://app.enterprised.app/signup) [Create a store free](/blog/how-to-create-an-online-store-for-free) [All features](/features)
+
+## Frequently asked questions
+
+### Is a free website builder good enough for a small business?
+
+For a simple site with your details, yes. If you want to take orders and payments, use a free store builder instead.
+
+### Can I use my own domain on a free plan?
+
+Usually not. Free plans use the builder's subdomain; your own domain comes with a paid plan.
+
+### Do I need a Google Business Profile too?
+
+Yes, if customers visit you. Link it to your website so you show up in local search and Maps.

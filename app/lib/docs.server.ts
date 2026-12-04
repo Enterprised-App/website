@@ -28,7 +28,7 @@ const slugify = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/
 export function render(body: string) {
 	const toc: { id: string; text: string }[] = [];
 	let html = marked.parse(body, { async: false }) as string;
-	html = html.replace(/<h2>(.*?)<\/h2>/g, (_, t) => { const id = slugify(t); toc.push({ id, text: t.replace(/<[^>]+>/g, "") }); return `<h2 id="${id}">${t}</h2>`; });
+	html = html.replace(/<h2>(.*?)<\/h2>/g, (_, t) => { const id = slugify(t); toc.push({ id, text: t.replace(/<[^>]+>/g, "").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&") }); return `<h2 id="${id}">${t}</h2>`; });
 	html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|WARNING)\]\s*/g, (_, k: string) => `<blockquote data-callout="${k.toLowerCase()}"><p><strong>${k[0] + k.slice(1).toLowerCase()}: </strong>`);
 	return { html, toc };
 }

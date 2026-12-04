@@ -197,6 +197,34 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
   - Use the brand's official SVG. Check a downloaded SVG has no scripts or external links before adding it.
   - Use raster images only for real screenshots and photos, such as theme previews.
 
+## 7b. Blog articles and integration pages
+
+### Articles
+
+- **Reading text:** 19px on desktop and 16px on mobile, line height 1.75, headings at 32px.
+- **Cover image:** every post gets one, drawn in code by `PostCover`:
+  - a tint and a ribbon snake picked from the slug
+  - a topic label and the reading time
+  - the logo in a white circle
+  - the ribbon draws itself in once on load.
+- **Page furniture:**
+  - The reading-progress ribbon runs along the top.
+  - "On this page" and a sign-up card sit in a sticky sidebar.
+  - A sign-up block is placed automatically before the third section.
+  - A closing call-to-action, then three related guides.
+- **Calls to action are buttons, not links.** A line made only of links becomes a button row; the first button is dark and the rest outlined. End every article with one.
+- **Embeds:** use `<div data-embed="calculator|cta|plans|discord"></div>`. Cost-related articles get the live calculator.
+- **FAQs:** every article ends with "## Frequently asked questions", using `###` for each question. It becomes FAQPage markup automatically.
+
+### Integrations
+
+- **Directory:** Ghost style. Three columns of large cards: a logo panel, then name, category and one line. The hover lift is 60fps (transform only, with the shadow on a pseudo-element).
+- **Each integration has its own page:**
+  - The two logos together, "X + Enterprised".
+  - A white card holding the breadcrumb, the lead, "What it does", numbered setup steps, button row and questions.
+  - A sidebar with "On this page" and "You might also like".
+- **Not built yet:** these say "Coming soon: here's how it will work" and use a "Get notified on Discord" button.
+
 ## 8. Motion
 
 - Slow and looping: about 3s per step, 9s per cycle.

@@ -16,7 +16,7 @@ Set up GST so every order gets a correct, numbered tax invoice.
 ## Before you start
 
 - Your GSTIN and the legal name on your GST certificate (if you are registered).
-- HSN code and GST rate for each product. Ask your CA if unsure.
+- HSN code and GST rate for each product. Ask your CA, CPA or CFA if unsure.
 
 ## Steps
 
@@ -46,7 +46,7 @@ When the delivery state differs from your state, the invoice shows **IGST** at t
 - **Wrong invoice number:** you changed the prefix mid-year. Invoices already issued keep their numbers.
 
 > [!WARNING]
-> Tax rules change. Check your filing with your CA.
+> Tax rules change. Check your filing with your CA, CPA or CFA.
 
 ## Related
 

@@ -5,7 +5,7 @@ date: 2026-12-02
 author: The Enterprised team
 ---
 
-GST feels complicated until you see that each order needs the same few things done correctly. This guide walks through them in the order you will meet them. It is general information, not tax advice, so confirm your own case with your CA.
+GST feels complicated until you see that each order needs the same few things done correctly. This guide walks through them in the order you will meet them. It is general information, not tax advice, so confirm your own case with your CA, CPA or CFA.
 
 ## 1. Know your registration type
 
@@ -13,7 +13,7 @@ You are either **registered**, **unregistered** or on the **composition scheme**
 
 ## 2. Give every product an HSN code and a rate
 
-The [HSN code](/learn/hsn-code) classifies a product and decides its GST rate. Set both on each product, and check them with your CA the first time. Wrong codes repeat on every sale.
+The [HSN code](/learn/hsn-code) classifies a product and decides its GST rate. Set both on each product, and check them with your CA, CPA or CFA the first time. Wrong codes repeat on every sale.
 
 ## 3. Decide if prices include tax
 
@@ -39,4 +39,20 @@ Your sales are reported in [GSTR-1](/learn/gstr-1). Clean invoice data makes thi
 
 Enterprised handles the repeated work: HSN and rate per product, the CGST, SGST or IGST split from the delivery state, sequential immutable invoices, credit notes and a GSTR-1 export. See the [GST features](/gst) or the [setup guide](https://docs.enterprised.app/docs/gst-and-invoices/set-up-gst).
 
-Tax rules change. Check your filing with your CA.
+Tax rules change. Check your filing with your CA, CPA or CFA.
+
+[Start free](https://app.enterprised.app/signup) [GST features](/gst) [GST glossary](/learn)
+
+## Frequently asked questions
+
+### Do I need GST registration to sell online in India?
+
+It depends on what you sell, how much and through which channels. Ask your CA, CPA or CFA.
+
+### When do I charge IGST instead of CGST and SGST?
+
+IGST applies when the delivery state differs from yours; CGST and SGST when it's the same state.
+
+### What is an HSN code?
+
+A code that classifies your product for GST. It goes on your invoices.

@@ -242,3 +242,43 @@ h1, h2, h3 {
 .logo-range:focus-visible { outline: none; }
 .logo-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--brand); }
 .logo-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--brand); }
+
+/* Blog articles: bigger, roomier reading text than the rest of the site. */
+.md-article { font-size: 16px; line-height: 1.75; }
+.md-article h2 { font-size: 26px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; margin: 2.75rem 0 .75rem; }
+.md-article h3 { font-size: 20px; font-weight: 600; margin: 2rem 0 .5rem; }
+.md-article p, .md-article ul, .md-article ol, .md-article table, .md-article pre { margin-block: 1.1rem; }
+.md-article li { margin-block: .5rem; }
+.md-article strong { font-weight: 600; }
+.md-article table { font-size: 15px; }
+.md-article img { display: inline-block; }
+@media (min-width: 768px) { .md-article { font-size: 19px; } .md-article h2 { font-size: 32px; } .md-article h3 { font-size: 22px; } .md-article table { font-size: 16px; } }
+
+/* Reading progress: the four ribbon stripes grow across the top as you scroll (scroll-driven; hidden where unsupported). */
+.read-progress { position: fixed; inset: 64px 0 auto 0; z-index: 30; height: 8px; display: none; flex-direction: column; pointer-events: none; transform-origin: left; }
+.read-progress i { flex: 1; }
+.read-progress i:nth-child(1) { background: #3a292b; } .read-progress i:nth-child(2) { background: #ff4f01; }
+.read-progress i:nth-child(3) { background: #ad54ff; } .read-progress i:nth-child(4) { background: #d9b3ff; }
+@supports (animation-timeline: scroll()) {
+	.read-progress { display: flex; animation: read-grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes read-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Post covers: the ribbon draws itself in once. */
+.cover-draw path { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: cover-draw 1.6s cubic-bezier(0.3, 0.7, 0.2, 1) 0.1s forwards; }
+@keyframes cover-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .cover-draw path { animation: none; stroke-dashoffset: 0; } .read-progress { display: none !important; } }
+.md .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 1.5rem; }
+.md a.btn { text-decoration: none; }
+.md a.btn-dark { color: #fff; }
+.md a.btn-paper { color: var(--ink); }
+
+/* Integration cards: a smooth 60fps lift. Only transform and opacity animate; the shadow lives on a pseudo-element. */
+.int-card { transform: translateY(0); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); will-change: transform; }
+.int-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 14px 36px rgba(58, 41, 43, 0.12); opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+.int-card:hover, .int-card:focus-visible { transform: translateY(-4px); }
+.int-card:hover::after, .int-card:focus-visible::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .int-card { transition: none; } .int-card:hover { transform: none; } }
+/* Components embedded in articles keep their own styles, not the article's Markdown ones. */
+.md .embed table { display: table; margin: 0; font-size: inherit; }
+.md .embed p { margin-block: 0; }

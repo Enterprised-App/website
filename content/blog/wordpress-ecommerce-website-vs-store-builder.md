@@ -47,3 +47,19 @@ Both can rank well. WordPress gives you full control and great SEO plugins, but 
 ## In Enterprised
 
 Enterprised is a hosted store builder for India. Hosting, updates, security, backups and [SEO](/features/seo) are included. Pricing is per order: free for 25 orders a month, then ₹499 for up to 300, never a percentage of sales. Moving from WooCommerce? See [how to migrate](/migrate).
+
+[Start free](https://app.enterprised.app/signup) [How to migrate](/migrate) [SEO for every store](/features/seo)
+
+## Frequently asked questions
+
+### Is WooCommerce free?
+
+The plugin is free; hosting, a domain, paid plugins and upkeep are not.
+
+### Is WordPress good for SEO?
+
+Yes, but speed depends on your hosting and plugins.
+
+### Can I move from WooCommerce to Enterprised?
+
+Yes. Ask in our Discord community and we'll help you plan the move, including redirects.

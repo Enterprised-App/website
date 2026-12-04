@@ -29,3 +29,19 @@ The gateway fee is charged on every platform, whether you use Shopify, WooCommer
 On Enterprised you connect your own account and send a test payment of ₹1. Follow the guides for [Razorpay](https://docs.enterprised.app/docs/payments/connect-razorpay) and [Cashfree](https://docs.enterprised.app/docs/payments/connect-cashfree).
 
 Prices and features change, so check each gateway's current terms before you decide.
+
+[Start free](https://app.enterprised.app/signup) [Payments](/features/payments) [All integrations](/integrations)
+
+## Frequently asked questions
+
+### Which is better, Razorpay or Cashfree?
+
+Both work well for Indian stores; compare current rates, settlement times and support for your business.
+
+### Can I switch gateways later?
+
+Yes. On Enterprised you connect either one and choose which runs your checkout.
+
+### Does Enterprised take a cut of payments?
+
+No. Customers pay into your own gateway account and we never hold the money.

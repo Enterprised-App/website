@@ -35,7 +35,7 @@ export default function LearnPage({ loaderData }: Route.ComponentProps) {
 			{t.body.map((p) => <p key={p} className="mt-4 text-muted">{p}</p>)}
 			<Heading title={`${t.term} in Enterprised`} />
 			<p>{t.inApp}</p>
-			<div className="mt-6"><Callout variant="info">Tax and legal rules change. Confirm your own case with your CA.</Callout></div>
+			<div className="mt-6"><Callout variant="info">Tax and legal rules change. Confirm your own case with your CA, CPA or CFA.</Callout></div>
 			<Heading title="Questions" />
 			<Accordion items={faq.map((f) => ({ q: f.q, a: <p>{f.a}</p> }))} />
 			<Heading title="Related" />

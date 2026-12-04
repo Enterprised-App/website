@@ -29,7 +29,7 @@ export default function Learn() {
 					</Card></li>
 				))}
 			</ul>
-			<p className="mt-8 text-sm text-muted">Tax rules change. Confirm your own case with your CA.</p>
+			<p className="mt-8 text-sm text-muted">Tax rules change. Confirm your own case with your CA, CPA or CFA.</p>
 		</section>
 	);
 }

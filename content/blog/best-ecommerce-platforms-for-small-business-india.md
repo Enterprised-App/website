@@ -17,6 +17,8 @@ author: The Enterprised team
 | Customer data | Mostly the marketplace's | Yours, in chats | Yours |
 | Brand | Your product, their page | Yours | Yours |
 
+<div data-embed="calculator"></div>
+
 ## Choosing an online ecommerce platform for your own store
 
 For a small business the questions are simple:
@@ -43,3 +45,19 @@ Enterprised is an ecommerce platform for small businesses in India:
 - **Never a percentage of the order value.**
 
 You also get [SEO](/features/seo), [coupons](/features/coupons-and-referrals) and [shipping](/features/shipping) built in. See [pricing](/pricing) or [compare costs for your kind of store](/compare).
+
+[Start free](https://app.enterprised.app/signup) [See pricing](/pricing) [Compare costs](/compare)
+
+## Frequently asked questions
+
+### Should a small business sell on marketplaces or its own store?
+
+Most do both: marketplaces for reach, your own store for brand, customer data and repeat orders without commission.
+
+### What does an ecommerce platform cost a small business?
+
+A plan, the payment gateway's fee, and on some platforms a percentage of every sale. Work it out at twice today's sales with the calculator above.
+
+### Can I start selling online for free?
+
+Yes. Enterprised's Free plan covers up to 25 orders and 50 products a month on a subdomain.

@@ -31,3 +31,19 @@ Only publish facts you can stand behind. Agents repeat what you give them, so wr
 Enterprised helps you build stores that agents can read and work with: Markdown pages, an `llms.txt` file, an `AGENTS.md` guide and an MCP for your store. This website uses the same approach, so you can see it: [/llms.txt](/llms.txt), [/AGENTS.md](/AGENTS.md) and [/index.md](/index.md).
 
 Start free at [Enterprised](/) or read our [alternatives to Shopify in India](/blog/top-5-shopify-alternatives-in-india).
+
+[Start free](https://app.enterprised.app/signup) [Found by AI assistants](/features/ai-search) [Run your store with Claude](/features/claude-and-mcp)
+
+## Frequently asked questions
+
+### What does agent-friendly mean?
+
+Your store is easy for AI assistants to read and act on: clean text, llms.txt, Markdown pages and an MCP.
+
+### What is an MCP?
+
+The Model Context Protocol lets an assistant use your store's tools, such as searching products or pricing a cart.
+
+### Can an AI agent take payment on my store?
+
+Not on Enterprised: it can only create a checkout link. The shopper pays on your store.

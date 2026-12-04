@@ -27,7 +27,8 @@ function CountUp({ value }: { value: number }) {
 const inr2 = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const pctOf = (cost: number, value: number) => `${((cost / value) * 100).toLocaleString("en-IN", { maximumFractionDigits: 2 })}%`;
 
-export function Calculator() {
+// stacked: for narrow columns (blog articles), the savings sit under the tables instead of beside them.
+export function Calculator({ stacked = false }: { stacked?: boolean }) {
 	const [aov, setAov] = useState(1000);
 	const [orders, setOrders] = useState(500);
 	const sales = aov * orders;
@@ -58,7 +59,7 @@ export function Calculator() {
 				<p className="tabular font-display text-3xl font-medium tracking-tight sm:text-5xl md:text-6xl">{inr(sales)}</p>
 			</div>
 			{/* Bordered comparison table on the left, the savings stacked on the right */}
-			<div className="tabular mt-6 grid gap-3 md:grid-cols-[minmax(0,1fr)_260px]" aria-live="polite">
+			<div className={`tabular mt-6 grid gap-3 ${stacked ? "" : "md:grid-cols-[minmax(0,1fr)_260px]"}`} aria-live="polite">
 				<div className="grid gap-3">
 				<div className="overflow-hidden rounded-card border border-line bg-white">
 					<table className="w-full table-fixed border-collapse text-left text-sm sm:text-base">
@@ -113,7 +114,7 @@ export function Calculator() {
 					</table>
 				</div>
 				</div>
-				<div className="grid grid-cols-2 gap-3 md:grid-cols-1">
+				<div className={`grid grid-cols-2 gap-3 ${stacked ? "" : "md:grid-cols-1"}`}>
 					<div className="flex flex-col justify-center rounded-card border border-line bg-white p-5"><p className="text-muted">You save every month</p><p className="mt-1 text-2xl font-semibold tracking-tight text-[#15803d] sm:text-4xl"><CountUp value={save} /></p></div>
 					<div className="flex flex-col justify-center rounded-card border border-line bg-white p-5"><p className="text-muted">You save every year</p><p className="mt-1 text-2xl font-semibold tracking-tight text-[#15803d] sm:text-4xl"><CountUp value={save * 12} /></p></div>
 				</div>

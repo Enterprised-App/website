@@ -45,3 +45,19 @@ No. It helps Google find and recrawl your pages. Ranking still comes from useful
 ## In Enterprised
 
 Every store has a sitemap at `/sitemap.xml` with the home page and every product, updated as you add products, and a `robots.txt` that points to it. You only need to submit it. See [SEO for every store](/features/seo).
+
+[Start free](https://app.enterprised.app/signup) [SEO for every store](/features/seo) [robots.txt guide](/blog/robots-txt-for-online-stores)
+
+## Frequently asked questions
+
+### Where is my store's sitemap?
+
+Usually at /sitemap.xml on your domain. Your robots.txt should point to it.
+
+### How long does Google take to read my sitemap?
+
+Often a few days. Search Console shows when it was read and how many pages it found.
+
+### Does a sitemap improve rankings?
+
+No. It helps Google find your pages; rankings come from useful pages and links.

@@ -38,3 +38,19 @@ Start with free listings. Once you know which products get clicks, you can run S
 ## In Enterprised
 
 Every store publishes a Merchant Center feed at `/products.xml` with each product's title, description, link, image, price in rupees and stock status. Paste that address into Merchant Center and you're done. See [Google Shopping feed](/features/google-shopping-feed).
+
+[Start free](https://app.enterprised.app/signup) [Google Shopping feed](/features/google-shopping-feed) [Product schema guide](/blog/product-schema-markup-for-online-stores)
+
+## Frequently asked questions
+
+### Are Google Shopping listings free in India?
+
+Yes, free listings cost nothing. Shopping ads are separate and paid.
+
+### Why are my products disapproved?
+
+Most often the price or stock on the page doesn't match the feed, or the image breaks the rules.
+
+### Do I need a GTIN or barcode?
+
+Not for your own brand or handmade products; mark them as having no identifier.

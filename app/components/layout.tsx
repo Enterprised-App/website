@@ -13,16 +13,16 @@ export function Header() {
 		<header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
 			<div className="wrap flex h-16 items-center justify-between gap-4">
 				<Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold"><img src="/logo.svg" alt="" width="32" height="32" />{site.name}</Link>
-				<nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+				<nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
 					{nav.map((n) => <Link key={n.href} to={n.href} className="font-medium hover:text-accent-text">{n.label}</Link>)}
 				</nav>
-				<div className="hidden items-center gap-4 md:flex">
+				<div className="hidden items-center gap-4 lg:flex">
 					<a href={site.loginUrl} className="font-medium">Log in</a>
 					<Button href={site.signupUrl}>Start free trial</Button>
 				</div>
 				<button
 					type="button"
-					className="min-h-11 min-w-11 rounded-full border border-line md:hidden"
+					className="min-h-11 min-w-11 rounded-full border border-line lg:hidden"
 					aria-label={open ? "Close menu" : "Open menu"}
 					aria-expanded={open}
 					aria-controls="mobile-menu"
@@ -35,7 +35,7 @@ export function Header() {
 			</div>
 		</header>
 			{open && (
-				<nav id="mobile-menu" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col gap-2 overflow-auto bg-bg p-4 md:hidden">
+				<nav id="mobile-menu" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col gap-2 overflow-auto bg-bg p-4 lg:hidden">
 					{nav.map((n) => (
 						<Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-2xl font-display">{n.label}</Link>
 					))}

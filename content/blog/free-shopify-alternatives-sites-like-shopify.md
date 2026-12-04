@@ -36,6 +36,8 @@ Count every line, every month:
 
 Our [calculator](/) shows lines 1 and 2 side by side for your order value and order count.
 
+<div data-embed="calculator"></div>
+
 ## Websites like Shopify, for Indian sellers
 
 If you sell in India, also check UPI and COD at checkout, GST invoices with HSN, Indian couriers and pincode rules, and whether payments go straight to your own gateway account. These are often extra on global platforms.
@@ -43,3 +45,19 @@ If you sell in India, also check UPI and COD at checkout, GST invoices with HSN,
 ## Moving from Shopify
 
 You can bring products, customers and orders, and keep your search rankings with redirects. See [how to move from Shopify without losing SEO](/blog/how-to-move-from-shopify-without-losing-seo) and our [migration guide](/migrate). For a longer list, read [the top 5 Shopify alternatives in India](/blog/top-5-shopify-alternatives-in-india).
+
+[Start free](https://app.enterprised.app/signup) [Migrate from Shopify](/migrate) [Compare costs](/compare)
+
+## Frequently asked questions
+
+### Is there a free alternative to Shopify?
+
+Yes. Enterprised has a Free plan for up to 25 orders a month, and WooCommerce and Medusa are free software that you host yourself.
+
+### Can I move my Shopify store without losing SEO?
+
+Yes, with redirects from your old URLs. Products, customers and orders can come across too.
+
+### Why is Shopify expensive in India?
+
+The plan price is in addition to a percentage on third-party gateway sales and paid apps. Our calculator shows the difference for your numbers.

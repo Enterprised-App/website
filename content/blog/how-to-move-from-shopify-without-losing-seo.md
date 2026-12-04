@@ -33,4 +33,20 @@ Moving stores is risky mainly because of your URLs. If old links stop working, G
 
 ## Make it easy
 
-Read [how migration works](/migrate-from-shopify), see [costs for your kind of store](/compare), or [book a free migration call](/migrate).
+Read [how migration works](/migrate-from-shopify), see [costs for your kind of store](/compare), or ask us in our [Discord community](https://discord.gg/DUxdcCmG73).
+
+[Migrate from Shopify](/migrate-from-shopify) [Compare costs](/compare) [Join our Discord](https://discord.gg/DUxdcCmG73)
+
+## Frequently asked questions
+
+### Will I lose my Google rankings if I leave Shopify?
+
+Redirects from old URLs to new ones keep most of it, but nobody can promise rankings.
+
+### Can I keep my Shopify URLs?
+
+Keep the same product and collection paths where you can, and redirect the rest.
+
+### When should I switch DNS?
+
+When the new store is checked on a preview link, and never during a sale.

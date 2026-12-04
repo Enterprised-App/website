@@ -33,9 +33,11 @@ Dropshipping means you sell products you don't stock. A customer orders from you
 
 Work out your margin per order after all of these before spending on ads.
 
+<div data-embed="calculator"></div>
+
 ## Rules to check
 
-Selling online in India involves GST registration and invoices, consumer protection rules for e-commerce (seller details, return policy, grievance contact on your site), and honest delivery times. Rules depend on your business; check your case with a CA.
+Selling online in India involves GST registration and invoices, consumer protection rules for e-commerce (seller details, return policy, grievance contact on your site), and honest delivery times. Rules depend on your business; check your case with a CA, CPA or CFA.
 
 ## Setting up your dropshipping store with Enterprised
 
@@ -46,3 +48,19 @@ Enterprised is the store part. It doesn't connect to dropshipping suppliers.
 - **Pricing:** free for up to 25 orders a month, then priced per order, never a percentage of your margin-thin sales.
 
 See [pricing](/pricing) and [cash on delivery for online stores](/blog/cash-on-delivery-for-online-stores-india).
+
+[Start free](https://app.enterprised.app/signup) [See pricing](/pricing) [Store API](/features/store-api)
+
+## Frequently asked questions
+
+### Is dropshipping legal in India?
+
+Yes. You still need to follow GST, consumer protection and e-commerce rules for your business; check your case with a CA, CPA or CFA.
+
+### Do I need GST registration to dropship?
+
+It depends on how and how much you sell. Ask a CA, CPA or CFA before you start.
+
+### Does Enterprised connect to dropshipping suppliers?
+
+No. Enterprised runs your store and checkout. Send orders to your supplier by export or through the store API.

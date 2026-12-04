@@ -36,3 +36,19 @@ On the Scale plan, Enterprised includes **unlimited B2B catalogs**, and high-vol
 - A [store API](/features/store-api) to connect your ERP or accounting.
 
 Pricing is per order, never a percentage of the order value, which matters for large B2B orders. See [pricing](/pricing).
+
+[Start free](https://app.enterprised.app/signup) [See pricing](/pricing) [Store API](/features/store-api)
+
+## Frequently asked questions
+
+### What is a B2B e-commerce website?
+
+A store where businesses, not consumers, order from you: trade customers log in, see their own prices and catalogs, order in bulk and get GST invoices with their GSTIN.
+
+### Can one store sell to both businesses and consumers?
+
+Yes. Keep one store and give trade customers their own catalogs and price lists. Run two stores only if the brands or products are different.
+
+### Which Enterprised plan has B2B catalogs?
+
+Scale includes unlimited B2B catalogs, plus high-volume checkout for busy order days.

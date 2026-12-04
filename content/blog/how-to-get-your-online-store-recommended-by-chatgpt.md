@@ -38,3 +38,19 @@ The Model Context Protocol (MCP) lets an assistant use your store's tools direct
 ## In Enterprised
 
 Every store publishes `/llms.txt`, a Markdown version of the home page and every product page, Product schema, and a shopper MCP server at `/mcp`. You can turn the MCP off in Settings. See [Found by AI assistants](/features/ai-search).
+
+[Start free](https://app.enterprised.app/signup) [Found by AI assistants](/features/ai-search) [Agent-friendly stores](/blog/make-your-online-store-agent-friendly)
+
+## Frequently asked questions
+
+### Can I pay to be recommended by ChatGPT?
+
+No. Assistants recommend what they can find, read and trust.
+
+### What is llms.txt?
+
+A short Markdown file at /llms.txt that lists your store and products for AI assistants.
+
+### Should I block AI crawlers?
+
+Only if you don't want assistants to recommend you. Blocking them keeps your products out of their answers.

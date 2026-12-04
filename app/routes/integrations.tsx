@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router";
+import { IntegrationLogo } from "../components/integrations";
 import type { Route } from "./+types/integrations";
 import { site } from "../config/site";
 import { categories, integrations, type Category } from "../../content/integrations";
@@ -37,19 +39,21 @@ export default function Integrations() {
 						{(["All", ...categories] as const).map((c) => <button key={c} type="button" className={side(cat === c)} onClick={() => setCat(c)}>{c === "All" ? "All integrations" : c}</button>)}</div>
 				</aside>
 				<div>
-					<ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-						{list.map((i) => {
-							const body = (
-								<>
-									{i.status === "soon" && <span className="absolute right-3 top-3 rounded-full bg-surface px-2 py-0.5 text-[11px] text-muted">Soon</span>}
-									{i.logo ? <img src={`/logos/${i.logo}.svg`} alt="" className="h-10 w-28 object-contain" /> : <span className="grid size-10 place-items-center rounded-xl bg-[#3a292b] text-lg font-semibold text-white">{i.name[0]}</span>}
-									<span className="mt-3 font-medium">{i.name}</span>
-									<span className="mt-1 line-clamp-2 text-xs text-muted">{i.text}</span>
-								</>
-							);
-							const cls = "relative flex h-full flex-col items-center rounded-card border border-line bg-white p-5 text-center";
-							return <li key={i.name}>{i.docs ? <a href={i.docs} className={`${cls} hover:border-[#d4d4d8] hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)]`}>{body}</a> : <div className={cls}>{body}</div>}</li>;
-						})}
+					<ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+						{list.map((i) => (
+							<li key={i.slug}>
+								<Link to={`/integrations/${i.slug}`} className="int-card group relative flex h-full flex-col rounded-card border border-line bg-white p-3">
+									<div className="relative grid aspect-[16/10] place-items-center rounded-xl bg-surface">
+										<IntegrationLogo i={i} size={44} />
+										{i.status === "soon" && <span className="absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 text-xs text-muted">Soon</span>}
+									</div>
+									<div className="px-2 pb-2 pt-4">
+										<p className="flex items-center justify-between gap-2"><span className="text-lg font-medium">{i.name}</span><span className="text-xs text-muted">{i.category}</span></p>
+										<p className="mt-1 text-sm text-muted">{i.text}</p>
+									</div>
+								</Link>
+							</li>
+						))}
 					</ul>
 					{!list.length && <p className="py-10 text-center text-muted">No integrations match "{q}".</p>}
 					<p className="mt-8 text-sm text-muted">Payment gateways: your customers pay straight into your own account, and you choose which gateway runs your checkout. We never hold the money. Need one we don't list? Ask in our <a className="underline" href={site.discordUrl}>Discord community</a>.</p>

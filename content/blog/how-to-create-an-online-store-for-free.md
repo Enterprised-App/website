@@ -32,6 +32,8 @@ What is almost never free: the payment gateway's fee on each payment (in India, 
 6. **Write three pages:** About, Shipping and returns, Contact. Customers and Google both look for them.
 7. **Share your link** on WhatsApp and Instagram and ask a few friends to place real orders.
 
+<div data-embed="calculator"></div>
+
 ## When to move off the free plan
 
 - You want your **own domain** so customers and Google remember you.
@@ -46,4 +48,18 @@ Look past the ₹0 headline. Check what each charges once you grow: a monthly pl
 
 The [Free plan](/pricing) gives you a store on a subdomain for up to 25 orders and 50 products a month, with a fully customizable checkout. Customers pay straight into your own Razorpay or Cashfree account. When you grow, Starter is ₹499 a month for up to 300 orders, with your own domain and unlimited products and staff. We charge per order, never a percentage of the order value.
 
-[Create your store free](https://app.enterprised.app/signup) or [see every feature](/features).
+[Start free](https://app.enterprised.app/signup) [See every feature](/features) [See pricing](/pricing)
+
+## Frequently asked questions
+
+### Can I really create an online store for free?
+
+Yes. Free plans give you a store on a subdomain with limits. You pay the gateway's fee on payments.
+
+### Do I need GST to start an online store?
+
+It depends on your business. Many sellers need it; ask your CA, CPA or CFA.
+
+### How long does it take to set up?
+
+An afternoon for a handful of products, if your photos and descriptions are ready.

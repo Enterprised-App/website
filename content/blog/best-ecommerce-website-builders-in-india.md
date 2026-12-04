@@ -31,6 +31,8 @@ An ecommerce website builder gives you a store without hiring a developer: a the
 
 Payment gateways charge their own fee on every builder.
 
+<div data-embed="calculator"></div>
+
 ## Which online store website builder should you pick?
 
 - **Just starting, small catalogue:** a builder with a free plan, so you can test before paying.
@@ -48,3 +50,19 @@ Enterprised is an ecommerce website builder for India. It includes:
 - Plans priced per order: free for 25 orders, ₹499 a month for 300, and never a percentage of your sales.
 
 See [pricing](/pricing).
+
+[Start free](https://app.enterprised.app/signup) [See pricing](/pricing) [All features](/features)
+
+## Frequently asked questions
+
+### What is the best ecommerce website builder in India?
+
+The one that fits how Indians buy: UPI and COD at checkout, GST invoices, Indian couriers, and pricing that doesn't take a cut of every sale. Compare total cost, not the headline plan.
+
+### Do I need to know coding to use a store builder?
+
+No. You add products, set prices and ship orders from an admin. Developers can still change the code on builders that allow it.
+
+### Can I move to another builder later?
+
+Pick one that lets you export products, customers and orders at any time, so you are never locked in.

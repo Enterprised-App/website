@@ -86,6 +86,8 @@ Wix is a website builder with store features, known for its drag-and-drop editor
 
 Payment gateways such as Razorpay charge their own fees on every platform.
 
+<div data-embed="calculator"></div>
+
 ## Which should you pick?
 
 - Choose **Enterprised** if you want a simple store with GST, COD and UPI built in, per-order pricing and no cut of your sales.
@@ -95,3 +97,19 @@ Payment gateways such as Razorpay charge their own fees on every platform.
 - Choose **Medusa** if you have developers and want to build exactly what you need.
 
 Moving from Shopify? Read [how to migrate](/migrate), or see what you would pay on each platform for [your kind of store](/compare).
+
+[Start free](https://app.enterprised.app/signup) [Migrate from Shopify](/migrate) [Compare costs](/compare)
+
+## Frequently asked questions
+
+### What is the best Shopify alternative in India?
+
+It depends on your team: Enterprised for GST, UPI and COD built in with per-order pricing; WooCommerce if you know WordPress; Medusa if you have developers.
+
+### Is there a free Shopify alternative?
+
+Enterprised has a Free plan for up to 25 orders a month; WooCommerce and Medusa are free software you host yourself.
+
+### Can I bring my Shopify data?
+
+Yes: products, variants, collections, customers and orders, with redirects for old URLs.

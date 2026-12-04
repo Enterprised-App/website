@@ -26,6 +26,7 @@ export default [
 	route("sitemap.xml", "routes/resources.ts", { id: "r-sitemap" }),
 	route("robots.txt", "routes/resources.ts", { id: "r-robots" }),
 	route("integrations", "routes/integrations.tsx"),
+	route("integrations/:slug", "routes/integration.tsx"),
 	route("migrate", "routes/migrate-choose.tsx"),
 	route("migrate-from-shopify", "routes/migrate.tsx"),
 	route("contact", "routes/contact.tsx"),

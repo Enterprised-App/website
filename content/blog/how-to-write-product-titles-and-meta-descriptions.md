@@ -47,3 +47,19 @@ Titles get the click; the page has to earn the sale. A short guide on your blog,
 ## In Enterprised
 
 Each product has its own SEO title and description, used in search results, link previews, the Google Shopping feed and Product schema. If you leave them empty, the product name and description are used. See [SEO for every store](/features/seo) and the [blog for your store](/features/blog-and-pages).
+
+[Start free](https://app.enterprised.app/signup) [SEO for every store](/features/seo) [Blog for your store](/features/blog-and-pages)
+
+## Frequently asked questions
+
+### How long should a product title be?
+
+About 50 to 60 characters, so it isn't cut off in search results.
+
+### Does Google always use my meta description?
+
+No, it sometimes writes its own, but a good one is often used as it is.
+
+### Should every product have a unique title?
+
+Yes. Duplicate titles make it hard for Google to tell products apart.

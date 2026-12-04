@@ -1,33 +1,133 @@
-// The /integrations directory. "available" means it works in app.enterprised.app today (Enterprised-App/app:
-// Integrations page, SEO feeds, assistant); "soon" is planned. We say "works with": none of these are partnerships.
-export type Integration = { name: string; category: Category; logo?: string; status: "available" | "soon"; text: string; docs?: string };
+// The /integrations directory and its /integrations/:slug pages. "available" means it works in app.enterprised.app
+// today (Enterprised-App/app: Integrations page, SEO feeds, assistant); "soon" is planned, and its page says so.
+// We say "works with": none of these are partnerships.
+export type Integration = {
+	slug: string; name: string; category: Category; logo?: string; status: "available" | "soon";
+	text: string;                 // one line, for the card
+	lead: string;                 // the page's opening line
+	does: string[];               // what it does for your store
+	steps: [string, string][];    // how to set it up (or how it will work, when "soon")
+	faq: [string, string][];
+	docs?: string;
+};
 export const categories = ["Payments", "Shipping", "AI", "Marketing", "Analytics", "Accounting"] as const;
 export type Category = (typeof categories)[number];
 
 const D = "https://docs.enterprised.app/docs";
-export const integrations: Integration[] = [
-	// Payment gateways: customers pay into the seller's own account; one is used at checkout.
-	{ name: "Razorpay", category: "Payments", logo: "razorpay", status: "available", text: "UPI, cards, netbanking and wallets, paid into your own Razorpay account.", docs: `${D}/payments/connect-razorpay` },
-	{ name: "Cashfree", category: "Payments", logo: "cashfree", status: "available", text: "UPI, cards and netbanking, paid into your own Cashfree account.", docs: `${D}/payments/connect-cashfree` },
-	{ name: "PayU", category: "Payments", logo: "payu", status: "soon", text: "Take payments through your own PayU account." },
-	{ name: "Stripe", category: "Payments", logo: "stripe", status: "soon", text: "Cards and international payments through your own Stripe account." },
-	{ name: "PayPal", category: "Payments", logo: "paypal", status: "soon", text: "Let buyers abroad pay with PayPal." },
-	{ name: "Adyen", category: "Payments", logo: "adyen", status: "soon", text: "Global payments for high-volume stores." },
-	{ name: "Whop", category: "Payments", status: "soon", text: "Sell digital products and memberships with Whop payments." },
-	// Shipping
-	{ name: "Delhivery", category: "Shipping", logo: "delhivery", status: "available", text: "Pincode checks, shipments, labels and tracking." },
-	{ name: "Shiprocket", category: "Shipping", status: "soon", text: "Compare courier rates and ship through Shiprocket." },
-	// AI
-	{ name: "Claude", category: "AI", logo: "claude", status: "available", text: "Ask about your store or build changes from the admin, or connect Claude through our MCP." },
-	{ name: "Codex", category: "AI", logo: "codex", status: "available", text: "Use Codex in the store admin to ask questions or build changes." },
-	// Marketing and sales channels
-	{ name: "Google Merchant Center", category: "Marketing", logo: "googlemerchantcenter", status: "available", text: "A product feed for free listings on Google Shopping.", docs: "/features/google-shopping-feed" },
-	{ name: "Google Search Console", category: "Marketing", logo: "googlesearchconsole", status: "available", text: "Submit your store's sitemap and watch how you rank.", docs: "/features/seo" },
-	{ name: "WhatsApp", category: "Marketing", logo: "whatsapp", status: "soon", text: "Order updates and chats with customers on WhatsApp." },
-	{ name: "Instagram", category: "Marketing", logo: "instagram", status: "soon", text: "Tag your products in posts and send shoppers to your store." },
-	// Analytics
-	{ name: "Google Analytics", category: "Analytics", logo: "googleanalytics", status: "soon", text: "See where visitors come from and what they buy." },
-	// Accounting
-	{ name: "Tally", category: "Accounting", logo: "tally", status: "soon", text: "Send sales and GST invoices to Tally." },
-	{ name: "Zoho Books", category: "Accounting", logo: "zoho", status: "soon", text: "Sync orders and invoices with Zoho Books." },
+const gatewayFaq = (name: string): [string, string][] => [
+	[`Does Enterprised take a cut of ${name} payments?`, `No. Customers pay into your own ${name} account. ${name} charges its own fee; we charge per order through your plan, never a percentage.`],
+	[`Can I use ${name} with another gateway?`, "You can connect more than one gateway and choose which one runs your checkout."],
 ];
+const gatewaySteps = (name: string, where: string): [string, string][] => [
+	[`Open a ${name} account`, `Sign up at ${where} and finish your business verification so you can accept live payments.`],
+	["Copy your API keys", `In your ${name} dashboard, create API keys for live mode. Keep the secret key private.`],
+	[`Connect ${name} in Enterprised`, `Go to Integrations → ${name} in your store admin and paste the keys. Enterprised checks them with ${name} before saving and stores them encrypted.`],
+	["Choose it for checkout and publish", "Pick it as your checkout gateway, publish, and place a small test order."],
+];
+
+export const integrations: Integration[] = [
+	{ slug: "razorpay", name: "Razorpay", category: "Payments", logo: "razorpay", status: "available", docs: `${D}/payments/connect-razorpay`,
+		text: "UPI, cards, netbanking and wallets, paid into your own Razorpay account.",
+		lead: "Take UPI, cards, netbanking and wallet payments on your Enterprised store, settled straight into your own Razorpay account.",
+		does: ["UPI first, then cards, netbanking and wallets at checkout", "Money settles to your bank on Razorpay's schedule; Enterprised never holds it", "Payments are verified with Razorpay before an order is marked paid", "Keys are checked when you save them and stored encrypted"],
+		steps: gatewaySteps("Razorpay", "razorpay.com"), faq: [...gatewayFaq("Razorpay"), ["What does Razorpay charge?", "Razorpay's standard domestic rate is 2% plus GST per payment. Check razorpay.com for your rate."]] },
+	{ slug: "cashfree", name: "Cashfree", category: "Payments", logo: "cashfree", status: "available", docs: `${D}/payments/connect-cashfree`,
+		text: "UPI, cards and netbanking, paid into your own Cashfree account.",
+		lead: "Accept UPI, cards and netbanking on your Enterprised store with payments settled into your own Cashfree account.",
+		does: ["UPI, cards and netbanking at checkout", "Settlement to your bank on Cashfree's schedule; Enterprised never holds the money", "Every payment verified with Cashfree before the order is marked paid", "Keys checked on save and stored encrypted"],
+		steps: gatewaySteps("Cashfree", "cashfree.com"), faq: gatewayFaq("Cashfree") },
+	{ slug: "payu", name: "PayU", category: "Payments", logo: "payu", status: "soon",
+		text: "Take payments through your own PayU account.",
+		lead: "Use your own PayU account to take UPI, card and netbanking payments on your Enterprised store.",
+		does: ["UPI, cards, netbanking and EMI options from PayU at checkout", "Payments settle to your own PayU account", "Choose PayU or another gateway for checkout"],
+		steps: gatewaySteps("PayU", "payu.in"), faq: gatewayFaq("PayU") },
+	{ slug: "stripe", name: "Stripe", category: "Payments", logo: "stripe", status: "soon",
+		text: "Cards and international payments through your own Stripe account.",
+		lead: "Take card payments from India and abroad through your own Stripe account.",
+		does: ["Cards from buyers in India and other countries", "Payments settle to your own Stripe account", "Useful with local currencies when you sell globally"],
+		steps: gatewaySteps("Stripe", "stripe.com"), faq: gatewayFaq("Stripe") },
+	{ slug: "paypal", name: "PayPal", category: "Payments", logo: "paypal", status: "soon",
+		text: "Let buyers abroad pay with PayPal.",
+		lead: "Let buyers outside India pay with their PayPal balance or cards, into your own PayPal business account.",
+		does: ["A PayPal option at checkout for international buyers", "Payments go to your own PayPal business account", "Works alongside your Indian gateway for domestic orders"],
+		steps: [["Open a PayPal business account", "Sign up at paypal.com as a business and complete verification for receiving international payments."], ["Create REST API credentials", "In the PayPal developer dashboard, create a live app and copy its client ID and secret."], ["Connect PayPal in Enterprised", "Go to Integrations → PayPal and paste the credentials."], ["Turn it on for international orders", "Show PayPal at checkout for buyers outside India, publish and test."]],
+		faq: gatewayFaq("PayPal") },
+	{ slug: "adyen", name: "Adyen", category: "Payments", logo: "adyen", status: "soon",
+		text: "Global payments for high-volume stores.",
+		lead: "Process payments for high-volume and international stores through your own Adyen account.",
+		does: ["Cards and local payment methods in many countries", "Built for high volumes, a good fit with Scale's high-volume checkout", "Payments settle to your own Adyen account"],
+		steps: gatewaySteps("Adyen", "adyen.com"), faq: gatewayFaq("Adyen") },
+	{ slug: "whop", name: "Whop", category: "Payments", status: "soon",
+		text: "Sell digital products and memberships with Whop payments.",
+		lead: "Sell digital products, courses and memberships with payments through your own Whop account.",
+		does: ["Checkout for digital products and memberships", "Payments go to your own Whop account", "Use it beside your physical-product gateway"],
+		steps: gatewaySteps("Whop", "whop.com"), faq: gatewayFaq("Whop") },
+	{ slug: "delhivery", name: "Delhivery", category: "Shipping", logo: "delhivery", status: "available",
+		text: "Pincode checks, shipments, labels and tracking.",
+		lead: "Check pincodes, create shipments, print labels and track parcels with your own Delhivery account, from your store admin.",
+		does: ["Check whether Delhivery serves a pincode", "Create a shipment from an order", "Print shipping labels", "Track every parcel until it's delivered"],
+		steps: [["Get a Delhivery account", "Sign up with Delhivery for business shipping and get your API token."], ["Connect Delhivery", "Go to Integrations → Delhivery in your store admin and paste the token. It's checked and stored encrypted."], ["Create shipments", "Open Shipments, pick paid orders and create shipments. Print the labels."], ["Track", "Tracking updates show on each order."]],
+		faq: [["Do I use my own Delhivery rates?", "Yes. You use your own account and rates, and Delhivery bills you directly."], ["Can I ship COD orders?", "Yes, COD orders can be shipped through Delhivery like prepaid ones."]] },
+	{ slug: "shiprocket", name: "Shiprocket", category: "Shipping", status: "soon",
+		text: "Compare courier rates and ship through Shiprocket.",
+		lead: "Compare courier rates and ship your orders through your own Shiprocket account.",
+		does: ["Courier rates side by side for each order", "Labels and pickups through Shiprocket", "Tracking and return-to-origin (RTO) status on each order"],
+		steps: [["Open a Shiprocket account", "Sign up at shiprocket.in and recharge your wallet."], ["Create API credentials", "Create an API user in Shiprocket settings."], ["Connect Shiprocket", "Go to Integrations → Shiprocket and paste the credentials."], ["Ship orders", "Pick a courier for each order and print the label."]],
+		faq: [["Can I use Shiprocket and Delhivery together?", "Yes, choose per order."]] },
+	{ slug: "claude", name: "Claude", category: "AI", logo: "claude", status: "available",
+		text: "Ask about your store or build changes from the admin, or connect Claude through our MCP.",
+		lead: "Work on your store with Claude: ask about orders and customers, set up coupons, or change your theme, from the admin or from Claude itself.",
+		does: ["Chat with Claude in the store admin in Ask or Build mode", "Connect Claude Code to your store with the Enterprised MCP", "List orders and customers, create coupons, edit and deploy your theme's code", "Changes go live only when deployed"],
+		steps: [["Open the assistant", "In your store admin, open Assistant and connect Claude."], ["Or connect through MCP", "Create a token on the Agent page, then run: claude mcp add --transport http enterprised https://app.enterprised.app/mcp --header \"Authorization: Bearer <token>\""], ["Ask", "Ask about this week's orders, set up a festival coupon, or change your theme."]],
+		faq: [["Can Claude refund customers?", "No. It can cancel an order, but refunds happen in your payment gateway."], ["Is AI usage included?", "Built-in commerce AI with generous usage is included on paid plans."]] },
+	{ slug: "codex", name: "Codex", category: "AI", logo: "codex", status: "available",
+		text: "Use Codex in the store admin to ask questions or build changes.",
+		lead: "Use Codex inside your store admin to answer questions about your store or build changes to it.",
+		does: ["Ask mode: questions about your products, orders and settings", "Build mode: changes to your theme's code", "Streamed answers in the admin"],
+		steps: [["Open the assistant", "In your store admin, open Assistant."], ["Connect Codex", "Pick Codex and follow the connect steps."], ["Ask or build", "Switch between Ask and Build mode as you work."]],
+		faq: [["Do I need to code?", "No. Describe what you want; review changes before you deploy."]] },
+	{ slug: "google-merchant-center", name: "Google Merchant Center", category: "Marketing", logo: "googlemerchantcenter", status: "available", docs: "/features/google-shopping-feed",
+		text: "A product feed for free listings on Google Shopping.",
+		lead: "List your products on Google Shopping for free with the product feed every Enterprised store publishes.",
+		does: ["A Merchant Center feed at /products.xml on your domain", "Title, description, link, image, price in rupees and stock for every product", "Uses your product SEO titles and descriptions", "Always current with your live store"],
+		steps: [["Create a Merchant Center account", "Sign in to Google Merchant Center with your business Google account and verify your domain."], ["Add a scheduled fetch", "Add a product data source that fetches a file from a URL daily."], ["Paste your feed URL", "Use yourstore.in/products.xml."], ["Turn on free listings", "Fix anything Merchant Center flags under product issues."]],
+		faq: [["Are free listings really free?", "Yes. Shopping ads are separate and paid."], ["Do I need barcodes?", "No; the feed marks own-brand products as having no identifier."]] },
+	{ slug: "google-search-console", name: "Google Search Console", category: "Marketing", logo: "googlesearchconsole", status: "available", docs: "/features/seo",
+		text: "Submit your store's sitemap and watch how you rank.",
+		lead: "Tell Google about every page on your store and see the searches that bring buyers to you.",
+		does: ["Every store has a sitemap at /sitemap.xml and a robots.txt that points to it", "Product schema, canonical tags and titles are written for every page", "Search Console shows which queries and pages bring clicks"],
+		steps: [["Add your domain", "In Google Search Console, add your store's domain as a property."], ["Verify it", "Add the TXT record Search Console gives you to your domain's DNS."], ["Submit your sitemap", "Open Sitemaps and submit sitemap.xml."], ["Watch the reports", "Check Performance and Pages after a few days."]],
+		faq: [["How long until my pages show in Google?", "Often days to a few weeks for a new store."]] },
+	{ slug: "whatsapp", name: "WhatsApp", category: "Marketing", logo: "whatsapp", status: "soon",
+		text: "Order updates and chats with customers on WhatsApp.",
+		lead: "Send order updates and talk to customers on WhatsApp, from your store.",
+		does: ["Order confirmation, dispatch and delivery updates on WhatsApp", "Chat with customers from your admin", "Abandoned checkout reminders"],
+		steps: [["Set up WhatsApp Business", "Register a WhatsApp Business account through Meta."], ["Connect it", "Go to Integrations → WhatsApp and connect your number."], ["Choose messages", "Turn on the order updates you want to send; message templates are approved by Meta."]],
+		faq: [["Does WhatsApp charge per message?", "Meta charges for some conversations; you will see the cost before anything is sent."]] },
+	{ slug: "instagram", name: "Instagram", category: "Marketing", logo: "instagram", status: "soon",
+		text: "Tag your products in posts and send shoppers to your store.",
+		lead: "Turn Instagram followers into orders: tag products in posts and send shoppers to your store's checkout.",
+		does: ["Sync your catalogue to Instagram Shopping", "Tag products in posts and reels", "Shoppers buy on your own store, with your checkout"],
+		steps: [["Use a business account", "Switch to an Instagram business account linked to a Facebook page."], ["Connect it", "Go to Integrations → Instagram and sign in with Meta."], ["Tag products", "Once your catalogue is approved, tag products in your posts."]],
+		faq: [["Do sales happen on Instagram?", "No, shoppers check out on your own store."]] },
+	{ slug: "google-analytics", name: "Google Analytics", category: "Analytics", logo: "googleanalytics", status: "soon",
+		text: "See where visitors come from and what they buy.",
+		lead: "See where your visitors come from, what they look at and what they buy, with Google Analytics on your store.",
+		does: ["Page views and traffic sources", "Ecommerce events: product views, add to cart, checkout and purchase", "Revenue by channel"],
+		steps: [["Create a GA4 property", "In Google Analytics, create a property and a web data stream for your store."], ["Copy the measurement ID", "It starts with G-."], ["Connect it", "Go to Integrations → Google Analytics and paste the ID."]],
+		faq: [["Will it slow my store down?", "The tag loads after the page so shoppers don't wait for it."]] },
+	{ slug: "tally", name: "Tally", category: "Accounting", logo: "tally", status: "soon",
+		text: "Send sales and GST invoices to Tally.",
+		lead: "Send your store's sales and GST invoices to Tally, so your accounts stay in step with your orders.",
+		does: ["Sales vouchers for every paid order", "GST details: HSN, taxable value, CGST, SGST and IGST", "Credit notes for returns"],
+		steps: [["Prepare Tally", "Create the sales and tax ledgers your CA, CPA or CFA uses."], ["Connect", "Go to Integrations → Tally and follow the steps."], ["Sync", "Pick a date range and send it."]],
+		faq: [["Which Tally versions?", "We'll confirm supported versions when the integration ships."]] },
+	{ slug: "zoho-books", name: "Zoho Books", category: "Accounting", logo: "zoho", status: "soon",
+		text: "Sync orders and invoices with Zoho Books.",
+		lead: "Keep Zoho Books up to date with your store's orders, invoices and customers.",
+		does: ["Invoices for every paid order", "Customers synced", "GST details on every invoice"],
+		steps: [["Sign in to Zoho Books", "Use the organisation your accounts live in."], ["Connect", "Go to Integrations → Zoho Books and sign in with Zoho."], ["Choose what to sync", "Orders, customers and payments."]],
+		faq: [["Does it sync both ways?", "Orders and customers go from your store to Zoho Books."]] },
+];
+
+export const integrationBySlug = (slug?: string) => integrations.find((i) => i.slug === slug);

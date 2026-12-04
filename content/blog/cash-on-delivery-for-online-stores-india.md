@@ -33,6 +33,22 @@ Watch RTO rate by pincode and product. If one area keeps failing, tighten the ru
 
 ## COD on Enterprised
 
-Enterprised supports COD with an optional fee, order limits and pincode rules, and Shiprocket and Delhivery tracking shows RTO status. WhatsApp updates keep buyers informed from dispatch to delivery.
+Enterprised supports COD with an optional fee, order limits and pincode rules, and Delhivery shipping with labels and tracking.
 
 Compare costs for your store type in [our comparisons](/compare).
+
+[Start free](https://app.enterprised.app/signup) [Delhivery shipping](/features/shipping) [Coupons by pincode](/features/coupons-and-referrals)
+
+## Frequently asked questions
+
+### Should a new online store offer COD?
+
+Usually yes, with limits: many Indian buyers expect it. Start with a maximum COD order value and turn it off for pincodes with high returns.
+
+### What is RTO?
+
+Return to origin: a COD parcel the buyer refuses or isn't there to receive, which comes back to you at your cost.
+
+### How do I reduce COD returns?
+
+Confirm orders by message, set COD limits, add a small COD fee or a prepaid discount, and give accurate delivery dates.

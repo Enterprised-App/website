@@ -1,12 +1,12 @@
 // Glossary pages for sellers: /learn/<slug>. Plain definitions first (good for search and AI answers), then what it means
-// for an online store and what Enterprised does. Tax rules change, so every page points to a CA for filing decisions.
+// for an online store and what Enterprised does. Tax rules change, so every page points to a CA, CPA or CFA for filing decisions.
 export type Term = { slug: string; term: string; answer: string; body: string[]; inApp: string; related: string[]; faq: [string, string][] };
 
 export const terms: Term[] = [
 	{ slug: "gst-for-online-sellers", term: "GST for online sellers", answer: "GST (Goods and Services Tax) is the indirect tax charged on most sales in India, and online sellers collect it on each order and pass it to the government.",
 	  body: ["If your turnover crosses the registration threshold, or you sell across states in ways that require it, you register for GST and charge it on your invoices. The rate depends on what you sell.", "Each order needs a tax invoice with your GSTIN, the product's HSN code, the taxable value and the tax split. You then report your sales in your returns, such as GSTR-1."],
 	  inApp: "Enterprised sets HSN and rate per product, splits tax by state, numbers invoices in sequence and exports GSTR-1.", related: ["cgst-sgst-igst", "hsn-code", "gstin", "gstr-1"],
-	  faq: [["Do I have to charge GST on every order?", "If you are registered and the product is taxable, yes. Unregistered and composition sellers follow different rules. Confirm with your CA."], ["Are prices shown with GST included?", "That is your choice. You can show prices inclusive or exclusive of tax and set it once in your tax settings."]] },
+	  faq: [["Do I have to charge GST on every order?", "If you are registered and the product is taxable, yes. Unregistered and composition sellers follow different rules. Confirm with your CA, CPA or CFA."], ["Are prices shown with GST included?", "That is your choice. You can show prices inclusive or exclusive of tax and set it once in your tax settings."]] },
 	{ slug: "cgst-sgst-igst", term: "CGST, SGST and IGST", answer: "CGST and SGST are the central and state parts of GST charged on sales within one state, while IGST is the single tax charged on sales between states.",
 	  body: ["If you ship from Karnataka to a customer in Karnataka, the GST is split into CGST and SGST, usually half each. If you ship to a customer in another state, the full GST is charged as IGST.", "For example, on a ₹1,000 item at 18%: within the state it is ₹90 CGST plus ₹90 SGST, and to another state it is ₹180 IGST."],
 	  inApp: "Enterprised picks the split from the delivery state automatically and prints it on the invoice.", related: ["gst-for-online-sellers", "hsn-code", "gstin"],
@@ -14,21 +14,21 @@ export const terms: Term[] = [
 	{ slug: "hsn-code", term: "HSN code", answer: "An HSN code is a standard number that classifies a product for GST, and it decides which tax rate applies and what you print on invoices.",
 	  body: ["Every product type has an HSN code. The number of digits you must show on an invoice depends on your turnover, so check the rule that applies to you.", "Getting the HSN code right matters because the GST rate is tied to it. A wrong code can mean a wrong rate on every sale."],
 	  inApp: "You enter the HSN code and GST rate on each product, and can edit many products at once.", related: ["gst-for-online-sellers", "cgst-sgst-igst", "gstr-1"],
-	  faq: [["Where do I find my product's HSN code?", "Ask your CA or look it up on the GST portal's HSN search."], ["Can I change the code later?", "Yes for future orders. Past invoices keep the code they were issued with."]] },
+	  faq: [["Where do I find my product's HSN code?", "Ask your CA, CPA or CFA, or look it up on the GST portal's HSN search."], ["Can I change the code later?", "Yes for future orders. Past invoices keep the code they were issued with."]] },
 	{ slug: "gstin", term: "GSTIN", answer: "A GSTIN is the 15-character GST identification number issued to a registered business, and its first two digits are the state code.",
 	  body: ["Your GSTIN appears on every tax invoice you issue. It also tells you which state you are registered in, which decides whether a sale is within the state or between states.", "A business that sells in several states may hold a GSTIN for each state it is registered in."],
 	  inApp: "You add your GSTIN and legal name once in your tax settings, and it prints on every invoice.", related: ["gst-for-online-sellers", "cgst-sgst-igst"],
 	  faq: [["Do unregistered sellers have a GSTIN?", "No. You can still sell, but you do not charge GST on invoices."], ["How do I check a GSTIN?", "The GST portal has a search where you can verify a GSTIN."]] },
 	{ slug: "gstr-1", term: "GSTR-1", answer: "GSTR-1 is the GST return in which a registered seller reports the sales it made in a period.",
 	  body: ["It lists your outward sales invoice by invoice or in summary, with taxable value and tax. Depending on your scheme you file it monthly or quarterly.", "Your return only works if your invoices are complete and numbered without gaps, so good invoice records save time at filing."],
-	  inApp: "Enterprised exports your sales in the format the GST portal expects, so your CA can upload or review it.", related: ["gst-for-online-sellers", "credit-note", "hsn-code"],
-	  faq: [["Does the store file the return for me?", "No. It prepares the export. You or your CA files on the GST portal."], ["Are credit notes included?", "Credit notes are reported too, so issue them for returns."]] },
+	  inApp: "Enterprised exports your sales in the format the GST portal expects, so your CA, CPA or CFA can upload or review it.", related: ["gst-for-online-sellers", "credit-note", "hsn-code"],
+	  faq: [["Does the store file the return for me?", "No. It prepares the export. You or your CA, CPA or CFA files on the GST portal."], ["Are credit notes included?", "Credit notes are reported too, so issue them for returns."]] },
 	{ slug: "credit-note", term: "credit note", answer: "A credit note is a document a seller issues to reduce the value of an earlier invoice, usually when goods are returned or a price is corrected.",
 	  body: ["You cannot edit an invoice once it is issued. Instead you issue a credit note that points to the original invoice and reverses all or part of it, including the tax.", "Credit notes keep your records clean and make sure the tax you report matches what you actually kept."],
 	  inApp: "Invoices are immutable. Issue a credit note from the order, and it appears in your GSTR-1 export.", related: ["gstr-1", "gst-for-online-sellers"],
 	  faq: [["When do I issue a credit note?", "On a return, a refund, or a price correction after the invoice was issued."], ["Does a refund need one?", "For tax records, yes. The refund itself goes back through your payment gateway."]] },
 	{ slug: "e-invoicing", term: "e-invoicing", answer: "E-invoicing is a system where certain businesses register each invoice on the government's portal to get a unique invoice reference number (IRN).",
-	  body: ["It applies above a turnover threshold set by the government, and that threshold has changed over time, so check the current limit with your CA.", "If it applies to you, each invoice must be reported and carry the IRN before you send it to the buyer."],
+	  body: ["It applies above a turnover threshold set by the government, and that threshold has changed over time, so check the current limit with your CA, CPA or CFA.", "If it applies to you, each invoice must be reported and carry the IRN before you send it to the buyer."],
 	  inApp: "E-invoicing is an add-on on Growth, Scale and Business. It is not available on Starter.", related: ["gst-for-online-sellers", "gstr-1"],
 	  faq: [["Do small stores need e-invoicing?", "Only if you are above the threshold. Most small stores are not."], ["Is it free?", "It is an add-on. WhatsApp, SMS and e-invoicing fees are billed at cost plus a small margin as prepaid credits."]] },
 	{ slug: "cash-on-delivery", term: "cash on delivery (COD)", answer: "Cash on delivery means the customer pays in cash when the parcel arrives instead of paying online at checkout.",
@@ -38,7 +38,7 @@ export const terms: Term[] = [
 	{ slug: "rto", term: "RTO (return to origin)", answer: "RTO, or return to origin, is when a shipment cannot be delivered and goes back to the seller, often after a refused or failed delivery.",
 	  body: ["RTO is costly because you pay shipping both ways and the product has to be restocked. It is most common on COD orders.", "Lowering RTO usually means verifying orders, checking pincodes before payment, using order limits on COD and sending clear delivery updates."],
 	  inApp: "Shiprocket and Delhivery tracking in Enterprised shows RTO status, and WhatsApp updates keep buyers informed.", related: ["cash-on-delivery", "pincode-serviceability"],
-	  faq: [["What is a normal RTO rate?", "It varies a lot by category and region. Track your own and improve it over time."], ["Does RTO affect GST?", "A returned order may need a credit note. Ask your CA about your case."]] },
+	  faq: [["What is a normal RTO rate?", "It varies a lot by category and region. Track your own and improve it over time."], ["Does RTO affect GST?", "A returned order may need a credit note. Ask your CA, CPA or CFA about your case."]] },
 	{ slug: "upi", term: "UPI", answer: "UPI, the Unified Payments Interface, is India's instant bank-to-bank payment system that customers use through apps like PhonePe, Google Pay and Paytm.",
 	  body: ["UPI is the most popular way to pay online in India, so a checkout that puts UPI first tends to convert better on phones.", "Payments reach you through your payment gateway, which charges its own fee according to your agreement."],
 	  inApp: "Enterprised puts UPI first, then cards, netbanking and wallets, through your own Razorpay or Cashfree account.", related: ["payment-gateway", "settlement", "cash-on-delivery"],
@@ -56,9 +56,9 @@ export const terms: Term[] = [
 	  inApp: "Set pincode rules in Enterprised, and use Shiprocket and Delhivery for rates, labels and tracking.", related: ["cash-on-delivery", "rto"],
 	  faq: [["Can I block pincodes?", "Yes. Use pincode rules to limit delivery or COD."], ["Do couriers cover every pincode?", "No. Coverage varies, which is why checking helps."]] },
 	{ slug: "composition-scheme", term: "composition scheme", answer: "The composition scheme is a simplified GST option for small taxpayers who pay tax at a fixed percentage of turnover and cannot collect GST from customers.",
-	  body: ["Under it you file simpler returns, but you cannot charge GST on your invoices or claim input tax credit, and some kinds of sales are not allowed.", "Whether it suits you depends on your turnover, your margins and what you sell, so speak to your CA before choosing it."],
+	  body: ["Under it you file simpler returns, but you cannot charge GST on your invoices or claim input tax credit, and some kinds of sales are not allowed.", "Whether it suits you depends on your turnover, your margins and what you sell, so speak to your CA, CPA or CFA before choosing it."],
 	  inApp: "In Enterprised you choose Registered, Unregistered or Composition in your tax settings. Composition and unregistered sellers do not charge GST on invoices.", related: ["gst-for-online-sellers", "gstin"],
-	  faq: [["Can I sell online under the composition scheme?", "Rules on online sales are strict. Ask your CA."], ["Can I switch later?", "There are rules for switching. Ask your CA."]] },
+	  faq: [["Can I sell online under the composition scheme?", "Rules on online sales are strict. Ask your CA, CPA or CFA."], ["Can I switch later?", "There are rules for switching. Ask your CA, CPA or CFA."]] },
 ];
 
 export const termBySlug = (s: string) => terms.find((t) => t.slug === s);

@@ -40,6 +40,8 @@ If neither is true, a builder is usually cheaper over three years, even if a cus
 4. Is SEO handled: sitemap, product schema, page speed?
 5. Can our team add products and run sales without calling you?
 
+<div data-embed="calculator"></div>
+
 ## A middle path
 
 Many businesses now start on a store builder and only pay developers for the few pieces that are unique to them. That works when the builder gives developers real access.
@@ -47,3 +49,19 @@ Many businesses now start on a store builder and only pay developers for the few
 ## In Enterprised
 
 Enterprised is a store builder with developer access: every store's code is editable, and every store has an [API](/features/store-api). You can also [run your store with Claude](/features/claude-and-mcp). You get a working Indian store in a day: UPI, COD, GST, SEO and Delhivery shipping. A developer can still change anything. Pricing is per order, never a percentage of sales. See [pricing](/pricing).
+
+[Start free](https://app.enterprised.app/signup) [Store API](/features/store-api) [See pricing](/pricing)
+
+## Frequently asked questions
+
+### How long does ecommerce website development take?
+
+Days on a store builder, weeks with WordPress and WooCommerce, and months for a custom build.
+
+### Is custom ecommerce development worth it?
+
+Only if your business needs something no platform supports and you will keep developers on to maintain it.
+
+### Can a developer customise a store builder?
+
+On Enterprised, yes: every store's code is editable and every store has an API.

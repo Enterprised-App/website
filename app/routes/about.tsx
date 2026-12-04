@@ -36,10 +36,10 @@ export default function About() {
 			<Heading title="How payments work" />
 			<p>{facts.payments}</p>
 
-			<Heading title="Pricing at a glance" sub="Flat monthly plans. Prices exclude 18% GST." />
+			<Heading title="Pricing at a glance" sub="Priced per order, never a percentage of the order value. Prices exclude 18% GST." />
 			<Box><table className="w-full border-collapse">
 				<thead><tr><Th>Plan</Th><Th>Price</Th><Th>For</Th></tr></thead>
-				<tbody>{plans.map((p) => <tr key={p.id}><Td className="font-medium">{p.name}</Td><Td className="tabular">{p.monthly === 0 ? "₹0" : `${p.id === "business" ? "From " : ""}${inr(p.monthly)} a month`}</Td><Td className="text-sm">{p.tagline}</Td></tr>)}</tbody>
+				<tbody>{plans.map((p) => <tr key={p.id}><Td className="font-medium">{p.name}</Td><Td className="tabular">{p.monthly === 0 ? "₹0" : `${inr(p.monthly)} a month`}, up to {p.orders.toLocaleString("en-IN")} orders</Td><Td className="text-sm">{p.tagline}</Td></tr>)}</tbody>
 			</table></Box>
 			<p className="mt-2 text-sm text-muted">See <TextLink href="/pricing">full pricing and comparison</TextLink>. We take 0% of your sales on every plan.</p>
 

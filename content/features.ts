@@ -108,9 +108,9 @@ export const features: Feature[] = [
 		slug: "payments",
 		name: "Payments",
 		h1: "Payments straight to your own Razorpay or Cashfree account",
-		metaTitle: "Online store payments with Razorpay or Cashfree, 0% platform fee",
-		description: "Connect your own Razorpay or Cashfree account. Customers pay you directly, Enterprised never holds your money and charges no fee per order.",
-		intro: "Your gateway account, your settlements. Enterprised connects to it, takes no cut of each order and never touches the money.",
+		metaTitle: "Online store payments with Razorpay or Cashfree, no % of sales",
+		description: "Connect your own Razorpay or Cashfree account. Customers pay you directly, Enterprised never holds your money, and we charge per order, never a percentage of it.",
+		intro: "Your gateway account, your settlements. Enterprised connects to it, never takes a share of the order value and never touches the money.",
 		points: [
 			["Your account", "Customers pay into your Razorpay or Cashfree account and settlements follow your gateway's schedule."],
 			["Checked keys", "Keys are checked with the gateway before they are saved, so a typo shows up now, not at checkout."],

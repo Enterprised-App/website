@@ -21,7 +21,7 @@ We looked at what matters to a seller in India:
 
 ## <img src="/logos/enterprised.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:8px"> 1. Enterprised
 
-[Enterprised](/) is an online store builder for Indian sellers. Plans are flat monthly prices, and we take **0% of your sales**. Customers pay straight into your own Razorpay or Cashfree account, and we never hold the money. Your gateway still charges its own fee, as it would on any platform.
+[Enterprised](/) is an online store builder for Indian sellers. Plans are priced **per order**, from ₹499 a month for up to 300 orders, and we take **0% of the order value**. Customers pay straight into your own Razorpay or Cashfree account, and we never hold the money. Your gateway still charges its own fee, as it would on any platform.
 
 - **Free plan** with unlimited products on a subdomain. Paid plans let you connect your own domain.
 - **GST-ready:** HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and GSTR-1 export.
@@ -30,7 +30,7 @@ We looked at what matters to a seller in India:
 - **Agent-friendly stores.** Enterprised also helps you build stores that AI agents can read and work with: plain Markdown versions of pages, an `llms.txt` file, an `AGENTS.md` guide, and an MCP for your store. This site is built the same way.
 - **Easy to leave:** export everything in one click, and a Shopify importer with redirects if you are moving.
 
-**Best for:** Indian sellers who want one flat price, GST built in and a store that is ready for AI agents.
+**Best for:** Indian sellers who want per-order pricing, GST built in and a store that is ready for AI agents.
 
 **Not yet:** no app store of thousands of apps, no point-of-sale, no multi-currency stores and no custom-code apps.
 
@@ -88,7 +88,7 @@ Payment gateways such as Razorpay charge their own fees on every platform.
 
 ## Which should you pick?
 
-- Choose **Enterprised** if you want a simple store with GST, COD and UPI built in, a flat price and no cut of your sales.
+- Choose **Enterprised** if you want a simple store with GST, COD and UPI built in, per-order pricing and no cut of your sales.
 - Choose **WooCommerce** if you or your developer already know WordPress.
 - Choose **Zoho Commerce** if your accounting and CRM already run on Zoho.
 - Choose **Wix** if design freedom matters most and your catalogue is small.

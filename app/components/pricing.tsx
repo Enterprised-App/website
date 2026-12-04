@@ -3,25 +3,24 @@ import { site } from "../config/site";
 import { track } from "../lib/analytics";
 import { Card } from "./ui";
 
+const tones = ["gray", "purple", "orange", "sand"] as const;
+
 // ids to show; the home page could use a subset.
 export function PlanCards({ ids, compact }: { ids?: string[]; compact?: boolean }) {
 	const list = plans.filter((p) => !ids || ids.includes(p.id));
-	const free = (id: string) => id === "free";
 	return (
-		<div className={`grid gap-4 ${compact ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-2 xl:grid-cols-5"}`}>
-			{list.map((p) => {
-				const price = p.id === "business" ? "From " + inr(p.monthly) : free(p.id) ? "₹0" : inr(p.monthly);
-				const per = free(p.id) ? " free plan" : " a month + GST";
-				const href = p.id === "business" ? site.bookingUrl : `${site.signupUrl}?plan=${p.id}`;
+		<div data-plans className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-8">
+			{list.map((p, i) => {
+				const free = p.monthly === 0;
 				return (
-					<Card key={p.id} tone="gray" className="flex flex-col gap-3">
-						<div className="flex items-center justify-between"><h3 className="text-2xl font-bold">{p.name}</h3></div>
+					<Card key={p.id} tone={tones[i % 4]} className="flex flex-col gap-3">
+						<h3 className="text-xl font-medium sm:text-2xl">{p.name}</h3>
+						<p className="tabular text-2xl font-semibold tracking-tight sm:text-4xl">{free ? "₹0" : inr(p.monthly)}<span className="text-sm font-normal text-muted">{free ? " free" : " a month"}</span></p>
 						<p className="text-muted">{p.tagline}</p>
-						<p className="tabular text-xl sm:text-3xl font-bold">{price}<span className="text-base font-normal text-muted">{per}</span></p>
-						<ul className="list-disc space-y-1 pl-5">{(compact ? p.bullets.slice(0, 3) : p.bullets).map((b) => <li key={b}>{b}</li>)}</ul>
+						<ul className="space-y-1.5 text-sm">{(compact ? p.bullets.slice(0, 2) : p.bullets).map((b) => <li key={b} className="flex gap-2"><span className="text-[#ad54ff]">✓</span>{b}</li>)}</ul>
 						<div className="mt-auto pt-2">
-							<a href={href} onClick={() => track(compact ? "pricing_teaser_click" : "plan_card_click", { plan: p.id })}
-								className="btn w-full btn-dark px-5 ">{p.id === "business" ? "Talk to us" : free(p.id) ? "Start free" : "Start free trial"}</a>
+							<a href={`${site.signupUrl}?plan=${p.id}`} onClick={() => track(compact ? "pricing_teaser_click" : "plan_card_click", { plan: p.id })}
+								className={`btn w-full px-5 ${free ? "btn-paper" : "btn-dark"}`}>{free ? "Start free" : `Choose ${p.name}`}</a>
 						</div>
 					</Card>
 				);

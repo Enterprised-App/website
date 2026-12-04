@@ -43,11 +43,16 @@ export function Header() {
 	);
 }
 
+// Pages whose ribbon runs into the footer, and the palette (app.css) for their ribbon and footer.
+export const RIBBON_PAGES: Record<string, "brown" | "lilac" | "orange" | "purple"> = { "/": "brown", "/features": "orange", "/pricing": "lilac", "/themes": "purple" };
+const LIGHT_FOOTER = new Set(["lilac"]); // footers that need dark text and dark buttons
+
 export function Footer() {
 	const { pathname } = useLocation();
 	// Per-page Markdown exists for the home page and every docs page.
 	const md = pathname === "/" ? "/index.md" : pathname.startsWith("/docs/") ? `${pathname.replace(/\/$/, "")}.md` : null;
-	const home = pathname === "/";
+	const home = pathname in RIBBON_PAGES; // pages whose ribbon runs into the footer
+	const light = LIGHT_FOOTER.has(RIBBON_PAGES[pathname]);
 	const a = "underline underline-offset-2 hover:text-ink";
 	return (
 		<>
@@ -59,22 +64,22 @@ export function Footer() {
 				</p></div>
 			</div>
 			<div className={home ? "footer-rings" : ""}>
-			<footer className={`relative bg-brand text-white ${home ? "home-footer" : ""}`}>
+			<footer className={`relative bg-[var(--rib-1)] text-[var(--fg)] ${home ? "home-footer" : ""}`}>
 				<div className="wrap flex flex-wrap items-end justify-between gap-6 py-14">
 					<div>
 						<h2 className="text-2xl sm:text-3xl font-medium md:text-4xl">Start selling online today</h2>
-						<p className="mt-2 text-white/70">A GST-ready store on your own domain. 0% platform transaction fee.</p>
-						<p className="mt-3 max-w-xl text-sm text-white/60">{site.name} is an online store builder for Indian sellers: GST invoices, UPI and COD checkout, Shiprocket and Delhivery shipping, and payments straight into your own Razorpay or Cashfree account. <a className="underline" href="/about">About us</a></p>
+						<p className="mt-2 text-[var(--fg)]/70">A GST-ready store on your own domain. Charged per order, never a % of your sales.</p>
+						<p className="mt-3 max-w-xl text-sm text-[var(--fg)]/60">{site.name} is an online store builder for Indian sellers: GST invoices, UPI and COD checkout, Shiprocket and Delhivery shipping, and payments straight into your own Razorpay or Cashfree account. <a className="underline" href="/about">About us</a></p>
 					</div>
 					<div className="flex flex-wrap gap-3">
-						<Button href={site.signupUrl} variant="light">Start free trial</Button>
-						<Button href={site.bookingUrl} variant="ghost">Book a free migration call</Button>
+						<Button href={site.signupUrl} variant={light ? "primary" : "light"}>Start free trial</Button>
+						<Button href={site.bookingUrl} variant={light ? "secondary" : "ghost"}>Book a free migration call</Button>
 					</div>
 				</div>
-				<div className="wrap grid grid-cols-2 gap-6 border-t border-white/15 py-10 lg:grid-cols-4">
+				<div className="wrap grid grid-cols-2 gap-6 border-t border-[var(--fg)]/15 py-10 lg:grid-cols-4">
 					{footerCols.map((c) => (
 						<div key={c.title}>
-							<h3 className="mb-3 text-[14px] font-medium text-white/60">{c.title}</h3>
+							<h3 className="mb-3 text-[14px] font-medium text-[var(--fg)]/60">{c.title}</h3>
 							<ul className="space-y-1.5">
 								{c.links.map(([label, href]) => (
 									<li key={label}>{/^https?:/.test(href) ? <a href={href} className="hover:underline">{label}</a> : <Link to={href} className="hover:underline">{label}</Link>}</li>
@@ -83,7 +88,7 @@ export function Footer() {
 						</div>
 					))}
 				</div>
-				<div className="wrap flex flex-wrap justify-between gap-2 border-t border-white/15 py-5 text-sm text-white/60">
+				<div className="wrap flex flex-wrap justify-between gap-2 border-t border-[var(--fg)]/15 py-5 text-sm text-[var(--fg)]/60">
 					<p>© {new Date().getFullYear()} {site.legalName} · GSTIN [GSTIN] · [REGISTERED ADDRESS]</p>
 					<p className="flex flex-wrap gap-x-4"><Link to="/legal/privacy" className="hover:underline">Privacy</Link><Link to="/legal/terms" className="hover:underline">Terms</Link><Link to="/legal/refunds" className="hover:underline">Refunds</Link><span>{site.name} is run by {site.legalName}.</span></p>
 				</div>

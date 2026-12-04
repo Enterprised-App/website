@@ -75,8 +75,8 @@ export function MeetPanel({ name, line, text }: { name: string; line: string; te
 	);
 }
 
-// Ribbon colours: index 0 is innermost on the left (merges into the brown footer), 3 outermost.
-const RIBBON = ["#3a292b", "#ff4f01", "#ad54ff", "#d9b3ff"];
+// Ribbon colours: index 0 is innermost on the left (merges into the footer), 3 outermost. Set per page by the palette (app.css).
+const RIBBON = ["var(--rib-1)", "var(--rib-2)", "var(--rib-3)", "var(--rib-4)"];
 const v = (i: number, c: string) => ({ "--i": i, "--c": c }) as React.CSSProperties;
 
 // Goes inside a `.ribbon-zone` that holds the hero and an opaque panel the ribbon passes behind.
@@ -155,18 +155,18 @@ export function Marquee({ items }: { items: string[] }) {
 	);
 }
 
-// Dedicated "no percentage per order" section. Example maths: 2% of ₹5,00,000 = ₹10,000.
+// "Per order, not %" section. Example maths: 2% of ₹5,00,000 = ₹10,000; 500 orders = Growth, ₹1,499.
 export function NoFeeSection({ points }: { points: string[] }) {
 	return (
-		<Section eyebrow="No cut" title="We never charge a percentage per order" lead="Your plan is a flat monthly price. Whether you sell ₹50,000 or ₹50 lakh, we take nothing from each sale.">
+		<Section eyebrow="Per order, not %" title="We charge per order, not by order value" lead="Your plan covers a number of orders a month. A ₹200 order and a ₹20,000 order cost you exactly the same. We never take a share of what you sell.">
 			<div className="grid items-center gap-6 md:grid-cols-[auto_1fr]">
 				<div className="rounded-card bg-[#f3e8ff] p-8 text-center">
 					<p className="tabular font-display text-xl sm:text-3xl sm:text-5xl sm:text-7xl font-medium tracking-tight">0%</p>
-					<p className="mt-1 text-muted">platform fee per order</p>
+					<p className="mt-1 text-muted">of your order value</p>
 				</div>
 				<div>
 					<ul className="space-y-2">{points.map((p) => <li key={p} className="flex gap-2"><span aria-hidden>✓</span>{p}</li>)}</ul>
-					<p className="tabular mt-5 rounded-card bg-surface p-4">A 2% platform fee on ₹5,00,000 of monthly sales would be ₹10,000. With Enterprised it is ₹0.</p>
+					<p className="tabular mt-5 rounded-card bg-surface p-4">500 orders worth ₹5,00,000 cost ₹10,000 in a 2% fee. On Enterprised they are 500 orders on the Growth plan, ₹1,499 a month, whatever each order is worth.</p>
 				</div>
 			</div>
 		</Section>
@@ -183,5 +183,22 @@ export function LogoStrip({ items }: { items: { name: string; src: string }[] })
 				</li>
 			))}
 		</ul>
+	);
+}
+
+// A page ending: the big ribbon comes in down the right edge (fading in), passes behind this panel and runs down the left
+// into the footer. Add the page to RIBBON_PAGES in layout.tsx so the footer picks it up.
+export function RibbonEnd({ title, text, children }: { title: string; text: string; children: ReactNode }) {
+	return (
+		<div className="ribbon-zone ribbon-fade">
+			<RibbonArt />
+			<section className="section wrap">
+				<div className="relative z-10 rounded-[28px] bg-[var(--panel)] p-8 text-center md:p-14">
+					<h2 className="mx-auto max-w-2xl text-3xl font-medium md:text-5xl">{title}</h2>
+					<p className="mx-auto mt-4 max-w-xl text-lg text-muted md:text-xl">{text}</p>
+					<div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>
+				</div>
+			</section>
+		</div>
 	);
 }

@@ -1,6 +1,7 @@
 import {
 	isRouteErrorResponse,
 	Links,
+	useLocation,
 	Meta,
 	Outlet,
 	Scripts,
@@ -9,7 +10,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import { Header, Footer } from "./components/layout";
+import { Header, Footer, RIBBON_PAGES } from "./components/layout";
 
 export const links: Route.LinksFunction = () => [
 	{ rel: "preload", href: "/fonts/inter-latin.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
@@ -21,6 +22,7 @@ export function loader({ context }: Route.LoaderArgs) {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
+	const { pathname } = useLocation();
 	return (
 		<html lang="en">
 			<head>
@@ -31,7 +33,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<Meta />
 				<Links />
 			</head>
-			<body>
+			<body data-palette={RIBBON_PAGES[pathname] ?? "brown"}>
 				<a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">Skip to content</a>
 				<Header />
 				<main id="main">{children}</main>

@@ -28,10 +28,11 @@ export function loader({ request }: Route.LoaderArgs) {
 		}
 		case "index.md": return h("text/markdown; charset=utf-8", `# ${site.name}: online store builder for India
 
-Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. 0% platform transaction fee on every plan.
+Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. Plans are priced per order, never a percentage of the order value.
 
 ## Plans (excluding 18% GST)
-${plans.map((p) => `- ${p.name}: ${p.id === "business" ? "from " : ""}${inr(p.monthly)} a month. ${p.tagline}`).join("\n")}
+${plans.map((p) => `- ${p.name}: ${inr(p.monthly)} a month, up to ${p.orders.toLocaleString("en-IN")} orders. ${p.tagline}`).join("\n")}
+- More than 3,000 orders: Scale plus ₹1 for each order above 3,000 (prepaid balance).
 
 14-day free trial, then ₹99 a month for the first 3 months.
 
@@ -54,8 +55,8 @@ Guidance for AI agents reading this site.
 - Sitemap: ${origin}/sitemap.xml
 
 ## Facts you may repeat
-- There is a free plan: unlimited products, subdomain only. Paid plans can connect the seller's own domain. We do not provide or sell domains. All plans have unlimited products.
-- Plans exclude 18% GST. 0% platform transaction fee on every plan. The seller's gateway fee still applies.
+- There is a free plan: up to 25 orders and 50 products a month, one staff account, subdomain only. Paid plans have unlimited products and staff and can connect the seller's own domain. We do not provide or sell domains.
+- Plans exclude 18% GST. Enterprised charges per order (orders a month in the plan, ₹1 for each order above 3,000), never a percentage of the order value or amount. The seller's gateway fee still applies.
 - Customer payments settle into the seller's own Razorpay or Cashfree account. The platform never holds or settles customer money.
 - Target availability is 99.9%. It is a target, not a guarantee, except on a Business plan with an SLA.
 - We say "works with" for Razorpay, Cashfree, Shiprocket and Delhivery. No partnership or approval is claimed.

@@ -147,7 +147,15 @@ h1, h2, h3 {
 @media (min-width: 640px) and (max-width: 1023px) { :root { --sw: 8px; --r: 64px; --cb: 130px; --fr: 36px; --sc: 30px; } .wrap, .section > div { padding-inline: calc(4 * var(--sw) + 16px); } }
 @media (min-width: 1024px) { :root { --sw: 10px; --r: 100px; --cb: 150px; --fr: 48px; --sc: 36px; } }
 @media (min-width: 1280px) { :root { --sw: 18px; --r: 150px; --cb: 170px; --fr: 60px; --sc: 48px; } }
+/* Ribbon and footer palettes, picked per page with <body data-palette>. --rib-1 is the innermost stripe and the footer colour. */
+:root, [data-palette="brown"] { --rib-1: #3a292b; --rib-2: #ff4f01; --rib-3: #ad54ff; --rib-4: #d9b3ff; }
+/* Only the four logo ribbon colours, swapped: the footer colour trades places with a stripe. --fg is the footer text colour. */
+:root, [data-palette="brown"] { --fg: #fff; }
+[data-palette="lilac"] { --rib-1: #d9b3ff; --rib-2: #ff4f01; --rib-3: #ad54ff; --rib-4: #3a292b; --fg: #27272a; }
+[data-palette="orange"] { --rib-1: #ff4f01; --rib-2: #3a292b; --rib-3: #ad54ff; --rib-4: #d9b3ff; --fg: #fff; }
+[data-palette="purple"] { --rib-1: #ad54ff; --rib-2: #ff4f01; --rib-3: #3a292b; --rib-4: #d9b3ff; --fg: #fff; }
 .ribbon-zone { position: relative; overflow-x: clip; }
+.ribbon-fade .ribbon-art { mask-image: linear-gradient(transparent, #000 140px); } /* ribbon that starts mid-page fades in from above */
 .ribbon-art, .rail { position: absolute; pointer-events: none; }
 .ribbon-art { inset: 0; z-index: 0; }
 .rr, .rl { position: absolute; box-sizing: border-box; width: 55vw; border: 0 solid var(--c); }
@@ -163,10 +171,10 @@ h1, h2, h3 {
 
 /* Page "sheet" ends with a rounded bottom-left corner beside the stripes; the footer is the same colour as the innermost stripe. */
 .sheet-end::after { content: ""; position: absolute; left: calc(4 * var(--sw)); bottom: 0; width: var(--sc); height: var(--sc);
-	background: radial-gradient(circle at 100% 0, transparent calc(var(--sc) - 0.5px), var(--brand) var(--sc)); pointer-events: none; }
-.footer-rings { overflow: hidden; background: #d9b3ff; padding: 0 0 calc(3 * var(--sw)) calc(3 * var(--sw)); }
+	background: radial-gradient(circle at 100% 0, transparent calc(var(--sc) - 0.5px), var(--rib-1) var(--sc)); pointer-events: none; }
+.footer-rings { overflow: hidden; background: var(--rib-4); padding: 0 0 calc(3 * var(--sw)) calc(3 * var(--sw)); }
 .footer-rings > footer { padding-left: var(--sw); border-bottom-left-radius: var(--fr);
-	box-shadow: 0 0 0 var(--sw) #ff4f01, 0 0 0 calc(2 * var(--sw)) #ad54ff, 0 0 0 calc(3 * var(--sw)) #d9b3ff; }
+	box-shadow: 0 0 0 var(--sw) var(--rib-2), 0 0 0 calc(2 * var(--sw)) var(--rib-3), 0 0 0 calc(3 * var(--sw)) var(--rib-4); }
 
 /* Scrolling "works with" strip */
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -179,3 +187,58 @@ h1, h2, h3 {
 	.btn-lg { min-height: 42px; font-size: 13px; }
 	body { font-size: 12.5px; }
 }
+
+/* Isometric store pages on /features: line drawings that light up one after another, each in a logo colour. */
+@property --c { syntax: "<color>"; inherits: true; initial-value: #d4d4d8; }
+.iso-stage { position: relative; height: 480px; }
+.iso-stage .iso { scale: 1; left: 64%; }
+/* True isometric (rotateX 54.7°, rotateZ 45°): each page's width runs down-right, and the pages stack up-right, front page lower left. */
+.iso { position: absolute; left: 50%; top: 50%; margin: -295px 0 0 -150px; width: 300px; height: 590px; transform: rotateX(54.7deg) rotateZ(45deg); transform-style: preserve-3d; }
+.iso-page { --c: #d4d4d8; position: absolute; left: 0; width: 300px; height: 190px; border: 1.5px solid var(--c); border-radius: 16px; padding: 14px; overflow: hidden; background: color-mix(in srgb, var(--c) 10%, white);
+	box-shadow: 6px 6px 0 -1.5px white, 6px 6px 0 0 var(--c); animation: iso-lit 9s infinite; }
+.iso-page:nth-child(1) { top: 400px; --lit: #ff4f01; }
+.iso-page:nth-child(2) { top: 200px; --lit: #ad54ff; animation-delay: 3s; }
+.iso-page:nth-child(3) { top: 0; --lit: #3a292b; animation-delay: 6s; }
+.iso-page * { border-color: var(--c); }
+.iso-page .b { border: 1.5px solid var(--c); border-radius: 8px; background: white; }
+.iso-page .l { height: 4px; border-radius: 4px; background: var(--c); }
+@keyframes iso-lit {
+	0%, 4% { --c: #d4d4d8; transform: translateZ(0); }
+	10%, 30% { --c: var(--lit); transform: translateZ(24px); }
+	36%, 100% { --c: #d4d4d8; transform: translateZ(0); }
+}
+@media (max-width: 1023px) { .iso-stage { height: 340px; overflow-x: clip; } .iso-stage .iso { scale: 0.74; left: 50%; } }
+@media (prefers-reduced-motion: reduce) { .iso-page { animation: none; } }
+
+/* Themes page: an exploded isometric store, three floating layers. The top layer (the theme) changes look every 3s;
+   the layers under it (your products, checkout) stay the same. Same angle and line style as .iso on /features. */
+.stack-stage { position: relative; height: 380px; }
+.stack { position: absolute; left: 50%; top: 66%; scale: 0.78; margin: -110px 0 0 -150px; width: 300px; height: 220px; transform: rotateX(54.7deg) rotateZ(45deg); transform-style: preserve-3d; }
+.stack-layer { position: absolute; inset: 0; border: 1.5px solid #d4d4d8; border-radius: 16px; background: #fff; overflow: hidden;
+	box-shadow: 6px 6px 0 -1.5px white, 6px 6px 0 0 #d4d4d8; animation: stack-float 6s ease-in-out infinite; }
+.stack-layer:nth-child(1) { --z: 0px; }
+.stack-layer:nth-child(2) { --z: 130px; animation-delay: -1s; }
+.stack-layer:nth-child(3) { --z: 260px; animation-delay: -2s; border-color: #27272a33; }
+@keyframes stack-float { 0%, 100% { transform: translateZ(var(--z)); } 50% { transform: translateZ(calc(var(--z) + 8px)); } }
+.stack .b { border: 1.5px solid #d4d4d8; border-radius: 8px; }
+.stack .l { height: 4px; border-radius: 4px; background: #d4d4d8; }
+.stack-tag { position: absolute; right: 10px; bottom: 8px; font-size: 10px; font-weight: 600; color: #a1a1aa; letter-spacing: .04em; text-transform: uppercase; }
+/* Theme skins cross-fade inside the top layer */
+.skin { position: absolute; inset: 0; padding: 14px; opacity: 0; animation: skin 9s infinite; }
+.skin:nth-child(2) { animation-delay: 3s; }
+.skin:nth-child(3) { animation-delay: 6s; }
+@keyframes skin { 0%, 30% { opacity: 1; } 36%, 94% { opacity: 0; } 100% { opacity: 1; } }
+/* Dashed posts joining the layer corners */
+.post { position: absolute; width: 0; height: 260px; border-left: 1.5px dashed #d4d4d8; transform-origin: top; transform: rotateX(90deg); }
+@media (max-width: 1023px) { .stack-stage { height: 300px; overflow-x: clip; } .stack { scale: 0.56; } }
+@media (prefers-reduced-motion: reduce) { .stack-layer, .skin { animation: none; } .skin:first-child { opacity: 1; } }
+
+/* Sliders on the website: the Enterprised logo in a white circle as the handle, the track filled in brand brown up to it.
+   Set --p (0–100) inline to the filled percentage. */
+.logo-range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--brand) calc(var(--p) * 1%), #e4e4e7 0); cursor: pointer; margin-block: 16px; }
+.logo-range::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 40px; border-radius: 50%; background: #fff url(/logo.svg) center / 24px no-repeat; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.05); cursor: grab; }
+.logo-range::-moz-range-thumb { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff url(/logo.svg) center / 24px no-repeat; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.05); cursor: grab; }
+.logo-range:active::-webkit-slider-thumb { cursor: grabbing; }
+.logo-range:focus-visible { outline: none; }
+.logo-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--brand); }
+.logo-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--brand); }

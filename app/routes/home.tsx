@@ -10,7 +10,7 @@ import { JsonLd, faqLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `${site.name} | Online store builder for India, 0% fee` },
+	{ title: `${site.name} | Online store builder for India, priced per order` },
 	{ name: "description", content: "Open a GST-ready online store on your own domain. Customers pay into your own Razorpay or Cashfree account. No platform fee on sales." },
 ];
 
@@ -27,8 +27,8 @@ export default function Home() {
 				<HeroBoard className="block w-full" />
 			</div>
 			<section className="wrap relative z-10 pb-6 pt-8 text-center md:pt-12">
-				<h1 className="mx-auto max-w-3xl text-4xl font-medium sm:text-5xl md:text-6xl">Your store. Your payments. Zero platform fee.</h1>
-				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We never take a cut.</p>
+				<h1 className="mx-auto max-w-3xl text-4xl font-medium sm:text-5xl md:text-6xl">Your store. Your payments. Priced per order.</h1>
+				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We charge per order, never a percentage of what you sell.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>
 					<Button href={site.bookingUrl} variant="secondary" size="lg">See a live demo store</Button>
@@ -45,7 +45,7 @@ export default function Home() {
 
 			<div className="relative"><Rail />
 
-			<Section eyebrow="Compare" title="See what the 2% fee costs you"><Calculator /></Section>
+			<Section eyebrow="Compare" title={`${site.name} saves you more money`} lead={`Use the calculator to see why starting your online store on ${site.name} costs less than an ecommerce platform that takes a percentage of every sale. Set your average order and orders a month.`}><Calculator /></Section>
 
 			<Section id="features" eyebrow="Built for India" title="Everything an Indian store needs" lead="GST, UPI, COD, shipping and backups are built in, so you are not hunting for apps.">
 				<div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">{[...en.features, ...en.dataCards, en.export].map(([t, d], i) => <Card key={t} tone={(["purple", "orange", "gray", "sand", "purple", "orange", "gray", "sand", "purple"] as const)[i % 9]}><h3 className="text-[20px] font-bold">{t}</h3><p className="mt-2 text-muted">{d}</p></Card>)}</div>

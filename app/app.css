@@ -282,3 +282,6 @@ h1, h2, h3 {
 /* Components embedded in articles keep their own styles, not the article's Markdown ones. */
 .md .embed table { display: table; margin: 0; font-size: inherit; }
 .md .embed p { margin-block: 0; }
+
+/* Logos and images can't be dragged anywhere on the site (Chrome and Safari; Firefox is handled in root.tsx). */
+img, svg { -webkit-user-drag: none; user-select: none; }

@@ -8,6 +8,7 @@ import {
 	ScrollRestoration,
 } from "react-router";
 
+import { useEffect } from "react";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { Header, Footer, RIBBON_PAGES } from "./components/layout";
@@ -46,6 +47,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+	// No image or logo can be dragged out of the page (Firefox ignores -webkit-user-drag).
+	useEffect(() => {
+		const stop = (e: DragEvent) => { if ((e.target as Element | null)?.closest?.("img, svg")) e.preventDefault(); };
+		document.addEventListener("dragstart", stop);
+		return () => document.removeEventListener("dragstart", stop);
+	}, []);
 	return <Outlet />;
 }
 

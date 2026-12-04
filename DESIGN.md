@@ -191,6 +191,7 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
 - **Plan cards never move.** No lift, ring or highlight driven by an animation.
 - **Example data:** Indian and plausible (₹, pincodes, UPI, Delhivery, Bengaluru). Always captioned as an example.
 - **Partner logos:** grayscale until hover.
+- **Not draggable:** no image or logo can be dragged anywhere on the site (`app.css` + a `dragstart` guard in `root.tsx`).
 - **Not selectable:** illustrations and decorative mock-ups use `select-none` (and `pointer-events-none` when nothing in them is clickable), so text and logos inside them can't be highlighted or dragged.
 - **SVG first, for sharpness.**
   - Logos, icons and illustrations are always SVG, kept in `public/logos/` and `public/frameworks/`, or drawn in code with HTML, CSS or inline SVG.

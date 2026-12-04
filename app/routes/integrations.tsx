@@ -39,17 +39,22 @@ export default function Integrations() {
 						{(["All", ...categories] as const).map((c) => <button key={c} type="button" className={side(cat === c)} onClick={() => setCat(c)}>{c === "All" ? "All integrations" : c}</button>)}</div>
 				</aside>
 				<div>
-					<ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+					<ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 						{list.map((i) => (
 							<li key={i.slug}>
 								<Link to={`/integrations/${i.slug}`} className="int-card group relative flex h-full flex-col rounded-card border border-line bg-white p-3">
-									<div className="relative grid aspect-[16/10] place-items-center rounded-xl bg-surface">
-										<IntegrationLogo i={i} size={44} />
-										{i.status === "soon" && <span className="absolute right-3 top-3 rounded-full bg-white px-2.5 py-0.5 text-xs text-muted">Soon</span>}
+									<div className="grid aspect-[16/10] place-items-center rounded-xl bg-surface">
+										<IntegrationLogo i={i} size={64} />
 									</div>
-									<div className="px-2 pb-2 pt-4">
-										<p className="flex items-center justify-between gap-2"><span className="text-lg font-medium">{i.name}</span><span className="text-xs text-muted">{i.category}</span></p>
-										<p className="mt-1 text-sm text-muted">{i.text}</p>
+									<div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+										<p className="text-xl font-semibold">{i.name}</p>
+										<p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{i.text}</p>
+										<p className="mt-4 flex items-center gap-2 text-xs">
+											<span className="rounded-full bg-surface px-2.5 py-1 text-ink">{i.category}</span>
+											{i.status === "available"
+												? <span className="rounded-full bg-[#dcfce7] px-2.5 py-1 font-medium text-[#15803d]">Available</span>
+												: <span className="rounded-full bg-[#ffeadd] px-2.5 py-1 font-medium text-[#cc3f00]">Coming soon</span>}
+										</p>
 									</div>
 								</Link>
 							</li>

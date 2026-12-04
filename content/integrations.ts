@@ -10,7 +10,7 @@ export type Integration = {
 	faq: [string, string][];
 	docs?: string;
 };
-export const categories = ["Payments", "Shipping", "AI", "Marketing", "Analytics", "Accounting"] as const;
+export const categories = ["Payments", "Shipping", "AI", "Marketing", "Notifications", "Analytics", "Accounting"] as const;
 export type Category = (typeof categories)[number];
 
 const D = "https://docs.enterprised.app/docs";
@@ -110,6 +110,19 @@ export const integrations: Integration[] = [
 		does: ["Sync your catalogue to Instagram Shopping", "Tag products in posts and reels", "Shoppers buy on your own store, with your checkout"],
 		steps: [["Use a business account", "Switch to an Instagram business account linked to a Facebook page."], ["Connect it", "Go to Integrations → Instagram and sign in with Meta."], ["Tag products", "Once your catalogue is approved, tag products in your posts."]],
 		faq: [["Do sales happen on Instagram?", "No, shoppers check out on your own store."]] },
+	// Notifications: order and store events sent to a channel through webhooks
+	{ slug: "slack", name: "Slack", category: "Notifications", logo: "slack", status: "soon",
+		text: "Get new orders, payments and low stock alerts in a Slack channel.",
+		lead: "Send your store's events, such as new orders, payments, cancellations and low stock, to a Slack channel through a webhook, so your team sees them as they happen.",
+		does: ["A message in your channel for every new paid order, with the amount, items and city", "Alerts for cancellations, failed payments and low stock", "Choose which events go to which channel", "No code: paste a Slack incoming webhook URL"],
+		steps: [["Create an incoming webhook", "In Slack, add the Incoming Webhooks app to your workspace, pick a channel and copy the webhook URL."], ["Add it to Enterprised", "Go to Integrations → Slack in your store admin and paste the URL."], ["Choose events", "Tick the events you want, such as new orders, cancellations or low stock, and send a test message."]],
+		faq: [["Can I send different events to different channels?", "Yes, add one webhook per channel and choose events for each."], ["Does it include customer details?", "Messages show the order number, amount, items and city, not the buyer's phone or full address."]] },
+	{ slug: "discord", name: "Discord", category: "Notifications", logo: "discord", status: "soon",
+		text: "Post new orders and store alerts to a Discord channel.",
+		lead: "Post your store's events, such as new orders, payments and low stock, to a Discord channel through a webhook, so your team or community sees sales as they come in.",
+		does: ["A message in your channel for every new paid order", "Alerts for cancellations, failed payments and low stock", "Choose which events to post", "No code: paste a Discord channel webhook URL"],
+		steps: [["Create a channel webhook", "In Discord, open the channel's settings → Integrations → Webhooks, create a webhook and copy its URL."], ["Add it to Enterprised", "Go to Integrations → Discord in your store admin and paste the URL."], ["Choose events", "Tick the events to post and send a test message."]],
+		faq: [["Is this the same as the Enterprised Discord community?", "No. This posts your own store's events to your own server. Our community is where you can ask us questions."], ["Can I post to more than one channel?", "Yes, add a webhook for each channel."]] },
 	{ slug: "google-analytics", name: "Google Analytics", category: "Analytics", logo: "googleanalytics", status: "soon",
 		text: "See where visitors come from and what they buy.",
 		lead: "See where your visitors come from, what they look at and what they buy, with Google Analytics on your store.",

@@ -4,17 +4,48 @@ export const GST_PERCENT = 18;
 export const PRICES_CHECKED_ON = "2 December 2026"; // Shopify prices check date; recheck quarterly
 export const SHOPIFY_SOURCE = "https://www.shopify.com/in/pricing";
 
+// A plan with `includes` gets everything in that plan; its bullets list only what it adds.
 // Plans are priced by orders a month. [CONFIRM] Free limits, Growth and Scale prices and the credit price are proposals.
 export const plans = [
 	{ id: "free", name: "Free", tagline: "Try it on a subdomain", monthly: 0, orders: 25,
-	  bullets: ["Up to 25 orders a month", "Up to 50 products", "1 staff account", "Subdomain only"] },
+	  bullets: ["Up to 25 orders a month", "Up to 50 products", "1 staff account", "Subdomain only", "Fully customizable checkout"] },
 	{ id: "starter", name: "Starter", tagline: "For sellers just starting out", monthly: 499, orders: 300,
-	  bullets: ["Up to 300 orders a month", "Unlimited products and staff", "Your own domain"] },
+	  bullets: ["Up to 300 orders a month", "Unlimited products and staff", "Your own domain", "Tailor your store by region", "Fully customizable checkout", "Built-in commerce AI", "Generous AI usage"] },
 	{ id: "growth", name: "Growth", tagline: "For brands selling every day", monthly: 1499, orders: 1000,
-	  bullets: ["Up to 1,000 orders a month", "Unlimited products and staff", "Your own domain", "Blog"] },
+	  includes: "Starter", bullets: ["Up to 1,000 orders a month", "In-person sales (POS): 2 locations free, then ₹1,500 a month each", "Blog"] },
 	{ id: "scale", name: "Scale", tagline: "For busy stores", monthly: 3999, orders: 3000,
-	  bullets: ["Up to 3,000 orders a month", "Unlimited products and staff", "Your own domain", "Blog", "Priority support"] },
+	  includes: "Growth", bullets: ["Up to 3,000 orders a month", "High-volume checkout: 500 orders a minute", "Unlimited B2B catalogs", "Priority support"] },
 ] as const;
+
+// The "Compare plans" table on /pricing: one row per feature, one value per plan (Free, Starter, Growth, Scale).
+// [CONFIRM] Marketing features are planned for the dashboard; see docs/marketing-features.pdf in the app repo for the build list.
+const all = ["Included", "Included", "Included", "Included"];
+export const featureGroups: { group: string; rows: [string, string[]][] }[] = [
+	{ group: "Marketing", rows: [
+		["Unlimited contacts", all],
+		["Create customer segments", all],
+		["Create email campaigns", all],
+		["SMS campaigns", ["Pay per send", "Pay per send", "Pay per send", "Pay per send"]],
+		["Capture customer leads", all],
+		["Chat with customers", all],
+		["Create marketing automations", all],
+		["Abandoned checkout recovery", all],
+		["Create and share discount codes", all],
+		["Sell gift cards", all],
+	] },
+	{ group: "Sell globally", rows: [
+		["Translate your storefront", all],
+		["Show prices in local currencies", all],
+		["Localized selling by country", all],
+		["Accept local payment methods", all],
+		["Assign local domains", all],
+		["Estimate and collect duties and taxes", all],
+	] },
+	{ group: "Checkout", rows: [
+		["Fully customizable checkout", all],
+		["High-volume checkout, 500 orders a minute", ["—", "—", "—", "Included"]],
+	] },
+];
 
 // Above Scale, or for a busy month on any paid plan: prepaid order credits, 1 credit = 1 order.
 export const CREDIT_PRICE = 1; // ₹ per order

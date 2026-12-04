@@ -32,7 +32,7 @@ We looked at what matters to a seller in India:
 
 **Best for:** Indian sellers who want per-order pricing, GST built in and a store that is ready for AI agents.
 
-**Not yet:** no app store of thousands of apps, no point-of-sale, no multi-currency stores and no custom-code apps.
+**Not yet:** no app store of thousands of apps and no custom-code apps. In-person sales (POS) are on the Growth and Scale plans.
 
 See the [pricing](/pricing) or [compare costs for your kind of store](/compare).
 

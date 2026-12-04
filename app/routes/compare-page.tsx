@@ -49,8 +49,8 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 	const pct = (a: number, b: number) => Math.round((1 - a / b) * 100);
 	const feat: [string, "yes" | "no" | "check", "yes" | "no" | "check"][] = [
 		["App store with thousands of apps", "yes", "no"],
-		["Point-of-sale", "yes", "no"],
-		["Multi-currency stores", "yes", "no"],
+		["Point-of-sale", "yes", "yes"],
+		["Multi-currency stores", "yes", "yes"],
 		["No percentage of the order value on third-party gateway sales", "no", "yes"],
 		["Free plan", "check", "yes"],
 		["GST invoices with HSN and GSTR-1 export", "check", "yes"],
@@ -71,7 +71,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 				<Heading title="What's good about each" />
 				<div className="grid gap-6 md:grid-cols-2">
 					<div><div className="mb-3 flex items-center gap-2 font-semibold"><Logo src={SHOPIFY.logo} name="Shopify" size={24} />Shopify</div>
-						<ul className="space-y-2">{["A very large app store", "Point-of-sale for in-person selling", "Multi-currency stores"].map((x) => <li key={x} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-400" />{x}</li>)}</ul></div>
+						<ul className="space-y-2">{["A very large app store", "Custom-code apps"].map((x) => <li key={x} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-neutral-400" />{x}</li>)}</ul></div>
 					<div><div className="mb-3 flex items-center gap-2 font-semibold"><Logo src={ENT.logo} name={site.name} size={24} />{site.name}</div>
 						<ul className="space-y-2">{["Charged per order, never a % of the order value", ...c.needs.map(([t]) => t)].map((x) => <li key={x} className="flex gap-2"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-[#ff4f01]" />{x}</li>)}</ul></div>
 				</div>
@@ -101,7 +101,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 				<Heads>{c.watch}</Heads>
 
 				<Heading title="Where Shopify is the better fit" />
-				<p className="max-w-2xl">If you need a large app store, point-of-sale, multi-currency stores or custom-code apps, Shopify does those today and {site.name} does not yet. {en.notYet.join(". ")}.</p>
+				<p className="max-w-2xl">If you need a large app store or custom-code apps, Shopify does those today and {site.name} does not yet. {en.notYet.join(". ")}.</p>
 
 				<Heading title="Moving from Shopify" />
 				<p className="max-w-2xl">Products, variants, collections, customers and past orders come across, and your old URLs redirect. Shopify themes cannot be imported, so we rebuild your look in a theme{theme ? <>, such as <Link className="underline" to={`/themes/${theme.slug}`}>{theme.name}</Link>,</> : null} here. See <TextLink href="/migrate-from-shopify">how migration works</TextLink>.</p>

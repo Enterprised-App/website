@@ -17,6 +17,7 @@ export function PlanCards({ ids, compact }: { ids?: string[]; compact?: boolean 
 						<h3 className="text-xl font-medium sm:text-2xl">{p.name}</h3>
 						<p className="tabular text-2xl font-semibold tracking-tight sm:text-4xl">{free ? "₹0" : inr(p.monthly)}<span className="text-sm font-normal text-muted">{free ? " free" : " a month"}</span></p>
 						<p className="text-muted">{p.tagline}</p>
+						{"includes" in p && <p className="text-sm font-medium">Everything in {p.includes}, plus:</p>}
 						<ul className="space-y-1.5 text-sm">{(compact ? p.bullets.slice(0, 2) : p.bullets).map((b) => <li key={b} className="flex gap-2"><span className="text-[#ad54ff]">✓</span>{b}</li>)}</ul>
 						<div className="mt-auto pt-2">
 							<a href={`${site.signupUrl}?plan=${p.id}`} onClick={() => track(compact ? "pricing_teaser_click" : "plan_card_click", { plan: p.id })}

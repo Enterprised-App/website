@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Route } from "./+types/pricing";
 import { site } from "../config/site";
-import { CREDIT_PRICE, customPrice, GST_PERCENT, plans, inr } from "../config/plans";
+import { CREDIT_PRICE, customPrice, featureGroups, GST_PERCENT, plans, inr } from "../config/plans";
 import { en } from "../../content/en";
 import { PlanCards } from "../components/pricing";
 import { Accordion, Button, TextLink } from "../components/ui";
@@ -228,6 +228,27 @@ export default function Pricing() {
 					<div className="relative z-10 mt-10 lg:mt-14"><PlanCards /></div>
 					<div className="relative z-10 mt-6 lg:mt-14"><Credits /></div>
 				</div>
+			</section>
+
+			<section className="section wrap" aria-labelledby="compare-plans">
+				<h2 id="compare-plans" className="text-3xl font-medium">Compare plans</h2>
+				{featureGroups.map((g) => (
+					<div key={g.group} className="mt-6 overflow-x-auto rounded-card border border-line bg-white">
+						<table className="w-full min-w-[640px] table-fixed border-collapse text-left text-sm sm:text-base">
+							<colgroup><col className="w-[32%]" />{plans.map((p) => <col key={p.id} className="w-[17%]" />)}</colgroup>
+							<thead><tr className="bg-surface">
+								<th className="border-b border-line px-4 py-3 font-semibold">{g.group}</th>
+								{plans.map((p) => <th key={p.id} className="border-b border-l border-line px-4 py-3 font-medium">{p.name}</th>)}
+							</tr></thead>
+							<tbody>{g.rows.map(([name, vals], i) => (
+								<tr key={name}>
+									<th className={`px-4 py-3 font-normal ${i < g.rows.length - 1 ? "border-b border-line" : ""}`}>{name}</th>
+									{vals.map((v, j) => <td key={j} className={`border-l border-line px-4 py-3 ${i < g.rows.length - 1 ? "border-b" : ""} ${v === "Included" ? "" : "text-muted"}`}>{v === "Included" ? <span className="inline-flex items-center gap-1.5"><span className="text-[#15803d]">✓</span>Included</span> : v}</td>)}
+								</tr>
+							))}</tbody>
+						</table>
+					</div>
+				))}
 			</section>
 
 			<NoFeeSection points={en.noFee} />

@@ -24,7 +24,8 @@
     "Buy now",
     "Checkout with Indian address and pincode lookup",
     "Razorpay or Cashfree payments",
-    "Delhivery delivery check and order tracking"
+    "Delivery check on product pages",
+    "Track order page"
   ],
   "price": "free",
   "priceInr": null,
@@ -47,9 +48,14 @@
     }
   ],
   "previewUrl": "https://market.enterprised.app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updatedAt": "2026-12-04",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-04",
+      "note": "Order tracking has its own page, the delivery check moved to product pages, and every button shows hover and press."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-04",

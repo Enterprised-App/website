@@ -14,13 +14,13 @@ app.use(
 		permissionsPolicy: { camera: [], microphone: [], geolocation: [], payment: [] },
 		contentSecurityPolicy: {
 			defaultSrc: ["'self'"],
-			// Google Tag Manager + GA4 hosts, per Google's CSP guide.
-			scriptSrc: ["'self'", "'unsafe-inline'", "https://challenges.cloudflare.com", "https://*.googletagmanager.com"], // ponytail: unsafe-inline for RR hydration; move to nonces
+			// Google Tag Manager + GA4 hosts, per Google's CSP guide. Cloudflare Web Analytics (cookieless beacon) is injected by Cloudflare; GA4 stays the main analytics.
+			scriptSrc: ["'self'", "'unsafe-inline'", "https://challenges.cloudflare.com", "https://*.googletagmanager.com", "https://static.cloudflareinsights.com"], // ponytail: unsafe-inline for RR hydration; move to nonces
 			styleSrc: ["'self'", "'unsafe-inline'"],
 			imgSrc: ["'self'", "data:", "https://*.google-analytics.com", "https://*.googletagmanager.com"],
 			fontSrc: ["'self'"],
 			frameSrc: ["https://challenges.cloudflare.com"],
-			connectSrc: ["'self'", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com"],
+			connectSrc: ["'self'", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com", "https://cloudflareinsights.com"],
 			objectSrc: ["'none'"],
 			baseUri: ["'self'"],
 			frameAncestors: ["'none'"],

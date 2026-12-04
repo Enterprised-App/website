@@ -285,3 +285,5 @@ h1, h2, h3 {
 
 /* Logos and images can't be dragged anywhere on the site (Chrome and Safari; Firefox is handled in root.tsx). */
 img, svg { -webkit-user-drag: none; user-select: none; }
+/* Inside articles the link colour rule must not beat the button's own hover text colour (white on the dark wash). */
+.md a.btn:hover, .md a.btn:focus-visible { color: var(--b-hover); }

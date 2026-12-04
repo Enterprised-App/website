@@ -109,6 +109,11 @@ Side-by-side numbers go in a real table:
 
 Headline results, such as savings, sit beside the table on the right, not under one of the columns. They go on white cards with a hairline border, not tinted ones, and the saved amounts are green (`#15803d`). Green is used only for money saved, nowhere else.
 
+### Plan cards
+
+- Each plan above Starter opens with "Everything in <previous plan>, plus:" and lists only what it adds.
+- Never repeat a feature the plan before already has.
+
 ### Sliders
 
 On the marketing site, every range slider uses `.logo-range` (`app.css`):

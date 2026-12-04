@@ -10,6 +10,8 @@ export default [
 	route("blog/:slug", "routes/blog-post.tsx"),
 	route("compare", "routes/compare.tsx"),
 	route("compare/:slug", "routes/compare-page.tsx"),
+	route("features", "routes/features.tsx"),
+	route("features/:slug", "routes/feature.tsx"),
 	route("pricing", "routes/pricing.tsx"),
 	route("themes", "routes/themes.tsx"),
 	route("themes/:slug", "routes/theme.tsx"),

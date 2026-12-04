@@ -57,7 +57,7 @@ export const integrations: Integration[] = [
 		lead: "Process payments for high-volume and international stores through your own Adyen account.",
 		does: ["Cards and local payment methods in many countries", "Built for high volumes, a good fit with Scale's high-volume checkout", "Payments settle to your own Adyen account"],
 		steps: gatewaySteps("Adyen", "adyen.com"), faq: gatewayFaq("Adyen") },
-	{ slug: "whop", name: "Whop", category: "Payments", status: "soon",
+	{ slug: "whop", name: "Whop", category: "Payments", logo: "whop", status: "soon",
 		text: "Sell digital products and memberships with Whop payments.",
 		lead: "Sell digital products, courses and memberships with payments through your own Whop account.",
 		does: ["Checkout for digital products and memberships", "Payments go to your own Whop account", "Use it beside your physical-product gateway"],

@@ -8,7 +8,8 @@ import {
 	ScrollRestoration,
 } from "react-router";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { Header, Footer, RIBBON_PAGES } from "./components/layout";
@@ -53,7 +54,25 @@ export default function App() {
 		document.addEventListener("dragstart", stop);
 		return () => document.removeEventListener("dragstart", stop);
 	}, []);
-	return <Outlet />;
+	return <><Outlet /><CookieBanner /></>;
+}
+
+// Consent is kept in localStorage ("consent" = "yes" | "no"); analytics only run after "yes" (lib/analytics.ts).
+function CookieBanner() {
+	const [show, setShow] = useState(false);
+	useEffect(() => setShow(!localStorage.getItem("consent")), []);
+	if (!show) return null;
+	const choose = (v: "yes" | "no") => { localStorage.setItem("consent", v); setShow(false); };
+	return (
+		<div role="dialog" aria-label="Cookie consent" className="cookie-banner fixed inset-x-3 bottom-3 z-50 rounded-card bg-white p-5 shadow-[0_10px_40px_rgba(0,0,0,0.15)] ring-1 ring-black/5 sm:inset-x-auto sm:left-5 sm:bottom-5 sm:max-w-[400px]">
+			<p className="text-[15px] font-semibold">Cookies</p>
+			<p className="mt-1 text-[14px] leading-relaxed text-muted">We'd like to use cookies to see how people use this site, so we can improve it. Nothing is used for ads. <Link to="/legal/privacy" className="underline">Privacy policy</Link></p>
+			<div className="mt-4 flex gap-2">
+				<button type="button" className="btn btn-dark" onClick={() => choose("yes")}>Accept</button>
+				<button type="button" className="btn btn-paper" onClick={() => choose("no")}>Decline</button>
+			</div>
+		</div>
+	);
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

@@ -77,7 +77,8 @@ Reuse these before making new ones.
 | `Button` | `components/ui.tsx` | Pill, wash hover. Variants: primary (dark brown), secondary, light, ghost. `size="lg"` for heroes. |
 | `Card` | `components/ui.tsx` | Tones: gray, purple, orange, sand, white. Rounded 8px, `p-4 sm:p-6`. |
 | `Select` | `components/ui.tsx` | Custom accessible dropdown. Never a native `<select>`. |
-| `Accordion` | `components/ui.tsx` | FAQs, paired with FAQPage JSON-LD. |
+| `Accordion` | `components/ui.tsx` | FAQs, paired with FAQPage JSON-LD. Big: 21px questions, 18px answers (explicit px, the scale is compact), roomy padding, a white round + that turns into ×. Opens smoothly: `.acc::details-content` height + answer fade/lift, no JS. |
+| Cookie banner | `root.tsx` (`CookieBanner`) | Bottom-left white card, Accept (dark) / Decline (paper). Choice in `localStorage.consent`; `track()` runs only on "yes". |
 | `Callout`, `Chip`, `CodeBlock`, `ComparisonTable` | `components/ui.tsx` | |
 | `Eyebrow` | `components/bits.tsx` | Small tinted pill with a dot above a title. |
 | `Section` | `components/bits.tsx` | Eyebrow + title + lead + content. |

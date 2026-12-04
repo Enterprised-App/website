@@ -287,3 +287,16 @@ h1, h2, h3 {
 img, svg { -webkit-user-drag: none; user-select: none; }
 /* Inside articles the link colour rule must not beat the button's own hover text colour (white on the dark wash). */
 .md a.btn:hover, .md a.btn:focus-visible { color: var(--b-hover); }
+
+/* Accordion: native <details> that opens smoothly. Height animates where the browser supports
+   interpolate-size (Chromium); elsewhere it opens instantly. The answer also fades and lifts (transform/opacity). */
+:root { interpolate-size: allow-keywords; }
+.acc::details-content { block-size: 0; overflow: clip; transition: block-size .35s cubic-bezier(.2,.7,.2,1), content-visibility .35s allow-discrete; }
+.acc[open]::details-content { block-size: auto; }
+.acc > div { opacity: 0; transform: translateY(-6px); transition: opacity .3s ease-out, transform .35s cubic-bezier(.2,.7,.2,1); }
+.acc[open] > div { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .acc::details-content, .acc > div, .acc span { transition: none; } }
+
+.cookie-banner { animation: cookie-in .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .cookie-banner { animation: none; } }

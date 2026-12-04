@@ -61,12 +61,12 @@ export function Accordion({ items, name }: { items: { q: string; a: ReactNode }[
 	return (
 		<div className="divide-y divide-white rounded-card bg-surface">
 			{items.map((it) => (
-				<details key={it.q} name={name} className="group p-4">
-					<summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+				<details key={it.q} name={name} className="acc group px-6 py-5 md:px-8 md:py-6">
+					<summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 text-[18px] font-semibold leading-snug md:text-[21px] [&::-webkit-details-marker]:hidden">
 						{it.q}
-						<span aria-hidden className="transition-transform group-open:rotate-45">+</span>
+						<span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-2xl leading-none transition-transform duration-300 ease-out group-open:rotate-45">+</span>
 					</summary>
-					<div className="pt-2 text-muted">{it.a}</div>
+					<div className="pt-3 text-[16px] leading-relaxed text-muted md:text-[18px]">{it.a}</div>
 				</details>
 			))}
 		</div>

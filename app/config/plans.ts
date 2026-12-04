@@ -1,7 +1,7 @@
 // Single source of truth for prices and limits. Excludes GST. Feeds pricing, landing teaser, calculator.
 export type PlanId = "free" | "starter" | "growth" | "scale";
 export const GST_PERCENT = 18;
-export const PRICES_CHECKED_ON = "2 December 2026"; // Shopify prices check date; recheck quarterly
+export const PRICES_CHECKED_ON = "4 December 2026"; // Shopify prices check date; recheck quarterly
 export const SHOPIFY_SOURCE = "https://www.shopify.com/in/pricing";
 
 // A plan with `includes` gets everything in that plan; its bullets list only what it adds.
@@ -56,7 +56,7 @@ export const AVG_ORDER = 1000;
 
 export const shopifyTiers = [
 	{ name: "Basic", monthly: 1499, feePct: 2 },
-	{ name: "Shopify", monthly: 5599, feePct: 1 },
+	{ name: "Grow", monthly: 5599, feePct: 1 },
 	{ name: "Advanced", monthly: 22680, feePct: 0.6 },
 ];
 

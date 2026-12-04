@@ -258,5 +258,9 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
   - Say "priced per order", "charged per order, never a % of your sales", or "0% of the order value".
   - Never say "nothing per order", "no fee per order" or "flat monthly price": they're no longer true, because plans are bundles of orders.
   - In any comparison, add a "How you're charged" row (Shopify: plan + % of each sale; us: per order, not order value), plus a line saying we don't charge by order value.
+- **Competitor comparisons** (`/alternatives`, `/vs/:slug`, data in `content/competitors.ts`):
+  - **Facts:** only what the competitor's own site says, with the date it was checked. Anything unconfirmed says "Check their site"; never guess.
+  - **Fairness:** a calculator is shown only when their prices are verified. When their fee includes payment processing (Instamojo), add the gateway fee to our side.
+  - **Honesty:** every vs page says when the competitor is the better fit.
 - **Keep the home page light.** Detail lives on the feature, docs, blog, compare and about pages.
 - **Articles:** answer the searcher's question in general first, then end with how Enterprised does it, linking the matching feature page.

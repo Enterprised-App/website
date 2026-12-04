@@ -25,6 +25,8 @@ export default [
 	route("llms.txt", "routes/resources.ts", { id: "r-llms" }),
 	route("sitemap.xml", "routes/resources.ts", { id: "r-sitemap" }),
 	route("robots.txt", "routes/resources.ts", { id: "r-robots" }),
+	route("alternatives", "routes/alternatives.tsx"),
+	route("vs/:slug", "routes/vs.tsx"),
 	route("integrations", "routes/integrations.tsx"),
 	route("integrations/:slug", "routes/integration.tsx"),
 	route("migrate", "routes/migrate-choose.tsx"),

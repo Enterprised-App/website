@@ -262,5 +262,24 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
   - **Facts:** only what the competitor's own site says, with the date it was checked. Anything unconfirmed says "Check their site"; never guess.
   - **Fairness:** a calculator is shown only when their prices are verified. When their fee includes payment processing (Instamojo), add the gateway fee to our side.
   - **Honesty:** every vs page says when the competitor is the better fit.
+- **Write for search: SEO and keywords come first.** Every page and article targets keywords people actually search for.
+  1. **Pick the keyword cluster first**, from `seo/keyword-stats-*.csv` (Google Keyword Planner export; UTF-16, tab separated). Use the latest file and favour high monthly searches and low competition. Note the cluster in the article's first lines of work, not in the copy.
+  2. **Put the main keyword in:**
+     - the title (`<title>` and H1)
+     - the meta description
+     - the URL slug
+     - the first paragraph
+     - at least one H2
+
+     Work close variants in naturally ("ecommerce website builder", "online store builder", "e-commerce site builder"). Never stuff keywords.
+  3. **Answer the search intent first:** the general answer, then how Enterprised does it, linking the matching feature, pricing or integration page.
+  4. **Interlink:**
+     - link 2+ related articles and 1+ feature or integration page in the body
+     - check older articles that should link to the new one
+  5. **End with:**
+     - a button row (sign up, plus a related page)
+     - "## Frequently asked questions", with 3 or more questions people actually ask
+  6. **Facts:** India-first: ₹, UPI, COD, GST. Only verified facts and dated competitor prices (see Competitor comparisons).
+  7. **After publishing:** the sitemap and `llms.txt` update themselves. Resubmit the sitemap in Search Console and add the date of any new keyword export to `seo/`.
 - **Keep the home page light.** Detail lives on the feature, docs, blog, compare and about pages.
 - **Articles:** answer the searcher's question in general first, then end with how Enterprised does it, linking the matching feature page.

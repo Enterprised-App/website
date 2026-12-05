@@ -5,15 +5,15 @@ export const PRICES_CHECKED_ON = "4 December 2026"; // Shopify prices check date
 export const SHOPIFY_SOURCE = "https://www.shopify.com/in/pricing";
 
 // A plan with `includes` gets everything in that plan; its bullets list only what it adds.
-// Plans are priced by orders a month. [CONFIRM] Free limits, Growth and Scale prices and the credit price are proposals.
+// Plans are priced by orders a month. Paid plans: price = included orders at ₹2, ₹1.50 and ₹1.25 each (rounded to a ₹…9 price); ₹1 an order above Scale.
 export const plans = [
 	{ id: "free", name: "Free", tagline: "Try it on a subdomain", monthly: 0, orders: 25,
 	  bullets: ["Up to 25 orders a month", "Up to 50 products", "1 staff account", "Subdomain only", "Fully customizable checkout"] },
-	{ id: "starter", name: "Starter", tagline: "For sellers just starting out", monthly: 499, orders: 300,
-	  bullets: ["Up to 300 orders a month", "Unlimited products and staff", "Your own domain", "Tailor your store by region", "Fully customizable checkout", "Built-in commerce AI", "Generous AI usage"] },
-	{ id: "growth", name: "Growth", tagline: "For brands selling every day", monthly: 1499, orders: 1000,
+	{ id: "starter", name: "Starter", tagline: "For sellers just starting out", monthly: 599, orders: 300, perOrder: "₹2",
+	  bullets: ["Up to 300 orders a month", "Unlimited products and staff", "Your own domain", "Tailor your store by region", "Fully customizable checkout", "Built-in commerce AI", "AI shopping chat on your store: 1 million tokens a month, or your own Gemini or OpenRouter key (coming soon)", "Voice ordering with your own Sarvam key (coming soon)", "Agent-ready store: MCP server and llms.txt for every store you open", "Automatic lossless image optimization to AVIF or WebP (coming soon)", "DDoS mitigation on Cloudflare's network", "99.99% uptime target", "SEO and AEO friendly: built to get found and cited by AI assistants"] },
+	{ id: "growth", name: "Growth", tagline: "For brands selling every day", monthly: 1499, orders: 1000, perOrder: "₹1.50",
 	  includes: "Starter", bullets: ["Up to 1,000 orders a month", "In-person sales (POS): 2 locations free, then ₹1,500 a month each", "Blog"] },
-	{ id: "scale", name: "Scale", tagline: "For busy stores", monthly: 3999, orders: 3000,
+	{ id: "scale", name: "Scale", tagline: "For busy stores", monthly: 3749, orders: 3000, perOrder: "₹1.25",
 	  includes: "Growth", bullets: ["Up to 3,000 orders a month", "High-volume checkout: 500 orders a minute", "Unlimited B2B catalogs", "Priority support"] },
 ] as const;
 
@@ -41,13 +41,26 @@ export const featureGroups: { group: string; rows: [string, string[]][] }[] = [
 		["Assign local domains", all],
 		["Estimate and collect duties and taxes", all],
 	] },
+	{ group: "AI and search", rows: [
+		["AI shopping chat (Gemini 2.5 Flash-Lite), coming soon", ["—", "1M tokens a month", "1M tokens a month", "1M tokens a month"]],
+		["Bring your own Gemini or OpenRouter key for the chat, coming soon", ["—", "Included", "Included", "Included"]],
+		["Spoken chat replies with your own ElevenLabs key, coming soon", ["—", "Included", "Included", "Included"]],
+		["Voice ordering and dictation with your own Sarvam key, coming soon", ["—", "Included", "Included", "Included"]],
+		["MCP server and llms.txt for every store you open", all],
+		["SEO and AEO: structured data, sitemap, Markdown pages", all],
+	] },
+	{ group: "Performance and security", rows: [
+		["Automatic lossless image optimization (AVIF or WebP), coming soon", all],
+		["DDoS mitigation on Cloudflare's network", all],
+		["99.99% uptime target (not a guarantee)", all],
+	] },
 	{ group: "Checkout", rows: [
 		["Fully customizable checkout", all],
 		["High-volume checkout, 500 orders a minute", ["—", "—", "—", "Included"]],
 	] },
 ];
 
-// Above Scale, or for a busy month on any paid plan: prepaid order credits, 1 credit = 1 order.
+// Above Scale: prepaid order credits, 1 credit = 1 order.
 export const CREDIT_PRICE = 1; // ₹ per order
 export const customPrice = (orders: number) => plans[3].monthly + Math.max(0, orders - plans[3].orders) * CREDIT_PRICE;
 

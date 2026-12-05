@@ -10,7 +10,7 @@ import { JsonLd, faqLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `Pricing | ${site.name} online store builder, from ₹0` },
-	{ name: "description", content: "Free to start, then ₹499 a month for up to 300 orders. Unlimited products and staff on paid plans. Charged per order, never a percentage of the order value. Prices exclude GST." },
+	{ name: "description", content: "Free to start, then ₹599 a month for up to 300 orders. Unlimited products and staff on paid plans. Charged per order, never a percentage of the order value. Prices exclude GST." },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/pricing` },
 ];
 
@@ -219,7 +219,7 @@ export default function Pricing() {
 				<div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
 					<div>
 						<h1 className="text-4xl font-medium md:text-5xl">Pay for orders, not for apps</h1>
-						<p className="mt-4 max-w-xl text-lg leading-relaxed text-muted md:text-xl">Start free. Then ₹499 a month for up to 300 orders, with unlimited products and staff, and a price that grows gently with your orders. We charge per order, never a percentage of the order value. Prices exclude {GST_PERCENT}% GST.</p>
+						<p className="mt-4 max-w-xl text-lg leading-relaxed text-muted md:text-xl">Start free. Then ₹599 a month for up to 300 orders, with unlimited products and staff, and a price that grows gently with your orders. We charge per order, never a percentage of the order value. Prices exclude {GST_PERCENT}% GST.</p>
 					</div>
 					<div className="mx-auto w-full max-w-[460px]"><OrderMeter page={page} /></div>
 				</div>
@@ -257,7 +257,7 @@ export default function Pricing() {
 				<h2 className="mb-6 text-3xl font-medium">Pricing questions</h2>
 				<Accordion items={en.pricingFaq.map((f) => ({ q: f.q, a: <p>{f.a}{f.q.startsWith("What are your refund") && <> <TextLink href="/legal/refunds">Refund terms</TextLink></>}</p> }))} />
 			</section>
-			<RibbonEnd title="Start free. Pay as you grow." text="₹0 while you set up and sell your first orders. ₹499 a month for up to 300 orders after that. Per order, never a % of the order value.">
+			<RibbonEnd title="Start free. Pay as you grow." text="₹0 while you set up and sell your first orders. ₹599 a month for up to 300 orders after that. Per order, never a % of the order value.">
 				<Button href={site.signupUrl} size="lg">Start free</Button><Button href="/features" variant="secondary" size="lg">See every feature</Button>
 			</RibbonEnd>
 		</>

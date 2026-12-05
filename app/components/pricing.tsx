@@ -16,6 +16,7 @@ export function PlanCards({ ids, compact }: { ids?: string[]; compact?: boolean 
 					<Card key={p.id} tone={tones[i % 4]} className="flex flex-col gap-3">
 						<h3 className="text-xl font-medium sm:text-2xl">{p.name}</h3>
 						<p className="tabular text-2xl font-semibold tracking-tight sm:text-4xl">{free ? "₹0" : inr(p.monthly)}<span className="text-sm font-normal text-muted">{free ? " free" : " a month"}</span></p>
+						{"perOrder" in p && <p className="text-sm font-medium">About {p.perOrder} an order</p>}
 						<p className="text-muted">{p.tagline}</p>
 						{"includes" in p && <p className="text-sm font-medium">Everything in {p.includes}, plus:</p>}
 						<ul className="space-y-1.5 text-sm">{(compact ? p.bullets.slice(0, 2) : p.bullets).map((b) => <li key={b} className="flex gap-2"><span className="text-[#ad54ff]">✓</span>{b}</li>)}</ul>

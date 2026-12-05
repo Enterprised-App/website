@@ -10,7 +10,7 @@ The headline price of a store builder is only one line on the bill. Here is ever
 ## 1. The platform plan
 
 - **Shopify India** (yearly billing): Basic ₹1,499, Shopify ₹5,599 and Advanced ₹22,680 a month. Prices from [shopify.in/pricing](https://www.shopify.com/in/pricing), checked on 2 December 2026.
-- **Enterprised:** Free, then Starter ₹499, Growth ₹1,499, Scale ₹4,999 and Business from ₹14,999 a month.
+- **Enterprised:** Free, then Starter ₹599, Growth ₹1,499 and Scale ₹3,749 a month, and ₹1 for each order above 3,000.
 
 ## 2. A fee on your sales
 

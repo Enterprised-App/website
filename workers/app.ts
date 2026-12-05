@@ -4,6 +4,28 @@ import { createRequestHandler } from "react-router";
 
 const app = new Hono();
 
+// X and others need og:title to draw a link card. Copy each page's own <title> and description, so no route repeats them.
+// They are added at </head>, once both have streamed past.
+function shareTags(res: Response, pathname: string) {
+	if (!res.headers.get("content-type")?.startsWith("text/html")) return res;
+	let title = "";
+	let description = "";
+	const attr = (v: string) => v.replace(/"/g, "&quot;").replace(/</g, "&lt;");
+	return new HTMLRewriter()
+		.on("head > title", { text: (t) => { title += t.text; } })
+		.on('head > meta[name="description"]', { element: (e) => { description = e.getAttribute("content") ?? ""; } })
+		.on("head", {
+			element: (head) => {
+				head.onEndTag((end) => {
+					// title is raw HTML text (already escaped); the attribute value from getAttribute is too, apart from quotes.
+					const tags = { "og:type": "website", "og:url": `https://enterprised.app${pathname}`, "og:title": title, "og:description": description };
+					end.before(Object.entries(tags).filter(([, v]) => v).map(([k, v]) => `<meta property="${k}" content="${attr(v)}">`).join(""), { html: true });
+				});
+			},
+		})
+		.transform(res);
+}
+
 // Security headers for every response. CSP allows Turnstile for the forms added later.
 app.use(
 	"*",
@@ -73,7 +95,7 @@ app.get("*", (c) => {
 	);
 	return requestHandler(c.req.raw, {
 		cloudflare: { env: c.env, ctx: c.executionCtx },
-	});
+	}).then((res) => shareTags(res, new URL(c.req.url).pathname));
 });
 
 export default app;

@@ -46,7 +46,7 @@ Look past the ₹0 headline. Check what each charges once you grow: a monthly pl
 
 ## In Enterprised
 
-The [Free plan](/pricing) gives you a store on a subdomain for up to 25 orders and 50 products a month, with a fully customizable checkout. Customers pay straight into your own Razorpay or Cashfree account. When you grow, Starter is ₹499 a month for up to 300 orders, with your own domain and unlimited products and staff. We charge per order, never a percentage of the order value.
+The [Free plan](/pricing) gives you a store on a subdomain for up to 25 orders and 50 products a month, with a fully customizable checkout. Customers pay straight into your own Razorpay or Cashfree account. When you grow, Starter is ₹599 a month for up to 300 orders, with your own domain and unlimited products and staff. We charge per order, never a percentage of the order value.
 
 [Start free](https://app.enterprised.app/signup) [See every feature](/features) [See pricing](/pricing)
 

@@ -9,6 +9,8 @@ export const site = {
 	discordUrl: "https://discord.gg/DUxdcCmG73",
 	docsRepoUrl: "https://github.com/example/docs", // [DOCS_REPO_URL]
 	legalName: "Gray Cup Enterprises Private Limited",
+	gstin: "07AAMCG4985H1Z2",
+	address: "4th Floor, 13/29 E-Block, Harsha Bhawan, Middle Circle, Connaught Place, New Delhi, Delhi 110001",
 	supportEmail: "support@example.com", // [CONFIRM]
 };
 

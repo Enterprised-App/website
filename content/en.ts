@@ -1,10 +1,10 @@
 // Page copy lists live here so Hindi can be added as content/hi.ts later. Facts come from the master brief only.
 export const en = {
-	worksWith: ["Razorpay", "Cashfree", "Shiprocket", "Delhivery", "WhatsApp", "Tally", "Zoho Books"],
+	worksWith: ["Razorpay", "Cashfree", "Delhivery", "WhatsApp", "Tally", "Zoho Books"],
 	features: [
 		["GST-ready by default", "HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and GSTR-1 export."],
 		["Checkout that fits India", "UPI first, then cards, netbanking and wallets. COD with fees and pincode checks."],
-		["Shipping sorted", "Shiprocket and Delhivery: rates, labels, tracking and RTO status in one place."],
+		["Shipping sorted", "Delhivery: rates, labels, tracking and RTO status in one place."],
 		["WhatsApp and email updates", "Order, shipping and delivery messages sent in your own brand."],
 		["Your domain, fast pages", "Connect your own domain with SSL on any paid plan. Pages are served from Cloudflare's network."],
 	],
@@ -35,9 +35,11 @@ export const en = {
 	noFee: ["Charged per order, not by order value. A big order costs the same as a small one.", "Customers pay straight into your own Razorpay or Cashfree account.", "Your gateway still charges its own fee (Razorpay's standard domestic rate is 2% plus GST)."],
 	notYet: ["No app store of thousands of apps", "No custom-code apps"],
 	pricingFaq: [
+		{ q: "Is there an AI chat for my shoppers?", a: "It's coming soon on every paid plan. It runs on Gemini 2.5 Flash-Lite with 1 million tokens a month per store included. You can bring your own Gemini or OpenRouter key instead, and that provider bills you for what it uses." },
+		{ q: "Will AI assistants mention my store?", a: "We can't promise that: each assistant decides what it cites. Your store is built to be easy for them to read, with structured data, a sitemap, llms.txt, Markdown pages and an MCP server." },
 		{ q: "What counts as an order?", a: "Every paid order placed on your store in a calendar month. Cancelled and unpaid orders don't count." },
 		{ q: "What happens if I go over my plan's orders?", a: "Your store keeps taking orders. Each order over your plan's limit costs ₹1, or you can move up a plan." },
-		{ q: "What if I sell more than 3,000 orders a month?", a: "Stay on Scale and pay ₹1 for each order above 3,000. For example, 10,000 orders a month is ₹3,999 + ₹7,000 = ₹10,999, plus GST. Top up your balance from the admin so orders never stop." },
+		{ q: "What if I sell more than 3,000 orders a month?", a: "Stay on Scale and pay ₹1 for each order above 3,000. For example, 10,000 orders a month is ₹3,749 + ₹7,000 = ₹10,749, plus GST. Top up your balance from the admin so orders never stop." },
 		{ q: "Is the Free plan limited?", a: "Free covers up to 25 orders and 50 products a month, with one staff account and a subdomain. Paid plans have unlimited products and staff and your own domain." },
 		{ q: "Can I sell in person?", a: "Yes, on Growth and Scale. In-person sales (POS) include 2 locations; each extra location is ₹1,500 a month." },
 		{ q: "Do you charge GST?", a: "Yes. Prices on this page exclude 18% GST, which is added at checkout. You get a GST invoice for your subscription." },

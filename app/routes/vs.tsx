@@ -57,7 +57,7 @@ export default function Vs({ loaderData }: Route.ComponentProps) {
 			<div className="mx-auto mt-16 max-w-[720px] text-lg">
 				<h2 className="text-center text-3xl font-medium md:text-4xl">Keep more of every order</h2>
 				<p className="mt-4"><strong>{c.name}:</strong> {c.pricing}. {c.feeModel}.</p>
-				<p className="mt-3"><strong>{site.name}:</strong> free for 25 orders a month, ₹499 a month for up to 300, and more orders cost more, but <strong>we never take a percentage of the order value</strong>. A ₹200 order and a ₹20,000 order cost you the same.</p>
+				<p className="mt-3"><strong>{site.name}:</strong> free for 25 orders a month, ₹599 a month for up to 300, and more orders cost more, but <strong>we never take a percentage of the order value</strong>. A ₹200 order and a ₹20,000 order cost you the same.</p>
 			</div>
 			{c.plans && <div className="mx-auto mt-8 max-w-[1000px]"><VsCalculator c={c} /></div>}
 

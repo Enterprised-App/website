@@ -47,7 +47,7 @@ Enterprised is an ecommerce website builder for India. It includes:
 - [SEO for every store](/features/seo) and a [Google Shopping feed](/features/google-shopping-feed).
 - [Payments to your own Razorpay or Cashfree account](/features/payments) and [Delhivery shipping](/features/shipping).
 - [Coupons by pincode](/features/coupons-and-referrals).
-- Plans priced per order: free for 25 orders, ₹499 a month for 300, and never a percentage of your sales.
+- Plans priced per order: free for 25 orders, ₹599 a month for 300, and never a percentage of your sales.
 
 See [pricing](/pricing).
 

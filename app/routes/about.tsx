@@ -59,8 +59,8 @@ export default function About() {
 			<ul className="space-y-1">
 				<li>Legal name: {facts.legalName}</li>
 				<li>Country: India</li>
-				<li>GSTIN: [GSTIN]</li>
-				<li>Registered address: [REGISTERED ADDRESS]</li>
+				<li>GSTIN: {site.gstin}</li>
+				<li>Registered address: {site.address}</li>
 				<li>Contact: <a className="underline" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>, or use the <a className="underline" href="/contact">contact form</a></li>
 			</ul>
 

@@ -55,6 +55,10 @@ export function Header() {
 export const RIBBON_PAGES: Record<string, "brown" | "lilac" | "orange" | "purple"> = { "/": "brown", "/features": "orange", "/pricing": "lilac", "/themes": "purple" };
 const LIGHT_FOOTER = new Set(["lilac"]); // footers that need dark text and dark buttons
 
+// Offered by both Razorpay and Cashfree checkouts.
+const PAYMENT_LOGOS = [["upi", "UPI"], ["googlepay", "Google Pay"], ["phonepe", "PhonePe"], ["paytm", "Paytm"], ["amazonpay", "Amazon Pay"], ["visa", "Visa"], ["mastercard", "Mastercard"], ["rupay", "RuPay"], ["amex", "American Express"], ["dinersclub", "Diners Club"]];
+const PAYMENT_TEXT = ["Net banking", "Wallets", "EMI", "Pay Later"];
+
 export function Footer() {
 	const { pathname } = useLocation();
 	// Per-page Markdown exists for the home page and every docs page.
@@ -101,13 +105,19 @@ export function Footer() {
 						</div>
 					))}
 				</div>
+				<ul aria-label="Payment methods" className="wrap flex flex-wrap gap-2 border-t border-[var(--fg)]/15 py-5">
+					{PAYMENT_LOGOS.map(([file, name]) => (
+						<li key={file} className="grid h-9 w-16 place-items-center rounded-md bg-white px-2"><img src={`/logos/${file}.svg`} alt={name} loading="lazy" className="max-h-5 w-full object-contain" /></li>
+					))}
+					{PAYMENT_TEXT.map((t) => <li key={t} className="grid h-9 place-items-center rounded-md bg-white px-3 text-xs font-semibold text-ink">{t}</li>)}
+				</ul>
 				<div className="wrap flex flex-wrap gap-3 border-t border-[var(--fg)]/15 py-5">
-					{[["Razorpay", "https://razorpay.com", "/logos/razorpay-partner.svg"], ["Cashfree", "https://www.cashfree.com", "/logos/cashfree-partner.png"]].map(([name, href, src]) => (
-						<a key={name} href={href} target="_blank" rel="noopener"><img src={src} alt={`${name} partner`} width="151" height="44" loading="lazy" /></a>
+					{[["Razorpay", "https://rzp.io/rzp/H1ZX2aqo", "/logos/razorpay-partner.svg"], ["Cashfree", "https://merchant.cashfree.com/merchants/signup?referrer=partner&refCode=CFPGY768561", "/logos/cashfree-partner.png"]].map(([name, href, src]) => (
+						<a key={name} href={href} target="_blank" rel="noopener sponsored"><img src={src} alt={`${name} partner`} width="151" height="44" loading="lazy" /></a>
 					))}
 				</div>
 				<div className="wrap flex flex-wrap justify-between gap-2 border-t border-[var(--fg)]/15 py-5 text-sm text-[var(--fg)]/60">
-					<p>© {new Date().getFullYear()} {site.legalName} · GSTIN [GSTIN] · [REGISTERED ADDRESS]</p>
+					<p>© {new Date().getFullYear()} {site.legalName} · GSTIN {site.gstin} · {site.address}</p>
 					<p className="flex flex-wrap gap-x-4"><Link to="/legal/privacy" className="hover:underline">Privacy</Link><Link to="/legal/terms" className="hover:underline">Terms</Link><Link to="/legal/refunds" className="hover:underline">Refunds</Link><span>{site.name} is run by {site.legalName}.</span></p>
 				</div>
 			</footer>

@@ -44,7 +44,7 @@ export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 					<div className="mt-6 flex flex-wrap gap-3">
 						<a href={themeUrl(t.slug)} onClick={() => track("theme_use_click", { theme: t.slug })} className="btn btn-dark px-6">Use this theme</a>
 						<a href={t.previewUrl} target="_blank" rel="noreferrer" onClick={() => track("theme_preview_open", { theme: t.slug })} className="btn btn-paper px-6">
-							Live preview<span aria-hidden> ↗</span><span className="sr-only"> (opens in a new tab)</span>
+							Live preview<span className="sr-only"> (opens in a new tab)</span>
 						</a>
 					</div>
 					<h2 className="mt-8 font-semibold">Best for</h2>

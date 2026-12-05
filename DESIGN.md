@@ -240,8 +240,17 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
 - Every animation stops under `prefers-reduced-motion`.
 - Rotating words in the hero (Razorpay, Cashfree, PayU) are fine. Keep it to one moving thing per screen.
 
+## 8b. Store themes
+
+- **Every theme page on a preview site** carries the preview bar (which theme, About this theme, All themes, Pricing, Start free). No arrow on its button.
+- **Every theme** has product reviews with a form anyone can use, a cart sidebar and a cart page, and About, Refunds and cancellation, Privacy and Terms pages.
+- **Option buttons** (sizes) show a price only when the prices differ.
+- **Choices** that don't change the price, such as grind size, are offered on the product page.
+- **Themes gallery:** "Request theme" button above the grid, on the right, opening a dialog.
+
 ## 9. Removed, and we don't want them back
 
+- The ↗ up-right arrow icon (lucide `ArrowUpRight`), anywhere: website, docs, app and themes. Links and buttons that leave the page are text only.
 - Floating chips and dots around the hero.
 - Icon tiles above card titles.
 - "Most popular" badges on plans.

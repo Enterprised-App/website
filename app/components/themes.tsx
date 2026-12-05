@@ -18,7 +18,7 @@ export function ThemeCard({ t }: { t: Theme }) {
 			</div>
 			<div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
 				<a href={themeUrl(t.slug)} onClick={() => track("theme_use_click", { theme: t.slug })} className="btn btn-dark w-full px-3 sm:w-auto sm:px-5">Use this theme</a>
-				<a href={t.previewUrl} target="_blank" rel="noreferrer" onClick={() => track("theme_preview_open", { theme: t.slug })} className="font-medium hover:underline">Preview<span aria-hidden> ↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+				<a href={t.previewUrl} target="_blank" rel="noreferrer" onClick={() => track("theme_preview_open", { theme: t.slug })} className="font-medium hover:underline">Preview<span className="sr-only"> (opens in a new tab)</span></a>
 			</div>
 		</article>
 	);

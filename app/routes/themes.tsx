@@ -5,7 +5,7 @@ import { site } from "../config/site";
 import { categories, themes } from "../lib/themes";
 import { ThemeCard } from "../components/themes";
 import { ApiForm } from "../components/forms";
-import { Button, Card, Select } from "../components/ui";
+import { Button, Select } from "../components/ui";
 import { RibbonEnd } from "../components/bits";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -61,6 +61,7 @@ export default function Themes() {
 	const [sp] = useSearchParams();
 	const submit = useSubmit();
 	const formRef = useRef<HTMLFormElement>(null);
+	const dialogRef = useRef<HTMLDialogElement>(null);
 	const q = (sp.get("q") ?? "").toLowerCase();
 	const cat = sp.getAll("category");
 	const sort = sp.get("sort") ?? "popular";
@@ -95,17 +96,26 @@ export default function Themes() {
 					<a href="/themes" className="block text-muted underline">Clear filters</a>
 				</aside>
 				<div>
-					<p className="mb-4 text-muted" aria-live="polite">{list.length} {list.length === 1 ? "theme" : "themes"}</p>
+					<div className="mb-4 flex items-center justify-between gap-4">
+						<p className="text-muted" aria-live="polite">{list.length} {list.length === 1 ? "theme" : "themes"}</p>
+						<button type="button" className="btn btn-dark" aria-haspopup="dialog" onClick={() => { dialogRef.current?.showModal(); track("theme_request_open"); }}>Request theme</button>
+					</div>
 					{list.length ? (
 						<ul className="grid gap-4 grid-cols-2 md:grid-cols-3">{list.map((t) => <li key={t.slug} className="flex"><ThemeCard t={t} /></li>)}</ul>
-					) : <p className="rounded-card bg-surface p-6">No themes match. <a className="underline" href="/themes">Clear filters</a> or request one below.</p>}
+					) : <p className="rounded-card bg-surface p-6">No themes match. <a className="underline" href="/themes">Clear filters</a> or request one with the button above.</p>}
 				</div>
 			</Form>
-			<Card className="mt-16 max-w-xl"><h2 className="mb-3 text-2xl font-medium">Request a theme</h2>
+			{/* Outside the filter form: forms can't nest. */}
+			<dialog ref={dialogRef} aria-labelledby="request-theme" className="m-auto w-[min(92vw,32rem)] rounded-card border border-line bg-bg p-6 text-ink backdrop:bg-black/40">
+				<div className="mb-3 flex items-center justify-between gap-4">
+					<h2 id="request-theme" className="text-2xl font-medium">Request a theme</h2>
+					<button type="button" className="underline" onClick={() => dialogRef.current?.close()}>Close</button>
+				</div>
 				<ApiForm kind="theme_request" submit="Request theme" fields={[
 					{ name: "category", label: "Your category", required: true },
 					{ name: "storeUrl", label: "Example store URL", type: "url" },
-					{ name: "email", label: "Email", type: "email", required: true }]} /></Card>
+					{ name: "email", label: "Email", type: "email", required: true }]} />
+			</dialog>
 		</section>
 		<RibbonEnd title="Change your look any time" text="Switch themes in a click. Your products, prices, orders and checkout stay exactly as they are.">
 			<Button href={site.signupUrl} size="lg">Start free</Button><Button href="/pricing" variant="secondary" size="lg">See pricing</Button>

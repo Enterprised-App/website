@@ -31,7 +31,7 @@ export default function Home() {
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We charge per order, never a percentage of what you sell.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>
-					<Button href={site.bookingUrl} variant="secondary" size="lg">See a live demo store</Button>
+					<Button href={site.demoUrl} variant="secondary" size="lg">See the live demo</Button>
 				</div>
 				<p className="mt-4 text-sm text-muted">14 days free, then ₹99 a month for 3 months.</p>
 			</section>

@@ -4,6 +4,7 @@ export const site = {
 	domain: "enterprised.app",
 	signupUrl: "https://app.enterprised.app/signup",
 	loginUrl: "https://app.enterprised.app/login",
+	demoUrl: "https://admin-demo.enterprised.app", // read-only demo admin
 	bookingUrl: "https://example.com/book", // [BOOKING_URL]
 	discordUrl: "https://discord.gg/DUxdcCmG73",
 	docsRepoUrl: "https://github.com/example/docs", // [DOCS_REPO_URL]

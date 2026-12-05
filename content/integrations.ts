@@ -1,6 +1,6 @@
 // The /integrations directory and its /integrations/:slug pages. "available" means it works in app.enterprised.app
 // today (Enterprised-App/app: Integrations page, SEO feeds, assistant); "soon" is planned, and its page says so.
-// We say "works with": none of these are partnerships.
+// Razorpay and Cashfree are partnerships. For everything else we say "works with".
 export type Integration = {
 	slug: string; name: string; category: Category; logo?: string; status: "available" | "soon";
 	text: string;                 // one line, for the card

@@ -300,3 +300,6 @@ img, svg { -webkit-user-drag: none; user-select: none; }
 .cookie-banner { animation: cookie-in .4s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } }
 @media (prefers-reduced-motion: reduce) { .cookie-banner { animation: none; } }
+
+/* Tailwind 4 leaves buttons with the arrow cursor. */
+@layer base { button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary { cursor: pointer; } }

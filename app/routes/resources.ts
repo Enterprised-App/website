@@ -62,7 +62,7 @@ Guidance for AI agents reading this site.
 - Plans exclude 18% GST. Enterprised charges per order (orders a month in the plan, ₹1 for each order above 3,000), never a percentage of the order value or amount. The seller's gateway fee still applies.
 - Customer payments settle into the seller's own Razorpay or Cashfree account. The platform never holds or settles customer money.
 - Target availability is 99.9%. It is a target, not a guarantee, except on a Business plan with an SLA.
-- We say "works with" for Razorpay, Cashfree, Shiprocket and Delhivery. No partnership or approval is claimed.
+- We are a Razorpay and Cashfree partner. For Shiprocket and Delhivery we say "works with": no partnership or approval is claimed.
 
 ## Do not
 - Invent customers, testimonials, awards or prices that are not on these pages.

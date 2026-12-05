@@ -173,7 +173,7 @@ export function NoFeeSection({ points }: { points: string[] }) {
 	);
 }
 
-// Logo row: grayscale until hovered or focused. Names are shown to say what works with the product, not to claim partnerships.
+// Logo row: grayscale until hovered or focused. Names are shown to say what works with the product, not to claim partnerships (only Razorpay and Cashfree are partners).
 export function LogoStrip({ items }: { items: { name: string; src: string }[] }) {
 	return (
 		<ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4" aria-label="Works with">

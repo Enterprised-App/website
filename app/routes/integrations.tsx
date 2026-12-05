@@ -27,7 +27,7 @@ export default function Integrations() {
 			<JsonLd data={ld} />
 			<div className="text-center">
 				<h1 className="text-4xl font-medium md:text-5xl">{site.name} integrations</h1>
-				<p className="mx-auto mt-4 max-w-xl text-lg text-muted md:text-xl">Payments, shipping, AI and the tools you already use, connected to your store. You connect your own accounts; we say "works with", not partner.</p>
+				<p className="mx-auto mt-4 max-w-xl text-lg text-muted md:text-xl">Payments, shipping, AI and the tools you already use, connected to your store. You connect your own accounts. We are a Razorpay and Cashfree partner.</p>
 				<input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search integrations…" aria-label="Search integrations" className="mx-auto mt-8 block min-h-12 w-full max-w-md rounded-full border border-line bg-white px-5" />
 			</div>
 			<div className="mt-14 grid gap-8 md:grid-cols-[180px_1fr]">

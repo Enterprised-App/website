@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { site, nav, footerCols } from "../config/site";
 import { Button, DiscordButton } from "./ui";
+import ArrowFillButton from "./ui/arrow-fill-button";
 import { Rail, RibbonEnd } from "./bits";
 
 export function Header() {
@@ -18,6 +19,7 @@ export function Header() {
 				</nav>
 				<div className="hidden items-center gap-4 lg:flex">
 					<a href={site.loginUrl} className="font-medium">Log in</a>
+					<ArrowFillButton href={site.demoUrl}>Live demo</ArrowFillButton>
 					<Button href={site.signupUrl}>Start free trial</Button>
 				</div>
 				<button
@@ -40,6 +42,7 @@ export function Header() {
 						<Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-2xl font-display">{n.label}</Link>
 					))}
 					<a href={site.loginUrl} className="flex min-h-11 items-center text-xl">Log in</a>
+					<ArrowFillButton href={site.demoUrl}>Live demo</ArrowFillButton>
 					<Button href={site.signupUrl}>Start free trial</Button>
 				</nav>
 			)}
@@ -96,6 +99,11 @@ export function Footer() {
 								))}
 							</ul>
 						</div>
+					))}
+				</div>
+				<div className="wrap flex flex-wrap gap-3 border-t border-[var(--fg)]/15 py-5">
+					{[["Razorpay", "https://razorpay.com", "/logos/razorpay-partner.svg"], ["Cashfree", "https://www.cashfree.com", "/logos/cashfree-partner.png"]].map(([name, href, src]) => (
+						<a key={name} href={href} target="_blank" rel="noopener"><img src={src} alt={`${name} partner`} width="151" height="44" loading="lazy" /></a>
 					))}
 				</div>
 				<div className="wrap flex flex-wrap justify-between gap-2 border-t border-[var(--fg)]/15 py-5 text-sm text-[var(--fg)]/60">

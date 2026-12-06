@@ -27,6 +27,7 @@ export default function Home() {
 				<HeroBoard className="block w-full" />
 			</div>
 			<section className="wrap relative z-10 pb-6 pt-8 text-center md:pt-12">
+				<Eyebrow>Agentic Commerce Platform</Eyebrow>
 				<h1 className="mx-auto max-w-3xl text-4xl font-medium sm:text-5xl md:text-6xl">Your store. Your payments. Priced per order.</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We charge per order, never a percentage of what you sell.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">

@@ -13,7 +13,7 @@ Indian payment gateways follow RBI rules, including KYC and anti-money-launderin
 
 ## 10 tips to get verified by a payment gateway
 
-1. **Register your business properly.** A proprietorship with a GST or Udyam registration is easier to verify than an informal seller. Choose the structure that fits you.
+1. **Register your business properly, and get an MSME (Udyam) certificate.** A proprietorship with a GST or Udyam registration is far easier to verify than an informal seller, and Razorpay lists the MSME/Udyam certificate as a business registration proof. It is free to get on the [Udyam portal](https://udyamregistration.gov.in/).
 2. **Make PAN, bank and application names match exactly.** Name mismatches are one of the most common causes of delay.
 3. **Use a bank account that fits your entity.** Individuals and proprietors can often use savings accounts; firms and companies need current accounts in the business name.
 4. **Upload sharp, current documents.** No blur, no cropping, nothing expired.
@@ -44,7 +44,7 @@ Selling abroad? Stripe is invite-only in India, so read [how to get a Stripe acc
 
 ## Test your store before you apply
 
-On Enterprised you can build your store, add products and policies, and have a complete website ready before you apply. Then [connect your gateway](/features/payments) and send a ₹1 test payment. Payments go straight to your own account; we never hold your money.
+On Enterprised you can build your store, add products and policies, and have a complete website ready before you apply. Then open **Integrations** in the admin: you can create a Razorpay or Cashfree account from there, or connect one you already have, and [send a ₹1 test payment](/features/payments). Payments go straight to your own account; we never hold your money.
 
 [Start free](https://app.enterprised.app/signup) [Payments](/features/payments) [All integrations](/integrations)
 

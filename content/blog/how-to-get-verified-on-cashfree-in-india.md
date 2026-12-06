@@ -7,6 +7,15 @@ author: The Enterprised team
 
 To get verified on Cashfree, you submit your business details and KYC documents, Cashfree checks them along with your website, and your account goes live once the review passes. Nobody can promise approval, but most delays come from small, avoidable mistakes. This guide covers what Cashfree checks and how to improve your chances of getting your Cashfree account verified.
 
+## Two ways to use Cashfree with an Enterprised store
+
+You do not have to leave the admin to get started. In your store admin, open **Integrations** and choose **Cashfree**:
+
+1. **Open a new Cashfree account from inside the admin.** Choose **Create a Cashfree account** and you are taken through Cashfree's sign-up. Cashfree then does the KYC and approval itself, using the checklist in this guide. Once you are approved, come back to the admin and connect.
+2. **Connect an account you already have.** Paste your Cashfree API keys into the same page. We check them with Cashfree before saving. Follow the [Cashfree setup guide](https://docs.enterprised.app/docs/payments/connect-cashfree).
+
+Either way, Cashfree verifies your business, not us, and payments settle straight into your own Cashfree account. We never hold your money.
+
 ## What Cashfree checks before it approves you
 
 Cashfree is an RBI-authorised payment aggregator, so it has to verify who you are and what you sell. By its own description, onboarding covers KYC and KYB checks, bank account validation, a review of your business model and website, and a risk assessment. It looks for answers to a few questions:
@@ -29,6 +38,10 @@ Document requirements differ by business type, industry and risk, so Cashfree do
 7. **Add GST details if you have them.** GST registration is required once your turnover crosses the limit, and having it ready makes your profile more credible. See [how to charge GST on an online store](/blog/how-to-charge-gst-on-an-online-store-in-india).
 8. **Give a realistic expected volume.** A huge figure for a brand-new store, or a figure that does not fit your business, can trigger extra questions.
 9. **Reply fast to follow-up questions.** If Cashfree asks for more information, answer the same day with exactly what was asked.
+
+## Get an MSME (Udyam) certificate
+
+Cashfree verifies that your business is real and registered, and a Udyam (MSME) certificate is a government record that says so, in your business's name and address. Requirements depend on your entity type and category, so confirm in your Cashfree dashboard whether it is accepted for you. If you have no GST yet, it is still worth having ready, because it gives the reviewer a proof beyond your PAN. Udyam (MSME) registration is free on the government's [Udyam portal](https://udyamregistration.gov.in/) and gives you a certificate in your business's name.
 
 ## What your website needs
 
@@ -55,7 +68,7 @@ Cashfree publishes information on international payments and holds the RBI's cro
 
 On Enterprised, payments go straight into your own Cashfree account. We never hold your money. Follow the [Cashfree setup guide](https://docs.enterprised.app/docs/payments/connect-cashfree) and send a ₹1 test payment. You can also compare gateways in [Razorpay vs Cashfree](/blog/razorpay-vs-cashfree-for-your-online-store) or read about [every payment option we support](/features/payments).
 
-Not yet a Cashfree user? You can [create a Cashfree account here](https://merchant.cashfree.com/merchants/signup?referrer=partner&refCode=CFPGY768561). If your Cashfree application is stuck, our guide on [getting approved by payment gateways in India](/blog/how-to-get-approved-by-payment-gateways-in-india) applies to all of them.
+Not yet a Cashfree user? The easiest way is **Integrations > Cashfree** in your admin. You can also [create a Cashfree account directly](https://merchant.cashfree.com/merchants/signup?referrer=partner&refCode=CFPGY768561). If your Cashfree application is stuck, our guide on [getting approved by payment gateways in India](/blog/how-to-get-approved-by-payment-gateways-in-india) applies to all of them.
 
 We work with Razorpay and Cashfree, and may earn a referral fee if you sign up through our links. It costs you nothing extra.
 

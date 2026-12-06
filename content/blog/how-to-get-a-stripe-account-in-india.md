@@ -31,7 +31,7 @@ Indian sellers who want to accept payments, including from customers abroad, can
 
 Both need KYC and business verification first. Follow our guides on [getting your Razorpay account approved](/blog/how-to-get-razorpay-account-approved-in-india) and [getting verified on Cashfree](/blog/how-to-get-verified-on-cashfree-in-india). For tips that work with any gateway, read [how to get approved by payment gateways in India](/blog/how-to-get-approved-by-payment-gateways-in-india).
 
-If you want to start now, you can [sign up for Razorpay](https://rzp.io/rzp/H1ZX2aqo) or [create a Cashfree account](https://merchant.cashfree.com/merchants/signup?referrer=partner&refCode=CFPGY768561).
+If you want to start now, open **Integrations** in your Enterprised admin and create a Razorpay or Cashfree account from there. Or [sign up for Razorpay directly](https://rzp.io/rzp/H1ZX2aqo) or [create a Cashfree account directly](https://merchant.cashfree.com/merchants/signup?referrer=partner&refCode=CFPGY768561).
 
 We work with Razorpay and Cashfree, and may earn a referral fee if you sign up through our links. It costs you nothing extra.
 

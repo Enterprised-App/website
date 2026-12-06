@@ -7,6 +7,15 @@ author: The Enterprised team
 
 To get a Razorpay account approved, you complete the KYC form in the dashboard with accurate business details and documents, add your website, and wait for Razorpay's review. Approval is never guaranteed, but a clean, consistent application gets through far more often. Here is how to improve your chances of Razorpay activation.
 
+## Two ways to use Razorpay with an Enterprised store
+
+You do not have to leave the admin to get started. In your store admin, open **Integrations** and choose **Razorpay**:
+
+1. **Open a new Razorpay account from inside the admin.** Choose **Create a Razorpay account** and you are taken through Razorpay's sign-up. Razorpay then does the KYC and approval itself, using the checklist in this guide. Once you are approved, come back to the admin and connect.
+2. **Connect an account you already have.** Paste your Razorpay API keys into the same page. We check them with Razorpay before saving. Follow the [Razorpay setup guide](https://docs.enterprised.app/docs/payments/connect-razorpay).
+
+Either way, Razorpay verifies your business, not us, and payments settle straight into your own Razorpay account. We never hold your money.
+
 ## How Razorpay account activation works
 
 Razorpay's KYC is fully online. You sign up, fill in your business type, upload documents and bank details, and add your website or app. Razorpay then reviews the application. The account state tells you what to do next: if it needs clarification, you answer from the dashboard; if it is rejected, you read the stated reason before applying again.
@@ -24,6 +33,10 @@ Razorpay's own guide lists these as typical. Always confirm the current list in 
 - **Private or public limited company:** certificate of incorporation, MoA and AoA, company PAN, directors' documents, a board resolution and a current account.
 
 Razorpay's guide says GST is required once turnover crosses ₹20 lakh (₹10 lakh in special category states), and that some gateways ask for it earlier.
+
+## Get an MSME (Udyam) certificate
+
+If you are a proprietor, an MSME/Udyam certificate is one of the business registration proofs Razorpay's own guide lists, alongside GST and a Shop and Establishment certificate. It shows a government record of your business, name and address, which gives the reviewer something solid to match against your PAN and bank account. For a small seller without GST yet, it can make the difference between a thin application and a credible one. Udyam (MSME) registration is free on the government's [Udyam portal](https://udyamregistration.gov.in/) and gives you a certificate in your business's name. It does not guarantee approval, but it is one of the easiest ways to strengthen your application.
 
 ## 8 ways to improve your chances
 
@@ -58,7 +71,7 @@ Razorpay lets eligible businesses enable international payments from the dashboa
 
 Once Razorpay is live, connect it on Enterprised and payments settle into your own account. We never hold your money. See [Razorpay on Enterprised](/integrations/razorpay), the [setup guide](https://docs.enterprised.app/docs/payments/connect-razorpay) and [Razorpay vs Cashfree](/blog/razorpay-vs-cashfree-for-your-online-store).
 
-Need an account? You can [sign up for Razorpay here](https://rzp.io/rzp/H1ZX2aqo).
+Easiest is **Integrations > Razorpay** in your admin. You can also [sign up for Razorpay directly](https://rzp.io/rzp/H1ZX2aqo).
 
 We work with Razorpay and Cashfree, and may earn a referral fee if you sign up through our links. It costs you nothing extra.
 

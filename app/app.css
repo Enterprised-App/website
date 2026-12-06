@@ -273,7 +273,7 @@ h1, h2, h3 {
 .md a.btn-dark { color: #fff; }
 .md a.btn-paper { color: var(--ink); }
 
-/* Article call-to-action: three ways to connect a gateway. The first (via the Enterprised admin) is blue, the others gray. */
+/* Article call-to-action: three ways to connect a gateway. The first (via the Enterprised admin) is logo purple (white text 5.3:1), the others gray. */
 .md .route-box { display: grid; gap: 14px; margin-block: 1.75rem; padding: 14px; border: 1px solid var(--border); border-radius: 20px; background: #fff; }
 @media (min-width: 720px) { .md .route-box { grid-template-columns: 1fr 1fr; } .md .route-card--blue { grid-column: 1 / -1; } }
 .md .route-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; border-radius: 14px; background: #f1f1f2; color: var(--ink); }
@@ -281,7 +281,7 @@ h1, h2, h3 {
 .md .route-card p, .md .route-card ul { margin: 0; font-size: 0.95rem; line-height: 1.6; }
 .md .route-card ul { padding-left: 1.1rem; }
 .md .route-card a.btn { margin-top: auto; }
-.md .route-card--blue { background: #1d4ed8; color: #fff; }
+.md .route-card--blue { background: #8b3fe6; color: #fff; }
 .md .route-card--blue h3, .md .route-card--blue li, .md .route-card--blue b { color: #fff; }
 .md .route-tag { padding: 2px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.18); font-size: 0.75rem; font-weight: 600; }
 .md a.btn-light { color: var(--ink); }

@@ -74,17 +74,18 @@ A **private limited company** is reviewed more closely, because Cashfree must al
 
 Two things matter most: the company name must match across the incorporation certificate, business PAN, GST and bank account, and the **authorised signatory** (the person applying) must be named in the board resolution. A missing resolution or a mismatched name is the usual reason a company application is held.
 
-## 9 ways to improve your chances of getting verified
+## 10 ways to improve your chances of getting verified
 
 1. **Match names everywhere.** Your PAN, bank account and application should carry the same name. Even small spelling differences cause delays.
-2. **Choose the right business type.** Individual, proprietorship, partnership, LLP and company each need different documents. Pick the one that matches your actual registration.
-3. **Use a bank account in the right name.** Individuals and proprietors can usually use a personal savings account. Partnerships, LLPs and companies need a current account in the business name.
-4. **Upload clear, current documents.** Use sharp scans that show all four corners. Expired or cropped documents are a common reason for rejection.
-5. **Describe your business precisely.** "Handmade cotton kurtas, sold online to customers across India" is much clearer than "online services". Vague descriptions slow the review.
-6. **Make your website complete before applying.** It should be live, with real products and prices. See the checklist below.
-7. **Add GST details if you have them.** GST registration is required once your turnover crosses the limit, and having it ready makes your profile more credible. See [how to charge GST on an online store](/blog/how-to-charge-gst-on-an-online-store-in-india).
-8. **Give a realistic expected volume.** A huge figure for a brand-new store, or a figure that does not fit your business, can trigger extra questions.
-9. **Reply fast to follow-up questions.** If Cashfree asks for more information, answer the same day with exactly what was asked.
+2. **Get an MSME (Udyam) certificate.** It is free on the [Udyam portal](https://udyamregistration.gov.in/) and gives the reviewer a government record of your business, in its name and address. Confirm in your Cashfree dashboard that it is accepted for your entity type.
+3. **Choose the right business type.** Individual, proprietorship, partnership, LLP and company each need different documents. Pick the one that matches your actual registration.
+4. **Use a bank account in the right name.** Individuals and proprietors can usually use a personal savings account. Partnerships, LLPs and companies need a current account in the business name.
+5. **Upload clear, current documents.** Use sharp scans that show all four corners. Expired or cropped documents are a common reason for rejection.
+6. **Describe your business precisely.** "Handmade cotton kurtas, sold online to customers across India" is much clearer than "online services". Vague descriptions slow the review.
+7. **Make your website complete before applying.** It should be live, with real products and prices. See the checklist below.
+8. **Add GST details if you have them.** GST registration is required once your turnover crosses the limit, and having it ready makes your profile more credible. See [how to charge GST on an online store](/blog/how-to-charge-gst-on-an-online-store-in-india).
+9. **Give a realistic expected volume.** A huge figure for a brand-new store, or a figure that does not fit your business, can trigger extra questions.
+10. **Reply fast to follow-up questions.** If Cashfree asks for more information, answer the same day with exactly what was asked.
 
 ## Get an MSME (Udyam) certificate
 

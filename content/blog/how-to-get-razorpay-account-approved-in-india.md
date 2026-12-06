@@ -80,16 +80,17 @@ Two things matter most: the company name must match across the incorporation cer
 
 If you are a proprietor, an MSME/Udyam certificate is one of the business registration proofs Razorpay's own guide lists, alongside GST and a Shop and Establishment certificate. It shows a government record of your business, name and address, which gives the reviewer something solid to match against your PAN and bank account. For a small seller without GST yet, it can make the difference between a thin application and a credible one. Udyam (MSME) registration is free on the government's [Udyam portal](https://udyamregistration.gov.in/) and gives you a certificate in your business's name. It does not guarantee approval, but it is one of the easiest ways to strengthen your application.
 
-## 8 ways to improve your chances
+## 9 ways to improve your chances
 
 1. **Make names match.** PAN, bank account and application should show the same name. Razorpay says the PAN and address proof must belong to the same person.
-2. **Pick the right business type and category.** Choose a specific category, not "Others".
-3. **Use clear, current scans.** Blurry or expired documents are a top reason for delay.
-4. **Use a business email and phone number.** A domain email looks more credible than a free one.
-5. **Have a complete website.** See below.
-6. **Check that your product is allowed.** Some categories need a licence, such as FSSAI for food, and some are not supported.
-7. **Do the video KYC properly if asked.** Be in good light, with your original documents.
-8. **Answer "needs clarification" quickly** with exactly what was asked.
+2. **Get an MSME (Udyam) certificate.** Razorpay's own guide lists it as a business registration proof for proprietors. It is free on the [Udyam portal](https://udyamregistration.gov.in/) and is often the easiest strong document if you do not have GST yet.
+3. **Pick the right business type and category.** Choose a specific category, not "Others".
+4. **Use clear, current scans.** Blurry or expired documents are a top reason for delay.
+5. **Use a business email and phone number.** A domain email looks more credible than a free one.
+6. **Have a complete website.** See below.
+7. **Check that your product is allowed.** Some categories need a licence, such as FSSAI for food, and some are not supported.
+8. **Do the video KYC properly if asked.** Be in good light, with your original documents.
+9. **Answer "needs clarification" quickly** with exactly what was asked.
 
 ## What your website must show
 

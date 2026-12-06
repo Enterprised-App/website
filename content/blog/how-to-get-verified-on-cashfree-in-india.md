@@ -1,20 +1,40 @@
 ---
-title: How to get verified on Cashfree in India: 9 ways to improve your approval chances
-description: Cashfree verifies every business before it goes live. Here is how to get verified on Cashfree: the documents, website checks and common mistakes that decide approval.
+title: How to get verified on Cashfree in India as an individual or private limited company
+description: How to get verified on Cashfree as an individual or a private limited company: the documents, website checks and mistakes that decide approval.
 date: 2026-12-06
 author: The Enterprised team
 ---
 
 To get verified on Cashfree, you submit your business details and KYC documents, Cashfree checks them along with your website, and your account goes live once the review passes. Nobody can promise approval, but most delays come from small, avoidable mistakes. This guide covers what Cashfree checks and how to improve your chances of getting your Cashfree account verified.
 
-## Two ways to use Cashfree with an Enterprised store
+## Three ways to use Cashfree with an Enterprised store
 
-You do not have to leave the admin to get started. In your store admin, open **Integrations** and choose **Cashfree**:
+Pick the one that fits where you are. Option 1 is the one we recommend.
 
-1. **Open a new Cashfree account from inside the admin.** Choose **Create a Cashfree account** and you are taken through Cashfree's sign-up. Cashfree then does the KYC and approval itself, using the checklist in this guide. Once you are approved, come back to the admin and connect.
-2. **Connect an account you already have.** Paste your Cashfree API keys into the same page. We check them with Cashfree before saving. Follow the [Cashfree setup guide](https://docs.enterprised.app/docs/payments/connect-cashfree).
+<div class="route-box">
+<div class="route-card route-card--blue">
+<span class="route-tag">Recommended</span>
+<h3>1. Open Cashfree from your Enterprised admin</h3>
+<ul>
+<li>In <b>Integrations</b>, choose <b>Cashfree</b> and start your account from there. You get an invite through us.</li>
+<li>We can see an overview of your account, so your Cashfree account stays connected to your store.</li>
+<li>You get better support from our side if anything gets stuck.</li>
+</ul>
+<a class="btn btn-light" href="https://app.enterprised.app/signup">Open Cashfree from the admin</a>
+</div>
+<div class="route-card">
+<h3>2. Create a new Cashfree account yourself</h3>
+<p>Sign up with our referral link, finish KYC with Cashfree, then connect your keys in the admin.</p>
+<a class="btn btn-paper" href="https://merchant.cashfree.com/merchants/signup?referrer=partner&refCode=CFPGY768561">Create a Cashfree account</a>
+</div>
+<div class="route-card">
+<h3>3. Already have Cashfree? Add your API keys</h3>
+<p>Paste your API keys in <b>Integrations &gt; Cashfree</b> in the admin and save. Don't worry: we check them with Cashfree first and store them encrypted.</p>
+<a class="btn btn-paper" href="https://docs.enterprised.app/docs/payments/connect-cashfree">Read the setup guide</a>
+</div>
+</div>
 
-Either way, Cashfree verifies your business, not us, and payments settle straight into your own Cashfree account. We never hold your money.
+Whichever you choose, Cashfree verifies your business, not us, and payments settle straight into your own Cashfree account. We never hold your money.
 
 ## What Cashfree checks before it approves you
 
@@ -26,6 +46,33 @@ Cashfree is an RBI-authorised payment aggregator, so it has to verify who you ar
 - Does your expected payment volume match the business you described?
 
 Document requirements differ by business type, industry and risk, so Cashfree does not have one universal checklist. Check the checklist inside your dashboard for your own entity type.
+
+## How to get verified on Cashfree as an individual
+
+If you sell under your own name, apply as an **individual** (or as a **proprietor** if you have a business registration). It is the simplest route, with the fewest documents.
+
+- **PAN card** of the individual.
+- **Address proof:** Aadhaar, passport, voter ID or driving licence.
+- **Bank proof:** an account in your own name, matching your PAN.
+- **A clear description of what you sell**, plus your website.
+- **Optional but helpful:** an MSME (Udyam) or GST certificate.
+
+Keep your PAN, Aadhaar and bank account name identical. Cashfree's checklist differs by entity type and category, so confirm the exact list in your dashboard.
+
+## How to get verified on Cashfree as a private limited company
+
+A **private limited company** is reviewed more closely, because Cashfree must also verify the company, its directors and who is allowed to sign for it. Have these ready before you apply:
+
+- **Certificate of Incorporation.**
+- **MoA and AoA.**
+- **Business PAN** of the company.
+- **Proof of address** of the registered office.
+- **Authorised signatory** details and the **signatory's PAN**, plus address proof.
+- **Directors' PAN and address proofs**, and details of beneficial owners if asked.
+- **Current account** in the company's name.
+- **GST certificate** if registered, and your website.
+
+Two things matter most: the company name must match across the incorporation certificate, business PAN, GST and bank account, and the **authorised signatory** (the person applying) must be named in the board resolution. A missing resolution or a mismatched name is the usual reason a company application is held.
 
 ## 9 ways to improve your chances of getting verified
 

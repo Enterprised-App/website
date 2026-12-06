@@ -273,6 +273,19 @@ h1, h2, h3 {
 .md a.btn-dark { color: #fff; }
 .md a.btn-paper { color: var(--ink); }
 
+/* Article call-to-action: three ways to connect a gateway. The first (via the Enterprised admin) is blue, the others gray. */
+.md .route-box { display: grid; gap: 14px; margin-block: 1.75rem; padding: 14px; border: 1px solid var(--border); border-radius: 20px; background: #fff; }
+@media (min-width: 720px) { .md .route-box { grid-template-columns: 1fr 1fr; } .md .route-card--blue { grid-column: 1 / -1; } }
+.md .route-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px; border-radius: 14px; background: #f1f1f2; color: var(--ink); }
+.md .route-card h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+.md .route-card p, .md .route-card ul { margin: 0; font-size: 0.95rem; line-height: 1.6; }
+.md .route-card ul { padding-left: 1.1rem; }
+.md .route-card a.btn { margin-top: auto; }
+.md .route-card--blue { background: #1d4ed8; color: #fff; }
+.md .route-card--blue h3, .md .route-card--blue li, .md .route-card--blue b { color: #fff; }
+.md .route-tag { padding: 2px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.18); font-size: 0.75rem; font-weight: 600; }
+.md a.btn-light { color: var(--ink); }
+
 /* Integration cards: a smooth 60fps lift. Only transform and opacity animate; the shadow lives on a pseudo-element. */
 .int-card { transform: translateY(0); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); will-change: transform; }
 .int-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 14px 36px rgba(58, 41, 43, 0.12); opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }

@@ -49,13 +49,13 @@ export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 					</div>
 					<h2 className="mt-8 font-semibold">Best for</h2>
 					<p className="mt-1">{t.bestFor}</p>
-					<p className="mt-1 text-sm text-muted">Example products: {t.exampleProducts.join(", ")}.</p>
+					<p className="mt-1 text-sm text-muted">{t.tags.includes("Lead form") ? "Example services" : "Example products"}: {t.exampleProducts.join(", ")}.</p>
 					<h2 className="mt-6 font-semibold">What is included</h2>
 					<ul className="mt-1 space-y-1">{t.sections.map((x) => <li key={x}>✓ {x}</li>)}</ul>
 				</div>
 			</section>
 			<section className="wrap pb-14"><h2 className="mb-2 text-2xl font-bold">Make it yours</h2>
-				<p className="prose-w">Change your products, name and tagline from your store's admin, edit the theme's code in the browser, or ask Claude or Codex on the Assistant page to change it for you. Changes go live when you publish.</p></section>
+				<p className="prose-w">Change your {t.tags.includes("Lead form") ? "services, cities" : "products"}, name and tagline from your admin, edit the theme's code in the browser, or ask Claude or Codex on the Assistant page to change it for you. Changes go live when you publish.</p></section>
 			<section className="wrap pb-14"><h2 className="mb-2 text-2xl font-bold">Changelog</h2>
 				<ul>{t.changelog.slice(0, 3).map((c) => <li key={c.version}><strong>{c.version}</strong> · {c.date} · {c.note}</li>)}</ul></section>
 			<section className="wrap pb-14"><h2 className="mb-2 text-2xl font-bold">Coming from Shopify?</h2>

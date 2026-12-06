@@ -1,0 +1,56 @@
+{
+  "slug": "fixit",
+  "name": "Fixit",
+  "tagline": "Quote form, city pages and a WhatsApp button for local services",
+  "category": "Local services",
+  "bestFor": "Repair shops, home services and local businesses that want phone calls and quote requests instead of online payments.",
+  "tags": [
+    "Lead form",
+    "City pages",
+    "WhatsApp button"
+  ],
+  "exampleProducts": [
+    "Laptop repair",
+    "Data recovery",
+    "Virus removal"
+  ],
+  "popularity": 3,
+  "sections": [
+    "Headline and enquiry form",
+    "Trust points",
+    "Service pages",
+    "City pages",
+    "A page for every service in every city",
+    "WhatsApp button, bottom right",
+    "Click-to-call phone number",
+    "FAQ",
+    "Enquiries inbox in the admin",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/fixit-home.jpg",
+      "alt": "Fixit home page with the enquiry form, on desktop"
+    },
+    {
+      "src": "/themes/fixit-page.jpg",
+      "alt": "Fixit page for one service in one city"
+    },
+    {
+      "src": "/themes/fixit-mobile.jpg",
+      "alt": "Fixit home page on a phone, with the WhatsApp button"
+    }
+  ],
+  "previewUrl": "https://fixit.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "note": "First release."
+    }
+  ]
+}

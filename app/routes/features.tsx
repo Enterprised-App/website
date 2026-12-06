@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import type { Route } from "./+types/features";
 import { site } from "../config/site";
 import { features } from "../../content/features";
-import { Eyebrow, RibbonEnd } from "../components/bits";
+import { Eyebrow, MoneyChat, RibbonEnd } from "../components/bits";
 import { Button, Card } from "../components/ui";
 import { JsonLd } from "../lib/seo";
 
@@ -175,6 +175,7 @@ export default function Features() {
 			</div>
 			<OrderFlow />
 			<p className="mt-8 max-w-3xl text-lg leading-relaxed md:text-xl">Enterprised is an online store builder for Indian sellers. Every store comes with the things you would otherwise buy as apps or hire someone to set up: a sitemap and Product schema so Google can read your pages, a free Google Shopping feed, files that help ChatGPT and other AI assistants recommend your products, coupons by pincode or state, payments straight to your own Razorpay or Cashfree account, and Delhivery shipping. You pay per order through your plan, never a percentage of the order value.</p>
+			<MoneyChat />
 			<RibbonGrid><ul className="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
 				{features.map((f, i) => (
 					<li key={f.slug}><Card tone={tones[i % 4]} className="relative h-full">

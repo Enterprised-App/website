@@ -29,7 +29,7 @@ export const facts = {
 		"Sell globally on every plan: translated storefront, local currencies, selling by country, local payment methods, local domains, duties and taxes",
 		"In-person sales (POS) on Growth and Scale: 2 locations included, then ₹1,500 a month for each extra location",
 		"Built-in commerce AI in the store admin",
-		"Coming soon on paid plans: an AI shopping chat on your store (Gemini 2.5 Flash-Lite), with 1 million tokens a month per store or your own Gemini or OpenRouter key",
+		"Coming soon on paid plans: an AI shopping chat on your store (Gemini 2.5 Flash-Lite), with 1 million tokens a month per store on Starter, 2 million on Growth and 5 million on Scale, or your own Gemini or OpenRouter key",
 		"Agent-friendly stores: Markdown pages, llms.txt, AGENTS.md and an MCP for your store",
 	],
 	payments: "Customers pay straight into the seller's own Razorpay or Cashfree account. Enterprised never holds, collects or settles customer money. The payment gateway still charges its own fee (Razorpay's standard domestic rate is 2% plus GST).",

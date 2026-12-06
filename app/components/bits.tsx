@@ -202,3 +202,39 @@ export function RibbonEnd({ title, text, children }: { title: string; text: stri
 		</div>
 	);
 }
+
+/** "Add the whole squad": unlimited staff, shown as you plus a few teammates (cats not included). */
+export function SquadSection() {
+	const team = ["cat1", "cat2", "cat3", "cat4"];
+	return (
+		<section className="section">
+			<div className="mx-auto max-w-[960px] px-4">
+				<div className="rounded-[28px] bg-[#f6f8f8] p-6 sm:p-10 md:p-14">
+					<h2 className="max-w-md text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">add the whole squad.</h2>
+					<p className="mt-4 text-muted">unlimited staff</p>
+					<div className="mt-10 flex flex-col items-center gap-3 sm:gap-5">
+						<img src="/team/you.jpg" alt="You" width="143" height="143" loading="lazy" className="size-28 rounded-full object-cover sm:size-40 md:size-44" />
+						<div className="flex justify-center gap-2 sm:gap-5">
+							{team.map((c, i) => <img key={c} src={`/team/${c}.jpg`} alt={`Teammate ${i + 1}`} width="103" height="103" loading="lazy" className="size-16 rounded-full object-cover sm:size-28 md:size-32" />)}
+						</div>
+					</div>
+					<div className="mt-10 flex items-center gap-4 text-sm font-medium sm:text-base"><span>no per-seat fee</span><span aria-hidden className="h-px flex-1 bg-ink" /><span>on paid plans</span></div>
+					<p className="mt-4 text-right text-xs text-muted">Cats not included.</p>
+				</div>
+			</div>
+		</section>
+	);
+}
+
+/** "Where's my money?" as a little chat: Enterprised never holds the money. */
+export function MoneyChat() {
+	return (
+		<div className="my-8 rounded-[28px] bg-[#00b97e] p-6 text-[#10151a] sm:p-10">
+			<div className="flex flex-col gap-3 text-lg font-medium sm:text-2xl">
+				<p className="m-0 max-w-[85%] self-end rounded-3xl rounded-br-md bg-[#f6f8f8] px-5 py-3 sm:px-7 sm:py-4">did enterprised keep it?</p>
+				<p className="m-0 max-w-[85%] self-start rounded-3xl rounded-bl-md bg-[#10151a] px-5 py-3 text-white sm:px-7 sm:py-4">nope. we never hold it.</p>
+				<p className="m-0 max-w-[90%] self-start rounded-3xl rounded-bl-md bg-[#ffd400] px-5 py-3 sm:px-7 sm:py-4">it’s in your gateway account</p>
+			</div>
+		</div>
+	);
+}

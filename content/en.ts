@@ -35,7 +35,7 @@ export const en = {
 	noFee: ["Charged per order, not by order value. A big order costs the same as a small one.", "Customers pay straight into your own Razorpay or Cashfree account.", "Your gateway still charges its own fee (Razorpay's standard domestic rate is 2% plus GST)."],
 	notYet: ["No app store of thousands of apps", "No custom-code apps"],
 	pricingFaq: [
-		{ q: "Is there an AI chat for my shoppers?", a: "It's coming soon on every paid plan. It runs on Gemini 2.5 Flash-Lite with 1 million tokens a month per store included. You can bring your own Gemini or OpenRouter key instead, and that provider bills you for what it uses." },
+		{ q: "Is there an AI chat for my shoppers?", a: "It's coming soon on every paid plan. It runs on Gemini 2.5 Flash-Lite with tokens included each month per store: 1 million on Starter, 2 million on Growth and 5 million on Scale. You can bring your own Gemini or OpenRouter key instead, and that provider bills you for what it uses." },
 		{ q: "Will AI assistants mention my store?", a: "We can't promise that: each assistant decides what it cites. Your store is built to be easy for them to read, with structured data, a sitemap, llms.txt, Markdown pages and an MCP server." },
 		{ q: "What counts as an order?", a: "Every paid order placed on your store in a calendar month. Cancelled and unpaid orders don't count." },
 		{ q: "What happens if I go over my plan's orders?", a: "Your store keeps taking orders. Each order over your plan's limit costs ₹1, or you can move up a plan." },

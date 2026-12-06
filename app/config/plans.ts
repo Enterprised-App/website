@@ -12,9 +12,9 @@ export const plans = [
 	{ id: "starter", name: "Starter", tagline: "For sellers just starting out", monthly: 599, orders: 300, perOrder: "₹2",
 	  bullets: ["Up to 300 orders a month", "Unlimited products and staff", "Your own domain", "Tailor your store by region", "Fully customizable checkout", "Built-in commerce AI", "AI shopping chat on your store: 1 million tokens a month, or your own Gemini or OpenRouter key (coming soon)", "Voice ordering with your own Sarvam key (coming soon)", "Agent-ready store: MCP server and llms.txt for every store you open", "Automatic lossless image optimization to AVIF or WebP (coming soon)", "DDoS mitigation on Cloudflare's network", "99.99% uptime target", "SEO and AEO friendly: built to get found and cited by AI assistants"] },
 	{ id: "growth", name: "Growth", tagline: "For brands selling every day", monthly: 1499, orders: 1000, perOrder: "₹1.50",
-	  includes: "Starter", bullets: ["Up to 1,000 orders a month", "In-person sales (POS): 2 locations free, then ₹1,500 a month each", "Blog"] },
+	  includes: "Starter", bullets: ["Up to 1,000 orders a month", "In-person sales (POS): 2 locations free, then ₹1,500 a month each", "Blog", "AI shopping chat: 2 million tokens a month, or your own key (coming soon)"] },
 	{ id: "scale", name: "Scale", tagline: "For busy stores", monthly: 3749, orders: 3000, perOrder: "₹1.25",
-	  includes: "Growth", bullets: ["Up to 3,000 orders a month", "High-volume checkout: 500 orders a minute", "Unlimited B2B catalogs", "Priority support"] },
+	  includes: "Growth", bullets: ["Up to 3,000 orders a month", "High-volume checkout: 500 orders a minute", "Unlimited B2B catalogs", "Priority support", "AI shopping chat: 5 million tokens a month, or your own key (coming soon)"] },
 ] as const;
 
 // The "Compare plans" table on /pricing: one row per feature, one value per plan (Free, Starter, Growth, Scale).
@@ -42,7 +42,8 @@ export const featureGroups: { group: string; rows: [string, string[]][] }[] = [
 		["Estimate and collect duties and taxes", all],
 	] },
 	{ group: "AI and search", rows: [
-		["AI shopping chat (Gemini 2.5 Flash-Lite), coming soon", ["—", "1M tokens a month", "1M tokens a month", "1M tokens a month"]],
+		["Built-in commerce AI in the store admin", ["—", "Included", "Included", "Included"]],
+		["AI shopping chat (Gemini 2.5 Flash-Lite), coming soon", ["—", "1M tokens a month", "2M tokens a month", "5M tokens a month"]],
 		["Bring your own Gemini or OpenRouter key for the chat, coming soon", ["—", "Included", "Included", "Included"]],
 		["Spoken chat replies with your own ElevenLabs key, coming soon", ["—", "Included", "Included", "Included"]],
 		["Voice ordering and dictation with your own Sarvam key, coming soon", ["—", "Included", "Included", "Included"]],

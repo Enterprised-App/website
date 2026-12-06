@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { IntegrationLogo } from "../components/integrations";
+import { RibbonCat } from "../components/ribbon-cat";
 import type { Route } from "./+types/integrations";
 import { site } from "../config/site";
 import { categories, integrations, type Category } from "../../content/integrations";
@@ -16,6 +17,9 @@ export const meta = (_: Route.MetaArgs) => [
 export default function Integrations() {
 	const [q, setQ] = useState("");
 	const [cat, setCat] = useState<Category | "All">("All");
+	// Where the Discord card lands is picked in the browser after load (not during server render, so the two always match).
+	const [discordAt, setDiscordAt] = useState<number | null>(null);
+	useEffect(() => { const spots = Array.from({ length: 19 }, (_, k) => k + 1).filter((k) => k !== 5); setDiscordAt(spots[Math.floor(Math.random() * spots.length)]); }, []);
 	const [sort, setSort] = useState<"popular" | "az">("popular");
 	const list = integrations
 		.filter((i) => (cat === "All" || i.category === cat) && `${i.name} ${i.category} ${i.text}`.toLowerCase().includes(q.toLowerCase()))
@@ -40,8 +44,9 @@ export default function Integrations() {
 				</aside>
 				<div>
 					<ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-						{list.map((i) => (
-							<li key={i.slug}>
+						{list.map((i, n) => (
+							<Fragment key={i.slug}>
+							<li>
 								<Link to={`/integrations/${i.slug}`} className="int-card group relative flex h-full flex-col rounded-card border border-line bg-white p-3">
 									<div className="grid aspect-[16/10] place-items-center rounded-xl bg-surface">
 										<IntegrationLogo i={i} size={64} />
@@ -58,6 +63,31 @@ export default function Integrations() {
 									</div>
 								</Link>
 							</li>
+							{n === discordAt && !q && cat === "All" && (
+								<li>
+									<a href={site.discordUrl} className="int-card group relative flex h-full flex-col rounded-card bg-[#5865f2] p-3 text-white">
+										<div className="grid aspect-[16/10] place-items-center rounded-xl bg-white/15"><img src="/logos/discord.svg" alt="" className="h-16 select-none brightness-0 invert" /></div>
+										<div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+											<p className="text-xl font-semibold">Join our Discord community</p>
+											<p className="mt-2 flex-1 text-[15px] leading-relaxed text-white">Ask questions, share your store and tell us what to build next. Sellers and our team are in there.</p>
+											<p className="mt-4 flex items-center gap-2 text-xs"><span className="rounded-full bg-white px-2.5 py-1 font-medium text-[#4752c4]">Join now</span></p>
+										</div>
+									</a>
+								</li>
+							)}
+							{n === 5 && !q && cat === "All" && (
+							<li>
+								<a href={site.discordUrl} className="int-card group relative flex h-full flex-col rounded-card border border-line bg-white p-3">
+									<div className="grid aspect-[16/10] place-items-center rounded-xl bg-[#f3e8ff]"><RibbonCat className="h-[78%] select-none" /></div>
+									<div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+										<p className="text-xl font-semibold">Missing one?</p>
+										<p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">Tell us which tool you need and we will look at adding it. Ask in our Discord community.</p>
+										<p className="mt-4 flex items-center gap-2 text-xs"><span className="rounded-full bg-surface px-2.5 py-1 text-ink">Request</span></p>
+									</div>
+								</a>
+							</li>
+							)}
+							</Fragment>
 						))}
 					</ul>
 					{!list.length && <p className="py-10 text-center text-muted">No integrations match "{q}".</p>}

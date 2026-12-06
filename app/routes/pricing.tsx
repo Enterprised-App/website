@@ -241,7 +241,7 @@ export default function Pricing() {
 								{plans.map((p) => <th key={p.id} className="border-b border-l border-line px-4 py-3 font-medium">{p.name}</th>)}
 							</tr></thead>
 							<tbody>{g.rows.map(([name, vals], i) => (
-								<tr key={name}>
+								<tr key={name} id={name.startsWith("Built-in commerce AI") ? "commerce-ai" : undefined} className="scroll-mt-24">
 									<th className={`px-4 py-3 font-normal ${i < g.rows.length - 1 ? "border-b border-line" : ""}`}>{name}</th>
 									{vals.map((v, j) => <td key={j} className={`border-l border-line px-4 py-3 ${i < g.rows.length - 1 ? "border-b" : ""} ${v === "Included" ? "" : "text-muted"}`}>{v === "Included" ? <span className="inline-flex items-center gap-1.5"><span className="text-[#15803d]">✓</span>Included</span> : v}</td>)}
 								</tr>

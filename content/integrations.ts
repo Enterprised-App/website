@@ -95,7 +95,7 @@ export const integrations: Integration[] = [
 	{ slug: "gemini", name: "Gemini", category: "AI", logo: "gemini", status: "soon",
 		text: "The AI shopping chat on your store, with tokens included or your own key.",
 		lead: "Answer shoppers' questions about your products with a chat on your store, running on Gemini 2.5 Flash-Lite.",
-		does: ["Answers from your products and pages", "1 million tokens a month per store included on paid plans", "Or use your own Gemini API key, billed to you by Google"],
+		does: ["Answers from your products and pages", "Tokens included on paid plans: 1 million a month on Starter, 2 million on Growth, 5 million on Scale", "Or use your own Gemini API key, billed to you by Google"],
 		steps: [["Included tokens", "Nothing to set up on a paid plan."], ["Your own key", "Create a key in Google AI Studio and paste it under Integrations → Gemini. Google serves this model only to accounts that have used a Gemini 2.5 model before."]],
 		faq: [["What happens when the included tokens run out?", "The chat stops answering until the next month, unless you add your own key."]] },
 	{ slug: "sarvam", name: "Sarvam", category: "AI", logo: "sarvam", status: "soon",

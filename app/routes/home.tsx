@@ -5,7 +5,7 @@ import { facts } from "../../content/facts";
 import { Accordion, Button, Card, Chip, TextLink } from "../components/ui";
 import { Calculator } from "../components/calculator";
 import { HeroBoard } from "../components/hero-board";
-import { Eyebrow, LearnRow, LogoStrip, NoFeeSection, MeetPanel, Rail, RibbonArt, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
+import { Eyebrow, LearnRow, LogoStrip, NoFeeSection, MeetPanel, SquadSection, Rail, RibbonArt, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
 import { JsonLd, faqLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
@@ -75,6 +75,8 @@ export default function Home() {
 					</Card>
 				</div>
 			</Section>
+
+			<SquadSection />
 
 			<NoFeeSection points={en.noFee} />
 

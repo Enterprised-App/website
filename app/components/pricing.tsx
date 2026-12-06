@@ -5,6 +5,7 @@ import { Card } from "./ui";
 
 const tones = ["gray", "purple", "orange", "sand"] as const;
 
+// Cards show the first few bullets; the rest sit in "Compare plans" below, which "View other features" scrolls to.
 // ids to show; the home page could use a subset.
 export function PlanCards({ ids, compact }: { ids?: string[]; compact?: boolean }) {
 	const list = plans.filter((p) => !ids || ids.includes(p.id));
@@ -19,7 +20,8 @@ export function PlanCards({ ids, compact }: { ids?: string[]; compact?: boolean 
 						{"perOrder" in p && <p className="text-sm font-medium">About {p.perOrder} an order</p>}
 						<p className="text-muted">{p.tagline}</p>
 						{"includes" in p && <p className="text-sm font-medium">Everything in {p.includes}, plus:</p>}
-						<ul className="space-y-1.5 text-sm">{(compact ? p.bullets.slice(0, 2) : p.bullets).map((b) => <li key={b} className="flex gap-2"><span className="text-[#ad54ff]">✓</span>{b}</li>)}</ul>
+						<ul className="space-y-1.5 text-sm">{p.bullets.slice(0, compact ? 2 : 5).map((b) => <li key={b} className="flex gap-2"><span className="text-[#ad54ff]">✓</span>{b}</li>)}</ul>
+						{!compact && <a href="#commerce-ai" onClick={() => track("plan_more_features_click", { plan: p.id })} className="btn btn-paper w-full px-5">View other features</a>}
 						<div className="mt-auto pt-2">
 							<a href={`${site.signupUrl}?plan=${p.id}`} onClick={() => track(compact ? "pricing_teaser_click" : "plan_card_click", { plan: p.id })}
 								className={`btn w-full px-5 ${free ? "btn-paper" : "btn-dark"}`}>{free ? "Start free" : `Choose ${p.name}`}</a>

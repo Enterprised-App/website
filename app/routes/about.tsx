@@ -4,7 +4,7 @@ import { facts } from "../../content/facts";
 import { plans, inr } from "../config/plans";
 import { Eyebrow } from "../components/bits";
 import { Heading, Card as Box, Th, Td } from "../components/compare-ui";
-import { Button, TextLink } from "../components/ui";
+import { Button, Card, TextLink } from "../components/ui";
 import { JsonLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
@@ -54,6 +54,8 @@ export default function About() {
 				<li><a className="underline" href="/blog">Blog</a> and the <a className="underline" href="/learn">seller glossary</a></li>
 				<li><a className="underline" href="/migrate">How to migrate</a> from Shopify or another platform</li>
 			</ul>
+
+			<Card tone="sand" className="mt-10"><h2 className="text-[20px] font-medium">We also roast and sell coffee beans</h2></Card>
 
 			<Heading title="Company" />
 			<ul className="space-y-1">

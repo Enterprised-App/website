@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Route } from "./+types/pricing";
 import { site } from "../config/site";
-import { CREDIT_PRICE, customPrice, featureGroups, GST_PERCENT, plans, inr } from "../config/plans";
+import { BADGE_DISCOUNT, CREDIT_PRICE, customPrice, featureGroups, GST_PERCENT, plans, inr } from "../config/plans";
 import { en } from "../../content/en";
 import { PlanCards } from "../components/pricing";
 import { Accordion, Button, TextLink } from "../components/ui";
@@ -227,6 +227,16 @@ export default function Pricing() {
 					<PageSnake box={cardsBox} page={page} />
 					<div className="relative z-10 mt-10 lg:mt-14"><PlanCards /></div>
 					<div className="relative z-10 mt-6 lg:mt-14"><Credits /></div>
+				</div>
+			</section>
+
+			<section className="wrap" aria-labelledby="badge">
+				<div className="mx-auto flex max-w-[1100px] flex-col items-start gap-5 rounded-card border border-line bg-white p-6 md:flex-row md:items-center md:justify-between md:p-8">
+					<div>
+						<h2 id="badge" className="text-2xl font-medium">Save {inr(BADGE_DISCOUNT)} a month with a badge</h2>
+						<p className="mt-2 max-w-xl text-base leading-relaxed text-muted">On any paid plan, show a small "Built with Enterprised" badge in your store's footer and take {inr(BADGE_DISCOUNT)} off your monthly price, before GST. It links to enterprised.app. Turn it on in Settings, and off again whenever you like.</p>
+					</div>
+					<span className="inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-3 text-[13px] text-muted shadow-sm"><img src="/logo.svg" alt="" width="22" height="20" />Built with <strong className="font-semibold text-ink">Enterprised</strong></span>
 				</div>
 			</section>
 

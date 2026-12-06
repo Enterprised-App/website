@@ -1,6 +1,7 @@
 // Single source of truth for prices and limits. Excludes GST. Feeds pricing, landing teaser, calculator.
 export type PlanId = "free" | "starter" | "growth" | "scale";
 export const GST_PERCENT = 18;
+export const BADGE_DISCOUNT = 50; // ₹ off a month on any paid plan for showing the "Built with Enterprised" footer badge
 export const PRICES_CHECKED_ON = "4 December 2026"; // Shopify prices check date; recheck quarterly
 export const SHOPIFY_SOURCE = "https://www.shopify.com/in/pricing";
 

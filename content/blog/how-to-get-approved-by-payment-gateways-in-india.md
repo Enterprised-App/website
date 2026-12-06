@@ -5,6 +5,12 @@ date: 2026-12-06
 author: The Enterprised team
 ---
 
+This guide is about getting approved by a payment gateway, not about starting a company. You do not need to register a private limited company or an LLP first: an individual can apply too. Pick the guide that matches how you operate today:
+
+- [As an individual](/blog/how-to-get-approved-by-payment-gateways-as-an-individual-in-india)
+- [As an LLP](/blog/how-to-get-approved-by-payment-gateways-as-an-llp-in-india)
+- [As a private limited company](/blog/how-to-get-approved-by-payment-gateways-as-a-private-limited-company-in-india)
+
 Payment gateways in India verify every business before they let it accept money. The checks are the same in spirit everywhere: prove who you are, show what you sell and keep your details consistent. Get those right and you improve your chances of approval with Razorpay, Cashfree or any other gateway. This guide explains how.
 
 ## Why gateways verify you

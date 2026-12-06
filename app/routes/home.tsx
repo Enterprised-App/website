@@ -10,8 +10,8 @@ import { JsonLd, faqLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `${site.name} | Online store builder for India, priced per order` },
-	{ name: "description", content: "Open a GST-ready online store on your own domain. Customers pay into your own Razorpay or Cashfree account. No platform fee on sales." },
+	{ title: `${site.name} | Agentic commerce platform and online store builder` },
+	{ name: "description", content: "An agentic commerce platform for India: open a GST-ready online store on your own domain. Customers pay your own Razorpay or Cashfree account. No fee on sales." },
 ];
 
 const cta = (loc: string) => () => track("cta_click", { location: loc });

@@ -71,6 +71,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
 	// No image or logo can be dragged out of the page (Firefox ignores -webkit-user-drag).
+	// An affiliate's link (?ref=code) is kept for 60 days on every enterprised.app subdomain, so the app can tie the signup to them.
+	useEffect(() => {
+		const ref = /^[a-z0-9]{4,20}$/i.exec(new URLSearchParams(location.search).get("ref") ?? "")?.[0];
+		if (ref) document.cookie = `ref=${ref.toLowerCase()}; domain=.enterprised.app; path=/; max-age=5184000; samesite=lax; secure`;
+	}, []);
 	useEffect(() => {
 		const stop = (e: DragEvent) => { if ((e.target as Element | null)?.closest?.("img, svg")) e.preventDefault(); };
 		document.addEventListener("dragstart", stop);

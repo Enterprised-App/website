@@ -8,15 +8,17 @@ import { HeroBoard } from "../components/hero-board";
 import { Eyebrow, LearnRow, LogoStrip, NoFeeSection, MeetPanel, SquadSection, Rail, RibbonArt, Section, SocialProof, StatTrio, ToolGrid } from "../components/bits";
 import { JsonLd, faqLd } from "../lib/seo";
 import { track } from "../lib/analytics";
+import { useMoney } from "../lib/currency";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `${site.name} | Agentic commerce platform and online store builder` },
-	{ name: "description", content: "An agentic commerce platform for India: open a GST-ready online store on your own domain. Customers pay your own Razorpay or Cashfree account. No fee on sales." },
+	{ title: `${site.name} | Agentic commerce and B2B platform: online stores and lead websites` },
+	{ name: "description", content: "An agentic commerce and B2B platform: open a GST-ready online store, or a B2B leads website with city and service pages, on your own domain. Customers pay your own Razorpay or Cashfree account. No fee on sales." },
 ];
 
 const cta = (loc: string) => () => track("cta_click", { location: loc });
 
 export default function Home() {
+	const money = useMoney();
 	const org = { "@context": "https://schema.org", "@graph": [{ "@type": "Organization", name: site.name, legalName: site.legalName, url: `https://${site.domain}`, logo: `https://${site.domain}/logo.svg`, description: facts.oneLine, areaServed: "IN" }, { "@type": "WebSite", name: site.name, url: `https://${site.domain}` }] };
 	return (
 		<>
@@ -27,14 +29,14 @@ export default function Home() {
 				<HeroBoard className="block w-full" />
 			</div>
 			<section className="wrap relative z-10 pb-6 pt-8 text-center md:pt-12">
-				<Eyebrow>Agentic Commerce Platform</Eyebrow>
+				<Eyebrow>Agentic Commerce &amp; B2B Platform</Eyebrow>
 				<h1 className="mx-auto max-w-3xl text-4xl font-medium sm:text-5xl md:text-6xl">Your store. Your payments. Priced per order.</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Open a GST-ready online store on your own domain. Customers pay straight into your own Razorpay or Cashfree account. We charge per order, never a percentage of what you sell.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>
 					<Button href={site.demoUrl} variant="secondary" size="lg">See the live demo</Button>
 				</div>
-				<p className="mt-4 text-sm text-muted">14 days free, then ₹99 a month for 3 months.</p>
+				<p className="mt-4 text-sm text-muted">14 days free, then {money(99)} a month for 3 months.</p>
 			</section>
 			<div className="relative z-10 mx-auto max-w-[960px] px-4 pb-6 pt-2">
 				<p className="mb-4 text-center text-sm text-muted">Works with</p>

@@ -1,4 +1,5 @@
-import { plans, inr, GST_PERCENT } from "../config/plans";
+import { plans, GST_PERCENT } from "../config/plans";
+import { useCurrency, useMoney } from "../lib/currency";
 import { site } from "../config/site";
 import { track } from "../lib/analytics";
 import { Card } from "./ui";
@@ -8,6 +9,7 @@ const tones = ["gray", "purple", "orange", "sand"] as const;
 // Cards show the first few bullets; the rest sit in "Compare plans" below, which "View other features" scrolls to.
 // ids to show; the home page could use a subset.
 export function PlanCards({ ids, compact }: { ids?: string[]; compact?: boolean }) {
+	const money = useMoney();
 	const list = plans.filter((p) => !ids || ids.includes(p.id));
 	return (
 		<div data-plans className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-8">
@@ -16,8 +18,8 @@ export function PlanCards({ ids, compact }: { ids?: string[]; compact?: boolean 
 				return (
 					<Card key={p.id} tone={tones[i % 4]} className="flex flex-col gap-3">
 						<h3 className="text-xl font-medium sm:text-2xl">{p.name}</h3>
-						<p className="tabular text-2xl font-semibold tracking-tight sm:text-4xl">{free ? "₹0" : inr(p.monthly)}<span className="text-sm font-normal text-muted">{free ? " free" : " a month"}</span></p>
-						{"perOrder" in p && <p className="text-sm font-medium">About {p.perOrder} an order</p>}
+						<p className="tabular text-2xl font-semibold tracking-tight sm:text-4xl">{money(p.monthly)}<span className="text-sm font-normal text-muted">{free ? " free" : " a month"}</span></p>
+						{"perOrder" in p && <p className="text-sm font-medium">About {money(Number(p.perOrder.replace("₹", "")))} an order</p>}
 						<p className="text-muted">{p.tagline}</p>
 						{"includes" in p && <p className="text-sm font-medium">Everything in {p.includes}, plus:</p>}
 						<ul className="space-y-1.5 text-sm">{p.bullets.slice(0, compact ? 2 : 5).map((b) => <li key={b} className="flex gap-2"><span className="text-[#ad54ff]">✓</span>{b}</li>)}</ul>
@@ -33,3 +35,5 @@ export function PlanCards({ ids, compact }: { ids?: string[]; compact?: boolean 
 	);
 }
 export const gstNote = `+ ${GST_PERCENT}% GST`;
+/** GST only applies to Indian customers. */
+export const useTaxNote = () => (useCurrency().cur === "INR" ? gstNote : "+ local taxes where they apply");

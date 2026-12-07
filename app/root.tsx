@@ -6,6 +6,7 @@ import {
 	Outlet,
 	Scripts,
 	ScrollRestoration,
+	useRouteLoaderData,
 } from "react-router";
 
 import { useEffect, useState } from "react";
@@ -14,6 +15,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { Header, Footer, RIBBON_PAGES } from "./components/layout";
 import { site } from "./config/site";
+import { CurrencyProvider, pickCurrency } from "./lib/currency";
 
 const GTM_ID = "GTM-W9G27BBS";
 const GTM_INIT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -27,12 +29,13 @@ export const links: Route.LinksFunction = () => [
 	{ rel: "preload", href: "/fonts/inter-latin-ext.woff2", as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];
 
-export function loader({ context }: Route.LoaderArgs) {
-	return { turnstileSiteKey: (context as { cloudflare: { env: { TURNSTILE_SITE_KEY?: string } } }).cloudflare.env.TURNSTILE_SITE_KEY };
+export function loader({ context, request }: Route.LoaderArgs) {
+	return { cur: pickCurrency(request), turnstileSiteKey: (context as { cloudflare: { env: { TURNSTILE_SITE_KEY?: string } } }).cloudflare.env.TURNSTILE_SITE_KEY };
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
 	const { pathname } = useLocation();
+	const cur = useRouteLoaderData<typeof loader>("root")?.cur ?? "INR";
 	return (
 		<html lang="en">
 			<head>
@@ -54,9 +57,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 			</head>
 			<body data-palette={RIBBON_PAGES[pathname] ?? "brown"}>
 				<a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">Skip to content</a>
+				<CurrencyProvider initial={cur}>
 				<Header />
 				<main id="main">{children}</main>
 				<Footer />
+				</CurrencyProvider>
 				<ScrollRestoration />
 				<Scripts />
 			</body>

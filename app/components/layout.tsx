@@ -4,6 +4,7 @@ import { site, nav, footerCols } from "../config/site";
 import { Button, DiscordButton } from "./ui";
 import ArrowFillButton from "./ui/arrow-fill-button";
 import { Rail, RibbonEnd } from "./bits";
+import { CurrencySwitch } from "../lib/currency";
 
 export function Header() {
 	const [open, setOpen] = useState(false);
@@ -18,6 +19,7 @@ export function Header() {
 					{nav.map((n) => <Link key={n.href} to={n.href} className="font-medium hover:text-accent-text">{n.label}</Link>)}
 				</nav>
 				<div className="hidden items-center gap-4 lg:flex">
+					<CurrencySwitch />
 					<a href={site.loginUrl} className="font-medium">Log in</a>
 					<ArrowFillButton href={site.demoUrl}>Live demo</ArrowFillButton>
 					<Button href={site.signupUrl}>Start free trial</Button>
@@ -41,6 +43,7 @@ export function Header() {
 					{nav.map((n) => (
 						<Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-2xl font-display">{n.label}</Link>
 					))}
+					<CurrencySwitch className="w-fit" />
 					<a href={site.loginUrl} className="flex min-h-11 items-center text-xl">Log in</a>
 					<ArrowFillButton href={site.demoUrl}>Live demo</ArrowFillButton>
 					<Button href={site.signupUrl}>Start free trial</Button>

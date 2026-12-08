@@ -124,12 +124,12 @@ h1, h2, h3 {
 /* Buttons: pill shape, 500 weight. Hover and keyboard focus only change the colour (--b-hover is the background then). */
 .btn {
 	display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-	min-height: 44px; padding: 0 24px; border-radius: 999px;
+	padding: 9px 18px; line-height: 1.25; border-radius: 999px; /* 1 above and below, 2 either side */
 	font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; text-align: center;
 	transition: background-color 0.2s ease, color 0.2s ease;
 }
 .btn:hover, .btn:focus-visible { background: var(--b-hover); }
-.btn-lg { min-height: 48px; font-size: 13px; letter-spacing: 0; }
+.btn-lg { padding: 11px 22px; font-size: 13px; letter-spacing: 0; }
 .btn-dark { background: #111; color: #fff; --b-hover: #2e2e2e; box-shadow: var(--el-shadow); }
 .btn-quiet { background: #edecea; color: var(--ink); --b-hover: #e2e0dc; box-shadow: var(--el-shadow); }
 .btn-paper { background: #fff; color: var(--ink); --b-hover: #fafafa; box-shadow: var(--el-ring), var(--el-shadow); }
@@ -179,8 +179,8 @@ h1, h2, h3 {
 
 /* Phones: smaller buttons and body text */
 @media (max-width: 639px) {
-	.btn { min-height: 40px; padding: 0 16px; font-size: 12.5px; }
-	.btn-lg { min-height: 42px; font-size: 13px; }
+	.btn { padding: 8px 16px; font-size: 12.5px; }
+	.btn-lg { padding: 9px 18px; font-size: 13px; }
 	body { font-size: 12.5px; }
 }
 

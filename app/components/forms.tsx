@@ -50,7 +50,7 @@ export function ApiForm({ kind, fields, submit = "Send", extra }: { kind: string
 			))}
 			<input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 			{siteKey && <div ref={tsRef} />}
-			<button disabled={state === "sending"} className="inline-flex min-h-11 items-center justify-center btn btn-dark px-5  disabled:opacity-60">{state === "sending" ? "Sending…" : submit}</button>
+			<button disabled={state === "sending"} className="inline-flex items-center justify-center btn btn-dark disabled:opacity-60">{state === "sending" ? "Sending…" : submit}</button>
 			{state === "error" && <p role="alert" className="font-medium text-red-700 dark:text-red-300">{msg}</p>}
 		</form>
 	);

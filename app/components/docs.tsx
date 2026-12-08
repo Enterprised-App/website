@@ -65,7 +65,7 @@ export function Feedback({ page }: { page: string }) {
 				<button className="min-h-11 rounded-full border border-line px-4" onClick={() => { setS("yes"); send("yes"); }}>Yes</button>
 				<button className="min-h-11 rounded-full border border-line px-4" onClick={() => setS("no")}>No</button></div>
 			{s === "no" && <div className="mt-3"><label>What was missing?<textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} className="mt-1 block w-full rounded-lg border border-line bg-surface p-2" /></label>
-				<button className="mt-2 min-h-11 btn btn-dark px-4 " onClick={() => { send("no", text); setS("sent"); }}>Send</button></div>}
+				<button className="mt-2 btn btn-dark " onClick={() => { send("no", text); setS("sent"); }}>Send</button></div>}
 		</div>
 	);
 }

@@ -88,6 +88,23 @@ app.post("/api/form", async (c) => {
 	return c.json({ ok: true });
 });
 
+// Agent discovery. HTML pages point to the API catalog, the MCP docs and llms.txt (RFC 8288 Link headers); asking for Markdown on a page
+// that has a Markdown version returns it. shortcut: only "/" and "/about" have one, so other pages stay HTML even when Markdown is asked for.
+const MARKDOWN_PAGES: Record<string, string> = { "/": "/index.md", "/about": "/about.md" };
+const LINKS = '</.well-known/api-catalog>; rel="api-catalog", <https://docs.enterprised.app/docs/developers/mcp-server>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"';
+
+app.get("*", async (c, next) => {
+	const { pathname } = new URL(c.req.url);
+	const md = MARKDOWN_PAGES[pathname];
+	if (md && /text\/markdown/.test(c.req.header("accept") ?? "") && !/^text\/html/.test(c.req.header("accept") ?? "")) {
+		const res = await app.fetch(new Request(new URL(md, c.req.url), { headers: c.req.raw.headers }), c.env, c.executionCtx);
+		const text = await res.text();
+		return new Response(text, { status: res.status, headers: { "content-type": "text/markdown; charset=utf-8", vary: "Accept", "x-markdown-tokens": String(Math.ceil(text.length / 4)), link: LINKS } });
+	}
+	await next();
+	if (c.res.headers.get("content-type")?.startsWith("text/html")) { c.res.headers.append("Link", LINKS); c.res.headers.append("Vary", "Accept"); }
+});
+
 app.get("*", (c) => {
 	const requestHandler = createRequestHandler(
 		() => import("virtual:react-router/server-build"),

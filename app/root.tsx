@@ -1,3 +1,4 @@
+import { WebMcp } from "./components/webmcp";
 import {
 	isRouteErrorResponse,
 	Links,
@@ -50,6 +51,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<meta property="og:image:alt" content="Enterprised: an admin panel, CMS and backend that also builds your store, personal website or B2B lead website." />
 				<meta name="twitter:card" content="summary_large_image" />
 				<link rel="alternate" type="application/rss+xml" title="Enterprised blog" href="/blog/rss.xml" />
+				{/* Search for Agents: one endpoint instead of crawling the site. */}
+				<meta name="agent:endpoint" content={`https://${site.domain}/.well-known/search?q={query}`} />
+				<meta name="agent:instructions" content="Search Enterprised's docs, guides, features and templates. Replace {query} with what you are looking for. Results come back as Markdown." />
+				<meta name="agent:method" content="GET" />
+				<meta name="agent:documentation" content={`https://${site.domain}/llms.txt`} />
 				{/* Google Tag Manager with Consent Mode v2: everything denied until the visitor accepts the cookie banner. Ads storage stays denied. */}
 				<script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />
 				<Meta />
@@ -58,6 +64,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 			<body data-palette={RIBBON_PAGES[pathname] ?? "brown"}>
 				<a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">Skip to content</a>
 				<CurrencyProvider initial={cur}>
+				<WebMcp />
 				<Header />
 				<main id="main">{children}</main>
 				<Footer />

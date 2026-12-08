@@ -11,8 +11,8 @@ import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `Free online store themes | ${site.name}` },
-	{ name: "description", content: "Free store themes built for Indian checkout, with product pages, a cart, Buy now and checkout. Preview them live." },
+	{ title: `Free online store templates | ${site.name}` },
+	{ name: "description", content: "Free store templates built for Indian checkout, with product pages, a cart, Buy now and checkout. Preview them live." },
 ];
 
 // An exploded isometric store: checkout at the bottom, your products in the middle, the theme on top.
@@ -49,7 +49,7 @@ function ThemeStack() {
 						<div className="mt-2.5 h-10 bg-[#ad54ff]" />
 						{tiles("bg-white/10")}
 					</div>
-					<span className="stack-tag">Theme</span>
+					<span className="stack-tag">Template</span>
 				</div>
 				{[[0, 0], [300, 0], [0, 220], [300, 220]].map(([x, y]) => <i key={`${x}${y}`} className="post" style={{ left: x, top: y }} />)}
 			</div>
@@ -77,16 +77,16 @@ export default function Themes() {
 			<JsonLd data={ld} />
 			<div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
 				<div>
-					<h1 className="text-4xl font-medium md:text-5xl">Free online store themes</h1>
-					<p className="mt-4 max-w-xl text-lg leading-relaxed text-muted md:text-xl">Mobile-first themes built for Indian checkout. Switch themes any time: your products, prices, orders and checkout stay exactly as they are. Try one, then make it yours.</p>
+					<h1 className="text-4xl font-medium md:text-5xl">Free online store templates</h1>
+					<p className="mt-4 max-w-xl text-lg leading-relaxed text-muted md:text-xl">Mobile-first templates built for Indian checkout. Switch templates any time: your products, prices, orders and checkout stay exactly as they are. Try one, then make it yours.</p>
 				</div>
 				<ThemeStack />
 			</div>
 			{/* A plain GET form: filters work without JavaScript and update the URL; JS just submits on change. */}
 			<Form ref={formRef} method="get" onChange={(e) => { submit(e.currentTarget, { preventScrollReset: true }); track("theme_filter"); }} className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
 				<aside className="space-y-6">
-					<label className="block"><span className="sr-only">Search themes</span>
-						<input type="search" name="q" defaultValue={sp.get("q") ?? ""} placeholder="Search themes" className="min-h-11 w-full rounded-full bg-surface px-4" /></label>
+					<label className="block"><span className="sr-only">Search templates</span>
+						<input type="search" name="q" defaultValue={sp.get("q") ?? ""} placeholder="Search templates" className="min-h-11 w-full rounded-full bg-surface px-4" /></label>
 					<fieldset><legend className="mb-2 font-semibold">Category</legend>
 						{categories.map((c) => <label key={c} className="flex min-h-9 items-center gap-2"><input type="checkbox" name="category" value={c} defaultChecked={cat.includes(c)} className={box} />{c} <span className="text-muted">{count((t) => t.category === c)}</span></label>)}</fieldset>
 					<div><p className="mb-2 font-semibold">Sort</p>
@@ -97,27 +97,27 @@ export default function Themes() {
 				</aside>
 				<div>
 					<div className="mb-4 flex items-center justify-between gap-4">
-						<p className="text-muted" aria-live="polite">{list.length} {list.length === 1 ? "theme" : "themes"}</p>
-						<button type="button" className="btn btn-dark" aria-haspopup="dialog" onClick={() => { dialogRef.current?.showModal(); track("theme_request_open"); }}>Request theme</button>
+						<p className="text-muted" aria-live="polite">{list.length} {list.length === 1 ? "template" : "templates"}</p>
+						<button type="button" className="btn btn-dark" aria-haspopup="dialog" onClick={() => { dialogRef.current?.showModal(); track("theme_request_open"); }}>Request template</button>
 					</div>
 					{list.length ? (
 						<ul className="grid gap-4 grid-cols-2 md:grid-cols-3">{list.map((t) => <li key={t.slug} className="flex"><ThemeCard t={t} /></li>)}</ul>
-					) : <p className="rounded-card bg-surface p-6">No themes match. <a className="underline" href="/themes">Clear filters</a> or request one with the button above.</p>}
+					) : <p className="rounded-card bg-surface p-6">No templates match. <a className="underline" href="/themes">Clear filters</a> or request one with the button above.</p>}
 				</div>
 			</Form>
 			{/* Outside the filter form: forms can't nest. */}
-			<dialog ref={dialogRef} aria-labelledby="request-theme" className="m-auto w-[min(92vw,32rem)] rounded-card border border-line bg-bg p-6 text-ink backdrop:bg-black/40">
+			<dialog ref={dialogRef} aria-labelledby="request-template" className="m-auto w-[min(92vw,32rem)] rounded-card border border-line bg-bg p-6 text-ink backdrop:bg-black/40">
 				<div className="mb-3 flex items-center justify-between gap-4">
-					<h2 id="request-theme" className="text-2xl font-medium">Request a theme</h2>
+					<h2 id="request-template" className="text-2xl font-medium">Request a template</h2>
 					<button type="button" className="underline" onClick={() => dialogRef.current?.close()}>Close</button>
 				</div>
-				<ApiForm kind="theme_request" submit="Request theme" fields={[
+				<ApiForm kind="theme_request" submit="Request template" fields={[
 					{ name: "category", label: "Your category", required: true },
 					{ name: "storeUrl", label: "Example store URL", type: "url" },
 					{ name: "email", label: "Email", type: "email", required: true }]} />
 			</dialog>
 		</section>
-		<RibbonEnd title="Change your look any time" text="Switch themes in a click. Your products, prices, orders and checkout stay exactly as they are.">
+		<RibbonEnd title="Change your look any time" text="Switch templates in a click. Your products, prices, orders and checkout stay exactly as they are.">
 			<Button href={site.signupUrl} size="lg">Start free</Button><Button href="/pricing" variant="secondary" size="lg">See pricing</Button>
 		</RibbonEnd>
 		</>

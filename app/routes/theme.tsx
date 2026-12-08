@@ -13,7 +13,7 @@ export function loader({ params }: Route.LoaderArgs) {
 	return { t };
 }
 export const meta = ({ data }: Route.MetaArgs) => data ? [
-	{ title: `${data.t.name}: free online store theme | ${site.name}` },
+	{ title: `${data.t.name}: free online store template | ${site.name}` },
 	{ name: "description", content: `${data.t.tagline}. ${data.t.bestFor}` },
 ] : [];
 
@@ -55,12 +55,12 @@ export default function Theme({ loaderData: { t } }: Route.ComponentProps) {
 				</div>
 			</section>
 			<section className="wrap pb-14"><h2 className="mb-2 text-2xl font-bold">Make it yours</h2>
-				<p className="prose-w">Change your {t.tags.includes("Lead form") ? "services, cities" : "products"}, name and tagline from your admin, edit the theme's code in the browser, or ask Claude or Codex on the Assistant page to change it for you. Changes go live when you publish.</p></section>
+				<p className="prose-w">Change your {t.tags.includes("Lead form") ? "services, cities" : "products"}, name and tagline from your admin, edit the template's code in the browser, or ask Claude or Codex on the Assistant page to change it for you. Changes go live when you publish.</p></section>
 			<section className="wrap pb-14"><h2 className="mb-2 text-2xl font-bold">Changelog</h2>
 				<ul>{t.changelog.slice(0, 3).map((c) => <li key={c.version}><strong>{c.version}</strong> · {c.date} · {c.note}</li>)}</ul></section>
 			<section className="wrap pb-14"><h2 className="mb-2 text-2xl font-bold">Coming from Shopify?</h2>
-				<p className="prose-w">Shopify themes cannot be imported directly. We rebuild your look in a theme here. See the <TextLink href="/pricing">₹4,999 assisted migration</TextLink> or <TextLink href="/migrate-from-shopify">how migration works</TextLink>.</p></section>
-			<section className="wrap pb-24"><h2 className="mb-4 text-2xl font-bold">Other themes</h2>
+				<p className="prose-w">Shopify templates cannot be imported directly. We rebuild your look in a template here. See the <TextLink href="/pricing">₹4,999 assisted migration</TextLink> or <TextLink href="/migrate-from-shopify">how migration works</TextLink>.</p></section>
+			<section className="wrap pb-24"><h2 className="mb-4 text-2xl font-bold">Other templates</h2>
 				<ul className="grid gap-3 grid-cols-2 md:grid-cols-3">{themes.filter((x) => x.slug !== t.slug).slice(0, 3).map((x) => <li key={x.slug} className="flex"><ThemeCard t={x} /></li>)}</ul></section>
 		</>
 	);

@@ -48,12 +48,12 @@ export default function Home() {
 					<Card tone="sand" className="flex flex-col items-start gap-2">
 						<h3 className="text-[20px] font-medium">Personal website with a blog</h3>
 						<p className="text-muted">A personal or portfolio website with your own pages and a blog, plus analytics, on your own domain.</p>
-						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a personal website</Button><Button href="/themes" variant="secondary">See themes</Button></div>
+						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a personal website</Button><Button href="/themes" variant="secondary">See templates</Button></div>
 					</Card>
 					<Card tone="orange" className="flex flex-col items-start gap-2">
 						<h3 className="text-[20px] font-medium">Lead website for B2B</h3>
 						<p className="text-muted">A website with a page for every service and city you cover, and an enquiry inbox in your admin. For businesses that sell by quote, not by cart.</p>
-						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a lead website</Button><Button href="/themes" variant="secondary">See themes</Button></div>
+						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a lead website</Button><Button href="/themes" variant="secondary">See templates</Button></div>
 					</Card>
 				</div>
 			</Section>

@@ -17,17 +17,14 @@ export const curOf = (country?: string | null): Cur => (!country || country === 
 /** Whether to show India-only content (GST): the visitor is in India, or Cloudflare could not tell (like the currency default). */
 export const indiaOf = (request: Request) => { const c = (request as { cf?: { country?: string } }).cf?.country; return !c || c === "IN"; };
 
-/** The visitor's currency: their saved choice, else the one for their country (Cloudflare gives it). */
-export function pickCurrency(request: Request): Cur {
-	const saved = /(?:^|; )cur=(INR|USD|EUR|GBP)/.exec(request.headers.get("cookie") ?? "")?.[1] as Cur | undefined;
-	return saved ?? curOf((request as { cf?: { country?: string } }).cf?.country);
-}
+/** The visitor's currency follows their country (Cloudflare gives it). There is no switcher, so an old `cur` cookie is ignored. */
+export const pickCurrency = (request: Request): Cur => curOf((request as { cf?: { country?: string } }).cf?.country);
 
 export function format(amountInr: number, cur: Cur) {
 	if (cur === "INR") return inr(amountInr);
 	const { rate, parity, locale } = FX[cur];
 	const v = (amountInr / rate) * parity;
-	const whole = v >= 5 ? Math.round(v) : Math.round(v * 100) / 100; // ₹2 an order becomes $0.03, a ₹599 plan becomes $10
+	const whole = v >= 1 ? Math.round(v) : Math.round(v * 100) / 100; // a ₹99 plan becomes $2, a ₹2 order $0.05
 	return new Intl.NumberFormat(locale, { style: "currency", currency: cur, minimumFractionDigits: Number.isInteger(whole) ? 0 : 2 }).format(whole);
 }
 

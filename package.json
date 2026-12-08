@@ -15,6 +15,7 @@
 		"publish": false
 	},
 	"dependencies": {
+		"@medusajs/icons": "^2.23.2",
 		"hono": "4.11.1",
 		"isbot": "5.1.32",
 		"marked": "^18.4.0",

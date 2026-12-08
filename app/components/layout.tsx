@@ -13,11 +13,11 @@ export function Header() {
 	// which squashed the menu to the header's height (invisible).
 	return (
 		<>
-		<div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-[linear-gradient(90deg,#fff,#efe3fb_25%,#fbe3d6_50%,#efe3fb_75%,#fff)] px-4 pb-6 pt-2.5 text-sm">
+		<div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-[#e9dcfb] px-4 pb-7 pt-3 text-base">
 			<p>Try {site.name} free for 14 days, then {money(99)} a month for 3 months</p>
-			<a href={site.signupUrl} className="btn btn-light !min-h-9 !px-4 text-[13px]">Start free trial</a>
+			<a href={site.signupUrl} className="btn btn-light !min-h-10 !px-5 text-sm">Start free trial</a>
 		</div>
-		<header className="sticky top-0 z-40 -mt-3.5 rounded-t-[28px] bg-bg/95 backdrop-blur">
+		<header className="sticky top-0 z-40 -mt-4 rounded-t-[28px] bg-white/95 border-t border-black/10 backdrop-blur">
 			<div className="wrap flex h-16 items-center justify-between gap-4">
 				<Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold"><img src="/logo.svg" alt="" width="32" height="32" />{site.name}</Link>
 				<nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
@@ -25,9 +25,8 @@ export function Header() {
 				</nav>
 				<div className="hidden items-center gap-4 lg:flex">
 					<CurrencySwitch />
-					<a href={site.loginUrl} className="font-medium">Log in</a>
 					<ArrowFillButton href={site.demoUrl}>Live demo</ArrowFillButton>
-					<Button href={site.signupUrl}>Start free trial</Button>
+					<Button href={site.loginUrl}>Log in</Button>
 				</div>
 				<button
 					type="button"
@@ -49,9 +48,8 @@ export function Header() {
 						<Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-2xl font-display">{n.label}</Link>
 					))}
 					<CurrencySwitch className="w-fit" />
-					<a href={site.loginUrl} className="flex min-h-11 items-center text-xl">Log in</a>
 					<ArrowFillButton href={site.demoUrl}>Live demo</ArrowFillButton>
-					<Button href={site.signupUrl}>Start free trial</Button>
+					<Button href={site.loginUrl}>Log in</Button>
 				</nav>
 			)}
 		</>

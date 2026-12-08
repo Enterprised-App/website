@@ -6,8 +6,8 @@
 import type { CSSProperties, ReactNode } from "react";
 
 const INK = "#111111", ORANGE = "#ff4f01", PURPLE = "#ad54ff", LILAC = "#d9b3ff", SAND = "#f3efec", LINE = "#e6dfdb";
-const SPECTRUM = `linear-gradient(135deg, ${LILAC} 0%, ${PURPLE} 38%, ${ORANGE} 78%, ${INK} 130%)`;
-const SPECTRUM_BACK = `linear-gradient(315deg, ${LILAC} 0%, ${PURPLE} 45%, ${ORANGE} 100%)`;
+// Solid colours only, no gradients.
+const SOLID_PURPLE = PURPLE, SOLID_ORANGE = ORANGE;
 
 const bar = (w: number, h = 6, color = LINE, extra?: CSSProperties) => <i style={{ display: "block", width: w, height: h, borderRadius: h, background: color, ...extra }} />;
 const dots = (c = INK) => <span className="flex gap-1.5">{[c, LINE, LINE].map((x, i) => <i key={i} style={{ width: 8, height: 8, borderRadius: 8, background: x }} />)}</span>;
@@ -24,13 +24,12 @@ const row = (dot: string, title: string, sub: string) => (
 
 // `top` is how far down each tile sits (px): uneven on purpose.
 const TILES: Tile[] = [
-	{ w: 300, h: 200, top: 40, ground: SPECTRUM, ask: "Open an online store on my own domain", dot: ORANGE, stickerAt: "bl", art: <>
+	{ w: 300, h: 200, top: 40, ground: SOLID_PURPLE, ask: "Open an online store on my own domain", dot: ORANGE, stickerAt: "bl", art: <>
 		<div className="flex items-center justify-between p-4 text-[12px] text-white/85"><span className="font-semibold text-white">Your store</span><span className="flex gap-3"><span>Shop</span><span>Cart</span></span></div>
-		<img src="/logo.svg" alt="" width="54" height="50" className="absolute right-6 top-12 opacity-95" />
 		<div className="absolute bottom-6 left-5"><p className="text-[24px] font-medium leading-tight text-white">New arrivals</p><span className="mt-3 inline-block rounded-full bg-white px-4 py-1.5 text-[12px] font-medium text-ink">Shop now</span></div></> },
-	{ w: 170, h: 120, top: 250, ground: INK, ask: "Show this month's enquiries", dot: PURPLE, stickerAt: "tl", art: <>
-		<div className="p-4 pt-6"><p className="text-[12px] leading-none text-white/60">New enquiries</p><p className="mt-2 text-[32px] font-medium leading-none tracking-tight text-white">48</p></div>
-		<svg viewBox="0 0 140 40" className="absolute bottom-3 left-4 w-[138px]"><defs><linearGradient id="pb-line" x1="0" x2="1"><stop stopColor={LILAC} /><stop offset=".5" stopColor={PURPLE} /><stop offset="1" stopColor={ORANGE} /></linearGradient></defs><path d="M2 36 C16 34 24 28 38 30 S60 20 76 22 S100 10 116 12 S132 5 138 2" fill="none" stroke="url(#pb-line)" strokeWidth="3" strokeLinecap="round" /></svg></> },
+	{ w: 170, h: 120, top: 250, ask: "Show this month's enquiries", dot: PURPLE, stickerAt: "tl", art: <>
+		<div className="p-4 pt-6"><p className="text-[12px] leading-none text-muted">New enquiries</p><p className="mt-2 text-[32px] font-medium leading-none tracking-tight text-ink">48</p></div>
+		<svg viewBox="0 0 140 40" className="absolute bottom-3 left-4 w-[138px]"><path d="M2 36 C16 34 24 28 38 30 S60 20 76 22 S100 10 116 12 S132 5 138 2" fill="none" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" /></svg></> },
 	{ w: 150, h: 250, top: 0, ground: SAND, round: 26, ask: "Today's orders, on my phone", dot: LILAC, stickerAt: "br", art: <>
 		<i className="absolute left-1/2 top-2.5 h-3.5 w-10 -translate-x-1/2 rounded-full" style={{ background: INK }} />
 		<p className="mt-9 px-3.5 text-[14px] font-semibold leading-tight text-ink">Orders</p>
@@ -46,15 +45,15 @@ const TILES: Tile[] = [
 	{ w: 200, h: 195, top: 250, ask: "Reply to the new quote requests", dot: ORANGE, stickerAt: "br", art: <>
 		<p className="px-3 pt-3 text-[12px] font-medium text-ink">Enquiries</p>
 		<div className="space-y-1.5 p-3 pt-2">{row(ORANGE, "Quote request", "Pune")}{row(PURPLE, "Bulk order", "Surat")}{row(LILAC, "Site visit", "Delhi")}</div></> },
-	{ w: 210, h: 170, top: 20, ground: INK, ask: "Let Claude draft the replies", dot: LILAC, stickerAt: "tl", art: <>
-		<div className="flex items-center justify-between p-4">{dots("#fff")}<span className="text-[11px] text-white/60">Draft reply</span></div>
-		<p className="px-4 text-[13px] leading-snug text-white/90">Thanks for your enquiry. Here is your quote.</p>
-		<span className="absolute bottom-4 left-4 rounded-full px-4 py-1.5 text-[12px] font-medium text-white" style={{ background: SPECTRUM_BACK }}>Send reply</span></> },
+	{ w: 210, h: 170, top: 20, ground: SAND, ask: "Let Claude draft the replies", dot: LILAC, stickerAt: "tl", art: <>
+		<div className="flex items-center justify-between p-4">{dots()}<span className="text-[11px] text-muted">Draft reply</span></div>
+		<p className="px-4 text-[13px] leading-snug text-ink">Thanks for your enquiry. Here is your quote.</p>
+		<span className="absolute bottom-4 left-4 rounded-full px-4 py-1.5 text-[12px] font-medium text-white" style={{ background: SOLID_ORANGE }}>Send reply</span></> },
 	{ w: 190, h: 150, top: 230, ask: "Send customers their invoice with GST", dot: PURPLE, stickerAt: "bl", art: <>
 		<div className="p-4 text-[12px] text-ink"><p className="text-[14px] font-semibold">Invoice</p>
 			<div className="mt-3 space-y-2">{[["Items", 70], ["GST", 40]].map(([l, w]) => <div key={l} className="flex items-center justify-between"><span className="text-muted">{l}</span>{bar(Number(w), 6)}</div>)}
 				<div className="flex items-center justify-between border-t pt-2 font-semibold" style={{ borderColor: LINE }}><span>Total</span>{bar(56, 8, ORANGE)}</div></div></div></> },
-	{ w: 230, h: 120, top: 100, ground: SPECTRUM_BACK, ask: "Print a shipping label", dot: INK, stickerAt: "br", art: <>
+	{ w: 230, h: 120, top: 100, ground: SOLID_ORANGE, ask: "Print a shipping label", dot: INK, stickerAt: "br", art: <>
 		<div className="absolute left-5 top-4 text-white"><p className="text-[11px] uppercase tracking-wide text-white/75">Ship to</p><p className="mt-1 text-[14px] font-semibold leading-tight">Customer name</p><p className="text-[12px] text-white/85">City</p></div>
 		<div className="absolute bottom-4 right-5 flex gap-[3px]">{[10, 16, 8, 18, 12, 16, 9, 14, 18, 10].map((h, k) => <i key={k} style={{ width: 3, height: h, background: "#fff", opacity: 0.9 }} />)}</div></> },
 ];

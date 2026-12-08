@@ -5,7 +5,7 @@ import { JsonLd, faqLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `Admin dashboards for stores and websites | ${site.name}` },
-	{ name: "description", content: `One admin dashboard for each kind of site: orders and products for a store, enquiries for a B2B lead website, posts for a blog. Try the live demo.` },
+	{ name: "description", content: `One admin dashboard for each kind of site: orders and products for a store, enquiries for a B2B lead website, posts for a blog, pages for a docs website. Try the live demo.` },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/dashboards` },
 ];
 
@@ -20,6 +20,7 @@ const faq = [
 const DASHBOARDS = [
 	{ tone: "purple" as const, title: "Store dashboard", demo: "enterprised-demo", text: "Orders, products, customers, discounts and coupons, shipments and reviews, with reports by location and SEO tools.", cta: "Open an online store" },
 	{ tone: "orange" as const, title: "B2B leads dashboard", demo: "enterprised-demo-leads", text: "Every form fill lands in one list with a status, from new to won. Plus your cities and services pages, and site settings.", cta: "Open a lead website" },
+	{ tone: "purple" as const, title: "Docs dashboard", demo: "enterprised-demo-docs", text: "Write documentation pages in the editor and they appear on a Fumadocs site with a sidebar, search and a table of contents. Group pages with a tag.", cta: "Open a docs website" },
 	{ tone: "sand" as const, title: "Blog dashboard", demo: "enterprised-demo-blog", text: "Your pages and blog posts, drafts and published, with SEO settings. Contact form enquiries arrive in the same place.", cta: "Open a personal website" },
 ];
 
@@ -30,7 +31,7 @@ export default function Dashboards() {
 			<section className="section wrap">
 				<h1 className="max-w-3xl text-4xl font-medium md:text-5xl">Admin dashboards for stores and websites</h1>
 				<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Every site on {site.name} comes with its own admin dashboard, built for what that site does. Pick the kind of site you run, or open the live demo to see one.</p>
-				<div className="mt-10 grid gap-4 md:grid-cols-3">
+				<div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
 					{DASHBOARDS.map((d) => (
 						<Card key={d.title} tone={d.tone} className="flex flex-col items-start gap-2">
 							<h2 className="text-[20px] font-medium">{d.title}</h2>

@@ -27,14 +27,14 @@
 	--border: #e4e4e7;
 	--accent: #ff5000;
 	--accent-text: #cc3f00; /* orange as text on white, 4.9:1 */
-	--brand: #3b2b2b; /* logo dark brown: primary buttons, dark bands */
+	--brand: #111111; /* logo dark brown: primary buttons, dark bands */
 	--success: #6b21c8; /* logo purple, darkened for text: savings and success */
 	--success-bg: #f3e8ff;
 	--purple: #ad55ff;
 	--warn-bg: #fff1e6;
 	--info-bg: #f4f4f5;
 	--shadow-float: 0 8px 24px rgb(0 0 0 / 0.12);
-	--shadow-btn: inset 0 0.75px 0 rgb(255 255 255 / 0.2), 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px #3b2b2b;
+	--shadow-btn: inset 0 0.75px 0 rgb(255 255 255 / 0.2), 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px #111111;
 	--shadow-ring: 0 1px 2px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.08);
 	--radius-card: 8px;
 }
@@ -118,27 +118,20 @@ h1, h2, h3 {
 .md blockquote[data-callout="tip"] { background: var(--success-bg); }
 .md blockquote[data-callout="warning"] { background: var(--warn-bg); }
 
-/* Buttons: pill shape, 500 weight, hover "wash" that grows from the centre (Symmetry-style). */
+/* Buttons: pill shape, 500 weight. Hover and keyboard focus only change the colour (--b-hover is the background then). */
 .btn {
-	position: relative; isolation: isolate; overflow: hidden;
 	display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 	min-height: 44px; padding: 0 24px; border-radius: 999px;
 	font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; text-align: center;
-	transition: color 0.3s ease 0.05s;
+	transition: background-color 0.2s ease, color 0.2s ease;
 }
-.btn::before {
-	content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-	background: var(--b-wash); transform: scale(0.6); opacity: 0;
-	transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease-in 0.05s;
-}
-.btn:hover::before, .btn:focus-visible::before { transform: scale(1); opacity: 1; }
-.btn:hover, .btn:focus-visible { color: var(--b-hover); }
+.btn:hover, .btn:focus-visible { background: var(--b-hover); }
 .btn-lg { min-height: 48px; font-size: 13px; letter-spacing: 0; }
-.btn-dark { background: var(--brand); color: #fff; --b-wash: #5b4547; --b-hover: #fff; }
-.btn-quiet { background: #edecea; color: var(--ink); --b-wash: var(--brand); --b-hover: #fff; }
-.btn-paper { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #edecea; --b-wash: var(--brand); --b-hover: #fff; }
-.btn-light { background: #fff; color: var(--ink); --b-wash: #edecea; --b-hover: var(--ink); }
-.btn-ghost { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); --b-wash: #fff; --b-hover: var(--ink); }
+.btn-dark { background: #111; color: #fff; --b-hover: #2e2e2e; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 10px -2px rgb(0 0 0 / 0.2); }
+.btn-quiet { background: #edecea; color: var(--ink); --b-hover: #e2e0dc; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 3px 8px -2px rgb(0 0 0 / 0.1); }
+.btn-paper { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #edecea, 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 10px -2px rgb(0 0 0 / 0.1); --b-hover: #fafafa; }
+.btn-light { background: #fff; color: var(--ink); --b-hover: #fafafa; box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 4px 10px -2px rgb(0 0 0 / 0.12); }
+.btn-ghost { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); --b-hover: rgb(255 255 255 / 0.14); }
 
 /* Striped ribbon (Loops-style): comes down the right edge, curves left behind the panel, crosses over, curves down the left edge,
    then turns along the bottom of the footer. Stripe width = the 16px page gutter on phones, so it never covers content. */
@@ -147,13 +140,13 @@ h1, h2, h3 {
 @media (min-width: 640px) and (max-width: 1023px) { :root { --sw: 8px; --r: 64px; --cb: 130px; --fr: 36px; --sc: 30px; } .wrap, .section > div { padding-inline: calc(4 * var(--sw) + 16px); } }
 @media (min-width: 1024px) { :root { --sw: 10px; --r: 100px; --cb: 150px; --fr: 48px; --sc: 36px; } }
 @media (min-width: 1280px) { :root { --sw: 18px; --r: 150px; --cb: 170px; --fr: 60px; --sc: 48px; } }
-/* Ribbon and footer palettes, picked per page with <body data-palette>. --rib-1 is the innermost stripe and the footer colour. */
-:root, [data-palette="brown"] { --rib-1: #3a292b; --rib-2: #ff4f01; --rib-3: #ad54ff; --rib-4: #d9b3ff; }
+/* Ribbon and footer palettes, picked per page with <body data-palette>. --rib-1 is the innermost stripe and the footer colour: the same light grey (#f4f2f0, as --panel) on every page. */
+:root, [data-palette="brown"] { --rib-1: #f4f2f0; --rib-2: #ff4f01; --rib-3: #ad54ff; --rib-4: #d9b3ff; }
 /* Only the four logo ribbon colours, swapped: the footer colour trades places with a stripe. --fg is the footer text colour. */
-:root, [data-palette="brown"] { --fg: #fff; }
-[data-palette="lilac"] { --rib-1: #d9b3ff; --rib-2: #ff4f01; --rib-3: #ad54ff; --rib-4: #3a292b; --fg: #27272a; }
-[data-palette="orange"] { --rib-1: #ff4f01; --rib-2: #3a292b; --rib-3: #ad54ff; --rib-4: #d9b3ff; --fg: #fff; }
-[data-palette="purple"] { --rib-1: #ad54ff; --rib-2: #ff4f01; --rib-3: #3a292b; --rib-4: #d9b3ff; --fg: #fff; }
+:root, [data-palette="brown"] { --fg: #27272a; }
+[data-palette="lilac"] { --rib-1: #f4f2f0; --rib-2: #ff4f01; --rib-3: #ad54ff; --rib-4: #111111; --fg: #27272a; }
+[data-palette="orange"] { --rib-1: #f4f2f0; --rib-2: #111111; --rib-3: #ad54ff; --rib-4: #d9b3ff; --fg: #27272a; }
+[data-palette="purple"] { --rib-1: #f4f2f0; --rib-2: #ff4f01; --rib-3: #111111; --rib-4: #d9b3ff; --fg: #27272a; }
 .ribbon-zone { position: relative; overflow-x: clip; }
 .ribbon-fade .ribbon-art { mask-image: linear-gradient(transparent, #000 140px); } /* ribbon that starts mid-page fades in from above */
 .ribbon-art, .rail { position: absolute; pointer-events: none; }
@@ -198,7 +191,7 @@ h1, h2, h3 {
 	box-shadow: 6px 6px 0 -1.5px white, 6px 6px 0 0 var(--c); animation: iso-lit 9s infinite; }
 .iso-page:nth-child(1) { top: 400px; --lit: #ff4f01; }
 .iso-page:nth-child(2) { top: 200px; --lit: #ad54ff; animation-delay: 3s; }
-.iso-page:nth-child(3) { top: 0; --lit: #3a292b; animation-delay: 6s; }
+.iso-page:nth-child(3) { top: 0; --lit: #111111; animation-delay: 6s; }
 .iso-page * { border-color: var(--c); }
 .iso-page .b { border: 1.5px solid var(--c); border-radius: 8px; background: white; }
 .iso-page .l { height: 4px; border-radius: 4px; background: var(--c); }
@@ -257,7 +250,7 @@ h1, h2, h3 {
 /* Reading progress: the four ribbon stripes grow across the top as you scroll (scroll-driven; hidden where unsupported). */
 .read-progress { position: fixed; inset: 64px 0 auto 0; z-index: 30; height: 8px; display: none; flex-direction: column; pointer-events: none; transform-origin: left; }
 .read-progress i { flex: 1; }
-.read-progress i:nth-child(1) { background: #3a292b; } .read-progress i:nth-child(2) { background: #ff4f01; }
+.read-progress i:nth-child(1) { background: #111111; } .read-progress i:nth-child(2) { background: #ff4f01; }
 .read-progress i:nth-child(3) { background: #ad54ff; } .read-progress i:nth-child(4) { background: #d9b3ff; }
 @supports (animation-timeline: scroll()) {
 	.read-progress { display: flex; animation: read-grow linear both; animation-timeline: scroll(root); }
@@ -316,3 +309,8 @@ img, svg { -webkit-user-drag: none; user-select: none; }
 
 /* Tailwind 4 leaves buttons with the arrow cursor. */
 @layer base { button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary { cursor: pointer; } }
+
+/* PromptBand: the row slides left, slowly; it holds two copies, so half its width is exactly one loop. */
+@keyframes prompt-drift { to { transform: translateX(-50%); } }
+.prompt-drift { animation: prompt-drift 130s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .prompt-drift { animation: none; } }

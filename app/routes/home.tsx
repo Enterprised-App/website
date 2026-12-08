@@ -2,15 +2,15 @@ import type { Route } from "./+types/home";
 import { site } from "../config/site";
 import { facts } from "../../content/facts";
 import { Button, Card } from "../components/ui";
-import { HeroBoard } from "../components/hero-board";
-import { LogoStrip, MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
+import { PromptBand } from "../components/prompt-band";
+import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 import { useMoney } from "../lib/currency";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `${site.name} | Agentic commerce and B2B platform: online stores and lead websites` },
-	{ name: "description", content: "An agentic commerce and B2B platform: open a GST-ready online store, or a B2B leads website with city and service pages, on your own domain. Customers pay your own Razorpay or Cashfree account. No fee on sales." },
+	{ name: "description", content: "An agentic commerce and B2B platform: open an online store, or a B2B leads website with city and service pages, on your own domain, with an admin your agents can use too." },
 ];
 
 const cta = (loc: string) => () => track("cta_click", { location: loc });
@@ -21,24 +21,17 @@ export default function Home() {
 	return (
 		<>
 			<JsonLd data={org} />
-			<div className="ribbon-zone">
-			<RibbonArt />
-			<div className="relative z-10 mx-auto max-w-[calc(760px+8*var(--sw)+48px)] px-[calc(4*var(--sw)+24px)] pt-10 md:pt-16">
-				<HeroBoard className="block w-full" />
-			</div>
-			<section className="wrap relative z-10 pb-6 pt-8 text-center md:pt-12">
-				<h1 className="mx-auto max-w-3xl text-4xl font-medium sm:text-5xl md:text-6xl">Agentic Commerce Platform for B2B</h1>
-				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Run your business from one admin that you, Claude, Codex and your own agents can all use. Open an online store or a B2B lead website on your own domain, and get paid straight into your own Razorpay or Cashfree account.</p>
+			<section className="wrap pt-10 text-center md:pt-14">
+				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Agentic Commerce Platform for B2B</h1>
+				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Run your business from one admin that you, Claude, Codex and your own agents can all use. Open an online store, a portfolio or a B2B lead website on your own domain.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>
 					<Button href={site.demoUrl} variant="secondary" size="lg">See the live demo</Button>
 				</div>
-				<p className="mt-4 text-sm text-muted">14 days free, then {money(99)} a month for 3 months.</p>
 			</section>
-			<div className="relative z-10 mx-auto max-w-[960px] px-4 pb-6 pt-2">
-				<p className="mb-4 text-center text-sm text-muted">Works with</p>
-				<LogoStrip items={[{ name: "Razorpay", src: "/logos/razorpay.svg" }, { name: "Cashfree", src: "/logos/cashfree.svg" }, { name: "PayU", src: "/logos/payu.svg" }, { name: "Tally", src: "/logos/tally.svg" }]} />
-			</div>
+			<div className="mt-8 md:mt-10"><PromptBand /></div>
+			<div className="ribbon-zone ribbon-fade">
+			<RibbonArt />
 
 			<MeetPanel name={site.name} line="Your counterpart for selling" text="Selling online means fees, apps and paperwork. Enterprised gives you a GST-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account." />
 			</div>

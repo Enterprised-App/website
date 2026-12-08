@@ -25,7 +25,7 @@ function ThemeStack() {
 				<div className="stack-layer p-3.5">
 					<div className="b grid h-7 place-items-center"><img src="/logos/upi.svg" alt="" className="h-3.5" /></div>
 					<div className="mt-2 grid grid-cols-3 gap-2">{["googlepay", "phonepe", "paytm"].map((l) => <div key={l} className="b grid h-7 place-items-center"><img src={`/logos/${l}.svg`} alt="" className="h-5 w-8" /></div>)}</div>
-					<div className="mt-3 h-6 rounded-full bg-[#3a292b]" />
+					<div className="mt-3 h-6 rounded-full bg-[#111111]" />
 					<span className="stack-tag">Checkout</span>
 				</div>
 				<div className="stack-layer p-3.5">
@@ -41,8 +41,8 @@ function ThemeStack() {
 						{tiles("rounded-lg bg-[#ffeadd]")}
 					</div>
 					<div className="skin bg-[#f1ebe6]">
-						<p className="font-serif text-[15px] italic text-[#3a292b]">Kraft</p>
-						{[0, 1].map((i) => <div key={i} className="mt-2.5 flex gap-2.5"><div className="h-14 w-20 rounded-sm bg-[#d9c7b8]" /><div className="flex-1 pt-1"><div className="h-1 w-16 rounded bg-[#3a292b]/60" /><div className="mt-1.5 h-1 w-10 rounded bg-[#3a292b]/30" /></div></div>)}
+						<p className="font-serif text-[15px] italic text-[#111111]">Kraft</p>
+						{[0, 1].map((i) => <div key={i} className="mt-2.5 flex gap-2.5"><div className="h-14 w-20 rounded-sm bg-[#d9c7b8]" /><div className="flex-1 pt-1"><div className="h-1 w-16 rounded bg-[#111111]/60" /><div className="mt-1.5 h-1 w-10 rounded bg-[#111111]/30" /></div></div>)}
 					</div>
 					<div className="skin bg-[#18181b]">
 						<p className="text-[13px] font-semibold tracking-[0.3em] text-white">NOIR</p>

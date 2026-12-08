@@ -56,7 +56,6 @@ export function Header() {
 // Every page ends with the ribbon running into the footer. These pages draw their own ribbon ending (and pick a palette,
 // see app.css); every other page gets the default brown one from the footer itself.
 export const RIBBON_PAGES: Record<string, "brown" | "lilac" | "orange" | "purple"> = { "/": "brown", "/features": "orange", "/pricing": "lilac", "/themes": "purple" };
-const LIGHT_FOOTER = new Set(["lilac"]); // footers that need dark text and dark buttons
 
 // Offered by both Razorpay and Cashfree checkouts.
 const PAYMENT_LOGOS = [["upi", "UPI"], ["googlepay", "Google Pay"], ["phonepe", "PhonePe"], ["paytm", "Paytm"], ["amazonpay", "Amazon Pay"], ["visa", "Visa"], ["mastercard", "Mastercard"], ["rupay", "RuPay"], ["amex", "American Express"], ["dinersclub", "Diners Club"]];
@@ -67,7 +66,6 @@ export function Footer() {
 	// Per-page Markdown exists for the home page and every docs page.
 	const md = pathname === "/" ? "/index.md" : pathname.startsWith("/docs/") ? `${pathname.replace(/\/$/, "")}.md` : null;
 	const own = pathname in RIBBON_PAGES; // the page draws its own ribbon ending
-	const light = LIGHT_FOOTER.has(RIBBON_PAGES[pathname]);
 	const a = "underline underline-offset-2 hover:text-ink";
 	return (
 		<>
@@ -87,13 +85,13 @@ export function Footer() {
 			<footer className={`relative bg-[var(--rib-1)] text-[var(--fg)] home-footer`}>
 				<div className="wrap flex flex-wrap items-end justify-between gap-6 py-14">
 					<div>
-						<h2 className="text-2xl sm:text-3xl font-medium md:text-4xl">Start selling online today</h2>
-						<p className="mt-2 text-[var(--fg)]/70">A GST-ready store on your own domain. Charged per order, never a % of your sales.</p>
-						<p className="mt-3 max-w-xl text-sm text-[var(--fg)]/60">{site.name} is an online store builder for Indian sellers: GST invoices, UPI and COD checkout, Delhivery shipping, and payments straight into your own Razorpay or Cashfree account. <a className="underline" href="/about">About us</a></p>
+						<h2 className="text-2xl sm:text-3xl font-medium md:text-4xl">Start your website today</h2>
+						<p className="mt-2 text-[var(--fg)]/70">An online store, a portfolio, or a B2B catalogue with a lead form, on your own domain, with an admin your agents can use too.</p>
+						<p className="mt-3 max-w-xl text-sm text-[var(--fg)]/60">{site.name} is an agentic platform for websites that sell or collect leads: online stores, portfolios and B2B catalogue sites, with enquiry forms, analytics and an admin your agents can use. <a className="underline" href="/about">About us</a></p>
 					</div>
 					<div className="flex flex-wrap gap-3">
-						<Button href={site.signupUrl} variant={light ? "primary" : "light"}>Start free trial</Button>
-						<DiscordButton variant={light ? "secondary" : "light"} />
+						<Button href={site.signupUrl} variant="primary">Start free trial</Button>
+						<DiscordButton variant="secondary" />
 					</div>
 				</div>
 				<div className="wrap grid grid-cols-2 gap-6 border-t border-[var(--fg)]/15 py-10 lg:grid-cols-4">

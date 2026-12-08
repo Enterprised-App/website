@@ -49,7 +49,7 @@ export function Shapes({ className = "" }: { className?: string }) {
 			<g filter="url(#grain)">
 				<path d="M200 0H100a100 100 0 0 0 0 200h100z" fill="#ad54ff" />
 				<circle cx="300" cy="100" r="92" fill="#ff4f01" />
-				<circle cx="100" cy="300" r="92" fill="#3a292b" />
+				<circle cx="100" cy="300" r="92" fill="#111111" />
 				<path d="M200 200h100a100 100 0 0 1 0 200H200z" fill="#ad54ff" />
 			</g>
 		</svg>

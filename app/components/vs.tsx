@@ -8,7 +8,7 @@ import { COMPETITORS_CHECKED_ON, planCost, rowLabels, us, type Competitor, type 
 const WHITE_LOGOS = new Set(["instamojo"]);
 export const CompLogo = ({ c, h = 24 }: { c: Pick<Competitor, "name" | "logo">; h?: number }) =>
 	c.logo ? <img src={`/logos/${c.logo}.svg`} alt="" style={{ height: h, maxWidth: h * 5, filter: WHITE_LOGOS.has(c.logo) ? "invert(1) hue-rotate(180deg)" : undefined }} className="w-auto object-contain" />
-		: <span className="inline-grid place-items-center rounded-lg bg-[#3a292b] font-semibold text-white" style={{ width: h, height: h, fontSize: h / 2 }}>{c.name[0]}</span>;
+		: <span className="inline-grid place-items-center rounded-lg bg-[#111111] font-semibold text-white" style={{ width: h, height: h, fontSize: h / 2 }}>{c.name[0]}</span>;
 
 const MARK = { yes: ["✓", "text-[#15803d]"], no: ["✕", "text-[#cc3f00]"], partial: ["!", "text-[#b45309]"], check: ["–", "text-muted"] } as const;
 const Mark = ({ v, note }: { v: keyof typeof MARK; note: string }) => (

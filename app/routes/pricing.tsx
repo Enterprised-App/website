@@ -46,7 +46,7 @@ const SNAKE_LEN = (() => {
 })();
 // The moving snake body: a fixed-length stretch of ribbon whose head is the logo (share of the whole track).
 const BODY = 0.3;
-const BAND = [["#d9b3ff", 26], ["#ad54ff", 19.5], ["#ff4f01", 13], ["#3a292b", 6.5]] as const;
+const BAND = [["#d9b3ff", 26], ["#ad54ff", 19.5], ["#ff4f01", 13], ["#111111", 6.5]] as const;
 
 // The page snake: draw(p) for p in 0..1, and the length its head travels in screen px (path + body).
 type PageDraw = ((p: number) => boolean) & { travel: number };
@@ -127,7 +127,7 @@ function OrderMeter({ page }: { page: React.MutableRefObject<PageDraw | null> })
 // After the meter finishes, the logo leaves the card and a free snake (no track behind it) weaves through the plan cards:
 // down the left of Free, along the gap below the row, up between Free and Starter, over the top, down between Starter
 // and Growth, and so on, ending beyond Scale. Measured from the rendered cards; desktop (one row of four) only.
-const SMALL = [["#d9b3ff", 24], ["#ad54ff", 18], ["#ff4f01", 12], ["#3a292b", 6]] as const; // fits the 32px gaps between plan cards on desktop
+const SMALL = [["#d9b3ff", 24], ["#ad54ff", 18], ["#ff4f01", 12], ["#111111", 6]] as const; // fits the 32px gaps between plan cards on desktop
 function roundedPath(pts: number[][], r: number) {
 	let d = `M${pts[0][0]} ${pts[0][1]}`;
 	for (let i = 1; i < pts.length - 1; i++) {

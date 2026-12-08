@@ -22,7 +22,7 @@ export const meta = ({ params }: Route.MetaArgs) => {
 	] : [];
 };
 
-const Num = ({ n }: { n: number }) => <span className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-[#3a292b] text-sm font-semibold text-white">{n}</span>;
+const Num = ({ n }: { n: number }) => <span className="mt-1 grid size-8 shrink-0 place-items-center rounded-full bg-[#111111] text-sm font-semibold text-white">{n}</span>;
 
 export default function MigratePlatform({ loaderData }: Route.ComponentProps) {
 	const m = migrationBySlug(loaderData.slug)!;

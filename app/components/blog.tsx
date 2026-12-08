@@ -14,7 +14,7 @@ const SNAKES = [
 	"M-40 300 C120 300 140 110 300 110 S480 300 620 300 S740 140 860 140",
 	"M-40 180 H260 C330 180 330 320 400 320 H600 C680 320 680 110 760 110 H860",
 ];
-const BAND = [["#d9b3ff", 64], ["#ad54ff", 48], ["#ff4f01", 32], ["#3a292b", 16]] as const;
+const BAND = [["#d9b3ff", 64], ["#ad54ff", 48], ["#ff4f01", 32], ["#111111", 16]] as const;
 const TOPICS: [RegExp, string][] = [
 	[/gst|tax/i, "GST"], [/seo|sitemap|schema|robots|google|chatgpt|meta/i, "SEO"], [/shopify/i, "Shopify alternatives"],
 	[/cod|cash on delivery|shipping|dropship/i, "Shipping"], [/razorpay|cashfree|payment/i, "Payments"], [/coupon/i, "Marketing"],

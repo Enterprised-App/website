@@ -2,7 +2,7 @@
 // as board columns, with the people and tools working on them as floating name pills. Decorative; the hero text says it all.
 // Inline SVG so the text uses the site's font.
 
-const INK = "#3B2B2B";
+const INK = "#111111";
 const ROW = "#F3EFEC";
 const LINE = "#E6DFDB";
 
@@ -104,7 +104,7 @@ export function HeroBoard({ className = "" }: { className?: string }) {
 
 			<defs>
 				<filter id="hb-pill" x="-50" y="-40" width="800" height="300" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-					<feDropShadow dx="4" dy="8" stdDeviation="18" floodColor="#3B2B2B" floodOpacity="0.12" />
+					<feDropShadow dx="4" dy="8" stdDeviation="18" floodColor="#111111" floodOpacity="0.12" />
 				</filter>
 				<filter id="hb-pointer" x="-6" y="-4" width="70" height="72" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
 					<feDropShadow dx="-2" dy="4" stdDeviation="3" floodColor="#000" floodOpacity="0.37" />

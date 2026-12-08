@@ -3,7 +3,7 @@ import { site } from "../config/site";
 import { facts } from "../../content/facts";
 import { Button, Card } from "../components/ui";
 import { HeroBoard } from "../components/hero-board";
-import { LogoStrip, Rail, RibbonArt, Section } from "../components/bits";
+import { LogoStrip, MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 import { useMoney } from "../lib/currency";
@@ -40,6 +40,7 @@ export default function Home() {
 				<LogoStrip items={[{ name: "Razorpay", src: "/logos/razorpay.svg" }, { name: "Cashfree", src: "/logos/cashfree.svg" }, { name: "PayU", src: "/logos/payu.svg" }, { name: "Tally", src: "/logos/tally.svg" }]} />
 			</div>
 
+			<MeetPanel name={site.name} line="Your counterpart for selling" text="Selling online means fees, apps and paperwork. Enterprised gives you a GST-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account." />
 			</div>
 
 			<div className="relative"><Rail />

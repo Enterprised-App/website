@@ -1,0 +1,55 @@
+{
+  "slug": "tanya",
+  "name": "Tanya",
+  "tagline": "A quiet portfolio with case studies, a blog and a contact form",
+  "category": "Portfolio",
+  "bestFor": "Designers, photographers, studios and freelancers who want a personal website that shows their work, takes messages and is easy to edit.",
+  "tags": [
+    "Portfolio",
+    "Case studies",
+    "Blog",
+    "Contact form"
+  ],
+  "exampleProducts": [
+    "Brand identity",
+    "Packaging",
+    "Product design"
+  ],
+  "popularity": 4,
+  "sections": [
+    "Name, introduction and call to action",
+    "Selected work, with a page for every project",
+    "About, experience, tools and how you work",
+    "Blog",
+    "Contact form, delivered to the enquiries inbox in the admin",
+    "Privacy and terms pages",
+    "Every component and page is in the template, so Claude or Codex can change anything",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/tanya-home.jpg",
+      "alt": "Tanya home page with the name, introduction and selected work, on desktop"
+    },
+    {
+      "src": "/themes/tanya-project.jpg",
+      "alt": "Tanya page for one project"
+    },
+    {
+      "src": "/themes/tanya-mobile.jpg",
+      "alt": "Tanya home page on a phone"
+    }
+  ],
+  "previewUrl": "https://tanya.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-08",
+      "note": "First release."
+    }
+  ]
+}

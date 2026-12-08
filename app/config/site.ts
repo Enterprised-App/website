@@ -18,7 +18,7 @@ export const nav = [
 	{ label: "Features", href: "/features" },
 	{ label: "Integrations", href: "/integrations" },
 	{ label: "Templates", href: "/themes" },
-	{ label: "Dashboards", href: site.demoUrl },
+	{ label: "Dashboards", href: "/dashboards" },
 	{ label: "Pricing", href: "/pricing" },
 	{ label: "Docs", href: "https://docs.enterprised.app/docs" },
 ];

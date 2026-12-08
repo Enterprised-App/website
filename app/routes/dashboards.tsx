@@ -1,6 +1,6 @@
 import type { Route } from "./+types/dashboards";
 import { site } from "../config/site";
-import { Accordion, Button, Card, TextLink } from "../components/ui";
+import { Accordion, Button, TextLink } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
@@ -16,12 +16,13 @@ const faq = [
 	{ q: "Can I run more than one dashboard?", a: "Yes. One account can run several sites, and each has its own dashboard." },
 ];
 
-// Each dashboard is the same admin, trimmed to what that kind of site needs. The demo stores are seeded in the app (scripts/demo-seed.sql).
+// Each dashboard is the same admin, trimmed to what that kind of site needs. The demo sites are seeded in the app (scripts/demo-seed.sql);
+// the screenshots are of those demos (public/dashboards).
 const DASHBOARDS = [
-	{ tone: "purple" as const, title: "Store dashboard", demo: "enterprised-demo", text: "Orders, products, customers, discounts and coupons, shipments and reviews, with reports by location and SEO tools.", cta: "Open an online store" },
-	{ tone: "orange" as const, title: "B2B leads dashboard", demo: "enterprised-demo-leads", text: "Every form fill lands in one list with a status, from new to won. Plus your cities and services pages, and site settings.", cta: "Open a lead website" },
-	{ tone: "purple" as const, title: "Docs dashboard", demo: "enterprised-demo-docs", text: "Write documentation pages in the editor and they appear on a Fumadocs site with a sidebar, search and a table of contents. Group pages with a tag.", cta: "Open a docs website" },
-	{ tone: "sand" as const, title: "Blog dashboard", demo: "enterprised-demo-blog", text: "Your pages and blog posts, drafts and published, with SEO settings. Contact form enquiries arrive in the same place.", cta: "Open a personal website" },
+	{ title: "Store dashboard", demo: "enterprised-demo", shot: "store", alt: "The store dashboard with products, orders, revenue and a setup checklist", cta: "Open an online store" },
+	{ title: "B2B leads dashboard", demo: "enterprised-demo-leads", shot: "leads", alt: "The B2B leads dashboard with enquiries counted by status", cta: "Open a lead website" },
+	{ title: "Docs dashboard", demo: "enterprised-demo-docs", shot: "docs", alt: "The docs dashboard listing documentation pages", cta: "Open a docs website" },
+	{ title: "Blog dashboard", demo: "enterprised-demo-blog", shot: "blog", alt: "The blog dashboard listing posts and drafts", cta: "Open a personal website" },
 ];
 
 export default function Dashboards() {
@@ -31,13 +32,16 @@ export default function Dashboards() {
 			<section className="section wrap">
 				<h1 className="max-w-3xl text-4xl font-medium md:text-5xl">Admin dashboards for stores and websites</h1>
 				<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Every site on {site.name} comes with its own admin dashboard, built for what that site does. Pick the kind of site you run, or open the live demo to see one.</p>
-				<div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+				<div className="mt-10 grid gap-4 sm:grid-cols-2">
 					{DASHBOARDS.map((d) => (
-						<Card key={d.title} tone={d.tone} className="flex flex-col items-start gap-2">
-							<h2 className="text-[20px] font-medium">{d.title}</h2>
-							<p className="text-muted">{d.text}</p>
-							<div className="mt-auto flex flex-wrap gap-2 pt-4"><Button href={`${site.demoUrl}/stores/${d.demo}`}>Try the demo</Button><Button href={site.signupUrl} variant="secondary">{d.cta}</Button></div>
-						</Card>
+						<article key={d.title} className="group relative flex flex-col gap-3 rounded-card bg-surface p-4 transition-shadow hover:shadow-[0_0_0_1px_rgb(0_0_0/.1),0_12px_32px_-16px_rgb(0_0_0/.35)]">
+							<img src={`/dashboards/${d.shot}.jpg`} alt={d.alt} width="1440" height="900" loading="lazy" className="aspect-[16/10] w-full rounded-lg object-cover object-top shadow-[0_0_0_1px_rgb(0_0_0/.08)]" />
+							<h2 className="text-[20px] font-medium"><a href={`${site.demoUrl}/stores/${d.demo}`} className="after:absolute after:inset-0 group-hover:underline">{d.title}</a></h2>
+							<div className="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2">
+								<Button href={`${site.demoUrl}/stores/${d.demo}`}>Try the demo</Button>
+								<a href={site.signupUrl} className="font-medium hover:underline">{d.cta}</a>
+							</div>
+						</article>
 					))}
 				</div>
 				<div className="mt-10 flex flex-wrap gap-3">

@@ -16,10 +16,11 @@ const faq = [
 	{ q: "Can I run more than one dashboard?", a: "Yes. One account can run several sites, and each has its own dashboard." },
 ];
 
+// Each dashboard is the same admin, trimmed to what that kind of site needs. The demo stores are seeded in the app (scripts/demo-seed.sql).
 const DASHBOARDS = [
-	{ tone: "purple" as const, title: "Online store", text: "Orders, products, customers, discounts and coupons, shipments and reviews, with reports by location and SEO tools.", cta: "Open an online store" },
-	{ tone: "orange" as const, title: "Lead website for B2B", text: "Enquiries, cities and services pages, and your site settings, so every form fill lands in one list.", cta: "Open a lead website" },
-	{ tone: "sand" as const, title: "Personal website with a blog", text: "Your pages and blog posts, with SEO settings.", cta: "Open a personal website" },
+	{ tone: "purple" as const, title: "Store dashboard", demo: "enterprised-demo", text: "Orders, products, customers, discounts and coupons, shipments and reviews, with reports by location and SEO tools.", cta: "Open an online store" },
+	{ tone: "orange" as const, title: "B2B leads dashboard", demo: "enterprised-demo-leads", text: "Every form fill lands in one list with a status, from new to won. Plus your cities and services pages, and site settings.", cta: "Open a lead website" },
+	{ tone: "sand" as const, title: "Blog dashboard", demo: "enterprised-demo-blog", text: "Your pages and blog posts, drafts and published, with SEO settings. Contact form enquiries arrive in the same place.", cta: "Open a personal website" },
 ];
 
 export default function Dashboards() {
@@ -34,12 +35,12 @@ export default function Dashboards() {
 						<Card key={d.title} tone={d.tone} className="flex flex-col items-start gap-2">
 							<h2 className="text-[20px] font-medium">{d.title}</h2>
 							<p className="text-muted">{d.text}</p>
-							<div className="mt-auto pt-4"><Button href={site.signupUrl}>{d.cta}</Button></div>
+							<div className="mt-auto flex flex-wrap gap-2 pt-4"><Button href={`${site.demoUrl}/stores/${d.demo}`}>Try the demo</Button><Button href={site.signupUrl} variant="secondary">{d.cta}</Button></div>
 						</Card>
 					))}
 				</div>
 				<div className="mt-10 flex flex-wrap gap-3">
-					<Button href={site.demoUrl} size="lg">See the live demo</Button>
+					<Button href={site.demoUrl} size="lg">See all demo sites</Button>
 					<Button href="/pricing" variant="secondary" size="lg">See plans</Button>
 				</div>
 				<p className="mt-6 text-muted">See everything the admin does on the <TextLink href="/features">features page</TextLink>, or start from a <TextLink href="/themes">template</TextLink>.</p>

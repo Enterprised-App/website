@@ -22,7 +22,7 @@ export default function Home() {
 		<>
 			<JsonLd data={org} />
 			<section className="wrap pt-10 text-center md:pt-14">
-				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Agentic Commerce Platform for B2B</h1>
+				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Agentic Platform for Everyone</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Enterprised is an admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B lead website, on your own domain. You, Claude, Codex and your own agents all run it from the same admin.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>

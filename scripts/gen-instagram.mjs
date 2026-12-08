@@ -15,16 +15,16 @@ const logo = readFileSync("public/logo.svg", "utf8").replace(/width="800" height
 const css = `@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;font-family:Inter,sans-serif;overflow:hidden}
 .brand{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700;letter-spacing:-.03em}
-.dark{background:#3a292b;color:#fff;padding:96px}.dark h1{font-size:140px;line-height:1.02;letter-spacing:-.05em;font-weight:800}
+.dark{background:#111111;color:#fff;padding:96px}.dark h1{font-size:140px;line-height:1.02;letter-spacing:-.05em;font-weight:800}
 .dark h1 b{color:#ff4f01}.dark .sub{font-size:40px;margin-top:56px;letter-spacing:-.01em}.dark .fine{font-size:24px;margin-top:40px}
 .dark .wrap{position:absolute;left:96px;right:96px;bottom:96px}
-.beige{background:#e8dcc6;color:#3a292b;padding:96px;position:relative}
+.beige{background:#f4f2f0;color:#111111;padding:96px;position:relative}
 .beige svg.tex{position:absolute;inset:0;width:100%;height:100%;opacity:1}.beige>*{position:relative}
 .beige h1{font-size:84px;line-height:1.15;letter-spacing:-.04em;font-weight:800;margin-top:150px}
-.beige h1 mark{background:#ff4f01;color:#3a292b;padding:0 20px;margin-left:-20px}
+.beige h1 mark{background:#ff4f01;color:#111111;padding:0 20px;margin-left:-20px}
 .beige ul{list-style:none;padding:0;margin-top:80px}.beige li{display:flex;gap:24px;align-items:center;font-size:38px;margin-bottom:36px}
-.beige li i{width:40px;height:40px;border-radius:50%;background:#3a292b;color:#e8dcc6;font-style:normal;font-size:24px;display:grid;place-items:center}
-.btn{display:inline-block;background:#3a292b;color:#e8dcc6;font-size:36px;font-weight:700;padding:34px 46px;border-radius:12px;margin-top:30px}
+.beige li i{width:40px;height:40px;border-radius:50%;background:#111111;color:#f4f2f0;font-style:normal;font-size:24px;display:grid;place-items:center}
+.btn{display:inline-block;background:#111111;color:#f4f2f0;font-size:36px;font-weight:700;padding:34px 46px;border-radius:12px;margin-top:30px}
 .beige .fine{position:absolute;left:96px;right:96px;bottom:70px;font-size:24px;line-height:1.4}`;
 const tex = `<svg class="tex"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .35  0 0 0 1.4 -.2"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`;
 

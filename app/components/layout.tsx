@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { site, nav, footerCols } from "../config/site";
 import { Button, DiscordButton } from "./ui";
@@ -8,6 +8,13 @@ import { CurrencySwitch, useMoney } from "../lib/currency";
 
 export function Header() {
 	const [open, setOpen] = useState(false);
+	// Once the bar scrolls away the navbar sticks to the top: square corners and no top border then.
+	const [stuck, setStuck] = useState(false);
+	useEffect(() => {
+		const on = () => setStuck(window.scrollY > 40);
+		on(); window.addEventListener("scroll", on, { passive: true });
+		return () => window.removeEventListener("scroll", on);
+	}, []);
 	const money = useMoney();
 	// The mobile menu sits outside <header>: the header's backdrop-blur makes it the containing block for fixed children,
 	// which squashed the menu to the header's height (invisible).
@@ -17,7 +24,7 @@ export function Header() {
 			<p>Try {site.name} free for 14 days, then {money(99)} a month for 3 months</p>
 			<a href={site.signupUrl} className="btn btn-light !min-h-10 !px-5 text-sm">Start free trial</a>
 		</div>
-		<header className="sticky top-0 z-40 -mt-4 rounded-t-[28px] bg-white/95 border-t border-black/10 backdrop-blur">
+		<header className={`sticky top-0 z-40 -mt-4 bg-white/95 backdrop-blur transition-[border-radius] ${stuck ? "" : "rounded-t-[28px] border-t border-black/10"}`}>
 			<div className="wrap flex h-16 items-center justify-between gap-4">
 				<Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold"><img src="/logo.svg" alt="" width="32" height="32" />{site.name}</Link>
 				<nav aria-label="Main" className="hidden items-center gap-6 lg:flex">

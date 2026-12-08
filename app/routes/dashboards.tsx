@@ -16,13 +16,13 @@ const faq = [
 	{ q: "Can I run more than one dashboard?", a: "Yes. One account can run several sites, and each has its own dashboard." },
 ];
 
-// Each dashboard is the same admin, trimmed to what that kind of site needs. The demo sites are seeded in the app (scripts/demo-seed.sql);
+// Each dashboard is the same admin, trimmed to what that kind of site needs. Each has its own demo address (DEMO_SITES in the app's workers/lib/demo.ts);
 // the screenshots are of those demos (public/dashboards).
 const DASHBOARDS = [
-	{ title: "Store dashboard", demo: "enterprised-demo", shot: "store", alt: "The store dashboard with products, orders, revenue and a setup checklist", cta: "Open an online store" },
-	{ title: "B2B leads dashboard", demo: "enterprised-demo-leads", shot: "leads", alt: "The B2B leads dashboard with enquiries counted by status", cta: "Open a lead website" },
-	{ title: "Docs dashboard", demo: "enterprised-demo-docs", shot: "docs", alt: "The docs dashboard listing documentation pages", cta: "Open a docs website" },
-	{ title: "Blog dashboard", demo: "enterprised-demo-blog", shot: "blog", alt: "The blog dashboard listing posts and drafts", cta: "Open a personal website" },
+	{ title: "Store dashboard", url: `${site.demoUrl}/stores/enterprised-demo`, shot: "store", alt: "The store dashboard with products, orders, revenue and a setup checklist", cta: "Open an online store" },
+	{ title: "B2B leads dashboard", url: "https://leads-demo.enterprised.app", shot: "leads", alt: "The B2B leads dashboard with enquiries counted by status", cta: "Open a lead website" },
+	{ title: "Docs dashboard", url: "https://docs-demo.enterprised.app", shot: "docs", alt: "The docs dashboard listing documentation pages", cta: "Open a docs website" },
+	{ title: "Blog dashboard", url: "https://blog-demo.enterprised.app", shot: "blog", alt: "The blog dashboard listing posts and drafts", cta: "Open a personal website" },
 ];
 
 export default function Dashboards() {
@@ -36,9 +36,9 @@ export default function Dashboards() {
 					{DASHBOARDS.map((d) => (
 						<article key={d.title} className="group relative flex flex-col gap-3 rounded-card bg-surface p-4 transition-shadow hover:shadow-[0_0_0_1px_rgb(0_0_0/.1),0_12px_32px_-16px_rgb(0_0_0/.35)]">
 							<img src={`/dashboards/${d.shot}.jpg`} alt={d.alt} width="1440" height="900" loading="lazy" className="aspect-[16/10] w-full rounded-lg object-cover object-top shadow-[0_0_0_1px_rgb(0_0_0/.08)]" />
-							<h2 className="text-[20px] font-medium"><a href={`${site.demoUrl}/stores/${d.demo}`} className="after:absolute after:inset-0 group-hover:underline">{d.title}</a></h2>
+							<h2 className="text-[20px] font-medium"><a href={d.url} className="after:absolute after:inset-0 group-hover:underline">{d.title}</a></h2>
 							<div className="relative z-10 flex flex-wrap items-center gap-x-4 gap-y-2">
-								<Button href={`${site.demoUrl}/stores/${d.demo}`}>Try the demo</Button>
+								<Button href={d.url}>Try the demo</Button>
 								<a href={site.signupUrl} className="font-medium hover:underline">{d.cta}</a>
 							</div>
 						</article>

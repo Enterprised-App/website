@@ -118,6 +118,9 @@ h1, h2, h3 {
 .md blockquote[data-callout="tip"] { background: var(--success-bg); }
 .md blockquote[data-callout="warning"] { background: var(--warn-bg); }
 
+/* Button shadows are ElevenLabs' own (their shadow-sm and the 0.5px ring on white buttons). */
+:root { --el-shadow: 0 1px 1px rgb(0 0 0 / 0.04), 0 2px 4px rgb(0 0 0 / 0.04); --el-ring: 0 0 0 0.5px rgb(0 0 0 / 0.075); }
+
 /* Buttons: pill shape, 500 weight. Hover and keyboard focus only change the colour (--b-hover is the background then). */
 .btn {
 	display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -127,10 +130,10 @@ h1, h2, h3 {
 }
 .btn:hover, .btn:focus-visible { background: var(--b-hover); }
 .btn-lg { min-height: 48px; font-size: 13px; letter-spacing: 0; }
-.btn-dark { background: #111; color: #fff; --b-hover: #2e2e2e; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 10px -2px rgb(0 0 0 / 0.2); }
-.btn-quiet { background: #edecea; color: var(--ink); --b-hover: #e2e0dc; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 3px 8px -2px rgb(0 0 0 / 0.1); }
-.btn-paper { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #edecea, 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 10px -2px rgb(0 0 0 / 0.1); --b-hover: #fafafa; }
-.btn-light { background: #fff; color: var(--ink); --b-hover: #fafafa; box-shadow: 0 1px 2px rgb(0 0 0 / 0.1), 0 4px 10px -2px rgb(0 0 0 / 0.12); }
+.btn-dark { background: #111; color: #fff; --b-hover: #2e2e2e; box-shadow: var(--el-shadow); }
+.btn-quiet { background: #edecea; color: var(--ink); --b-hover: #e2e0dc; box-shadow: var(--el-shadow); }
+.btn-paper { background: #fff; color: var(--ink); --b-hover: #fafafa; box-shadow: var(--el-ring), var(--el-shadow); }
+.btn-light { background: #fff; color: var(--ink); --b-hover: #fafafa; box-shadow: var(--el-ring), var(--el-shadow); }
 .btn-ghost { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4); --b-hover: rgb(255 255 255 / 0.14); }
 
 /* Striped ribbon (Loops-style): comes down the right edge, curves left behind the panel, crosses over, curves down the left edge,

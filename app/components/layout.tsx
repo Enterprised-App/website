@@ -4,15 +4,20 @@ import { site, nav, footerCols } from "../config/site";
 import { Button, DiscordButton } from "./ui";
 import ArrowFillButton from "./ui/arrow-fill-button";
 import { Rail, RibbonEnd } from "./bits";
-import { CurrencySwitch } from "../lib/currency";
+import { CurrencySwitch, useMoney } from "../lib/currency";
 
 export function Header() {
 	const [open, setOpen] = useState(false);
+	const money = useMoney();
 	// The mobile menu sits outside <header>: the header's backdrop-blur makes it the containing block for fixed children,
 	// which squashed the menu to the header's height (invisible).
 	return (
 		<>
-		<header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
+		<div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-[linear-gradient(90deg,#fff,#efe3fb_25%,#fbe3d6_50%,#efe3fb_75%,#fff)] px-4 pb-6 pt-2.5 text-sm">
+			<p>Try {site.name} free for 14 days, then {money(99)} a month for 3 months</p>
+			<a href={site.signupUrl} className="btn btn-light !min-h-9 !px-4 text-[13px]">Start free trial</a>
+		</div>
+		<header className="sticky top-0 z-40 -mt-3.5 rounded-t-[28px] bg-bg/95 backdrop-blur">
 			<div className="wrap flex h-16 items-center justify-between gap-4">
 				<Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold"><img src="/logo.svg" alt="" width="32" height="32" />{site.name}</Link>
 				<nav aria-label="Main" className="hidden items-center gap-6 lg:flex">

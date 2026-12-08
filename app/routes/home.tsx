@@ -10,7 +10,7 @@ import { useMoney } from "../lib/currency";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `${site.name} | Agentic platform for everyone, admin and CMS` },
-	{ name: "description", content: "An admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B leads website with city and service pages, on your own domain, with an admin your agents can use." },
+	{ name: "description", content: "An agentic platform for everyone: an admin panel, CMS and backend that also builds your online store, personal website with a blog or B2B lead website." },
 ];
 
 const cta = (loc: string) => () => track("cta_click", { location: loc });

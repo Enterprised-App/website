@@ -89,8 +89,8 @@ export function Footer() {
 				<div className="wrap flex flex-wrap items-end justify-between gap-6 py-14">
 					<div>
 						<h2 className="text-2xl sm:text-3xl font-medium md:text-4xl">Start your website today</h2>
-						<p className="mt-2 text-[var(--fg)]/70">An online store, a portfolio, or a B2B catalogue with a lead form, on your own domain, with an admin your agents can use too.</p>
-						<p className="mt-3 max-w-xl text-sm text-[var(--fg)]/60">{site.name} is an agentic platform for websites that sell or collect leads: online stores, portfolios and B2B catalogue sites, with enquiry forms, analytics and an admin your agents can use. <a className="underline" href="/about">About us</a></p>
+						<p className="mt-2 text-[var(--fg)]/70">An online store, a personal website with a blog, or a B2B lead website, on your own domain, with an admin your agents can use too.</p>
+						<p className="mt-3 max-w-xl text-sm text-[var(--fg)]/60">{site.name} is an agentic platform for everyone: an admin panel, CMS and backend that also builds online stores, personal websites with a blog and B2B lead websites, with enquiry forms, analytics and an admin your agents can use. <a className="underline" href="/about">About us</a></p>
 					</div>
 					<div className="flex flex-wrap gap-3">
 						<Button href={site.signupUrl} variant="primary">Start free trial</Button>

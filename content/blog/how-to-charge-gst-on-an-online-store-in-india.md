@@ -37,7 +37,7 @@ Your sales are reported in [GSTR-1](/learn/gstr-1). Clean invoice data makes thi
 
 ## How Enterprised helps
 
-Enterprised handles the repeated work: HSN and rate per product, the CGST, SGST or IGST split from the delivery state, sequential immutable invoices, credit notes and a GSTR-1 export. See the [GST features](/gst) or the [setup guide](https://docs.enterprised.app/docs/gst-and-invoices/set-up-gst).
+Enterprised handles the repeated work: HSN and rate per product, the CGST, SGST or IGST split from the delivery state, sequential immutable invoices, credit notes and a GSTR-1 export. See the [GST features](/in/gst) or the [setup guide](https://docs.enterprised.app/docs/gst-and-invoices/set-up-gst).
 
 Tax rules change. Check your filing with your CA, CPA or CFA.
 

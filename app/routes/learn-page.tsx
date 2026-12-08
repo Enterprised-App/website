@@ -40,7 +40,7 @@ export default function LearnPage({ loaderData }: Route.ComponentProps) {
 			<Accordion items={faq.map((f) => ({ q: f.q, a: <p>{f.a}</p> }))} />
 			<Heading title="Related" />
 			<ul className="flex flex-wrap gap-2">{t.related.map((s) => { const r = terms.find((x) => x.slug === s)!; return <li key={s}><Link to={`/learn/${s}`} className="inline-block rounded-full bg-surface px-4 py-2 hover:bg-black/5">{r.term}</Link></li>; })}</ul>
-			<div className="mt-10 flex flex-wrap gap-3"><Button href={site.signupUrl} size="lg">Start free</Button><Button href="/gst" variant="secondary" size="lg">GST features</Button></div>
+			<div className="mt-10 flex flex-wrap gap-3"><Button href={site.signupUrl} size="lg">Start free</Button><Button href="/in/gst" variant="secondary" size="lg">GST features</Button></div>
 		</article>
 	);
 }

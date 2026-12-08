@@ -64,7 +64,7 @@ export function HeroBoard({ className = "" }: { className?: string }) {
 				{ y: 264, label: "Orders today", value: "12" },
 				{ y: 376, label: "Products", value: "48" },
 				{ y: 488, label: "Customers", value: "1,204" },
-				{ y: 600, label: "GST invoices", value: "Auto" },
+				{ y: 600, label: "Tax invoices", value: "Auto" },
 				{ y: 712, h: 192, label: "This week", value: "₹86,400" },
 			]} />
 			<Dashed x={452} />

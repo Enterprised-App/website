@@ -14,6 +14,9 @@ const EURO = "AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES".split
 
 export const curOf = (country?: string | null): Cur => (!country || country === "IN" ? "INR" : country === "GB" ? "GBP" : EURO.includes(country) ? "EUR" : "USD");
 
+/** Whether to show India-only content (GST): the visitor is in India, or Cloudflare could not tell (like the currency default). */
+export const indiaOf = (request: Request) => { const c = (request as { cf?: { country?: string } }).cf?.country; return !c || c === "IN"; };
+
 /** The visitor's currency: their saved choice, else the one for their country (Cloudflare gives it). */
 export function pickCurrency(request: Request): Cur {
 	const saved = /(?:^|; )cur=(INR|USD|EUR|GBP)/.exec(request.headers.get("cookie") ?? "")?.[1] as Cur | undefined;

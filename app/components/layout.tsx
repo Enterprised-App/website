@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useRouteLoaderData } from "react-router";
+import type { loader as rootLoader } from "../root";
 import { site, nav, footerCols } from "../config/site";
 import { Button, DiscordButton } from "./ui";
 import ArrowFillButton from "./ui/arrow-fill-button";
@@ -73,6 +74,7 @@ const PAYMENT_TEXT = ["Net banking", "Wallets", "EMI", "Pay Later"];
 
 export function Footer() {
 	const { pathname } = useLocation();
+	const india = useRouteLoaderData<typeof rootLoader>("root")?.india ?? true;
 	// Per-page Markdown exists for the home page and every docs page.
 	const md = pathname === "/" ? "/index.md" : pathname.startsWith("/docs/") ? `${pathname.replace(/\/$/, "")}.md` : null;
 	const own = pathname in RIBBON_PAGES; // the page draws its own ribbon ending
@@ -112,6 +114,7 @@ export function Footer() {
 								{c.links.map(([label, href]) => (
 									<li key={label}>{/^https?:/.test(href) ? <a href={href} className="hover:underline">{label}</a> : <Link to={href} className="hover:underline">{label}</Link>}</li>
 								))}
+								{c.title === "Product" && india && <li><Link to="/in/gst" className="hover:underline">GST and invoices (India)</Link></li>}
 							</ul>
 						</div>
 					))}
@@ -128,7 +131,7 @@ export function Footer() {
 					))}
 				</div>
 				<div className="wrap flex flex-wrap justify-between gap-2 border-t border-[var(--fg)]/15 py-5 text-sm text-[var(--fg)]/60">
-					<p>© {new Date().getFullYear()} {site.legalName} · GSTIN {site.gstin} · {site.address}</p>
+					<p>© {new Date().getFullYear()} {site.legalName}{india ? ` · GSTIN ${site.gstin}` : ""} · {site.address}</p>
 					<p className="flex flex-wrap gap-x-4"><Link to="/legal/privacy" className="hover:underline">Privacy</Link><Link to="/legal/terms" className="hover:underline">Terms</Link><Link to="/legal/refunds" className="hover:underline">Refunds</Link><span>{site.name} is run by {site.legalName}.</span></p>
 				</div>
 			</footer>

@@ -2,7 +2,9 @@ import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
 export default [
 	index("routes/home.tsx"),
-	route("gst", "routes/gst.tsx"),
+	route("gst", "routes/gst-redirect.ts"),
+	route("in", "routes/in.tsx"),
+	route("in/gst", "routes/gst.tsx"),
 	route("blog/rss.xml", "routes/resources.ts", { id: "r-blog-rss" }),
 	route("blog", "routes/blog.tsx"),
 	route("learn", "routes/learn.tsx"),
@@ -13,6 +15,7 @@ export default [
 	route("features", "routes/features.tsx"),
 	route("features/:slug", "routes/feature.tsx"),
 	route("pricing", "routes/pricing.tsx"),
+	route(":group/templates", "routes/templates-group.tsx"),
 	route("themes", "routes/themes.tsx"),
 	route("themes/:slug", "routes/theme.tsx"),
 	route("docs", "routes/docs-home.tsx"),

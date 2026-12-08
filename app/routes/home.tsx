@@ -33,7 +33,7 @@ export default function Home() {
 			<div className="ribbon-zone ribbon-fade">
 			<RibbonArt />
 
-			<MeetPanel name={site.name} line="Your counterpart for selling" text="Selling online means fees, apps and paperwork. Enterprised gives you a GST-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account." />
+			<MeetPanel name={site.name} line="Your counterpart for selling" text="Selling online means fees, apps and paperwork. Enterprised gives you a tax-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account." />
 			</div>
 
 			<div className="relative"><Rail />
@@ -42,7 +42,7 @@ export default function Home() {
 				<div className="grid gap-4 md:grid-cols-3">
 					<Card tone="purple" className="flex flex-col items-start gap-2">
 						<h3 className="text-[20px] font-medium">Online store</h3>
-						<p className="text-muted">A GST-ready store on your own domain. Customers pay straight into your own Razorpay or Cashfree account, and we charge per order, never a percentage of what you sell.</p>
+						<p className="text-muted">A tax-ready store on your own domain. Customers pay straight into your own Razorpay or Cashfree account, and we charge per order, never a percentage of what you sell.</p>
 						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a store</Button><Button href="/online-store-pricing-calculator" variant="secondary">Pricing calculator</Button></div>
 					</Card>
 					<Card tone="sand" className="flex flex-col items-start gap-2">

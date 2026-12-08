@@ -139,7 +139,7 @@ export function FloatingChips() {
 		<div aria-hidden className="pointer-events-none absolute inset-0">
 			<span className={c} style={{ left: "10%", top: "22%", "--rot": "-6deg" } as React.CSSProperties}>UPI ✓</span>
 			<span className={c} style={{ right: "11%", top: "18%", "--rot": "5deg", animationDelay: "-2s" } as React.CSSProperties}>COD available</span>
-			<span className={c} style={{ left: "14%", top: "62%", "--rot": "4deg", animationDelay: "-4s" } as React.CSSProperties}>GST invoice</span>
+			<span className={c} style={{ left: "14%", top: "62%", "--rot": "4deg", animationDelay: "-4s" } as React.CSSProperties}>Tax invoice</span>
 			<span className={c} style={{ right: "13%", top: "58%", "--rot": "-4deg", animationDelay: "-1s" } as React.CSSProperties}>₹0 platform fee</span>
 		</div>
 	);

@@ -49,9 +49,9 @@ const TILES: Tile[] = [
 		<div className="flex items-center justify-between p-4">{dots()}<span className="text-[11px] text-muted">Draft reply</span></div>
 		<p className="px-4 text-[13px] leading-snug text-ink">Thanks for your enquiry. Here is your quote.</p>
 		<span className="absolute bottom-4 left-4 rounded-full bg-[#ff4f01] px-4 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#e04500]">Send reply</span></> },
-	{ w: 190, h: 150, top: 230, ask: "Send customers their invoice with GST", dot: PURPLE, stickerAt: "bl", art: <>
+	{ w: 190, h: 150, top: 230, ask: "Send customers their invoice with tax", dot: PURPLE, stickerAt: "bl", art: <>
 		<div className="p-4 text-[12px] text-ink"><p className="text-[14px] font-semibold">Invoice</p>
-			<div className="mt-3 space-y-2">{[["Items", 70], ["GST", 40]].map(([l, w]) => <div key={l} className="flex items-center justify-between"><span className="text-muted">{l}</span>{bar(Number(w), 6)}</div>)}
+			<div className="mt-3 space-y-2">{[["Items", 70], ["Tax", 40]].map(([l, w]) => <div key={l} className="flex items-center justify-between"><span className="text-muted">{l}</span>{bar(Number(w), 6)}</div>)}
 				<div className="flex items-center justify-between border-t pt-2 font-semibold" style={{ borderColor: LINE }}><span>Total</span>{bar(56, 8, ORANGE)}</div></div></div></> },
 	{ w: 230, h: 120, top: 100, ground: SOLID_ORANGE, ask: "Print a shipping label", dot: INK, stickerAt: "br", art: <>
 		<div className="absolute left-5 top-4 text-white"><p className="text-[11px] uppercase tracking-wide text-white/75">Ship to</p><p className="mt-1 text-[14px] font-semibold leading-tight">Customer name</p><p className="text-[12px] text-white/85">City</p></div>

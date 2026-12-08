@@ -15,7 +15,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { Header, Footer, RIBBON_PAGES } from "./components/layout";
 import { site } from "./config/site";
-import { CurrencyProvider, pickCurrency } from "./lib/currency";
+import { CurrencyProvider, indiaOf, pickCurrency } from "./lib/currency";
 
 const GTM_ID = "GTM-W9G27BBS";
 const GTM_INIT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -30,7 +30,7 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function loader({ context, request }: Route.LoaderArgs) {
-	return { cur: pickCurrency(request), turnstileSiteKey: (context as { cloudflare: { env: { TURNSTILE_SITE_KEY?: string } } }).cloudflare.env.TURNSTILE_SITE_KEY };
+	return { cur: pickCurrency(request), india: indiaOf(request), turnstileSiteKey: (context as { cloudflare: { env: { TURNSTILE_SITE_KEY?: string } } }).cloudflare.env.TURNSTILE_SITE_KEY };
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {

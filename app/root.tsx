@@ -47,7 +47,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<meta property="og:image" content={`https://${site.domain}/og.png`} />
 				<meta property="og:image:width" content="1200" />
 				<meta property="og:image:height" content="630" />
-				<meta property="og:image:alt" content="Enterprised: your store, your payments, priced per order." />
+				<meta property="og:image:alt" content="Enterprised: an admin panel, CMS and backend that also builds your store, personal website or B2B lead website." />
 				<meta name="twitter:card" content="summary_large_image" />
 				<link rel="alternate" type="application/rss+xml" title="Enterprised blog" href="/blog/rss.xml" />
 				{/* Google Tag Manager with Consent Mode v2: everything denied until the visitor accepts the cookie banner. Ads storage stays denied. */}

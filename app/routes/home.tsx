@@ -10,7 +10,7 @@ import { useMoney } from "../lib/currency";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `${site.name} | Agentic commerce and B2B platform: online stores and lead websites` },
-	{ name: "description", content: "An agentic commerce and B2B platform: open an online store, or a B2B leads website with city and service pages, on your own domain, with an admin your agents can use too." },
+	{ name: "description", content: "An admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B leads website with city and service pages, on your own domain, with an admin your agents can use." },
 ];
 
 const cta = (loc: string) => () => track("cta_click", { location: loc });
@@ -23,7 +23,7 @@ export default function Home() {
 			<JsonLd data={org} />
 			<section className="wrap pt-10 text-center md:pt-14">
 				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Agentic Commerce Platform for B2B</h1>
-				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Run your business from one admin that you, Claude, Codex and your own agents can all use. Open an online store, a portfolio or a B2B lead website on your own domain.</p>
+				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Enterprised is an admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B lead website, on your own domain. You, Claude, Codex and your own agents all run it from the same admin.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>
 					<Button href={site.demoUrl} variant="secondary" size="lg">See the live demo</Button>
@@ -38,12 +38,17 @@ export default function Home() {
 
 			<div className="relative"><Rail />
 
-			<Section eyebrow="One platform" title="An admin for your business, online" lead="Pick what you run. Both come with an admin that you, Claude, Codex and your own agents can use.">
-				<div className="grid gap-4 md:grid-cols-2">
+			<Section eyebrow="One platform" title="The admin, and the site on top of it" lead="Pick the site you want built. All three come with the same admin and backend, and your agents can use it too.">
+				<div className="grid gap-4 md:grid-cols-3">
 					<Card tone="purple" className="flex flex-col items-start gap-2">
 						<h3 className="text-[20px] font-medium">Online store</h3>
 						<p className="text-muted">A GST-ready store on your own domain. Customers pay straight into your own Razorpay or Cashfree account, and we charge per order, never a percentage of what you sell.</p>
 						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a store</Button><Button href="/online-store-pricing-calculator" variant="secondary">Pricing calculator</Button></div>
+					</Card>
+					<Card tone="sand" className="flex flex-col items-start gap-2">
+						<h3 className="text-[20px] font-medium">Personal website with a blog</h3>
+						<p className="text-muted">A personal or portfolio website with your own pages and a blog, plus analytics, on your own domain.</p>
+						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a personal website</Button><Button href="/themes" variant="secondary">See themes</Button></div>
 					</Card>
 					<Card tone="orange" className="flex flex-col items-start gap-2">
 						<h3 className="text-[20px] font-medium">Lead website for B2B</h3>

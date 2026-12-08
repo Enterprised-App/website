@@ -8,7 +8,7 @@ export const CURS: Cur[] = ["INR", "USD", "EUR", "GBP"];
 export const LABEL: Record<Cur, string> = { INR: "₹ INR", USD: "$ USD", EUR: "€ EUR", GBP: "£ GBP" };
 // ₹ per 1 unit, and how much dearer than the straight conversion (a little more outside India, for price parity).
 export const FX: Record<Exclude<Cur, "INR">, { rate: number; parity: number; locale: string }> = {
-	USD: { rate: 85, parity: 1.4, locale: "en-US" }, EUR: { rate: 92, parity: 1.4, locale: "en-IE" }, GBP: { rate: 108, parity: 1.4, locale: "en-GB" },
+	USD: { rate: 85, parity: 2, locale: "en-US" }, EUR: { rate: 92, parity: 2, locale: "en-IE" }, GBP: { rate: 108, parity: 2, locale: "en-GB" },
 };
 const EURO = "AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES".split(" ");
 

@@ -11,7 +11,7 @@ export function ThemeCard({ t }: { t: Theme }) {
 			<img src={t.screenshots[0].src} alt={t.screenshots[0].alt} width="1440" height="900" loading="lazy" className="aspect-[16/10] w-full rounded-lg object-cover object-top shadow-[0_0_0_1px_rgb(0_0_0/.08)] transition-transform duration-300 group-hover:scale-[1.015]" />
 			<div>
 				<h3 className="text-[20px] font-medium">
-					<Link to={`/themes/${t.slug}`} onClick={() => track("theme_card_click", { theme: t.slug })} className="after:absolute after:inset-0 group-hover:underline">{t.name}</Link>
+					<Link to={`/templates/${t.slug}`} onClick={() => track("theme_card_click", { theme: t.slug })} className="after:absolute after:inset-0 group-hover:underline">{t.name}</Link>
 				</h3>
 				<p className="text-sm text-muted">{t.tagline}</p>
 				<p className="mt-1 text-sm text-muted">{t.category}</p>

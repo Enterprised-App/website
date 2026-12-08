@@ -156,7 +156,7 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
   | brown | home | brown | brown, orange, purple, lilac | white |
   | orange | /features | orange | orange, brown, purple, lilac | white |
   | lilac | /pricing | lilac | lilac, orange, purple, brown | dark ink, dark buttons |
-  | purple | /themes | purple | purple, orange, brown, lilac | white |
+  | purple | /templates | purple | purple, orange, brown, lilac | white |
 
   **Only the four ribbon colours, ever.** A page's palette swaps the footer colour with one of the stripes (e.g. pricing: lilac becomes the footer and brown moves into lilac's place in the ribbon). Never add a colour; cyan was tried and rejected. On a light footer (lilac) the text and buttons switch to dark: `--fg` in `app.css`, `LIGHT_FOOTER` in `layout.tsx`.
 - **Page endings:** use `RibbonEnd` (`components/bits.tsx`): the big ribbon fades in down the right edge, passes behind a closing panel with a short title, line and two buttons, and runs into the footer.

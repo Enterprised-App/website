@@ -48,7 +48,7 @@ export default function Dashboards() {
 					<Button href={site.demoUrl} size="lg">See all demo sites</Button>
 					<Button href="/pricing" variant="secondary" size="lg">See plans</Button>
 				</div>
-				<p className="mt-6 text-muted">See everything the admin does on the <TextLink href="/features">features page</TextLink>, or start from a <TextLink href="/themes">template</TextLink>.</p>
+				<p className="mt-6 text-muted">See everything the admin does on the <TextLink href="/features">features page</TextLink>, or start from a <TextLink href="/templates">template</TextLink>.</p>
 			</section>
 			<section className="section wrap prose-w" aria-labelledby="faq">
 				<h2 id="faq" className="mb-6 text-3xl font-medium">Frequently asked questions</h2>

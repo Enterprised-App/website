@@ -17,14 +17,14 @@ export const site = {
 export const nav = [
 	{ label: "Features", href: "/features" },
 	{ label: "Integrations", href: "/integrations" },
-	{ label: "Templates", href: "/themes" },
+	{ label: "Templates", href: "/templates" },
 	{ label: "Dashboards", href: "/dashboards" },
 	{ label: "Pricing", href: "/pricing" },
 	{ label: "Docs", href: "https://docs.enterprised.app/docs" },
 ];
 
 export const footerCols = [
-	{ title: "Product", links: [["Features", "/features"], ["SEO", "/features/seo"], ["Google Shopping feed", "/features/google-shopping-feed"], ["Pricing", "/pricing"], ["Templates", "/themes"], ["Compare", "/compare"], ["Alternatives", "/alternatives"], ["Integrations", "/integrations"], ["MCP server", "https://docs.enterprised.app/docs/developers/mcp-server"], ["Docs", "https://docs.enterprised.app/docs"]] },
+	{ title: "Product", links: [["Features", "/features"], ["SEO", "/features/seo"], ["Google Shopping feed", "/features/google-shopping-feed"], ["Pricing", "/pricing"], ["Templates", "/templates"], ["Compare", "/compare"], ["Alternatives", "/alternatives"], ["Integrations", "/integrations"], ["MCP server", "https://docs.enterprised.app/docs/developers/mcp-server"], ["Docs", "https://docs.enterprised.app/docs"]] },
 	{ title: "Switch", links: [["How to migrate", "/migrate"], ["Migrate from Shopify", "/migrate-from-shopify"], ["Discord community", site.discordUrl]] },
 	{ title: "Company", links: [["About", "/about"], ["Affiliate program", "/affiliates"], ["Blog", "/blog"], ["Glossary", "/learn"], ["Contact", "/contact"]] },
 	{ title: "Legal", links: [["Terms", "/legal/terms"], ["Privacy", "/legal/privacy"], ["Refunds", "/legal/refunds"]] },

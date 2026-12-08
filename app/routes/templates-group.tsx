@@ -20,7 +20,7 @@ export const meta = ({ data }: Route.MetaArgs) => data ? [
 export default function TemplatesGroup({ loaderData: { group } }: Route.ComponentProps) {
 	const g = GROUPS[group];
 	const list = themes.filter((t) => groupOf(t) === group);
-	const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: list.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `https://${site.domain}/themes/${t.slug}` })) };
+	const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: list.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `https://${site.domain}/templates/${t.slug}` })) };
 	return (
 		<section className="section mx-auto max-w-[1200px] px-4">
 			<JsonLd data={ld} />
@@ -33,7 +33,7 @@ export default function TemplatesGroup({ loaderData: { group } }: Route.Componen
 			)}
 			<div className="mt-10 flex flex-wrap gap-3">
 				<Button href={site.signupUrl} size="lg">Start free trial</Button>
-				<Button href="/themes" variant="secondary" size="lg">All templates</Button>
+				<Button href="/templates" variant="secondary" size="lg">All templates</Button>
 			</div>
 			<p className="mt-6 text-muted">Compare <TextLink href="/pricing">plans</TextLink> or see the <TextLink href="/dashboards">admin dashboards</TextLink>.</p>
 		</section>

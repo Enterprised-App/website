@@ -58,6 +58,13 @@ app.all("*", async (c, next) => {
 	return next();
 });
 
+// Templates were called themes. Permanent redirect keeps old links and rankings (files such as /themes/bloom-home.jpg stay).
+app.all("*", async (c, next) => {
+	const { pathname, search } = new URL(c.req.url);
+	if ((pathname === "/themes" || pathname.startsWith("/themes/")) && !/\.[a-z0-9]+$/i.test(pathname)) return c.redirect(`/templates${pathname.slice("/themes".length)}${search}`, 301);
+	return next();
+});
+
 // Form endpoint: honeypot, validation, rate limit, Turnstile, then store + notify. Never drops a submission silently.
 const hits = new Map<string, number[]>(); // ponytail: per-isolate rate limit; use a Durable Object or the Rate Limiting binding for a global cap
 const KINDS: Record<string, string[]> = { contact: ["name", "email", "message"], migration_call: ["name", "email"], theme_request: ["category", "email"], docs_feedback: ["page"] };

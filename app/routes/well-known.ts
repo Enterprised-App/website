@@ -36,7 +36,7 @@ const index = (): Hit[] => [
 	...docs.map((d) => ({ title: d.title, url: `https://docs.enterprised.app/docs/${d.slug}`, text: `${d.description} ${d.body}` })),
 	...posts.map((p) => ({ title: p.title, url: `${origin}/blog/${p.slug}`, text: `${p.description} ${p.body}` })),
 	...features.map((f) => ({ title: f.name, url: `${origin}/features/${f.slug}`, text: `${f.description} ${f.intro}` })),
-	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/themes/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
+	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
 ];
 
 function search(q: string) {

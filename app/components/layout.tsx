@@ -64,7 +64,7 @@ export function Header() {
 
 // Every page ends with the ribbon running into the footer. These pages draw their own ribbon ending (and pick a palette,
 // see app.css); every other page gets the default brown one from the footer itself.
-export const RIBBON_PAGES: Record<string, "brown" | "lilac" | "orange" | "purple"> = { "/": "brown", "/features": "orange", "/pricing": "lilac", "/themes": "purple" };
+export const RIBBON_PAGES: Record<string, "brown" | "lilac" | "orange" | "purple"> = { "/": "brown", "/features": "orange", "/pricing": "lilac", "/templates": "purple" };
 
 // Offered by both Razorpay and Cashfree checkouts.
 const PAYMENT_LOGOS = [["upi", "UPI"], ["googlepay", "Google Pay"], ["phonepe", "PhonePe"], ["paytm", "Paytm"], ["amazonpay", "Amazon Pay"], ["visa", "Visa"], ["mastercard", "Mastercard"], ["rupay", "RuPay"], ["amex", "American Express"], ["dinersclub", "Diners Club"]];

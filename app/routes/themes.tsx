@@ -69,7 +69,7 @@ export default function Themes() {
 		.filter((t) => (!cat.length || cat.includes(t.category)) && (!q || `${t.name} ${t.tagline} ${t.tags.join(" ")}`.toLowerCase().includes(q)))
 		.sort((a, b) => (sort === "newest" ? b.updatedAt.localeCompare(a.updatedAt) : b.popularity - a.popularity));
 	const count = (f: (t: (typeof themes)[number]) => boolean) => themes.filter(f).length;
-	const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: themes.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `https://${site.domain}/themes/${t.slug}` })) };
+	const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: themes.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, url: `https://${site.domain}/templates/${t.slug}` })) };
 	const box = "size-4 accent-[var(--brand)]";
 	return (
 		<>
@@ -93,7 +93,7 @@ export default function Themes() {
 						<Select name="sort" label="Sort" defaultValue={sort} options={[["popular", "Popular"], ["newest", "Newest"]]}
 							onChange={(v) => { const fd = new FormData(formRef.current!); fd.set("sort", v); submit(fd, { method: "get", preventScrollReset: true }); }} /></div>
 					<noscript><button className="btn btn-dark">Apply</button></noscript>
-					<a href="/themes" className="block text-muted underline">Clear filters</a>
+					<a href="/templates" className="block text-muted underline">Clear filters</a>
 				</aside>
 				<div>
 					<div className="mb-4 flex items-center justify-between gap-4">
@@ -102,7 +102,7 @@ export default function Themes() {
 					</div>
 					{list.length ? (
 						<ul className="grid gap-4 grid-cols-2 md:grid-cols-3">{list.map((t) => <li key={t.slug} className="flex"><ThemeCard t={t} /></li>)}</ul>
-					) : <p className="rounded-card bg-surface p-6">No templates match. <a className="underline" href="/themes">Clear filters</a> or request one with the button above.</p>}
+					) : <p className="rounded-card bg-surface p-6">No templates match. <a className="underline" href="/templates">Clear filters</a> or request one with the button above.</p>}
 				</div>
 			</Form>
 			{/* Outside the filter form: forms can't nest. */}

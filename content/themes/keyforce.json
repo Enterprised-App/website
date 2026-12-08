@@ -1,0 +1,59 @@
+{
+  "slug": "keyforce",
+  "name": "Keyforce",
+  "tagline": "A bold green website for AI, automation and consulting businesses",
+  "category": "Professional services",
+  "bestFor": "Consultancies, agencies and software services that sell fixed-scope projects or monthly retainers and want enquiries instead of a cart: services, pricing plans, a blog and a contact form.",
+  "tags": [
+    "Services",
+    "Pricing plans",
+    "Blog",
+    "Contact form",
+    "Enquiries"
+  ],
+  "exampleProducts": [
+    "AI audit",
+    "Automation project",
+    "Monthly retainer"
+  ],
+  "popularity": 4,
+  "sections": [
+    "Hero with a live product preview and a call to action",
+    "Services, each with its own page for every city or region you serve",
+    "Pricing plans with a comparison table, set in the admin",
+    "FAQ",
+    "About page, team and company story",
+    "Blog",
+    "Contact form, delivered to the enquiries inbox in the admin",
+    "WhatsApp button when you add your number",
+    "Privacy and terms pages",
+    "Every component and page is in the template, so Claude or Codex can change anything",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/keyforce-home.jpg",
+      "alt": "Keyforce home page with a green hero and a workflow preview, on desktop"
+    },
+    {
+      "src": "/themes/keyforce-pricing.jpg",
+      "alt": "Keyforce pricing page with three engagement plans"
+    },
+    {
+      "src": "/themes/keyforce-mobile.jpg",
+      "alt": "Keyforce home page on a phone"
+    }
+  ],
+  "previewUrl": "https://keyforce.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-09",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "note": "First release."
+    }
+  ]
+}

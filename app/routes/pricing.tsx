@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Route } from "./+types/pricing";
 import { site } from "../config/site";
-import { BADGE_DISCOUNT, CREDIT_PRICE, customPrice, featureGroups, GST_PERCENT, plans } from "../config/plans";
+import { BADGE_DISCOUNT, CREDIT_PRICE, type Interval, type Kind, customPrice, featureGroups, GST_PERCENT, plans } from "../config/plans";
 import { useCurrency, useMoney } from "../lib/currency";
 import { PlanCards, useTaxNote } from "../components/pricing";
 import { en } from "../../content/en";
@@ -208,8 +208,19 @@ function Credits() {
 	);
 }
 
+function Switch<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: [T, string][] }) {
+	return (
+		<div role="group" aria-label={label} className="inline-flex rounded-full border border-line bg-white p-1 text-sm">
+			{options.map(([v, text]) => (
+				<button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={`cursor-pointer rounded-full px-4 py-1.5 ${value === v ? "bg-ink text-white" : "text-muted hover:text-ink"}`}>{text}</button>
+			))}
+		</div>
+	);
+}
+
 export default function Pricing() {
 	const money = useMoney(), { cur } = useCurrency();
+	const [kind, setKind] = useState<Kind>("shop"), [interval, setInterval_] = useState<Interval>("month");
 	const cardsBox = useRef<HTMLDivElement>(null), page = useRef<PageDraw | null>(null);
 	const ld = {
 		"@context": "https://schema.org", "@graph": plans.map((p) => ({
@@ -230,8 +241,13 @@ export default function Pricing() {
 				</div>
 				<div ref={cardsBox} className="relative">
 					<PageSnake box={cardsBox} page={page} />
-					<div className="relative z-10 mt-10 lg:mt-14"><PlanCards /></div>
-					<div className="relative z-10 mt-6 lg:mt-14"><Credits /></div>
+					<div className="relative z-10 mt-10 flex flex-wrap items-center justify-center gap-3 lg:mt-14">
+						<Switch label="Plan type" value={kind} onChange={setKind} options={[["shop", "Online store"], ["leads", "Lead website"]]} />
+						<Switch label="Billing" value={interval} onChange={setInterval_} options={[["month", "Monthly"], ["year", "Yearly: 2 months free"]]} />
+					</div>
+					{kind === "leads" && <p className="relative z-10 mt-3 text-center text-sm text-muted">A lead website collects enquiries instead of orders, so it costs about half.</p>}
+					<div className="relative z-10 mt-6 lg:mt-8"><PlanCards kind={kind} interval={interval} /></div>
+					{kind === "shop" && <div className="relative z-10 mt-6 lg:mt-14"><Credits /></div>}
 				</div>
 			</section>
 

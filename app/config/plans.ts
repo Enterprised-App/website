@@ -5,6 +5,23 @@ export const BADGE_DISCOUNT = 50; // ₹ off a month on any paid plan for showin
 export const PRICES_CHECKED_ON = "4 December 2026"; // Shopify prices check date; recheck quarterly
 export const SHOPIFY_SOURCE = "https://www.shopify.com/in/pricing";
 
+export const YEAR_MONTHS_PAID = 10; // a year costs 10 months: two free. [CONFIRM]. Mirrors workers/lib/billing-pure.ts in the app.
+export type Kind = "shop" | "leads";
+export type Interval = "month" | "year";
+/** ₹ for one charge: a month, or a year. Lead websites (no orders) cost about half. */
+export const priceOf = (p: { monthly: number }, kind: Kind, interval: Interval) => {
+	const month = kind === "leads" ? leadMonthly[p.monthly as keyof typeof leadMonthly] : p.monthly;
+	return interval === "year" ? month * YEAR_MONTHS_PAID : month;
+};
+const leadMonthly = { 0: 0, 599: 299, 1499: 749, 3749: 1875 } as const;
+// Lead websites have no orders, so their cards list what a lead site gets. [CONFIRM] Growth and Scale have no extra limits for lead sites yet.
+export const leadBullets: Record<string, string[]> = {
+	free: ["Enquiry inbox", "Services and cities pages", "Subdomain only"],
+	starter: ["Your own domain", "Unlimited services and cities", "Built-in AI assistant", "DDoS mitigation on Cloudflare's network", "99.99% uptime target", "SEO and AEO friendly: built to get found and cited by AI assistants"],
+	growth: ["Everything in Starter", "For lead sites that want room to grow"],
+	scale: ["Everything in Growth", "For agencies and busy lead sites"],
+};
+
 // A plan with `includes` gets everything in that plan; its bullets list only what it adds.
 // Plans are priced by orders a month. Paid plans: price = included orders at ₹2, ₹1.50 and ₹1.25 each (rounded to a ₹…9 price); ₹1 an order above Scale.
 export const plans = [

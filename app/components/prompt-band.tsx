@@ -26,7 +26,7 @@ const row = (dot: string, title: string, sub: string) => (
 const TILES: Tile[] = [
 	{ w: 300, h: 200, top: 40, ground: SOLID_PURPLE, ask: "Open an online store on my own domain", dot: ORANGE, stickerAt: "bl", art: <>
 		<div className="flex items-center justify-between p-4 text-[12px] text-white/85"><span className="font-semibold text-white">Your store</span><span className="flex gap-3"><span>Shop</span><span>Cart</span></span></div>
-		<div className="absolute bottom-6 left-5"><p className="text-[24px] font-medium leading-tight text-white">New arrivals</p><span className="mt-3 inline-block rounded-full bg-white px-4 py-1.5 text-[12px] font-medium text-ink">Shop now</span></div></> },
+		<div className="absolute bottom-6 left-5"><p className="text-[24px] font-medium leading-tight text-white">New arrivals</p><span className="mt-3 inline-block rounded-full bg-white px-4 py-1.5 text-[12px] font-medium text-ink transition-colors hover:bg-[#fafafa]">Shop now</span></div></> },
 	{ w: 170, h: 120, top: 250, ask: "Show this month's enquiries", dot: PURPLE, stickerAt: "tl", art: <>
 		<div className="p-4 pt-6"><p className="text-[12px] leading-none text-muted">New enquiries</p><p className="mt-2 text-[32px] font-medium leading-none tracking-tight text-ink">48</p></div>
 		<svg viewBox="0 0 140 40" className="absolute bottom-3 left-4 w-[138px]"><path d="M2 36 C16 34 24 28 38 30 S60 20 76 22 S100 10 116 12 S132 5 138 2" fill="none" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" /></svg></> },
@@ -39,16 +39,16 @@ const TILES: Tile[] = [
 		<p className="px-4 pt-6 text-[12px] font-medium text-ink">Colours</p>
 		<div className="flex items-center gap-2.5 px-4 pt-2.5">{[INK, ORANGE, PURPLE, LILAC].map((c) => <i key={c} style={{ width: 38, height: 38, borderRadius: 13, background: c }} />)}</div></> },
 	{ w: 240, h: 230, top: 70, ground: SAND, ask: "Add a page for every city we serve", dot: PURPLE, stickerAt: "bl", art: <>
-		<div className="flex items-center justify-between p-4">{dots()}<span className="rounded-full bg-[#111111] px-3 py-1 text-[11px] font-medium text-white">Publish</span></div>
+		<div className="flex items-center justify-between p-4">{dots()}<span className="rounded-full bg-[#111111] px-3 py-1 text-[11px] font-medium text-white transition-colors hover:bg-[#2e2e2e]">Publish</span></div>
 		<p className="px-5 text-[16px] font-medium leading-tight text-ink">City pages</p>
-		<div className="mt-4 grid grid-cols-2 gap-2 px-5">{[["Pune", LILAC], ["Mumbai", "#fff"], ["Delhi", "#fff"], ["Jaipur", LILAC]].map(([c, bg]) => <span key={c} className="grid place-items-center rounded-[10px] text-[12px] font-medium text-ink" style={{ height: 34, background: bg, boxShadow: bg === "#fff" ? `inset 0 0 0 1px ${LINE}` : undefined }}>{c}</span>)}</div></> },
+		<div className="mt-4 grid grid-cols-2 gap-2 px-5">{["Pune", "Mumbai", "Delhi", "Jaipur"].map((c) => <span key={c} className="grid place-items-center rounded-[10px] bg-white text-[12px] font-medium text-ink transition-colors hover:bg-[#fafafa]" style={{ height: 34, boxShadow: `inset 0 0 0 1px ${LINE}` }}>{c}</span>)}</div></> },
 	{ w: 200, h: 195, top: 250, ask: "Reply to the new quote requests", dot: ORANGE, stickerAt: "br", art: <>
 		<p className="px-3 pt-3 text-[12px] font-medium text-ink">Enquiries</p>
 		<div className="space-y-1.5 p-3 pt-2">{row(ORANGE, "Quote request", "Pune")}{row(PURPLE, "Bulk order", "Surat")}{row(LILAC, "Site visit", "Delhi")}</div></> },
 	{ w: 210, h: 170, top: 20, ground: SAND, ask: "Let Claude draft the replies", dot: LILAC, stickerAt: "tl", art: <>
 		<div className="flex items-center justify-between p-4">{dots()}<span className="text-[11px] text-muted">Draft reply</span></div>
 		<p className="px-4 text-[13px] leading-snug text-ink">Thanks for your enquiry. Here is your quote.</p>
-		<span className="absolute bottom-4 left-4 rounded-full px-4 py-1.5 text-[12px] font-medium text-white" style={{ background: SOLID_ORANGE }}>Send reply</span></> },
+		<span className="absolute bottom-4 left-4 rounded-full bg-[#ff4f01] px-4 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-[#e04500]">Send reply</span></> },
 	{ w: 190, h: 150, top: 230, ask: "Send customers their invoice with GST", dot: PURPLE, stickerAt: "bl", art: <>
 		<div className="p-4 text-[12px] text-ink"><p className="text-[14px] font-semibold">Invoice</p>
 			<div className="mt-3 space-y-2">{[["Items", 70], ["GST", 40]].map(([l, w]) => <div key={l} className="flex items-center justify-between"><span className="text-muted">{l}</span>{bar(Number(w), 6)}</div>)}

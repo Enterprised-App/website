@@ -9,7 +9,7 @@ import { track } from "../lib/analytics";
 import { useMoney } from "../lib/currency";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `${site.name} | Agentic commerce and B2B platform: online stores and lead websites` },
+	{ title: `${site.name} | Agentic platform for everyone: admin, CMS and backend for stores, personal websites and lead websites` },
 	{ name: "description", content: "An admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B leads website with city and service pages, on your own domain, with an admin your agents can use." },
 ];
 

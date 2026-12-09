@@ -1,0 +1,63 @@
+{
+  "slug": "scoop",
+  "name": "Scoop",
+  "tagline": "Playful colour-pop, for homeware, gifts and design objects",
+  "category": "Home & beauty",
+  "bestFor": "Homeware, gifts and design-object brands that want a loud, friendly store: thick outlines, pill buttons and bright colour.",
+  "tags": [
+    "Mobile-first",
+    "Colour-pop",
+    "Motion",
+    "Gift-friendly"
+  ],
+  "exampleProducts": [
+    "Lamps",
+    "Vases",
+    "Glassware"
+  ],
+  "popularity": 6,
+  "sections": [
+    "Split hero with a headline and a colourful scene",
+    "Store promises strip",
+    "Category filters",
+    "Product options with a pick such as shade or colour",
+    "Product details in accordions",
+    "Customer reviews with star ratings",
+    "Questions in an accordion",
+    "Full footer: shop, help, company and contact",
+    "About, shipping, returns, privacy and terms pages",
+    "Track order page",
+    "Delivery check on product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Subtle Motion animations that respect reduced motion"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/scoop-home.jpg",
+      "alt": "Scoop home page with a lilac room scene and a red headline, on desktop"
+    },
+    {
+      "src": "/themes/scoop-product.jpg",
+      "alt": "Scoop product page with shade options, Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/scoop-mobile.jpg",
+      "alt": "Scoop home page on a phone"
+    }
+  ],
+  "previewUrl": "https://scoop.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-09",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "note": "First release."
+    }
+  ]
+}

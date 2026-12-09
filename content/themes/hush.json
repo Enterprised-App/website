@@ -1,0 +1,57 @@
+{
+  "slug": "hush",
+  "name": "Hush",
+  "tagline": "A light, calm website for privacy and software products that collect sign-ups",
+  "category": "Software",
+  "bestFor": "Privacy, security and productivity software that wants early-access or demo requests instead of a cart: a floating navbar, a page for every product and region, and an FAQ.",
+  "tags": [
+    "Light",
+    "Privacy",
+    "Software",
+    "Enquiries"
+  ],
+  "exampleProducts": [
+    "Email",
+    "Password manager",
+    "Notes"
+  ],
+  "popularity": 3,
+  "sections": [
+    "Headline and early-access form",
+    "Trust points",
+    "A page for every product",
+    "A page for every region you serve",
+    "A page for every product in every region",
+    "WhatsApp button when you add your number",
+    "FAQ",
+    "Enquiries inbox in the admin",
+    "Floating dark navbar on a faint grid, with an orange accent",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/hush-home.jpg",
+      "alt": "Hush home page with a floating dark navbar and an early-access form, on desktop"
+    },
+    {
+      "src": "/themes/hush-service.jpg",
+      "alt": "Hush product page on desktop"
+    },
+    {
+      "src": "/themes/hush-mobile.jpg",
+      "alt": "Hush home page on a phone"
+    }
+  ],
+  "previewUrl": "https://hush.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-09",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "note": "First release."
+    }
+  ]
+}

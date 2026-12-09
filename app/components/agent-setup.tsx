@@ -2,6 +2,7 @@
 // Claude Code to our MCP server, and a typing box of things to ask for. Everything here works today: the MCP server,
 // tokens at app.enterprised.app/agent, and the command from docs/developers/mcp-server.
 import { useEffect, useState } from "react";
+import { GeistChevronRight } from "./icons/geist";
 
 const MCP = "https://app.enterprised.app/mcp";
 const DOCS = "https://docs.enterprised.app/docs/developers/mcp-server";
@@ -65,7 +66,7 @@ export function AgentSetup() {
 					<span className="min-w-0 flex-1 text-[16px] font-medium md:text-[18px]" style={{ color: INK }}>{done === "prompt" ? "Copied. Paste it into your agent." : "Copy the setup prompt for your agent"}</span>
 					<span style={{ color: INK }}><CopyIcon done={done === "prompt"} /></span>
 				</button>
-				<a href={DOCS} className="mt-3 inline-flex items-center gap-1.5 text-[14.5px] transition-colors hover:underline" style={{ color: INK }}>Works with Claude Code, Cursor and any MCP client <span aria-hidden="true">→</span></a>
+				<a href={DOCS} className="mt-3 inline-flex items-center gap-1.5 text-[14.5px] transition-colors hover:underline" style={{ color: INK }}>Works with Claude Code, Cursor and any MCP client <GeistChevronRight className="size-3.5" /></a>
 			</Box>
 			<div className="mt-2.5 grid gap-2.5 md:mt-3 md:grid-cols-2 md:gap-3">
 				<Box>

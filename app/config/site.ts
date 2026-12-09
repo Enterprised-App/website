@@ -4,25 +4,28 @@ export const site = {
 	domain: "enterprised.app",
 	signupUrl: "https://app.enterprised.app/signup",
 	loginUrl: "https://app.enterprised.app/login",
+	demoUrl: "https://admin-demo.enterprised.app", // read-only demo admin
 	bookingUrl: "https://example.com/book", // [BOOKING_URL]
 	discordUrl: "https://discord.gg/DUxdcCmG73",
 	docsRepoUrl: "https://github.com/example/docs", // [DOCS_REPO_URL]
 	legalName: "Gray Cup Enterprises Private Limited",
+	gstin: "07AAMCG4985H1Z2",
+	address: "4th Floor, 13/29 E-Block, Harsha Bhawan, Middle Circle, Connaught Place, New Delhi, Delhi 110001",
 	supportEmail: "support@example.com", // [CONFIRM]
 };
 
 export const nav = [
 	{ label: "Features", href: "/features" },
 	{ label: "Integrations", href: "/integrations" },
-	{ label: "Themes", href: "/themes" },
+	{ label: "Templates", href: "/templates" },
+	{ label: "Dashboards", href: "/dashboards" },
 	{ label: "Pricing", href: "/pricing" },
 	{ label: "Docs", href: "https://docs.enterprised.app/docs" },
-	{ label: "Migrate", href: "/migrate" },
 ];
 
 export const footerCols = [
-	{ title: "Product", links: [["Features", "/features"], ["SEO", "/features/seo"], ["Google Shopping feed", "/features/google-shopping-feed"], ["Pricing", "/pricing"], ["GST and invoices", "/gst"], ["Themes", "/themes"], ["Compare", "/compare"], ["Alternatives", "/alternatives"], ["Integrations", "/integrations"], ["MCP server", "https://docs.enterprised.app/docs/developers/mcp-server"], ["Docs", "https://docs.enterprised.app/docs"]] },
+	{ title: "Product", links: [["Features", "/features"], ["SEO", "/features/seo"], ["Google Shopping feed", "/features/google-shopping-feed"], ["Pricing", "/pricing"], ["Templates", "/templates"], ["Compare", "/compare"], ["Alternatives", "/alternatives"], ["Integrations", "/integrations"], ["Developers", "/developers"], ["MCP server", "https://docs.enterprised.app/docs/developers/mcp-server"], ["Docs", "https://docs.enterprised.app/docs"]] },
 	{ title: "Switch", links: [["How to migrate", "/migrate"], ["Migrate from Shopify", "/migrate-from-shopify"], ["Discord community", site.discordUrl]] },
-	{ title: "Company", links: [["About", "/about"], ["Blog", "/blog"], ["Glossary", "/learn"], ["Contact", "/contact"]] },
+	{ title: "Company", links: [["About", "/about"], ["Affiliate program", "/affiliates"], ["Blog", "/blog"], ["Glossary", "/learn"], ["Contact", "/contact"]] },
 	{ title: "Legal", links: [["Terms", "/legal/terms"], ["Privacy", "/legal/privacy"], ["Refunds", "/legal/refunds"]] },
 ] as const;

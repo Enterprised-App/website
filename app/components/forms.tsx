@@ -25,13 +25,14 @@ export function ApiForm({ kind, fields, submit = "Send", extra }: { kind: string
 	async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
 		setState("sending");
-		const fd = new FormData(e.currentTarget);
+		const form = e.currentTarget; // gone from the event after the await
+		const fd = new FormData(form);
 		fd.set("kind", kind);
 		for (const [k, v] of Object.entries(extra ?? {})) fd.set(k, v);
 		try {
 			const r = await fetch("/api/form", { method: "POST", body: fd });
 			const j = (await r.json()) as { ok: boolean; error?: string };
-			if (j.ok) { setState("ok"); e.currentTarget.reset(); } else { setState("error"); setMsg(j.error ?? "Something went wrong."); }
+			if (j.ok) { setState("ok"); form.reset(); } else { setState("error"); setMsg(j.error ?? "Something went wrong."); }
 		} catch { setState("error"); setMsg("Could not reach the server. Please try again."); }
 	}
 
@@ -49,7 +50,7 @@ export function ApiForm({ kind, fields, submit = "Send", extra }: { kind: string
 			))}
 			<input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 			{siteKey && <div ref={tsRef} />}
-			<button disabled={state === "sending"} className="inline-flex min-h-11 items-center justify-center btn btn-dark px-5  disabled:opacity-60">{state === "sending" ? "Sending…" : submit}</button>
+			<button disabled={state === "sending"} className="inline-flex items-center justify-center btn btn-dark disabled:opacity-60">{state === "sending" ? "Sending…" : submit}</button>
 			{state === "error" && <p role="alert" className="font-medium text-red-700 dark:text-red-300">{msg}</p>}
 		</form>
 	);

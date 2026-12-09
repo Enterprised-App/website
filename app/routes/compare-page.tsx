@@ -35,7 +35,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 	const rows = scenarios.map((s) => { const r = compare(s); return [inr(s), `${r.shopify.name}: ${inr(r.shopify.total)}`, `${r.plan.name}: ${inr(r.plan.monthly)}`, inr(Math.max(0, r.saving) * 12)]; });
 	const faq = [
 		...c.faq,
-		["Do I pay a fee on each order?", `Not a percentage. ${site.name} charges per order: your plan covers a set number of orders a month (₹499 for up to 300), whatever each order is worth. Shopify charges a percentage of each sale on top of its plan when you use your own gateway. Your payment gateway charges its own fee on both.`],
+		["Do I pay a fee on each order?", `Not a percentage. ${site.name} charges per order: your plan covers a set number of orders a month (₹599 for up to 300), whatever each order is worth. Shopify charges a percentage of each sale on top of its plan when you use your own gateway. Your payment gateway charges its own fee on both.`],
 		["Where does the customer's money go?", "Straight to your own Razorpay or Cashfree account. We never hold it."],
 	].map(([q, a]) => ({ q, a }));
 	const related = categories.filter((x) => x.slug !== c.slug && x.theme === c.theme).concat(categories.filter((x) => x.theme !== c.theme)).slice(0, 6);
@@ -55,7 +55,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 		["Free plan", "check", "yes"],
 		["GST invoices with HSN and GSTR-1 export", "check", "yes"],
 		["COD with fee, order limits and pincode rules", "check", "yes"],
-		["Shiprocket and Delhivery", "check", "yes"],
+		["Delhivery shipping", "check", "yes"],
 		["Unlimited products", "check", "yes"],
 	];
 	const mark = (v: "yes" | "no" | "check") => (v === "yes" ? <Tick /> : v === "no" ? <DashMark /> : <NotChecked />);

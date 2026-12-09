@@ -66,11 +66,11 @@ export default function Post({ loaderData: { post, html, toc, faq, minutes, rela
 					<PostCta>Ready to start selling?</PostCta>
 					{related.length > 0 && <section aria-labelledby="related">
 						<h2 id="related" className="text-2xl font-medium md:text-3xl">Related guides</h2>
-						<ul className="mt-6 grid gap-4 md:grid-cols-3">{related.map((r) => (
+						<ul className="mt-8 grid gap-8 md:grid-cols-3">{related.map((r) => (
 							<li key={r.slug} className="relative">
 								<PostCover slug={r.slug} title={r.title} />
-								<h3 className="mt-3 font-medium"><Link to={`/blog/${r.slug}`} className="after:absolute after:inset-0">{r.title}</Link></h3>
-								<p className="mt-1 line-clamp-2 text-sm text-muted">{r.description}</p>
+								<h3 className="mt-5 text-xl font-medium leading-snug"><Link to={`/blog/${r.slug}`} className="after:absolute after:inset-0">{r.title}</Link></h3>
+								<p className="mt-2 line-clamp-3 text-base leading-relaxed text-muted">{r.description}</p>
 							</li>))}</ul>
 					</section>}
 				</div>

@@ -31,7 +31,7 @@ export default function Vs({ loaderData }: Route.ComponentProps) {
 			<JsonLd data={ld} />
 			<div className="relative text-center">
 				<svg viewBox="0 0 1200 160" className="pointer-events-none absolute inset-x-0 top-0 -z-0 hidden h-[84px] w-full md:block" aria-hidden preserveAspectRatio="none">
-					{[["#d9b3ff", 28], ["#ad54ff", 21], ["#ff4f01", 14], ["#3a292b", 7]].map(([col, w]) => <path key={col} d="M0 90 C150 90 200 30 330 30 S520 130 600 130 S800 30 900 30 S1080 90 1200 90" fill="none" stroke={col as string} strokeWidth={w} />)}
+					{[["#d9b3ff", 28], ["#ad54ff", 21], ["#ff4f01", 14], ["#111111", 7]].map(([col, w]) => <path key={col} d="M0 90 C150 90 200 30 330 30 S520 130 600 130 S800 30 900 30 S1080 90 1200 90" fill="none" stroke={col as string} strokeWidth={w} />)}
 				</svg>
 				<div className="relative mx-auto flex w-fit items-center rounded-full bg-white px-8 py-5 shadow-[0_6px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
 					<CompLogo c={c} h={32} /><span className="mx-5 text-xl text-muted">vs</span><img src="/logo.svg" alt="" className="size-9" /><span className="ml-2 text-2xl font-semibold">{site.name}</span>
@@ -57,7 +57,7 @@ export default function Vs({ loaderData }: Route.ComponentProps) {
 			<div className="mx-auto mt-16 max-w-[720px] text-lg">
 				<h2 className="text-center text-3xl font-medium md:text-4xl">Keep more of every order</h2>
 				<p className="mt-4"><strong>{c.name}:</strong> {c.pricing}. {c.feeModel}.</p>
-				<p className="mt-3"><strong>{site.name}:</strong> free for 25 orders a month, ₹499 a month for up to 300, and more orders cost more, but <strong>we never take a percentage of the order value</strong>. A ₹200 order and a ₹20,000 order cost you the same.</p>
+				<p className="mt-3"><strong>{site.name}:</strong> free for 25 orders a month, ₹599 a month for up to 300, and more orders cost more, but <strong>we never take a percentage of the order value</strong>. A ₹200 order and a ₹20,000 order cost you the same.</p>
 			</div>
 			{c.plans && <div className="mx-auto mt-8 max-w-[1000px]"><VsCalculator c={c} /></div>}
 
@@ -73,7 +73,7 @@ export default function Vs({ loaderData }: Route.ComponentProps) {
 				<h2 className="text-2xl font-medium">More comparisons</h2>
 				<ul className="mt-4 flex flex-wrap gap-2">
 					{others.map((o) => <li key={o.slug}><Link to={`/vs/${o.slug}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 hover:bg-surface"><CompLogo c={o} h={14} />{o.name} vs {site.name}</Link></li>)}
-					<li><Link to="/alternatives" className="inline-flex rounded-full bg-[#3a292b] px-4 py-2 text-white">All alternatives</Link></li>
+					<li><Link to="/alternatives" className="inline-flex rounded-full bg-[#111111] px-4 py-2 text-white">All alternatives</Link></li>
 				</ul>
 			</div>
 		</section>

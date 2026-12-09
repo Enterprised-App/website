@@ -4,7 +4,7 @@ const tree = {
  "Getting started": ["Create your store","Add products","Choose and edit a theme","Connect your domain","Go-live checklist"],
  "Payments": ["Connect Razorpay","Connect Cashfree","UPI, cards, netbanking and wallets","Cash on delivery","Refunds","Settlements and reconciliation"],
  "GST and invoices": ["Set up GST","HSN codes and tax rates","Invoice numbering","Credit notes and returns","GSTR-1 export","E-invoicing","Record keeping"],
- "Orders and shipping": ["Order lifecycle","Shiprocket","Delhivery","Pincode serviceability","Returns and RTO"],
+ "Orders and shipping": ["Order lifecycle","Delhivery","Pincode serviceability","Returns and RTO"],
  "Email and WhatsApp": ["Verify your sending domain","Edit email templates","Set up WhatsApp","Email limits and top-ups","Bounces and unsubscribes"],
  "Migrate from Shopify": ["Before you start","Export from Shopify","Run the importer","Redirects and SEO checklist","Switch your domain","After you switch"],
  "Data and backups": ["How backups work","Restore deleted items","Export everything","Delete your data"],

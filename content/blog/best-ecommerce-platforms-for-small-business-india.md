@@ -40,7 +40,7 @@ For a small business the questions are simple:
 Enterprised is an ecommerce platform for small businesses in India:
 
 - **Free** for up to 25 orders a month.
-- **₹499 a month** for up to 300 orders, with unlimited products and staff.
+- **₹599 a month** for up to 300 orders, with unlimited products and staff.
 - **Payments** go straight into your own Razorpay or Cashfree account.
 - **Never a percentage of the order value.**
 

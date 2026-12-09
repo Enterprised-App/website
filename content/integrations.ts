@@ -1,6 +1,6 @@
 // The /integrations directory and its /integrations/:slug pages. "available" means it works in app.enterprised.app
 // today (Enterprised-App/app: Integrations page, SEO feeds, assistant); "soon" is planned, and its page says so.
-// We say "works with": none of these are partnerships.
+// Razorpay and Cashfree are partnerships. For everything else we say "works with".
 export type Integration = {
 	slug: string; name: string; category: Category; logo?: string; status: "available" | "soon";
 	text: string;                 // one line, for the card
@@ -10,7 +10,7 @@ export type Integration = {
 	faq: [string, string][];
 	docs?: string;
 };
-export const categories = ["Payments", "Shipping", "AI", "Marketing", "Notifications", "Analytics", "Accounting"] as const;
+export const categories = ["Payments", "Shipping", "AI", "Marketing", "Notifications", "Storage", "Analytics", "Accounting"] as const;
 export type Category = (typeof categories)[number];
 
 const D = "https://docs.enterprised.app/docs";
@@ -68,24 +68,54 @@ export const integrations: Integration[] = [
 		does: ["Check whether Delhivery serves a pincode", "Create a shipment from an order", "Print shipping labels", "Track every parcel until it's delivered"],
 		steps: [["Get a Delhivery account", "Sign up with Delhivery for business shipping and get your API token."], ["Connect Delhivery", "Go to Integrations → Delhivery in your store admin and paste the token. It's checked and stored encrypted."], ["Create shipments", "Open Shipments, pick paid orders and create shipments. Print the labels."], ["Track", "Tracking updates show on each order."]],
 		faq: [["Do I use my own Delhivery rates?", "Yes. You use your own account and rates, and Delhivery bills you directly."], ["Can I ship COD orders?", "Yes, COD orders can be shipped through Delhivery like prepaid ones."]] },
-	{ slug: "shiprocket", name: "Shiprocket", category: "Shipping", status: "soon",
-		text: "Compare courier rates and ship through Shiprocket.",
-		lead: "Compare courier rates and ship your orders through your own Shiprocket account.",
-		does: ["Courier rates side by side for each order", "Labels and pickups through Shiprocket", "Tracking and return-to-origin (RTO) status on each order"],
-		steps: [["Open a Shiprocket account", "Sign up at shiprocket.in and recharge your wallet."], ["Create API credentials", "Create an API user in Shiprocket settings."], ["Connect Shiprocket", "Go to Integrations → Shiprocket and paste the credentials."], ["Ship orders", "Pick a courier for each order and print the label."]],
-		faq: [["Can I use Shiprocket and Delhivery together?", "Yes, choose per order."]] },
 	{ slug: "claude", name: "Claude", category: "AI", logo: "claude", status: "available",
 		text: "Ask about your store or build changes from the admin, or connect Claude through our MCP.",
 		lead: "Work on your store with Claude: ask about orders and customers, set up coupons, or change your theme, from the admin or from Claude itself.",
 		does: ["Chat with Claude in the store admin in Ask or Build mode", "Connect Claude Code to your store with the Enterprised MCP", "List orders and customers, create coupons, edit and deploy your theme's code", "Changes go live only when deployed"],
 		steps: [["Open the assistant", "In your store admin, open Assistant and connect Claude."], ["Or connect through MCP", "Create a token on the Agent page, then run: claude mcp add --transport http enterprised https://app.enterprised.app/mcp --header \"Authorization: Bearer <token>\""], ["Ask", "Ask about this week's orders, set up a festival coupon, or change your theme."]],
-		faq: [["Can Claude refund customers?", "No. It can cancel an order, but refunds happen in your payment gateway."], ["Is AI usage included?", "Built-in commerce AI with generous usage is included on paid plans."]] },
+		faq: [["Can Claude refund customers?", "No. It can cancel an order, but refunds happen in your payment gateway."], ["Is AI usage included?", "Built-in commerce AI is included on paid plans."]] },
 	{ slug: "codex", name: "Codex", category: "AI", logo: "codex", status: "available",
 		text: "Use Codex in the store admin to ask questions or build changes.",
 		lead: "Use Codex inside your store admin to answer questions about your store or build changes to it.",
 		does: ["Ask mode: questions about your products, orders and settings", "Build mode: changes to your theme's code", "Streamed answers in the admin"],
 		steps: [["Open the assistant", "In your store admin, open Assistant."], ["Connect Codex", "Pick Codex and follow the connect steps."], ["Ask or build", "Switch between Ask and Build mode as you work."]],
 		faq: [["Do I need to code?", "No. Describe what you want; review changes before you deploy."]] },
+	{ slug: "anthropic", name: "Anthropic", category: "AI", logo: "anthropic", status: "available",
+		text: "Use your own Anthropic API key to run Claude in your store admin.",
+		lead: "Connect your own Anthropic account with an API key, and use Claude in your store admin to ask about your store or build changes to it.",
+		does: ["Powers Claude on the Assistant page", "Usage is billed to your own Anthropic account", "The key is checked when you save it and stored encrypted"],
+		steps: [["Create an API key", "In the Claude Console, open API keys and create a key."], ["Connect Anthropic", "In your store admin, open Integrations → Claude and paste the key."], ["Ask or build", "Open Assistant and start in Ask or Build mode."]],
+		faq: [["Who bills me for usage?", "Anthropic bills your account directly for what your key uses."]] },
+	{ slug: "openai", name: "OpenAI", category: "AI", logo: "openai", status: "available",
+		text: "Use your own OpenAI API key to run Codex in your store admin.",
+		lead: "Connect your own OpenAI account with an API key, and use Codex in your store admin to ask about your store or build changes to it.",
+		does: ["Powers Codex on the Assistant page", "Usage is billed to your own OpenAI account", "The key is checked when you save it and stored encrypted"],
+		steps: [["Create an API key", "On the OpenAI Platform, open API keys and create a secret key."], ["Connect OpenAI", "In your store admin, open Integrations → Codex and paste the key."], ["Ask or build", "Open Assistant and start in Ask or Build mode."]],
+		faq: [["Who bills me for usage?", "OpenAI bills your account directly for what your key uses."]] },
+	{ slug: "gemini", name: "Gemini", category: "AI", logo: "gemini", status: "soon",
+		text: "The AI shopping chat on your store, with tokens included or your own key.",
+		lead: "Answer shoppers' questions about your products with a chat on your store, running on Gemini 2.5 Flash-Lite.",
+		does: ["Answers from your products and pages", "Tokens included on paid plans: 1 million a month on Starter, 2 million on Growth, 5 million on Scale", "Or use your own Gemini API key, billed to you by Google"],
+		steps: [["Included tokens", "Nothing to set up on a paid plan."], ["Your own key", "Create a key in Google AI Studio and paste it under Integrations → Gemini. Google serves this model only to accounts that have used a Gemini 2.5 model before."]],
+		faq: [["What happens when the included tokens run out?", "The chat stops answering until the next month, unless you add your own key."]] },
+	{ slug: "sarvam", name: "Sarvam", category: "AI", logo: "sarvam", status: "soon",
+		text: "Shoppers order by speaking, in Indian languages.",
+		lead: "Let shoppers press a voice button, say what they want and see it in their cart, using your own Sarvam account.",
+		does: ["Say an order and the matching products are added to the cart, which then opens", "Tap a field and speak to fill it in", "Understands Indian languages", "The shopper checks the cart and pays as usual: voice never places or pays for an order"],
+		steps: [["Create a Sarvam key", "Sign in to the Sarvam dashboard and create an API key."], ["Connect it", "Go to Integrations → Sarvam in your store admin and paste the key. Sarvam bills you for usage."], ["Voice ordering", "Matching spoken words to products also uses the store's AI chat (Gemini)."]],
+		faq: [["Does voice place the order by itself?", "No. It fills the cart; the shopper reviews it and pays."]] },
+	{ slug: "elevenlabs", name: "ElevenLabs", category: "AI", logo: "elevenlabs", status: "soon",
+		text: "Shoppers can hear your store chat's replies, in a voice you choose.",
+		lead: "Let shoppers turn on spoken replies in your store's chat, using your own ElevenLabs account and voice.",
+		does: ["Reads the chat's replies aloud when a shopper turns it on", "Uses the voice you choose", "Usage billed to your own ElevenLabs account", "Speaks only the assistant's replies, up to 600 characters each"],
+		steps: [["Create an API key", "Sign in to ElevenLabs and create a key with text-to-speech access."], ["Pick a voice", "Copy the voice's ID from ElevenLabs."], ["Connect it", "Paste both under Integrations → ElevenLabs. The shopper chat must be on."]],
+		faq: [["Is it on for every shopper?", "No. A shopper ticks Read replies aloud to hear them."]] },
+	{ slug: "openrouter", name: "OpenRouter", category: "AI", logo: "openrouter", status: "soon",
+		text: "Run your store's shopper chat on the model you choose, with your own key.",
+		lead: "Connect your OpenRouter account and pick the model behind your store's shopper chat.",
+		does: ["Powers the shopper chat and voice-order matching", "You choose the model", "Usage billed to your own OpenRouter account", "The included monthly tokens don't apply when you use your own key"],
+		steps: [["Create a key", "Create an API key in OpenRouter and set a credit limit on it."], ["Choose a model", "Copy the model's id from OpenRouter."], ["Connect it", "Paste both under Integrations → OpenRouter."]],
+		faq: [["What if I also connect Gemini?", "OpenRouter is used first."]] },
 	{ slug: "google-merchant-center", name: "Google Merchant Center", category: "Marketing", logo: "googlemerchantcenter", status: "available", docs: "/features/google-shopping-feed",
 		text: "A product feed for free listings on Google Shopping.",
 		lead: "List your products on Google Shopping for free with the product feed every Enterprised store publishes.",
@@ -123,6 +153,12 @@ export const integrations: Integration[] = [
 		does: ["A message in your channel for every new paid order", "Alerts for cancellations, failed payments and low stock", "Choose which events to post", "No code: paste a Discord channel webhook URL"],
 		steps: [["Create a channel webhook", "In Discord, open the channel's settings → Integrations → Webhooks, create a webhook and copy its URL."], ["Add it to Enterprised", "Go to Integrations → Discord in your store admin and paste the URL."], ["Choose events", "Tick the events to post and send a test message."]],
 		faq: [["Is this the same as the Enterprised Discord community?", "No. This posts your own store's events to your own server. Our community is where you can ask us questions."], ["Can I post to more than one channel?", "Yes, add a webhook for each channel."]] },
+	{ slug: "backblaze-b2", name: "Backblaze B2", category: "Storage", status: "available",
+		text: "Keep your uploads in your own Backblaze B2 bucket.",
+		lead: "Store your pictures, videos and files in your own Backblaze B2 bucket instead of Enterprised storage. Your links stay the same.",
+		does: ["New uploads from the editor and Media go to your bucket", "Files are served through your store, so the bucket can stay private", "Files you uploaded before keep working from Enterprised storage", "Keys are checked with Backblaze when you save them and stored encrypted"],
+		steps: [["Create a bucket", "In Backblaze, create a private bucket and note its S3 endpoint, for example https://s3.us-west-004.backblazeb2.com."], ["Create an application key", "Under Application Keys, add a key with read and write access to that bucket. The master key does not work with the S3 API."], ["Connect it in Enterprised", "Go to Integrations → Backblaze B2 in your store admin, paste the bucket name, endpoint, key ID and key. Enterprised checks them before saving."], ["Upload as usual", "Media shows where new uploads go. Disconnect any time to go back to Enterprised storage."]],
+		faq: [["Do I have to use Backblaze?", "No. Uploads use Enterprised storage by default. Backblaze is for stores that want files in their own account."], ["What happens to files I uploaded before?", "They stay in Enterprised storage and keep working. Only new uploads go to your bucket."], ["Who bills me for Backblaze storage?", "Backblaze bills you directly for your bucket."]] },
 	{ slug: "google-analytics", name: "Google Analytics", category: "Analytics", logo: "googleanalytics", status: "soon",
 		text: "See where visitors come from and what they buy.",
 		lead: "See where your visitors come from, what they look at and what they buy, with Google Analytics on your store.",

@@ -5,7 +5,7 @@ import { plans, inr } from "../app/config/plans";
 export const facts = {
 	name: "Enterprised",
 	legalName: "Gray Cup Enterprises Private Limited",
-	oneLine: "Enterprised is an online store builder for Indian sellers: a GST-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account and pricing per order, never a percentage of the order value.",
+	oneLine: "Enterprised is an online store builder for Indian sellers: a tax-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account and pricing per order, never a percentage of the order value.",
 	audience: [
 		"Instagram and WhatsApp sellers who want a real store",
 		"D2C brand founders who are tired of percentage fees and app costs",
@@ -28,7 +28,8 @@ export const facts = {
 		"High-volume checkout on Scale: 500 orders a minute",
 		"Sell globally on every plan: translated storefront, local currencies, selling by country, local payment methods, local domains, duties and taxes",
 		"In-person sales (POS) on Growth and Scale: 2 locations included, then ₹1,500 a month for each extra location",
-		"Built-in commerce AI in the store admin, with generous AI usage included on paid plans",
+		"Built-in commerce AI in the store admin",
+		"Coming soon on paid plans: an AI shopping chat on your store (Gemini 2.5 Flash-Lite), with 1 million tokens a month per store on Starter, 2 million on Growth and 5 million on Scale, or your own Gemini or OpenRouter key",
 		"Agent-friendly stores: Markdown pages, llms.txt, AGENTS.md and an MCP for your store",
 	],
 	payments: "Customers pay straight into the seller's own Razorpay or Cashfree account. Enterprised never holds, collects or settles customer money. The payment gateway still charges its own fee (Razorpay's standard domestic rate is 2% plus GST).",

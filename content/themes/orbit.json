@@ -1,0 +1,66 @@
+{
+  "slug": "orbit",
+  "name": "Orbit",
+  "tagline": "Crisp and rounded, with a product spotlight",
+  "category": "Electronics",
+  "bestFor": "Electronics, audio and gadget brands with specs, warranty and a hero product.",
+  "tags": [
+    "Mobile-first",
+    "Product spotlight",
+    "Motion"
+  ],
+  "exampleProducts": [
+    "Headphones",
+    "Earbuds",
+    "Smartwatches"
+  ],
+  "popularity": 6,
+  "sections": [
+    "Hero with a featured product you can buy straight away",
+    "Store promises strip",
+    "Category filters",
+    "Product options with their own prices",
+    "Product details in accordions",
+    "Customer reviews with star ratings",
+    "Questions in an accordion",
+    "Full footer: shop, help, company and contact",
+    "About, shipping, returns, privacy and terms pages",
+    "Track order page",
+    "Delivery check on product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Subtle Motion animations that respect reduced motion"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/orbit-home.jpg",
+      "alt": "Orbit home page on desktop"
+    },
+    {
+      "src": "/themes/orbit-product.jpg",
+      "alt": "Orbit product page with size options, Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/orbit-checkout.jpg",
+      "alt": "Orbit checkout page with contact and delivery address"
+    },
+    {
+      "src": "/themes/orbit-mobile.jpg",
+      "alt": "Orbit home page on a phone"
+    }
+  ],
+  "previewUrl": "https://orbit.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-04",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "First release."
+    }
+  ]
+}

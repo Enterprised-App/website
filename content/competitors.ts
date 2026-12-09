@@ -29,7 +29,7 @@ export type RowKey = keyof typeof rowLabels;
 
 // Enterprised's own column, from config/plans.ts and what the app does.
 export const us: Record<RowKey, Cell> = {
-	pricing: yes("Free for 25 orders a month; ₹499 a month for up to 300"), fee: yes("0%: charged per order, never a % of the order value"),
+	pricing: yes("Free for 25 orders a month; ₹599 a month for up to 300"), fee: yes("0%: charged per order, never a % of the order value"),
 	free: yes("Up to 25 orders and 50 products a month"), ownGateway: yes("Razorpay or Cashfree, settled to you"),
 	hosting: yes("Included"), india: yes("Included"), seo: yes("Included on every store"), agents: yes("Included on every store"),
 	openSource: no("No, but every store's code is editable"), export: yes("Yes, any time"),

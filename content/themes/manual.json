@@ -1,0 +1,54 @@
+{
+  "slug": "manual",
+  "name": "Manual",
+  "tagline": "A documentation website with a sidebar, search and a table of contents",
+  "category": "Documentation",
+  "bestFor": "Products, APIs, open source projects and teams that want help pages or a handbook that anyone can edit without touching code.",
+  "tags": [
+    "Documentation",
+    "Sidebar",
+    "Search",
+    "Table of contents"
+  ],
+  "exampleProducts": [
+    "Getting started",
+    "API guides",
+    "Handbook"
+  ],
+  "popularity": 3,
+  "sections": [
+    "Sidebar with groups, search and a table of contents on every page",
+    "Pages written in the admin's editor, grouped by their first tag",
+    "A page order you can set in one setting",
+    "Previous and next links, and a page for every guide at /docs/<slug>",
+    "Built on Fumadocs, with light and dark modes",
+    "Every component and page is in the template, so Claude or Codex can change anything",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/manual-home.jpg",
+      "alt": "Manual home page listing every docs page by group, on desktop"
+    },
+    {
+      "src": "/themes/manual-page.jpg",
+      "alt": "Manual docs page with the sidebar, search and table of contents"
+    },
+    {
+      "src": "/themes/manual-mobile.jpg",
+      "alt": "Manual docs page on a phone"
+    }
+  ],
+  "previewUrl": "https://manual.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-08",
+      "note": "First release."
+    }
+  ]
+}

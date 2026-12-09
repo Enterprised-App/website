@@ -4,6 +4,28 @@ import { createRequestHandler } from "react-router";
 
 const app = new Hono();
 
+// X and others need og:title to draw a link card. Copy each page's own <title> and description, so no route repeats them.
+// They are added at </head>, once both have streamed past.
+function shareTags(res: Response, pathname: string) {
+	if (!res.headers.get("content-type")?.startsWith("text/html")) return res;
+	let title = "";
+	let description = "";
+	const attr = (v: string) => v.replace(/"/g, "&quot;").replace(/</g, "&lt;");
+	return new HTMLRewriter()
+		.on("head > title", { text: (t) => { title += t.text; } })
+		.on('head > meta[name="description"]', { element: (e) => { description = e.getAttribute("content") ?? ""; } })
+		.on("head", {
+			element: (head) => {
+				head.onEndTag((end) => {
+					// title is raw HTML text (already escaped); the attribute value from getAttribute is too, apart from quotes.
+					const tags = { "og:type": "website", "og:url": `https://enterprised.app${pathname}`, "og:title": title, "og:description": description };
+					end.before(Object.entries(tags).filter(([, v]) => v).map(([k, v]) => `<meta property="${k}" content="${attr(v)}">`).join(""), { html: true });
+				});
+			},
+		})
+		.transform(res);
+}
+
 // Security headers for every response. CSP allows Turnstile for the forms added later.
 app.use(
 	"*",
@@ -33,6 +55,13 @@ app.all("*", async (c, next) => {
 	const { pathname, search } = new URL(c.req.url);
 	const moved = (pathname === "/docs" || pathname.startsWith("/docs/")) && !pathname.startsWith("/docs/changelog");
 	if (moved) return c.redirect(`https://docs.enterprised.app${pathname}${search}`, 301);
+	return next();
+});
+
+// Templates were called themes. Permanent redirect keeps old links and rankings (files such as /themes/bloom-home.jpg stay).
+app.all("*", async (c, next) => {
+	const { pathname, search } = new URL(c.req.url);
+	if ((pathname === "/themes" || pathname.startsWith("/themes/")) && !/\.[a-z0-9]+$/i.test(pathname)) return c.redirect(`/templates${pathname.slice("/themes".length)}${search}`, 301);
 	return next();
 });
 
@@ -66,6 +95,23 @@ app.post("/api/form", async (c) => {
 	return c.json({ ok: true });
 });
 
+// Agent discovery. HTML pages point to the API catalog, the MCP docs and llms.txt (RFC 8288 Link headers); asking for Markdown on a page
+// that has a Markdown version returns it. shortcut: only "/" and "/about" have one, so other pages stay HTML even when Markdown is asked for.
+const MARKDOWN_PAGES: Record<string, string> = { "/": "/index.md", "/about": "/about.md" };
+const LINKS = '</.well-known/api-catalog>; rel="api-catalog", <https://docs.enterprised.app/docs/developers/mcp-server>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"';
+
+app.get("*", async (c, next) => {
+	const { pathname } = new URL(c.req.url);
+	const md = MARKDOWN_PAGES[pathname];
+	if (md && /text\/markdown/.test(c.req.header("accept") ?? "") && !/^text\/html/.test(c.req.header("accept") ?? "")) {
+		const res = await app.fetch(new Request(new URL(md, c.req.url), { headers: c.req.raw.headers }), c.env, c.executionCtx);
+		const text = await res.text();
+		return new Response(text, { status: res.status, headers: { "content-type": "text/markdown; charset=utf-8", vary: "Accept", "x-markdown-tokens": String(Math.ceil(text.length / 4)), link: LINKS } });
+	}
+	await next();
+	if (c.res.headers.get("content-type")?.startsWith("text/html")) { c.res.headers.append("Link", LINKS); c.res.headers.append("Vary", "Accept"); }
+});
+
 app.get("*", (c) => {
 	const requestHandler = createRequestHandler(
 		() => import("virtual:react-router/server-build"),
@@ -73,7 +119,7 @@ app.get("*", (c) => {
 	);
 	return requestHandler(c.req.raw, {
 		cloudflare: { env: c.env, ctx: c.executionCtx },
-	});
+	}).then((res) => shareTags(res, new URL(c.req.url).pathname));
 });
 
 export default app;

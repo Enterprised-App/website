@@ -1,0 +1,56 @@
+{
+  "slug": "practice",
+  "name": "Practice",
+  "tagline": "A calm serif site with a consultation form for professionals",
+  "category": "Professional services",
+  "bestFor": "Accountants, lawyers, clinics and consultants who book consultations by phone and form.",
+  "tags": [
+    "Lead form",
+    "Serif headings",
+    "City pages"
+  ],
+  "exampleProducts": [
+    "GST registration",
+    "Income tax filing",
+    "Bookkeeping"
+  ],
+  "popularity": 1,
+  "sections": [
+    "Headline and enquiry form",
+    "Trust points",
+    "Service pages",
+    "City pages",
+    "A page for every service in every city",
+    "WhatsApp button, bottom right",
+    "Click-to-call phone number",
+    "FAQ",
+    "Enquiries inbox in the admin",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/practice-home.jpg",
+      "alt": "Practice home page with the enquiry form, on desktop"
+    },
+    {
+      "src": "/themes/practice-page.jpg",
+      "alt": "Practice page for one service in one city"
+    },
+    {
+      "src": "/themes/practice-mobile.jpg",
+      "alt": "Practice home page on a phone, with the WhatsApp button"
+    }
+  ],
+  "previewUrl": "https://practice.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "note": "First release."
+    }
+  ]
+}

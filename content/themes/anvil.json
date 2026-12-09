@@ -1,0 +1,57 @@
+{
+  "slug": "anvil",
+  "name": "Anvil",
+  "tagline": "A dark website for developer tools and AI products that book demos",
+  "category": "Software",
+  "bestFor": "Developer tools, AI products and engineering platforms that sell through demos and want enquiries instead of a cart: a page for every capability and region, a demo form and an FAQ.",
+  "tags": [
+    "Dark",
+    "Developer tools",
+    "Enquiries",
+    "Contact form"
+  ],
+  "exampleProducts": [
+    "Coding agent",
+    "CI platform",
+    "API product"
+  ],
+  "popularity": 4,
+  "sections": [
+    "Headline and demo form",
+    "Trust points",
+    "A page for every capability",
+    "A page for every region you serve",
+    "A page for every capability in every region",
+    "WhatsApp button when you add your number",
+    "FAQ",
+    "Enquiries inbox in the admin",
+    "Dark charcoal theme with an ember glow",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/anvil-home.jpg",
+      "alt": "Anvil home page with a dark hero and a demo form, on desktop"
+    },
+    {
+      "src": "/themes/anvil-service.jpg",
+      "alt": "Anvil capability page on desktop"
+    },
+    {
+      "src": "/themes/anvil-mobile.jpg",
+      "alt": "Anvil home page on a phone"
+    }
+  ],
+  "previewUrl": "https://anvil.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-09",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "note": "First release."
+    }
+  ]
+}

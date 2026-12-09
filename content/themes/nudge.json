@@ -1,0 +1,67 @@
+{
+  "slug": "nudge",
+  "name": "Nudge",
+  "tagline": "A light website for CRM and software products that book demos",
+  "category": "Software",
+  "bestFor": "CRM, SaaS and software teams that sell through demos and want enquiries instead of a cart: a page for every feature and region, a walkthrough form and an FAQ.",
+  "tags": [
+    "Light",
+    "Software",
+    "Enquiries",
+    "Contact form"
+  ],
+  "exampleProducts": [
+    "CRM",
+    "Analytics",
+    "Support desk"
+  ],
+  "popularity": 4,
+  "sections": [
+    "Headline and walkthrough form",
+    "Trust points",
+    "A page for every feature",
+    "A page for every region you serve",
+    "A page for every feature in every region",
+    "WhatsApp button when you add your number",
+    "FAQ",
+    "Enquiries inbox in the admin",
+    "Light theme with a condensed headline and a lime highlight",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/nudge-home.jpg",
+      "alt": "Nudge home page with a condensed headline and a walkthrough form, on desktop"
+    },
+    {
+      "src": "/themes/nudge-service.jpg",
+      "alt": "Nudge feature page on desktop"
+    },
+    {
+      "src": "/themes/nudge-mobile.jpg",
+      "alt": "Nudge home page on a phone"
+    }
+  ],
+  "previewUrl": "https://nudge.enterprised.app",
+  "version": "1.2.0",
+  "updatedAt": "2026-12-09",
+  "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-09",
+      "note": "Type and spacing follow the merged standalone Nudge site."
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-09",
+      "note": "Light look with a condensed headline and lime highlight, matching the standalone Nudge site."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "note": "First release."
+    }
+  ]
+}

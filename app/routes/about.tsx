@@ -4,7 +4,7 @@ import { facts } from "../../content/facts";
 import { plans, inr } from "../config/plans";
 import { Eyebrow } from "../components/bits";
 import { Heading, Card as Box, Th, Td } from "../components/compare-ui";
-import { Button, TextLink } from "../components/ui";
+import { Button, Card, TextLink } from "../components/ui";
 import { JsonLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
@@ -55,12 +55,14 @@ export default function About() {
 				<li><a className="underline" href="/migrate">How to migrate</a> from Shopify or another platform</li>
 			</ul>
 
+			<Card tone="sand" className="mt-10"><h2 className="text-[20px] font-medium">We also roast and sell coffee beans</h2></Card>
+
 			<Heading title="Company" />
 			<ul className="space-y-1">
 				<li>Legal name: {facts.legalName}</li>
 				<li>Country: India</li>
-				<li>GSTIN: [GSTIN]</li>
-				<li>Registered address: [REGISTERED ADDRESS]</li>
+				<li>GSTIN: {site.gstin}</li>
+				<li>Registered address: {site.address}</li>
 				<li>Contact: <a className="underline" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>, or use the <a className="underline" href="/contact">contact form</a></li>
 			</ul>
 

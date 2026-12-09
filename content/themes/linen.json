@@ -1,0 +1,68 @@
+{
+  "slug": "linen",
+  "name": "Linen",
+  "tagline": "Warm, calm and serif, for home and handmade",
+  "category": "Home & beauty",
+  "bestFor": "Home decor, ceramics, candles and handmade brands that want a calm, editorial feel.",
+  "tags": [
+    "Mobile-first",
+    "Serif type",
+    "Motion",
+    "Blog"
+  ],
+  "exampleProducts": [
+    "Candles",
+    "Ceramics",
+    "Rugs"
+  ],
+  "popularity": 7,
+  "sections": [
+    "Split hero with headline and image",
+    "Store promises strip",
+    "Category filters",
+    "Journal (blog)",
+    "Product options with their own prices",
+    "Product details in accordions",
+    "Customer reviews with star ratings",
+    "Questions in an accordion",
+    "Full footer: shop, help, company and contact",
+    "About, shipping, returns, privacy and terms pages",
+    "Track order page",
+    "Delivery check on product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Subtle Motion animations that respect reduced motion"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/linen-home.jpg",
+      "alt": "Linen home page on desktop"
+    },
+    {
+      "src": "/themes/linen-product.jpg",
+      "alt": "Linen product page with size options, Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/linen-checkout.jpg",
+      "alt": "Linen checkout page with contact and delivery address"
+    },
+    {
+      "src": "/themes/linen-mobile.jpg",
+      "alt": "Linen home page on a phone"
+    }
+  ],
+  "previewUrl": "https://linen.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-04",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "First release."
+    }
+  ]
+}

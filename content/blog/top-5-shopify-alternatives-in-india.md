@@ -21,7 +21,7 @@ We looked at what matters to a seller in India:
 
 ## <img src="/logos/enterprised.svg" alt="" width="28" height="28" style="display:inline-block;vertical-align:middle;margin-right:8px"> 1. Enterprised
 
-[Enterprised](/) is an online store builder for Indian sellers. Plans are priced **per order**, from ₹499 a month for up to 300 orders, and we take **0% of the order value**. Customers pay straight into your own Razorpay or Cashfree account, and we never hold the money. Your gateway still charges its own fee, as it would on any platform.
+[Enterprised](/) is an online store builder for Indian sellers. Plans are priced **per order**, from ₹599 a month for up to 300 orders, and we take **0% of the order value**. Customers pay straight into your own Razorpay or Cashfree account, and we never hold the money. Your gateway still charges its own fee, as it would on any platform.
 
 - **Free plan** for up to 25 orders a month on a subdomain. Paid plans let you connect your own domain.
 - **GST-ready:** HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and GSTR-1 export.

@@ -22,3 +22,9 @@ Before building or writing anything, read `DESIGN.md`: it holds the design, copy
 - `npm run typecheck`, then `npm run build`, then `npx wrangler deploy`.
 - Docs: `cd apps/docs && npm run build && npx wrangler deploy --config build/server/wrangler.json`.
 - No AI attribution lines in commits.
+
+## Agent discovery (always check)
+
+The site serves Link headers, `Accept: text/markdown` for `/` and `/about`, `/.well-known/` (api-catalog, mcp server-card, agent-skills, search, poppy) and WebMCP tools (`app/components/webmcp.tsx`). Keep them true:
+- Add a Markdown version to `MARKDOWN_PAGES` (workers/app.ts) when a page gets one; add new docs, posts and features to the search index in `app/routes/well-known.ts`.
+- Do not publish OAuth, auth.md, x402, MPP, UCP or ACP metadata until the app really supports them (the MCP server uses a bearer token). Template-side rules live in the themes repo's CLAUDE.md; revisit its "Not now" list when the app gains one of those.

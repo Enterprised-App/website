@@ -1,0 +1,60 @@
+{
+  "slug": "shipfolio",
+  "name": "Shipfolio",
+  "tagline": "A warm paper-and-orange portfolio for designers, with case studies and a blog",
+  "category": "Portfolio",
+  "bestFor": "Designers and studios who want a portfolio with a big name header, case-study project pages, a blog and a contact form, in warm paper tones with an orange accent.",
+  "tags": [
+    "Portfolio",
+    "Case studies",
+    "Blog",
+    "Contact form"
+  ],
+  "exampleProducts": [
+    "Brand identity",
+    "Packaging",
+    "Product design"
+  ],
+  "popularity": 4,
+  "sections": [
+    "Name, introduction and call to action",
+    "Selected work, with a page for every project",
+    "About, experience, tools and how you work",
+    "Blog",
+    "Contact form, delivered to the enquiries inbox in the admin",
+    "Privacy and terms pages",
+    "Every component and page is in the template, so Claude or Codex can change anything",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/shipfolio-home.jpg",
+      "alt": "Shipfolio home page with a large name and selected work, on desktop"
+    },
+    {
+      "src": "/themes/shipfolio-project.jpg",
+      "alt": "Shipfolio project page, on desktop"
+    },
+    {
+      "src": "/themes/shipfolio-mobile.jpg",
+      "alt": "Shipfolio home page on a phone"
+    }
+  ],
+  "previewUrl": "https://shipfolio.enterprised.app",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-09",
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-09",
+      "note": "Floating pill nav that collapses on scroll, a contact dock, a fan of tilted project covers, and a fixed broken cover image."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "note": "First release."
+    }
+  ]
+}

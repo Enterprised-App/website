@@ -156,7 +156,7 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
   | brown | home | brown | brown, orange, purple, lilac | white |
   | orange | /features | orange | orange, brown, purple, lilac | white |
   | lilac | /pricing | lilac | lilac, orange, purple, brown | dark ink, dark buttons |
-  | purple | /themes | purple | purple, orange, brown, lilac | white |
+  | purple | /templates | purple | purple, orange, brown, lilac | white |
 
   **Only the four ribbon colours, ever.** A page's palette swaps the footer colour with one of the stripes (e.g. pricing: lilac becomes the footer and brown moves into lilac's place in the ribbon). Never add a colour; cyan was tried and rejected. On a light footer (lilac) the text and buttons switch to dark: `--fg` in `app.css`, `LIGHT_FOOTER` in `layout.tsx`.
 - **Page endings:** use `RibbonEnd` (`components/bits.tsx`): the big ribbon fades in down the right edge, passes behind a closing panel with a short title, line and two buttons, and runs into the footer.
@@ -227,6 +227,12 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
   - A sidebar with "On this page" and "You might also like".
 - **Not built yet:** these say "Coming soon: here's how it will work" and use a "Get notified on Discord" button.
 
+## 7c. Share image (Open Graph)
+
+- One card for every page: `public/og.png` (1200×630), set in `root.tsx`.
+- White, logo + name top left, the home headline in three lines, a muted line, the domain at the bottom. The four-stripe ribbon comes down the right edge, turns and ends in the logo in a white circle.
+- Edit `scripts/og.html`, then run `scripts/og.sh` (headless Chrome) to re-render. Don't hand-edit the PNG.
+
 ## 8. Motion
 
 - Slow and looping: about 3s per step, 9s per cycle.
@@ -234,8 +240,17 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
 - Every animation stops under `prefers-reduced-motion`.
 - Rotating words in the hero (Razorpay, Cashfree, PayU) are fine. Keep it to one moving thing per screen.
 
+## 8b. Store themes
+
+- **Every theme page on a preview site** carries the preview bar (which theme, About this theme, All themes, Pricing, Start free). No arrow on its button.
+- **Every theme** has product reviews with a form anyone can use, a cart sidebar and a cart page, and About, Refunds and cancellation, Privacy and Terms pages.
+- **Option buttons** (sizes) show a price only when the prices differ.
+- **Choices** that don't change the price, such as grind size, are offered on the product page.
+- **Themes gallery:** "Request theme" button above the grid, on the right, opening a dialog.
+
 ## 9. Removed, and we don't want them back
 
+- The ↗ up-right arrow icon (lucide `ArrowUpRight`), anywhere: website, docs, app and themes. Links and buttons that leave the page are text only.
 - Floating chips and dots around the hero.
 - Icon tiles above card titles.
 - "Most popular" badges on plans.

@@ -1,0 +1,68 @@
+{
+  "slug": "halo",
+  "name": "Halo",
+  "tagline": "Monochrome and minimal, with soft motion",
+  "category": "Fashion",
+  "bestFor": "Clothing and accessories brands with sizes, a story and a few hero products.",
+  "tags": [
+    "Mobile-first",
+    "Minimal",
+    "Motion",
+    "Blog"
+  ],
+  "exampleProducts": [
+    "T-shirts",
+    "Hoodies",
+    "Bags"
+  ],
+  "popularity": 8,
+  "sections": [
+    "Centred hero with headline and image",
+    "Store promises strip",
+    "Category filters",
+    "Journal (blog)",
+    "Product options with their own prices",
+    "Product details in accordions",
+    "Customer reviews with star ratings",
+    "Questions in an accordion",
+    "Full footer: shop, help, company and contact",
+    "About, shipping, returns, privacy and terms pages",
+    "Track order page",
+    "Delivery check on product pages",
+    "Cart drawer",
+    "Buy now",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Subtle Motion animations that respect reduced motion"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/halo-home.jpg",
+      "alt": "Halo home page on desktop"
+    },
+    {
+      "src": "/themes/halo-product.jpg",
+      "alt": "Halo product page with size options, Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/halo-checkout.jpg",
+      "alt": "Halo checkout page with contact and delivery address"
+    },
+    {
+      "src": "/themes/halo-mobile.jpg",
+      "alt": "Halo home page on a phone"
+    }
+  ],
+  "previewUrl": "https://halo.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-04",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "note": "First release."
+    }
+  ]
+}

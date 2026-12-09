@@ -1,6 +1,6 @@
 // Programmatic comparison pages: /compare/shopify-vs-enterprised-for-<slug>-store
 // Rules: only claim features Enterprised actually lists (COD with fee, order limits and pincode rules; GST invoices with HSN;
-// Shiprocket and Delhivery; WhatsApp and email updates; unlimited products and staff; custom domain on paid plans; blog CMS on Growth and Scale;
+// Delhivery; WhatsApp and email updates; unlimited products and staff; custom domain on paid plans; blog CMS on Growth and Scale;
 // Shopify importer with redirects; export and backups). Never claim anything about Shopify beyond its public prices.
 export type Category = {
 	slug: string; noun: string; theme: "Fashion" | "Beauty" | "Food" | "Home and gifts" | "Electronics" | "General";
@@ -9,7 +9,7 @@ export type Category = {
 
 export const categories: Category[] = [
 	{ slug: "coffee", noun: "coffee", theme: "Food", intro: "Coffee sellers juggle roast dates, grind sizes, bag weights and subscriptions of repeat buyers. The question is how much of your margin goes to platform costs while you build a loyal base.",
-	  needs: [["Many variants, no product cap", "Roasts, grind sizes and 250g, 500g and 1kg bags multiply fast. Every plan has unlimited products."], ["Pincode checks before payment", "Set pincode rules so you only take orders you can ship fresh. Delhivery and Shiprocket are supported."], ["COD with limits", "Offer COD on small orders with an optional fee and an order limit, and keep prepaid for large ones."], ["Brewing guides that sell", "Growth and Scale include a CMS for blogs, so brew guides and origin stories live on your own domain."]],
+	  needs: [["Many variants, no product cap", "Roasts, grind sizes and 250g, 500g and 1kg bags multiply fast. Every plan has unlimited products."], ["Pincode checks before payment", "Set pincode rules so you only take orders you can ship fresh. Delhivery is supported."], ["COD with limits", "Offer COD on small orders with an optional fee and an order limit, and keep prepaid for large ones."], ["Brewing guides that sell", "Growth and Scale include a CMS for blogs, so brew guides and origin stories live on your own domain."]],
 	  watch: "Roast-date freshness depends on how fast you ship, not on the platform. Use pincode rules to avoid slow lanes.",
 	  faq: [["Can I sell coffee beans and ground coffee as variants?", "Yes. Variants such as grind and weight come across from Shopify and are supported on every plan."], ["Do I charge GST on coffee?", "Set the HSN code and GST rate on each product. Rates depend on the product, so confirm with your CA, CPA or CFA."]] },
 	{ slug: "tea", noun: "tea", theme: "Food", intro: "Tea stores sell blends, flushes and gift sets at modest order values, so a percentage fee on every order adds up quietly.",
@@ -19,7 +19,7 @@ export const categories: Category[] = [
 	{ slug: "spices", noun: "spice", theme: "Food", intro: "Spice and masala brands sell small packs in many sizes, often with combo boxes. Packaging, weights and repeat orders make the cost per order matter.",
 	  needs: [["Pack sizes and combos", "Unlimited products and variants cover 50g to 1kg packs and combo boxes."], ["GST per product", "Set HSN and rate on every product and get sequential invoices and credit notes."], ["Pincode serviceability", "Check delivery pincodes before the customer pays."], ["COD with fee", "Keep COD for local buyers with an optional fee and order limits."]],
 	  watch: "Food products can sit in different GST slabs. Set the rate per product and confirm with your CA, CPA or CFA.",
-	  faq: [["Can I print GST invoices for every order?", "Yes. Invoices are sequential, with CGST and SGST or IGST split by state, and credit notes for returns."], ["Do you support Shiprocket and Delhivery?", "Yes, with rates, labels, tracking and RTO status."]] },
+	  faq: [["Can I print GST invoices for every order?", "Yes. Invoices are sequential, with CGST and SGST or IGST split by state, and credit notes for returns."], ["Do you support Delhivery?", "Yes, with rates, labels, tracking and RTO status."]] },
 	{ slug: "snacks", noun: "snacks and sweets", theme: "Food", intro: "Snack and sweet brands live on festive peaks and gift boxes. A flat plan keeps costs predictable when Diwali week multiplies your sales.",
 	  needs: [["Festive peaks", "You pay per order, not by value, so bigger festive baskets cost nothing extra."], ["Gift box bundles", "List every box and combo as its own product with no product cap."], ["Pincode and COD rules", "Limit delivery to pincodes you can reach on time and set COD limits."], ["WhatsApp updates", "Keep customers informed through dispatch and delivery."]],
 	  watch: "A percentage fee is largest in your busiest week. Check the savings estimate at festive sales volumes.",
@@ -29,7 +29,7 @@ export const categories: Category[] = [
 	  watch: "Certifications and label claims are your responsibility. Keep proof ready for customers who ask.",
 	  faq: [["Do I need a paid plan to use my own domain?", "Yes. The Free plan uses a subdomain only. We do not sell domains, so you bring your own."], ["Can I take UPI payments?", "Yes. UPI first, then cards, netbanking and wallets through your own Razorpay or Cashfree account."]] },
 	{ slug: "fashion", noun: "fashion", theme: "Fashion", intro: "Fashion stores carry size and colour variants, high return rates and heavy Instagram traffic. Platform fees and return handling both eat margin.",
-	  needs: [["Size and colour variants", "No product cap, so every style, size and colour can be listed."], ["Returns and RTO", "Delhivery and Shiprocket tracking includes RTO status so you can see failed deliveries."], ["COD with limits", "Many fashion buyers expect COD. Add a fee and an order limit to reduce risk."], ["Credit notes", "Issue credit notes for returns to keep your GST records clean."]],
+	  needs: [["Size and colour variants", "No product cap, so every style, size and colour can be listed."], ["Returns and RTO", "Delhivery tracking includes RTO status so you can see failed deliveries."], ["COD with limits", "Many fashion buyers expect COD. Add a fee and an order limit to reduce risk."], ["Credit notes", "Issue credit notes for returns to keep your GST records clean."]],
 	  watch: "COD orders in fashion are often returned. Use order limits and pincode rules to protect margin.",
 	  faq: [["Can I run an Instagram-first store?", "Yes. Share product links and take UPI or COD orders. The Zari theme is built for fashion."], ["How do returns work for GST?", "Issue a credit note against the original invoice. Invoices cannot be edited."]] },
 	{ slug: "jewellery", noun: "jewellery", theme: "Fashion", intro: "Jewellery orders have a high value, so even a small percentage fee becomes a large rupee amount on each sale.",
@@ -45,11 +45,11 @@ export const categories: Category[] = [
 	  watch: "Health claims are regulated. Keep product pages factual and consult your advisor.",
 	  faq: [["Can I list hundreds of products?", "Yes. Every plan has unlimited products."], ["Do I need a developer?", "No. Choose a theme and edit sections without code."]] },
 	{ slug: "home-decor", noun: "home decor", theme: "Home and gifts", intro: "Home decor stores sell photogenic products with a long tail of sizes and finishes. Large catalogues and bulky shipping shape the costs.",
-	  needs: [["Large catalogues", "Unlimited products and variants for sizes, colours and finishes."], ["Shipping rates and labels", "Shiprocket and Delhivery rates, labels and tracking."], ["Gifting and festival pages", "The Diya theme has gifting messages, wishlist and festival collections."], ["Staff accounts", "Add your team with unlimited staff accounts."]],
+	  needs: [["Large catalogues", "Unlimited products and variants for sizes, colours and finishes."], ["Shipping rates and labels", "Delhivery rates, labels and tracking."], ["Gifting and festival pages", "The Diya theme has gifting messages, wishlist and festival collections."], ["Staff accounts", "Add your team with unlimited staff accounts."]],
 	  watch: "Bulky items cost more to ship. Compare courier rates before you set free-shipping rules.",
 	  faq: [["Can I add festival collections?", "Yes. Collections and banners are editable in the section editor."], ["Are staff accounts limited?", "No. Staff accounts are unlimited on every plan."]] },
 	{ slug: "handicrafts", noun: "handicrafts", theme: "Home and gifts", intro: "Handicraft sellers often start on Instagram and WhatsApp with one-of-a-kind items. A simple store with low fixed cost is the goal.",
-	  needs: [["Start free", "The Free plan has unlimited products on a subdomain, so you can start without a monthly fee."], ["COD and UPI", "Take UPI and offer COD with limits."], ["Story-led pages", "Growth and Scale include a blog CMS for maker stories."], ["Easy shipping", "Shiprocket and Delhivery for labels and tracking."]],
+	  needs: [["Start free", "The Free plan has unlimited products on a subdomain, so you can start without a monthly fee."], ["COD and UPI", "Take UPI and offer COD with limits."], ["Story-led pages", "Growth and Scale include a blog CMS for maker stories."], ["Easy shipping", "Delhivery for labels and tracking."]],
 	  watch: "One-of-a-kind items sell once. Mark them out of stock when sold so you do not oversell.",
 	  faq: [["Do I have to pay to start?", "No. Start on the Free plan. Paid plans add your own domain."], ["Can I sell on WhatsApp too?", "Yes. Share product links and take orders in your store."]] },
 	{ slug: "gifting", noun: "gifting", theme: "Home and gifts", intro: "Gifting stores peak around festivals and need messages, bundles and fast delivery. Costs should not climb with the peak.",
@@ -61,11 +61,11 @@ export const categories: Category[] = [
 	  watch: "Warranty and returns policies are your responsibility. State them clearly on product pages.",
 	  faq: [["Can business customers get GST invoices?", "Yes. Invoices carry GSTIN, HSN and the CGST, SGST or IGST split."], ["Is there an EMI option?", "The Tarang theme has an EMI badge slot. EMI itself depends on your payment provider."]] },
 	{ slug: "mobile-accessories", noun: "mobile accessories", theme: "Electronics", intro: "Mobile accessory stores run on volume and low prices. Small margins make percentage fees especially painful.",
-	  needs: [["Low prices, high volume", "Per-order pricing never takes a share of each sale."], ["Huge catalogues", "Unlimited products for every model and colour."], ["COD with limits", "Many buyers choose COD. Set a fee and an order limit."], ["Shipping labels", "Shiprocket and Delhivery integration."]],
+	  needs: [["Low prices, high volume", "Per-order pricing never takes a share of each sale."], ["Huge catalogues", "Unlimited products for every model and colour."], ["COD with limits", "Many buyers choose COD. Set a fee and an order limit."], ["Shipping labels", "Delhivery integration."]],
 	  watch: "Cheap items with COD can lose money on returns. Use pincode rules and order limits.",
 	  faq: [["Can I list thousands of SKUs?", "Yes. There is no product cap."], ["Will fees rise as I grow?", "No. Your plan price is flat. Your gateway still charges its own fee."]] },
 	{ slug: "books", noun: "book", theme: "General", intro: "Book sellers carry big catalogues with low margins and many small orders. A product cap or percentage fee is a real problem.",
-	  needs: [["Unlimited catalogue", "List every title. There is no product cap on any plan."], ["Small order economics", "About ₹1.66 an order on Starter, with no percentage on top."], ["Bulk import", "Moving from Shopify brings products, variants and collections across."], ["Blog and reviews", "Growth and Scale include a blog CMS for recommendations."]],
+	  needs: [["Unlimited catalogue", "List every title. There is no product cap on any plan."], ["Small order economics", "About ₹2 an order on Starter, with no percentage on top."], ["Bulk import", "Moving from Shopify brings products, variants and collections across."], ["Blog and reviews", "Growth and Scale include a blog CMS for recommendations."]],
 	  watch: "Shipping weight changes the margin on a single book. Check courier rates early.",
 	  faq: [["Is there a limit on products?", "No. Every plan has unlimited products."], ["Can I start free?", "Yes. The Free plan has unlimited products on a subdomain."]] },
 	{ slug: "stationery", noun: "stationery", theme: "General", intro: "Stationery stores sell many small, low-priced items in bundles. Fixed costs and order handling decide the margin.",
@@ -81,7 +81,7 @@ export const categories: Category[] = [
 	  watch: "Safety standards for baby products apply. Keep product details and certificates accurate.",
 	  faq: [["Can I offer COD?", "Yes, with an optional fee, order limits and pincode rules."], ["Can I move my Shopify store?", "Yes. Use the importer and check the redirect report."]] },
 	{ slug: "pet-supplies", noun: "pet supplies", theme: "General", intro: "Pet supply stores depend on repeat orders for food and consumables. Predictable costs make repeat-heavy businesses easier to plan.",
-	  needs: [["Repeat buyers", "Repeat orders are charged per order, never a share of their value."], ["Many sizes and brands", "Unlimited products and variants."], ["Shipping", "Shiprocket and Delhivery with tracking and RTO status."], ["Order messages", "WhatsApp and email updates."]],
+	  needs: [["Repeat buyers", "Repeat orders are charged per order, never a share of their value."], ["Many sizes and brands", "Unlimited products and variants."], ["Shipping", "Delhivery with tracking and RTO status."], ["Order messages", "WhatsApp and email updates."]],
 	  watch: "Heavy bags of food cost more to ship. Check courier rates for weight slabs.",
 	  faq: [["Can I sell by weight variants?", "Yes. Variants come across from Shopify and are supported on every plan."], ["Is there a staff limit?", "No. Staff accounts are unlimited."]] },
 	{ slug: "fitness", noun: "fitness and sports", theme: "General", intro: "Fitness and sports stores sell gear, supplements and apparel with many variants. Costs should stay low while you build ad-driven traffic.",

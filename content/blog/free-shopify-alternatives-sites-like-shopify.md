@@ -19,7 +19,7 @@ Shopify has no free plan, only a trial. If you are looking for sites like Shopif
 
 | Alternative | What is free | What you pay later |
 | --- | --- | --- |
-| [Enterprised](/) | Free plan: up to 25 orders and 50 products a month | Per order: ₹499 a month for 300 orders, never a % of sales |
+| [Enterprised](/) | Free plan: up to 25 orders and 50 products a month | Per order: ₹599 a month for 300 orders, never a % of sales |
 | WooCommerce | The plugin | Hosting, domain, paid plugins, upkeep |
 | Medusa | The software | Hosting and developers |
 | Wix eCommerce | A website (store features are on paid plans) | Monthly plans |

@@ -1,0 +1,56 @@
+{
+  "slug": "trade",
+  "name": "Trade",
+  "tagline": "A request-a-quote site for B2B suppliers, with a page for every product line and city",
+  "category": "B2B and wholesale",
+  "bestFor": "Suppliers, manufacturers and wholesalers who want company enquiries and quote requests.",
+  "tags": [
+    "Lead form",
+    "Company field",
+    "City pages"
+  ],
+  "exampleProducts": [
+    "Fasteners",
+    "Bearings",
+    "Power tools"
+  ],
+  "popularity": 2,
+  "sections": [
+    "Headline and enquiry form",
+    "Trust points",
+    "Service pages",
+    "City pages",
+    "A page for every service in every city",
+    "WhatsApp button, bottom right",
+    "Click-to-call phone number",
+    "FAQ",
+    "Enquiries inbox in the admin",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/trade-home.jpg",
+      "alt": "Trade home page with the enquiry form, on desktop"
+    },
+    {
+      "src": "/themes/trade-page.jpg",
+      "alt": "Trade page for one service in one city"
+    },
+    {
+      "src": "/themes/trade-mobile.jpg",
+      "alt": "Trade home page on a phone, with the WhatsApp button"
+    }
+  ],
+  "previewUrl": "https://trade.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-06",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "note": "First release."
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import type { Route } from "./+types/features";
 import { site } from "../config/site";
 import { features } from "../../content/features";
-import { Eyebrow, RibbonEnd } from "../components/bits";
+import { Eyebrow, MoneyChat, RibbonEnd } from "../components/bits";
 import { Button, Card } from "../components/ui";
 import { JsonLd } from "../lib/seo";
 
@@ -20,7 +20,7 @@ const Row = ({ a, b, strong }: { a: string; b: string; strong?: boolean }) => (
 	<div className={`flex justify-between gap-2 ${strong ? "border-t border-line pt-1.5 font-medium text-ink" : ""}`}><span>{a}</span><span className="tabular">{b}</span></div>
 );
 const FLOW = [
-	{ step: "New order", bg: "bg-surface", dot: "#3a292b", body: (
+	{ step: "New order", bg: "bg-surface", dot: "#111111", body: (
 		<div className="space-y-1.5 text-xs text-muted">
 			<div className="flex items-center gap-2"><i className="size-6 shrink-0 rounded-md bg-[#ffeadd]" /><span className="flex-1 truncate">Cotton kurta</span><span className="tabular">₹999</span></div>
 			<div className="flex items-center gap-2"><i className="size-6 shrink-0 rounded-md bg-[#f3e8ff]" /><span className="flex-1 truncate">Dupatta</span><span className="tabular">₹500</span></div>
@@ -49,7 +49,7 @@ function OrderFlow() {
 	return (
 		<div className="relative mt-10 select-none" aria-hidden>
 			<div className="absolute inset-x-0 top-1/2 hidden -translate-y-1/2 md:block">
-				{["#3a292b", "#ff4f01", "#ad54ff", "#d9b3ff"].map((c) => <div key={c} className="h-2" style={{ background: c }} />)}
+				{["#111111", "#ff4f01", "#ad54ff", "#d9b3ff"].map((c) => <div key={c} className="h-2" style={{ background: c }} />)}
 			</div>
 			<ol className="relative grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
 				{FLOW.map(({ step, bg, dot, body }, i) => (
@@ -95,7 +95,7 @@ function IsoPages() {
 // The site ribbon threaded through the feature cards: along each row (behind the cards, showing in the gaps),
 // down at alternating ends, then out under the last row in a snake that ends at the logo.
 // Measured from the rendered grid, so it follows the 2-column and 3-column layouts.
-const RIBBON = [["#d9b3ff", 4], ["#ad54ff", 3], ["#ff4f01", 2], ["#3a292b", 1]] as const;
+const RIBBON = [["#d9b3ff", 4], ["#ad54ff", 3], ["#ff4f01", 2], ["#111111", 1]] as const;
 
 function rounded(pts: [number, number][], r: number) {
 	let d = `M${pts[0][0]} ${pts[0][1]}`;
@@ -175,6 +175,7 @@ export default function Features() {
 			</div>
 			<OrderFlow />
 			<p className="mt-8 max-w-3xl text-lg leading-relaxed md:text-xl">Enterprised is an online store builder for Indian sellers. Every store comes with the things you would otherwise buy as apps or hire someone to set up: a sitemap and Product schema so Google can read your pages, a free Google Shopping feed, files that help ChatGPT and other AI assistants recommend your products, coupons by pincode or state, payments straight to your own Razorpay or Cashfree account, and Delhivery shipping. You pay per order through your plan, never a percentage of the order value.</p>
+			<MoneyChat />
 			<RibbonGrid><ul className="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
 				{features.map((f, i) => (
 					<li key={f.slug}><Card tone={tones[i % 4]} className="relative h-full">

@@ -44,7 +44,7 @@ export default function MigrateChoose() {
 					<li key={m.slug}><Link to={m.href ?? `/migrate/${m.slug}`} className="int-card relative flex h-full flex-col rounded-card border border-line bg-white p-3">
 						<div className="grid aspect-[16/9] place-items-center rounded-xl bg-surface">
 							{m.logo ? <span className="flex items-center gap-4"><CompLogo c={m} h={40} /><span className="text-xl text-muted" aria-hidden>→</span><img src="/logo.svg" alt="" className="size-9" /></span>
-								: <span className="flex items-center gap-4"><span className="grid size-10 place-items-center rounded-xl bg-[#3a292b] text-lg font-semibold text-white">{m.name[0]}</span><span className="text-xl text-muted" aria-hidden>→</span><img src="/logo.svg" alt="" className="size-9" /></span>}
+								: <span className="flex items-center gap-4"><span className="grid size-10 place-items-center rounded-xl bg-[#111111] text-lg font-semibold text-white">{m.name[0]}</span><span className="text-xl text-muted" aria-hidden>→</span><img src="/logo.svg" alt="" className="size-9" /></span>}
 						</div>
 						<div className="flex flex-1 flex-col px-2 pb-2 pt-4">
 							<p className="text-xl font-semibold">From {m.name}</p>
@@ -59,7 +59,7 @@ export default function MigrateChoose() {
 				<h2 className="text-center text-3xl font-medium md:text-4xl">Every move includes</h2>
 				<ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{EVERY.map(([t, d], i) => (
 					<li key={t} className={`rounded-card p-5 ${["bg-[#f3e8ff]", "bg-[#ffeadd]", "bg-surface", "bg-[#f1ebe6]"][i]}`}>
-						<span className="grid size-8 place-items-center rounded-full bg-[#3a292b] text-sm font-semibold text-white">{i + 1}</span>
+						<span className="grid size-8 place-items-center rounded-full bg-[#111111] text-sm font-semibold text-white">{i + 1}</span>
 						<p className="mt-3 font-semibold">{t}</p><p className="mt-1 text-muted">{d}</p>
 					</li>))}</ol>
 			</div>

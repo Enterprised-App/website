@@ -3,6 +3,7 @@ import { site } from "../config/site";
 import { facts } from "../../content/facts";
 import { Button, Card } from "../components/ui";
 import { PromptBand } from "../components/prompt-band";
+import { AgentSetup } from "../components/agent-setup";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -30,6 +31,10 @@ export default function Home() {
 				</div>
 			</section>
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
+			<section className="wrap mt-10 max-w-[920px] md:mt-14">
+				<AgentSetup />
+				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
+			</section>
 			<div className="ribbon-zone ribbon-fade">
 			<RibbonArt />
 

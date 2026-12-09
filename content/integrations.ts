@@ -10,7 +10,7 @@ export type Integration = {
 	faq: [string, string][];
 	docs?: string;
 };
-export const categories = ["Payments", "Shipping", "AI", "Marketing", "Notifications", "Analytics", "Accounting"] as const;
+export const categories = ["Payments", "Shipping", "AI", "Marketing", "Notifications", "Storage", "Analytics", "Accounting"] as const;
 export type Category = (typeof categories)[number];
 
 const D = "https://docs.enterprised.app/docs";
@@ -153,6 +153,12 @@ export const integrations: Integration[] = [
 		does: ["A message in your channel for every new paid order", "Alerts for cancellations, failed payments and low stock", "Choose which events to post", "No code: paste a Discord channel webhook URL"],
 		steps: [["Create a channel webhook", "In Discord, open the channel's settings → Integrations → Webhooks, create a webhook and copy its URL."], ["Add it to Enterprised", "Go to Integrations → Discord in your store admin and paste the URL."], ["Choose events", "Tick the events to post and send a test message."]],
 		faq: [["Is this the same as the Enterprised Discord community?", "No. This posts your own store's events to your own server. Our community is where you can ask us questions."], ["Can I post to more than one channel?", "Yes, add a webhook for each channel."]] },
+	{ slug: "backblaze-b2", name: "Backblaze B2", category: "Storage", status: "available",
+		text: "Keep your uploads in your own Backblaze B2 bucket.",
+		lead: "Store your pictures, videos and files in your own Backblaze B2 bucket instead of Enterprised storage. Your links stay the same.",
+		does: ["New uploads from the editor and Media go to your bucket", "Files are served through your store, so the bucket can stay private", "Files you uploaded before keep working from Enterprised storage", "Keys are checked with Backblaze when you save them and stored encrypted"],
+		steps: [["Create a bucket", "In Backblaze, create a private bucket and note its S3 endpoint, for example https://s3.us-west-004.backblazeb2.com."], ["Create an application key", "Under Application Keys, add a key with read and write access to that bucket. The master key does not work with the S3 API."], ["Connect it in Enterprised", "Go to Integrations → Backblaze B2 in your store admin, paste the bucket name, endpoint, key ID and key. Enterprised checks them before saving."], ["Upload as usual", "Media shows where new uploads go. Disconnect any time to go back to Enterprised storage."]],
+		faq: [["Do I have to use Backblaze?", "No. Uploads use Enterprised storage by default. Backblaze is for stores that want files in their own account."], ["What happens to files I uploaded before?", "They stay in Enterprised storage and keep working. Only new uploads go to your bucket."], ["Who bills me for Backblaze storage?", "Backblaze bills you directly for your bucket."]] },
 	{ slug: "google-analytics", name: "Google Analytics", category: "Analytics", logo: "googleanalytics", status: "soon",
 		text: "See where visitors come from and what they buy.",
 		lead: "See where your visitors come from, what they look at and what they buy, with Google Analytics on your store.",

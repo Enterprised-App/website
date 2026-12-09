@@ -15,6 +15,7 @@ export default [
 	route("features", "routes/features.tsx"),
 	route("features/:slug", "routes/feature.tsx"),
 	route("pricing", "routes/pricing.tsx"),
+	route("developers", "routes/developers.tsx"),
 	route(":group/templates", "routes/templates-group.tsx"),
 	route("templates", "routes/themes.tsx"),
 	route("templates/:slug", "routes/theme.tsx"),

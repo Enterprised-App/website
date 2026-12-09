@@ -1,11 +1,11 @@
 {
   "slug": "nudge",
   "name": "Nudge",
-  "tagline": "A dark website for CRM and software products that book demos",
+  "tagline": "A light website for CRM and software products that book demos",
   "category": "Software",
   "bestFor": "CRM, SaaS and software teams that sell through demos and want enquiries instead of a cart: a page for every feature and region, a walkthrough form and an FAQ.",
   "tags": [
-    "Dark",
+    "Light",
     "Software",
     "Enquiries",
     "Contact form"
@@ -25,7 +25,7 @@
     "WhatsApp button when you add your number",
     "FAQ",
     "Enquiries inbox in the admin",
-    "Dark theme with an electric yellow accent",
+    "Light theme with a condensed headline and a lime highlight",
     "No cart, checkout or payments"
   ],
   "price": "free",
@@ -33,7 +33,7 @@
   "screenshots": [
     {
       "src": "/themes/nudge-home.jpg",
-      "alt": "Nudge home page with a dark hero and a walkthrough form, on desktop"
+      "alt": "Nudge home page with a condensed headline and a walkthrough form, on desktop"
     },
     {
       "src": "/themes/nudge-service.jpg",
@@ -45,9 +45,14 @@
     }
   ],
   "previewUrl": "https://nudge.enterprised.app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updatedAt": "2026-12-09",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-09",
+      "note": "Light look with a condensed headline and lime highlight, matching the standalone Nudge site."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

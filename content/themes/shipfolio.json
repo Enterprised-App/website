@@ -43,9 +43,14 @@
     }
   ],
   "previewUrl": "https://shipfolio.enterprised.app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updatedAt": "2026-12-09",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-09",
+      "note": "Floating pill nav that collapses on scroll, a contact dock, a fan of tilted project covers, and a fixed broken cover image."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-09",

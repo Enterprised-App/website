@@ -45,9 +45,14 @@
     }
   ],
   "previewUrl": "https://nudge.enterprised.app",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "updatedAt": "2026-12-09",
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-09",
+      "note": "Type and spacing follow the merged standalone Nudge site."
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-09",

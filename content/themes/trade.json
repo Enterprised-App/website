@@ -16,7 +16,7 @@
   ],
   "popularity": 2,
   "sections": [
-    "Headline and enquiry form",
+    "Product catalogue, specification checklist and quote request form",
     "Trust points",
     "Service pages",
     "City pages",
@@ -31,15 +31,15 @@
   "priceInr": null,
   "screenshots": [
     {
-      "src": "/themes/trade-home.jpg",
-      "alt": "Trade home page with the enquiry form, on desktop"
+      "src": "/themes/trade-home.jpg?v=20261209",
+      "alt": "Trade industrial supply homepage with a forest-green hero and bearing illustration"
     },
     {
-      "src": "/themes/trade-page.jpg",
+      "src": "/themes/trade-page.jpg?v=20261209",
       "alt": "Trade page for one service in one city"
     },
     {
-      "src": "/themes/trade-mobile.jpg",
+      "src": "/themes/trade-mobile.jpg?v=20261209",
       "alt": "Trade home page on a phone, with the WhatsApp button"
     }
   ],

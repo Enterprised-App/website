@@ -29,15 +29,15 @@
   "priceInr": null,
   "screenshots": [
     {
-      "src": "/themes/manual-home.jpg",
-      "alt": "Manual home page listing every docs page by group, on desktop"
+      "src": "/themes/manual-home.jpg?v=20261209",
+      "alt": "Manual documentation homepage with numbered chapters and a featured introduction"
     },
     {
-      "src": "/themes/manual-page.jpg",
-      "alt": "Manual docs page with the sidebar, search and table of contents"
+      "src": "/themes/manual-page.jpg?v=20261209",
+      "alt": "Manual quickstart guide with navigation, code examples and a table of contents"
     },
     {
-      "src": "/themes/manual-mobile.jpg",
+      "src": "/themes/manual-mobile.jpg?v=20261209",
       "alt": "Manual docs page on a phone"
     }
   ],

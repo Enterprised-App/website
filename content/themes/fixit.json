@@ -16,7 +16,7 @@
   ],
   "popularity": 3,
   "sections": [
-    "Headline and enquiry form",
+    "Repair services, interactive symptom guide and enquiry form",
     "Trust points",
     "Service pages",
     "City pages",
@@ -31,15 +31,15 @@
   "priceInr": null,
   "screenshots": [
     {
-      "src": "/themes/fixit-home.jpg",
-      "alt": "Fixit home page with the enquiry form, on desktop"
+      "src": "/themes/fixit-home.jpg?v=20261209",
+      "alt": "Fixit repair homepage with orange accents and a laptop illustration"
     },
     {
-      "src": "/themes/fixit-page.jpg",
+      "src": "/themes/fixit-page.jpg?v=20261209",
       "alt": "Fixit page for one service in one city"
     },
     {
-      "src": "/themes/fixit-mobile.jpg",
+      "src": "/themes/fixit-mobile.jpg?v=20261209",
       "alt": "Fixit home page on a phone, with the WhatsApp button"
     }
   ],

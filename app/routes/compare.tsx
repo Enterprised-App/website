@@ -38,7 +38,7 @@ export default function Compare() {
 								<span className="grid size-16 place-items-center rounded-2xl bg-white shadow-sm"><img src="/logo.svg" alt="" className="size-8" /></span>
 							</div>
 							<div className="flex flex-1 flex-col px-2 pb-2 pt-4">
-								<p className="flex items-center justify-between gap-3 text-xl font-semibold">{c.name}<span className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-ink">{c.count} pages</span></p>
+								<p className="text-xl font-semibold">{c.name}</p>
 								<p className="mt-2 text-[15px] leading-relaxed text-muted">{c.blurb}</p>
 							</div>
 						</Link>

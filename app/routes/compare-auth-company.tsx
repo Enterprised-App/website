@@ -4,7 +4,7 @@ import { Link, data } from "react-router";
 import type { Route } from "./+types/compare-auth-company";
 import { BACKEND_LIVE, backendStatus, site } from "../config/site";
 import { AUTH_CHECKED_ON, authBySlug, authCompetitors, authPath, authRowLabels, authUs, type AuthRowKey } from "../../content/auth-competitors";
-import { CompLogo, Mark } from "../components/vs";
+import { CompLogo, VsTable } from "../components/vs";
 import { Accordion, Button } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
 
@@ -38,13 +38,12 @@ export default function CompareAuthCompany({ loaderData }: Route.ComponentProps)
 		{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Compare", item: `https://${site.domain}/compare` }, { "@type": "ListItem", position: 2, name: "Auth", item: `https://${site.domain}/compare/auth` }, { "@type": "ListItem", position: 3, name: `${c.name} vs ${site.name}`, item: `https://${site.domain}${authPath(c.slug)}` }] },
 		faqLd(FAQ),
 	];
-	const cell = (i: number) => `border-l border-line px-4 py-3 ${i < rows.length - 1 ? "border-b" : ""}`;
 	return (
 		<section className="section wrap">
 			<JsonLd data={ld} />
 			<div className="relative text-center">
-				<div className="relative mx-auto flex w-fit items-center rounded-full bg-white px-8 py-5 shadow-[0_6px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
-					<CompLogo c={c} h={32} /><span className="ml-2 text-2xl font-semibold">{c.name}</span><span className="mx-5 text-xl text-muted">vs</span><img src="/logo.svg" alt="" className="size-9" /><span className="ml-2 text-2xl font-semibold">{site.name}</span>
+				<div className="relative mx-auto flex w-fit items-center rounded-full bg-white max-w-full px-4 py-3.5 sm:px-8 sm:py-5 shadow-[0_6px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
+					<CompLogo c={c} h={32} /><span className="ml-2 text-lg font-semibold sm:text-2xl">{c.name}</span><span className="mx-2.5 text-lg text-muted sm:mx-5 sm:text-xl">vs</span><img src="/logo.svg" alt="" className="size-7 sm:size-9" /><span className="ml-2 text-lg font-semibold sm:text-2xl">{site.name}</span>
 				</div>
 				<p className="relative mt-10 text-sm text-muted"><Link to="/compare" className="hover:text-ink">Compare</Link> / <Link to="/compare/auth" className="hover:text-ink">Auth</Link></p>
 				<h1 className="mt-4 text-4xl font-medium md:text-6xl">{c.name} vs {site.name}</h1>
@@ -59,21 +58,7 @@ export default function CompareAuthCompany({ loaderData }: Route.ComponentProps)
 				<p className="flex flex-wrap items-center gap-2 text-base"><span className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium">{site.name} backend: {backendStatus()}</span><span className="rounded-full bg-surface px-2.5 py-1 text-xs font-medium">{c.name}: Live</span></p>
 			</div>
 
-			<div className="mx-auto mt-10 max-w-[1000px] overflow-x-auto rounded-card border border-line bg-white">
-				<table className="w-full min-w-[640px] border-collapse text-left text-sm">
-					<thead><tr className="bg-surface">
-						<th className="w-[22%] border-b border-line px-4 py-3" />
-						<th className="border-b border-l border-line px-4 py-3"><span className="flex items-center gap-2 font-medium"><img src="/logo.svg" alt="" className="size-5" />{site.name}</span></th>
-						<th className="border-b border-l border-line px-4 py-3"><span className="flex items-center gap-2 font-medium"><CompLogo c={c} h={16} />{c.name}</span></th>
-					</tr></thead>
-					<tbody>{rows.map((k, i) => (
-						<tr key={k}>
-							<th className={`px-4 py-3 font-medium ${i < rows.length - 1 ? "border-b border-line" : ""}`}>{authRowLabels[k]}</th>
-							<td className={cell(i)}><Mark {...authUs[k]} /></td>
-							<td className={cell(i)}><Mark {...c.rows[k]} /></td>
-						</tr>))}</tbody>
-				</table>
-			</div>
+			<div className="mx-auto mt-10 max-w-[1000px]"><VsTable rivals={[c]} labels={authRowLabels} ours={authUs} status={backendStatus()} rows={rows} /></div>
 			<p className="mx-auto mt-3 max-w-[1000px] text-xs text-muted">{c.name} details from {c.sources.map((u, i) => <span key={u}>{i ? " and " : ""}<a className="underline" href={u}>{new URL(u).hostname + new URL(u).pathname}</a></span>)}, checked on {AUTH_CHECKED_ON}. "Check their site" means we couldn't confirm it; we'd rather say so than guess.</p>
 
 			<div className="mx-auto mt-16 max-w-[720px] text-lg">

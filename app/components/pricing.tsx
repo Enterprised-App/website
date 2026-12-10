@@ -12,7 +12,7 @@ export function PlanCards({ ids, compact, kind = "shop", interval = "month" }: {
 	const money = useMoney();
 	const list = plans.filter((p) => !ids || ids.includes(p.id));
 	return (
-		<div data-plans className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-8">
+		<div data-plans className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-8">
 			{list.map((p, i) => {
 				const free = p.monthly === 0;
 				return (

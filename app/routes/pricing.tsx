@@ -263,17 +263,18 @@ export default function Pricing() {
 
 			<section className="section wrap" aria-labelledby="compare-plans">
 				<h2 id="compare-plans" className="text-3xl font-medium">Compare plans</h2>
+				<p className="mt-2 text-sm text-muted md:hidden">Swipe a table sideways to see every plan.</p>
 				{featureGroups.map((g) => (
 					<div key={g.group} className="mt-6 overflow-x-auto rounded-card border border-line bg-white">
 						<table className="w-full min-w-[640px] table-fixed border-collapse text-left text-sm sm:text-base">
 							<colgroup><col className="w-[32%]" />{plans.map((p) => <col key={p.id} className="w-[17%]" />)}</colgroup>
 							<thead><tr className="bg-surface">
-								<th className="border-b border-line px-4 py-3 font-semibold">{g.group}</th>
+								<th className="sticky left-0 z-10 border-b border-line bg-surface px-4 py-3 font-semibold">{g.group}</th>
 								{plans.map((p) => <th key={p.id} className="border-b border-l border-line px-4 py-3 font-medium">{p.name}</th>)}
 							</tr></thead>
 							<tbody>{g.rows.map(([name, vals], i) => (
 								<tr key={name} id={name.startsWith("Built-in commerce AI") ? "commerce-ai" : undefined} className="scroll-mt-24">
-									<th className={`px-4 py-3 font-normal ${i < g.rows.length - 1 ? "border-b border-line" : ""}`}>{name}</th>
+									<th className={`sticky left-0 z-10 bg-white px-4 py-3 font-normal ${i < g.rows.length - 1 ? "border-b border-line" : ""}`}>{name}</th>
 									{vals.map((v, j) => <td key={j} className={`border-l border-line px-4 py-3 ${i < g.rows.length - 1 ? "border-b" : ""} ${v === "Included" ? "" : "text-muted"}`}>{v === "Included" ? <span className="inline-flex items-center gap-1.5"><span className="text-[#15803d]">✓</span>Included</span> : v}</td>)}
 								</tr>
 							))}</tbody>

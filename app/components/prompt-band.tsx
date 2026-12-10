@@ -74,8 +74,8 @@ export function PromptBand({ className = "" }: { className?: string }) {
 	// The first row is real; the copy is hidden from screen readers. Both are the same width, so -50% lands exactly on the start again.
 	const row = (hidden: boolean) => <div aria-hidden={hidden || undefined} className="flex shrink-0 items-start pr-[44px]" style={{ gap: GAP }}>{TILES.map((t) => <TileView key={t.ask} t={t} />)}</div>;
 	return (
-		<div className={`relative h-[440px] w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)] max-md:h-[420px] ${className}`} role="img" aria-label="Examples of requests to an Enterprised admin and the pages, inboxes and stores they produce">
-			<div className="absolute left-0 top-3 origin-top-left scale-[.86]"><div className="prompt-drift flex w-max">{row(false)}{row(true)}</div></div>
+		<div className={`relative h-[440px] w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_7%,#000_93%,transparent)] max-md:h-[330px] ${className}`} role="img" aria-label="Examples of requests to an Enterprised admin and the pages, inboxes and stores they produce">
+			<div className="absolute left-0 top-3 origin-top-left scale-[.86] max-md:scale-[.66]"><div className="prompt-drift flex w-max">{row(false)}{row(true)}</div></div>
 		</div>
 	);
 }

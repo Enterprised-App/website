@@ -248,6 +248,9 @@ h1, h2, h3 {
 .md-article strong { font-weight: 600; }
 .md-article table { font-size: 15px; }
 .md-article img { display: inline-block; }
+/* Phones: code and wide tables scroll inside the article instead of widening the page. */
+.md-article pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 767px) { .md-article table { display: block; max-width: 100%; overflow-x: auto; } }
 @media (min-width: 768px) { .md-article { font-size: 19px; } .md-article h2 { font-size: 32px; } .md-article h3 { font-size: 22px; } .md-article table { font-size: 16px; } }
 
 /* Reading progress: the four ribbon stripes grow across the top as you scroll (scroll-driven; hidden where unsupported). */

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useRouteLoaderData } from "react-router";
 import type { loader as rootLoader } from "../root";
 import { site, nav, footerCols } from "../config/site";
@@ -9,6 +9,17 @@ import { useMoney } from "../lib/currency";
 
 export function Header() {
 	const [open, setOpen] = useState(false);
+	// The menu opens just under the header, wherever the header is (below the announcement bar until it scrolls away).
+	const headerRef = useRef<HTMLElement>(null);
+	const [menuTop, setMenuTop] = useState(64);
+	const toggle = () => { setMenuTop(Math.max(0, headerRef.current?.getBoundingClientRect().bottom ?? 64)); setOpen(!open); };
+	useEffect(() => {
+		if (!open) return;
+		const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+		document.body.style.overflow = "hidden"; // the page behind doesn't scroll under the menu
+		window.addEventListener("keydown", close);
+		return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", close); };
+	}, [open]);
 	// Once the bar scrolls away the navbar sticks to the top: square corners and no top border then.
 	const [stuck, setStuck] = useState(false);
 	useEffect(() => {
@@ -25,7 +36,7 @@ export function Header() {
 			<p>Try {site.name} free for 14 days, then {money(99)} a month for 3 months</p>
 			<a href={site.signupUrl} className="btn btn-light !px-4 !py-2 text-sm">Start free trial</a>
 		</div>
-		<header className={`sticky top-0 z-40 -mt-4 bg-white/95 backdrop-blur transition-[border-radius] ${stuck ? "" : "rounded-t-[28px] border-t border-black/10"}`}>
+		<header ref={headerRef} className={`sticky top-0 z-40 -mt-4 bg-white/95 backdrop-blur transition-[border-radius] ${stuck ? "" : "rounded-t-[28px] border-t border-black/10"}`}>
 			<div className="wrap flex h-16 items-center justify-between gap-4">
 				<Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold"><img src="/logo.svg" alt="" width="32" height="32" />{site.name}</Link>
 				<nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
@@ -41,7 +52,7 @@ export function Header() {
 					aria-label={open ? "Close menu" : "Open menu"}
 					aria-expanded={open}
 					aria-controls="mobile-menu"
-					onClick={() => setOpen(!open)}
+					onClick={toggle}
 				>
 					<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden className="mx-auto">
 						{open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -50,7 +61,7 @@ export function Header() {
 			</div>
 		</header>
 			{open && (
-				<nav id="mobile-menu" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col gap-2 overflow-auto bg-bg p-4 lg:hidden">
+				<nav id="mobile-menu" aria-label="Mobile" style={{ top: menuTop }} className="fixed inset-x-0 bottom-0 z-40 flex flex-col gap-2 overflow-auto bg-bg p-4 lg:hidden">
 					{nav.map((n) => (
 						<Link key={n.href} to={n.href} onClick={() => setOpen(false)} className="flex min-h-11 items-center text-2xl font-display">{n.label}</Link>
 					))}

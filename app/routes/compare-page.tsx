@@ -63,7 +63,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 		<>
 			<JsonLd data={ld} /><JsonLd data={faqLd(faq)} />
 			<article className="mx-auto max-w-[960px] px-4 py-10 md:py-16">
-				<p className="text-sm text-muted"><Link to="/compare" className="underline">Compare</Link> / {c.noun} store</p>
+				<p className="text-sm text-muted"><Link to="/compare" className="underline">Compare</Link> / <Link to="/compare/store-types" className="underline">Store types</Link> / {c.noun} store</p>
 				<div className="mt-4 flex items-center gap-3"><Logo src={SHOPIFY.logo} name="Shopify" size={36} /><span className="text-muted">vs</span><Logo src={ENT.logo} name={site.name} size={36} /></div>
 				<h1 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">Shopify vs {site.name} for a {c.noun} store: pricing &amp; pros (2026)</h1>
 				<p className="mt-3 max-w-2xl text-lg text-muted">{c.intro}</p>
@@ -132,7 +132,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 							<span aria-hidden className="text-muted">→</span></Link></li>
 					))}
 				</ul>
-				<p className="mt-4 text-sm text-muted"><TextLink href="/compare">View all comparisons</TextLink> · <TextLink href="/blog/top-5-shopify-alternatives-in-india">Top 5 Shopify alternatives in India</TextLink></p>
+				<p className="mt-4 text-sm text-muted"><TextLink href="/compare/store-types">All store types</TextLink> · <TextLink href="/compare/ecommerce">Compare ecommerce platforms</TextLink> · <TextLink href="/blog/top-5-shopify-alternatives-in-india">Top 5 Shopify alternatives in India</TextLink></p>
 				<p className="mt-6 text-xs text-neutral-500">Our data was last updated on {PRICES_CHECKED_ON}.</p>
 			</article>
 		</>

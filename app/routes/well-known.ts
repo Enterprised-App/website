@@ -6,6 +6,7 @@ import { docs } from "../lib/docs.server";
 import { posts } from "../lib/blog.server";
 import { features } from "../../content/features";
 import { themes } from "../lib/themes";
+import { competitors } from "../../content/competitors";
 
 const origin = `https://${site.domain}`;
 const MCP_URL = "https://app.enterprised.app/mcp";
@@ -36,6 +37,7 @@ const index = (): Hit[] => [
 	...docs.map((d) => ({ title: d.title, url: `https://docs.enterprised.app/docs/${d.slug}`, text: `${d.description} ${d.body}` })),
 	...posts.map((p) => ({ title: p.title, url: `${origin}/blog/${p.slug}`, text: `${p.description} ${p.body}` })),
 	...features.map((f) => ({ title: f.name, url: `${origin}/features/${f.slug}`, text: `${f.description} ${f.intro}` })),
+	...competitors.map((c) => ({ title: `${c.name} vs ${site.name}`, url: `${origin}/compare/ecommerce/${c.slug}`, text: `${c.kind} ${c.tagline} ${c.pricing} ${c.feeModel}` })),
 	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
 ];
 

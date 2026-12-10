@@ -1,5 +1,6 @@
 import { Link, data } from "react-router";
-import type { Route } from "./+types/vs";
+import type { Route } from "./+types/compare-company";
+import { companyPath } from "../../content/compare-hub";
 import { site } from "../config/site";
 import { competitorBySlug, competitors } from "../../content/competitors";
 import { CompLogo, VsCalculator, VsTable } from "../components/vs";
@@ -16,16 +17,16 @@ export const meta = ({ params }: Route.MetaArgs) => {
 	return c ? [
 		{ title: `${c.name} vs ${site.name}: online store builder compared for India | ${site.name}` },
 		{ name: "description", content: `${c.name} vs ${site.name}: pricing, fees on your sales, payments, UPI, COD, GST and SEO compared. ${c.tagline}` },
-		{ tagName: "link", rel: "canonical", href: `https://${site.domain}/vs/${c.slug}` },
+		{ tagName: "link", rel: "canonical", href: `https://${site.domain}${companyPath(c.slug)}` },
 	] : [];
 };
 
 // Ghost-style head-to-head: logo hero, a "hey there" intro, the feature table, a migration callout, the money section
 // with a calculator (when the competitor's prices are verified), and an honest "when they're the better fit".
-export default function Vs({ loaderData }: Route.ComponentProps) {
+export default function CompareCompany({ loaderData }: Route.ComponentProps) {
 	const c = competitorBySlug(loaderData.slug)!;
 	const others = competitors.filter((x) => x.slug !== c.slug).slice(0, 6);
-	const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Alternatives", item: `https://${site.domain}/alternatives` }, { "@type": "ListItem", position: 2, name: `${c.name} vs ${site.name}`, item: `https://${site.domain}/vs/${c.slug}` }] };
+	const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Compare", item: `https://${site.domain}/compare` }, { "@type": "ListItem", position: 2, name: "Ecommerce platforms", item: `https://${site.domain}/compare/ecommerce` }, { "@type": "ListItem", position: 3, name: `${c.name} vs ${site.name}`, item: `https://${site.domain}${companyPath(c.slug)}` }] };
 	return (
 		<section className="section wrap">
 			<JsonLd data={ld} />
@@ -36,7 +37,8 @@ export default function Vs({ loaderData }: Route.ComponentProps) {
 				<div className="relative mx-auto flex w-fit items-center rounded-full bg-white px-8 py-5 shadow-[0_6px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
 					<CompLogo c={c} h={32} /><span className="mx-5 text-xl text-muted">vs</span><img src="/logo.svg" alt="" className="size-9" /><span className="ml-2 text-2xl font-semibold">{site.name}</span>
 				</div>
-				<h1 className="mt-16 text-4xl font-medium md:text-6xl">{c.name} vs {site.name}</h1>
+				<p className="relative mt-10 text-sm text-muted"><Link to="/compare" className="hover:text-ink">Compare</Link> / <Link to="/compare/ecommerce" className="hover:text-ink">Ecommerce platforms</Link></p>
+				<h1 className="mt-4 text-4xl font-medium md:text-6xl">{c.name} vs {site.name}</h1>
 				<p className="mx-auto mt-4 max-w-2xl text-lg text-[#cc3f00] md:text-xl">{c.tagline}</p>
 			</div>
 
@@ -72,8 +74,8 @@ export default function Vs({ loaderData }: Route.ComponentProps) {
 			<div className="mx-auto max-w-[1000px]">
 				<h2 className="text-2xl font-medium">More comparisons</h2>
 				<ul className="mt-4 flex flex-wrap gap-2">
-					{others.map((o) => <li key={o.slug}><Link to={`/vs/${o.slug}`} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 hover:bg-surface"><CompLogo c={o} h={14} />{o.name} vs {site.name}</Link></li>)}
-					<li><Link to="/alternatives" className="inline-flex rounded-full bg-[#111111] px-4 py-2 text-white">All alternatives</Link></li>
+					{others.map((o) => <li key={o.slug}><Link to={companyPath(o.slug)} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 hover:bg-surface"><CompLogo c={o} h={14} />{o.name} vs {site.name}</Link></li>)}
+					<li><Link to="/compare/ecommerce" className="inline-flex rounded-full bg-[#111111] px-4 py-2 text-white">All ecommerce platforms</Link></li>
 				</ul>
 			</div>
 		</section>

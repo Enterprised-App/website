@@ -5,6 +5,7 @@ import { competitors, COMPETITORS_CHECKED_ON } from "../../content/competitors";
 import { CompLogo, VsTable } from "../components/vs";
 import { PostCta } from "../components/blog";
 import { JsonLd } from "../lib/seo";
+import { companyPath } from "../../content/compare-hub";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `${site.name} alternatives: Shopify, Dukaan, WooCommerce and more compared | ${site.name}` },
@@ -22,7 +23,7 @@ const FIT: [string, string][] = [
 
 export default function Alternatives() {
 	const featured = competitors.filter((c) => ["shopify", "dukaan", "instamojo", "woocommerce"].includes(c.slug));
-	const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: competitors.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: `${c.name} vs ${site.name}`, url: `https://${site.domain}/vs/${c.slug}` })) };
+	const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: competitors.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: `${c.name} vs ${site.name}`, url: `https://${site.domain}${companyPath(c.slug)}` })) };
 	return (
 		<section className="section wrap">
 			<JsonLd data={ld} />
@@ -44,7 +45,7 @@ export default function Alternatives() {
 				<h2 className="text-center text-3xl font-medium md:text-4xl">In-depth comparisons</h2>
 				<ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 					{competitors.map((c) => (
-						<li key={c.slug}><Link to={`/vs/${c.slug}`} className="int-card relative flex h-full flex-col rounded-card border border-line bg-white p-3">
+						<li key={c.slug}><Link to={companyPath(c.slug)} className="int-card relative flex h-full flex-col rounded-card border border-line bg-white p-3">
 							<div className="grid aspect-[16/9] place-items-center rounded-xl bg-surface"><span className="flex items-center gap-4"><CompLogo c={c} h={30} /><span className="text-muted">vs</span><img src="/logo.svg" alt="" className="size-8" /></span></div>
 							<div className="px-2 pb-2 pt-4"><p className="text-lg font-medium">{c.name} vs {site.name}</p><p className="mt-1 text-sm text-muted">{c.kind}</p></div>
 						</Link></li>

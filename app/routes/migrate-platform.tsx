@@ -75,7 +75,7 @@ export default function MigratePlatform({ loaderData }: Route.ComponentProps) {
 
 			<div className="mx-auto mt-10 flex max-w-[1000px] flex-wrap gap-3">
 				<Button href={site.signupUrl} size="lg">Start free</Button><DiscordButton size="lg">Get help on Discord</DiscordButton>
-				{m.vs && <Button href={`/vs/${m.vs}`} variant="secondary" size="lg">{m.name} vs {site.name}</Button>}
+				{m.vs && <Button href={`/compare/ecommerce/${m.vs}`} variant="secondary" size="lg">{m.name} vs {site.name}</Button>}
 			</div>
 
 			{!fresh && <div className="mx-auto mt-14 max-w-[1000px] rounded-card border border-line bg-white p-6 md:p-8">

@@ -46,8 +46,8 @@ export default function CompareBackendCompany({ loaderData }: Route.ComponentPro
 				<svg viewBox="0 0 1200 160" className="pointer-events-none absolute inset-x-0 top-0 -z-0 hidden h-[84px] w-full md:block" aria-hidden preserveAspectRatio="none">
 					{[["#d9b3ff", 28], ["#ad54ff", 21], ["#ff4f01", 14], ["#111111", 7]].map(([col, w]) => <path key={col} d="M0 90 C150 90 200 30 330 30 S520 130 600 130 S800 30 900 30 S1080 90 1200 90" fill="none" stroke={col as string} strokeWidth={w} />)}
 				</svg>
-				<div className="relative mx-auto flex w-fit items-center rounded-full bg-white px-8 py-5 shadow-[0_6px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
-					<CompLogo c={c} h={32} /><span className="ml-2 text-2xl font-semibold">{c.name}</span><span className="mx-5 text-xl text-muted">vs</span><img src="/logo.svg" alt="" className="size-9" /><span className="ml-2 text-2xl font-semibold">{site.name}</span>
+				<div className="relative mx-auto flex w-fit items-center rounded-full bg-white max-w-full px-4 py-3.5 sm:px-8 sm:py-5 shadow-[0_6px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
+					<CompLogo c={c} h={32} /><span className="ml-2 text-lg font-semibold sm:text-2xl">{c.name}</span><span className="mx-2.5 text-lg text-muted sm:mx-5 sm:text-xl">vs</span><img src="/logo.svg" alt="" className="size-7 sm:size-9" /><span className="ml-2 text-lg font-semibold sm:text-2xl">{site.name}</span>
 				</div>
 				<p className="relative mt-10 text-sm text-muted"><Link to="/compare" className="hover:text-ink">Compare</Link> / <Link to="/compare/backend" className="hover:text-ink">Backend platforms</Link></p>
 				<h1 className="mt-4 text-4xl font-medium md:text-6xl">{c.name} vs {site.name}</h1>

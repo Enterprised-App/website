@@ -18,8 +18,23 @@ export const Mark = ({ v, note }: { v: keyof typeof MARK; note: string }) => (
 // Feature table: Enterprised against one or more competitors. Ecommerce rows by default; backend pages pass their own.
 type Rival = Pick<Competitor, "slug" | "name" | "logo"> & { rows: Record<string, Cell> };
 export function VsTable({ rivals, labels = rowLabels, ours = us, status, rows = Object.keys(labels) }: { rivals: Rival[]; labels?: Record<string, string>; ours?: Record<string, Cell>; status?: string; rows?: string[] }) {
-	return (
-		<div className="overflow-x-auto rounded-card border border-line bg-white">
+	const brands = [{ key: "us", name: site.name, logo: <img src="/logo.svg" alt="" className="size-4" />, cell: (k: string) => ours[k] },
+		...rivals.map((c) => ({ key: c.slug, name: c.name, logo: <CompLogo c={c} h={16} />, cell: (k: string) => c.rows[k] }))];
+	return (<>
+		{/* Phones: one card per row, each brand on its own line, so no column is pushed off-screen. */}
+		<div className="space-y-3 md:hidden">
+			{status && <p className="text-sm text-muted">{site.name}: <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-ink">{status}</span></p>}
+			{rows.map((k) => (
+				<div key={k} className="rounded-card border border-line bg-white p-4 text-sm">
+					<p className="font-medium">{labels[k]}</p>
+					<dl className="mt-2.5 space-y-2">{brands.map((b) => (
+						<div key={b.key} className="grid grid-cols-[minmax(0,7.5rem)_1fr] items-start gap-3">
+							<dt className="flex min-w-0 items-center gap-1.5 text-muted">{b.logo}<span className="truncate">{b.name}</span></dt>
+							<dd className="min-w-0"><Mark {...b.cell(k)} /></dd>
+						</div>))}</dl>
+				</div>))}
+		</div>
+		<div className="hidden overflow-x-auto rounded-card border border-line bg-white md:block">
 			<table className="w-full min-w-[640px] border-collapse text-left text-sm">
 				<thead><tr className="bg-surface">
 					<th className="w-[22%] border-b border-line px-4 py-3" />
@@ -34,7 +49,7 @@ export function VsTable({ rivals, labels = rowLabels, ours = us, status, rows = 
 					</tr>))}</tbody>
 			</table>
 		</div>
-	);
+	</>);
 }
 
 // What a month of orders costs on the competitor's cheapest plan for your numbers, against Enterprised.

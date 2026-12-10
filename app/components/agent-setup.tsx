@@ -49,7 +49,7 @@ const CopyIcon = ({ done }: { done: boolean }) => done
 	: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" /></svg>;
 
 const Label = ({ children }: { children: string }) => <p className="font-mono text-[12.5px] uppercase tracking-[0.12em]" style={{ color: MUTED }}>{children}</p>;
-const Box = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => <div className={`rounded-2xl bg-white p-4 md:p-5 ${className}`} style={{ boxShadow: `inset 0 0 0 1px ${LINE}` }}>{children}</div>;
+const Box = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => <div className={`min-w-0 rounded-2xl bg-white p-4 md:p-5 ${className}`} style={{ boxShadow: `inset 0 0 0 1px ${LINE}` }}>{children}</div>;
 
 export function AgentSetup() {
 	const { done, copy } = useCopy();
@@ -68,7 +68,7 @@ export function AgentSetup() {
 				</button>
 				<a href={DOCS} className="mt-3 inline-flex items-center gap-1.5 text-[14.5px] transition-colors hover:underline" style={{ color: INK }}>Works with Claude Code, Cursor and any MCP client <GeistChevronRight className="size-3.5" /></a>
 			</Box>
-			<div className="mt-2.5 grid gap-2.5 md:mt-3 md:grid-cols-2 md:gap-3">
+			<div className="mt-2.5 grid grid-cols-1 gap-2.5 md:mt-3 md:grid-cols-2 md:gap-3">
 				<Box>
 					<Label>Connect from your terminal</Label>
 					<div className="mt-3 flex items-center gap-2 rounded-xl px-3 py-2.5 font-mono text-[14px]" style={{ background: SAND, color: INK }}>

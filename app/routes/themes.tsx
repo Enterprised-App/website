@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Form, useSearchParams, useSubmit } from "react-router";
 import type { Route } from "./+types/themes";
 import { site } from "../config/site";
@@ -61,6 +61,7 @@ export default function Themes() {
 	const [sp] = useSearchParams();
 	const submit = useSubmit();
 	const formRef = useRef<HTMLFormElement>(null);
+	const [filtersOpen, setFiltersOpen] = useState(false); // phones: filters fold away under a button
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const q = (sp.get("q") ?? "").toLowerCase();
 	const cat = sp.getAll("category");
@@ -87,6 +88,10 @@ export default function Themes() {
 				<aside className="space-y-6">
 					<label className="block"><span className="sr-only">Search templates</span>
 						<input type="search" name="q" defaultValue={sp.get("q") ?? ""} placeholder="Search templates" className="min-h-11 w-full rounded-full bg-surface px-4" /></label>
+					<button type="button" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen} aria-controls="template-filters"
+						className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-full border border-line px-4 font-medium lg:hidden">
+						<span>Filters{cat.length ? ` (${cat.length})` : ""}</span><span aria-hidden className={`transition-transform ${filtersOpen ? "rotate-180" : ""}`}>⌄</span></button>
+					<div id="template-filters" className={`space-y-6 ${filtersOpen ? "" : "max-lg:hidden"}`}>
 					<fieldset><legend className="mb-2 font-semibold">Category</legend>
 						{categories.map((c) => <label key={c} className="flex min-h-9 items-center gap-2"><input type="checkbox" name="category" value={c} defaultChecked={cat.includes(c)} className={box} />{c} <span className="text-muted">{count((t) => t.category === c)}</span></label>)}</fieldset>
 					<div><p className="mb-2 font-semibold">Sort</p>
@@ -94,6 +99,7 @@ export default function Themes() {
 							onChange={(v) => { const fd = new FormData(formRef.current!); fd.set("sort", v); submit(fd, { method: "get", preventScrollReset: true }); }} /></div>
 					<noscript><button className="btn btn-dark">Apply</button></noscript>
 					<a href="/templates" className="block text-muted underline">Clear filters</a>
+					</div>
 				</aside>
 				<div>
 					<div className="mb-4 flex items-center justify-between gap-4">

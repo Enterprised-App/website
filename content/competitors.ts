@@ -4,8 +4,8 @@ export const COMPETITORS_CHECKED_ON = "4 December 2026";
 
 // A plan we can price: monthly ₹, a % of each order and a fixed ₹ per order, with an optional cap per order.
 export type FeePlan = { name: string; monthly: number; pct: number; fixed?: number; cap?: number };
-type Cell = { v: "yes" | "no" | "partial" | "check"; note: string };
-const yes = (note = "Yes"): Cell => ({ v: "yes", note }), no = (note = "No"): Cell => ({ v: "no", note }),
+export type Cell = { v: "yes" | "no" | "partial" | "check"; note: string };
+export const yes = (note = "Yes"): Cell => ({ v: "yes", note }), no = (note = "No"): Cell => ({ v: "no", note }),
 	partial = (note: string): Cell => ({ v: "partial", note }), check = (note = "Check their site"): Cell => ({ v: "check", note });
 
 export const groups = ["Hosted platforms", "Made in India", "Website builders", "Open source"] as const;

@@ -29,3 +29,11 @@ export const footerCols = [
 	{ title: "Company", links: [["About", "/about"], ["Affiliate program", "/affiliates"], ["Blog", "/blog"], ["Glossary", "/learn"], ["Contact", "/contact"]] },
 	{ title: "Legal", links: [["Terms", "/legal/terms"], ["Privacy", "/legal/privacy"], ["Refunds", "/legal/refunds"]] },
 ] as const;
+
+/**
+ * The launch switch for Enterprised's backend (database, functions, sign-in for your app's users). While false, every
+ * backend and auth comparison labels our side "in development" and recommends the other product for anything you ship
+ * today. Flip it to true only when the backend is live for customers; the copy that reads it changes everywhere.
+ */
+export const BACKEND_LIVE = false;
+export const backendStatus = () => (BACKEND_LIVE ? "Live" : "In development");

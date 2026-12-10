@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { compare, inr } from "../config/plans";
 import { site } from "../config/site";
-import { COMPETITORS_CHECKED_ON, planCost, rowLabels, us, type Competitor, type RowKey } from "../../content/competitors";
+import { COMPETITORS_CHECKED_ON, planCost, rowLabels, us, type Cell, type Competitor } from "../../content/competitors";
 
 // A competitor's logo, or a lettermark tile when we have no clean SVG.
 // Some brands only publish a white logo (for dark backgrounds); invert those so they read on white.
@@ -15,20 +15,21 @@ const Mark = ({ v, note }: { v: keyof typeof MARK; note: string }) => (
 	<span className="flex items-start gap-2"><span aria-hidden className={`mt-0.5 font-bold ${MARK[v][1]}`}>{MARK[v][0]}</span><span>{note}</span></span>
 );
 
-// Feature table: Enterprised against one or more competitors.
-export function VsTable({ rivals, rows = Object.keys(rowLabels) as RowKey[] }: { rivals: Competitor[]; rows?: RowKey[] }) {
+// Feature table: Enterprised against one or more competitors. Ecommerce rows by default; backend pages pass their own.
+type Rival = Pick<Competitor, "slug" | "name" | "logo"> & { rows: Record<string, Cell> };
+export function VsTable({ rivals, labels = rowLabels, ours = us, status, rows = Object.keys(labels) }: { rivals: Rival[]; labels?: Record<string, string>; ours?: Record<string, Cell>; status?: string; rows?: string[] }) {
 	return (
 		<div className="overflow-x-auto rounded-card border border-line bg-white">
 			<table className="w-full min-w-[640px] border-collapse text-left text-sm">
 				<thead><tr className="bg-surface">
 					<th className="w-[22%] border-b border-line px-4 py-3" />
-					<th className="border-b border-l border-line px-4 py-3"><span className="flex items-center gap-2 font-medium"><img src="/logo.svg" alt="" className="size-5" />{site.name}</span></th>
+					<th className="border-b border-l border-line px-4 py-3"><span className="flex items-center gap-2 font-medium"><img src="/logo.svg" alt="" className="size-5" />{site.name}{status && <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-muted">{status}</span>}</span></th>
 					{rivals.map((c) => <th key={c.slug} className="border-b border-l border-line px-4 py-3"><span className="flex items-center gap-2 font-medium"><CompLogo c={c} h={16} />{c.name}</span></th>)}
 				</tr></thead>
 				<tbody>{rows.map((k, i) => (
 					<tr key={k}>
-						<th className={`px-4 py-3 font-medium ${i < rows.length - 1 ? "border-b border-line" : ""}`}>{rowLabels[k]}</th>
-						<td className={`border-l border-line px-4 py-3 ${i < rows.length - 1 ? "border-b" : ""}`}><Mark {...us[k]} /></td>
+						<th className={`px-4 py-3 font-medium ${i < rows.length - 1 ? "border-b border-line" : ""}`}>{labels[k]}</th>
+						<td className={`border-l border-line px-4 py-3 ${i < rows.length - 1 ? "border-b" : ""}`}><Mark {...ours[k]} /></td>
 						{rivals.map((c) => <td key={c.slug} className={`border-l border-line px-4 py-3 ${i < rows.length - 1 ? "border-b" : ""}`}><Mark {...c.rows[k]} /></td>)}
 					</tr>))}</tbody>
 			</table>

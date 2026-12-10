@@ -37,7 +37,7 @@ export const backendUs: Record<BackendRowKey, Cell> = {
 };
 
 export const backendCompetitors: BackendCompetitor[] = [
-	{ slug: "convex", name: "Convex", site: "https://www.convex.dev", pricingUrl: "https://www.convex.dev/pricing",
+	{ slug: "convex", name: "Convex", logo: "convex", site: "https://www.convex.dev", pricingUrl: "https://www.convex.dev/pricing",
 		sources: ["https://www.convex.dev/pricing", "https://docs.convex.dev/self-hosting", "https://docs.convex.dev/ai/convex-mcp-server"],
 		kind: "A reactive database with server functions, for TypeScript apps.",
 		tagline: "Enterprised's backend follows the same idea: typed functions, live queries and a dashboard, run on Cloudflare.",
@@ -47,7 +47,7 @@ export const backendCompetitors: BackendCompetitor[] = [
 			auth: yes("Auth on every plan"), files: yes("File storage"), search: yes("Text search and vector search"), jobs: yes("Crons"),
 			selfHost: partial("Self-hostable; FSL Apache 2.0 licence, with limits on competing use"), mcp: yes("Convex MCP server"), export: check() },
 		betterFit: "You are shipping now and want a reactive TypeScript backend that is live today, with preview deployments on the free plan, daily backups and HIPAA/SOC 2 reports on Professional, and SAML/SSO and service SLAs on Business. You can also self-host it." },
-	{ slug: "supabase", name: "Supabase", site: "https://supabase.com", pricingUrl: "https://supabase.com/pricing",
+	{ slug: "supabase", name: "Supabase", logo: "supabase", site: "https://supabase.com", pricingUrl: "https://supabase.com/pricing",
 		sources: ["https://supabase.com/pricing", "https://supabase.com/", "https://supabase.com/docs/guides/ai-tools/mcp"],
 		kind: "A Postgres development platform: a database with auth, APIs, realtime, functions and storage.",
 		tagline: "Supabase gives you Postgres; Enterprised's backend gives you typed functions and live queries on Cloudflare.",
@@ -57,7 +57,7 @@ export const backendCompetitors: BackendCompetitor[] = [
 			auth: yes("Built-in authentication"), files: yes("Storage"), search: partial("Vector embeddings; check their site for full-text search"), jobs: check(),
 			selfHost: yes("Open source, can be self-hosted"), mcp: yes("Supabase MCP server"), export: yes("A portable Postgres database") },
 		betterFit: "You want SQL on a Postgres database you can take anywhere, built-in sign-in for up to 50,000 monthly active users on the free plan, an open-source stack you can self-host, and a backend that is live today." },
-	{ slug: "firebase", name: "Firebase", site: "https://firebase.google.com", pricingUrl: "https://firebase.google.com/pricing",
+	{ slug: "firebase", name: "Firebase", logo: "firebase", site: "https://firebase.google.com", pricingUrl: "https://firebase.google.com/pricing",
 		sources: ["https://firebase.google.com/pricing", "https://firebase.google.com/", "https://firebase.google.com/docs/ai-assistance/mcp-server"],
 		kind: "Google's app development platform for mobile and web apps.",
 		tagline: "Firebase is Google's whole app toolkit; Enterprised's backend is typed functions, live queries and a dashboard on Cloudflare.",
@@ -67,7 +67,7 @@ export const backendCompetitors: BackendCompetitor[] = [
 			auth: yes("Authentication, 50K monthly active users at no cost"), files: partial("Cloud Storage on the Blaze plan"), search: check(), jobs: check(),
 			selfHost: check(), mcp: yes("Firebase MCP server"), export: check() },
 		betterFit: "You build mobile apps (Android, iOS, Flutter, Unity) and want the wider Google toolkit next to your backend: Analytics, Crashlytics, Cloud Messaging, App Distribution and A/B Testing, all live today." },
-	{ slug: "pocketbase", name: "PocketBase", site: "https://pocketbase.io", pricingUrl: "https://pocketbase.io/faq/",
+	{ slug: "pocketbase", name: "PocketBase", logo: "pocketbase", site: "https://pocketbase.io", pricingUrl: "https://pocketbase.io/faq/",
 		sources: ["https://pocketbase.io/", "https://pocketbase.io/faq/", "https://pocketbase.io/docs/"],
 		kind: "An open-source backend in one file: SQLite, auth, files and an admin dashboard, run on your own server.",
 		tagline: "PocketBase is one file you host yourself; Enterprised's backend is hosted for you, with typed functions and live queries.",

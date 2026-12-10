@@ -61,6 +61,8 @@ app.all("*", async (c, next) => {
 // Templates were called themes. Permanent redirect keeps old links and rankings (files such as /themes/bloom-home.jpg stay).
 app.all("*", async (c, next) => {
 	const { pathname, search } = new URL(c.req.url);
+	// The head-to-head pages moved under /compare/ecommerce; keep old links and rankings.
+	if (/^\/vs\/[a-z0-9-]+\/?$/.test(pathname)) return c.redirect(`/compare/ecommerce/${pathname.split("/")[2]}${search}`, 301);
 	if ((pathname === "/themes" || pathname.startsWith("/themes/")) && !/\.[a-z0-9]+$/i.test(pathname)) return c.redirect(`/templates${pathname.slice("/themes".length)}${search}`, 301);
 	return next();
 });

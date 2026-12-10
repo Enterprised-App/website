@@ -11,7 +11,7 @@ export const CompLogo = ({ c, h = 24 }: { c: Pick<Competitor, "name" | "logo">; 
 		: <span className="inline-grid place-items-center rounded-lg bg-[#111111] font-semibold text-white" style={{ width: h, height: h, fontSize: h / 2 }}>{c.name[0]}</span>;
 
 const MARK = { yes: ["✓", "text-[#15803d]"], no: ["✕", "text-[#cc3f00]"], partial: ["!", "text-[#b45309]"], check: ["–", "text-muted"] } as const;
-const Mark = ({ v, note }: { v: keyof typeof MARK; note: string }) => (
+export const Mark = ({ v, note }: { v: keyof typeof MARK; note: string }) => (
 	<span className="flex items-start gap-2"><span aria-hidden className={`mt-0.5 font-bold ${MARK[v][1]}`}>{MARK[v][0]}</span><span>{note}</span></span>
 );
 

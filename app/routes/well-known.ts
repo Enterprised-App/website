@@ -1,7 +1,8 @@
 // /.well-known/* files that tell agents what the site offers. Only things that are true: the MCP server is the one API an agent can use,
 // and it takes a bearer token (no OAuth), so there is no OAuth, auth.md or payment-protocol metadata here.
 import type { Route } from "./+types/well-known";
-import { site } from "../config/site";
+import { backendStatus, site } from "../config/site";
+import { backendCompetitors, backendPath } from "../../content/backend-competitors";
 import { docs } from "../lib/docs.server";
 import { posts } from "../lib/blog.server";
 import { features } from "../../content/features";
@@ -38,6 +39,7 @@ const index = (): Hit[] => [
 	...posts.map((p) => ({ title: p.title, url: `${origin}/blog/${p.slug}`, text: `${p.description} ${p.body}` })),
 	...features.map((f) => ({ title: f.name, url: `${origin}/features/${f.slug}`, text: `${f.description} ${f.intro}` })),
 	...competitors.map((c) => ({ title: `${c.name} vs ${site.name}`, url: `${origin}/compare/ecommerce/${c.slug}`, text: `${c.kind} ${c.tagline} ${c.pricing} ${c.feeModel}` })),
+	...backendCompetitors.map((c) => ({ title: `${c.name} vs ${site.name} (backend, ${backendStatus().toLowerCase()})`, url: `${origin}${backendPath(c.slug)}`, text: `${c.kind} ${c.tagline} ${c.pricing}` })),
 	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
 ];
 

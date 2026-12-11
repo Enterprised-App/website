@@ -105,7 +105,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 				<p className="max-w-2xl">If you need a large app store or custom-code apps, Shopify does those today and {site.name} does not yet. {en.notYet.join(". ")}.</p>
 
 				<Heading title="Moving from Shopify" />
-				<p className="max-w-2xl">Products, variants, collections, customers and past orders come across, and your old URLs redirect. Shopify themes cannot be imported, so we rebuild your look in a theme{theme ? <>, such as <Link className="underline" to={`/themes/${theme.slug}`}>{theme.name}</Link>,</> : null} here. See <TextLink href="/migrate-from-shopify">how migration works</TextLink>.</p>
+				<p className="max-w-2xl">Products, variants, collections, customers and past orders come across, and your old URLs redirect. Shopify themes cannot be imported, so we rebuild your look in a theme{theme ? <>, such as <Link className="underline" to={`/templates/${theme.slug}`}>{theme.name}</Link>,</> : null} here. See <TextLink href="/migrate-from-shopify">how migration works</TextLink>.</p>
 
 				<Heading title="Company details" />
 				<Card><table className="w-full border-collapse">

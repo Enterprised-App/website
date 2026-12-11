@@ -9,6 +9,7 @@ import { backendCompetitors, backendPath, BACKEND_CHECKED_ON } from "../../conte
 import { CompLogo } from "../components/vs";
 import { Accordion, Button, DiscordButton } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
+import { GeistChevronRight } from "../components/icons/geist";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `Compare backend platforms: Convex, Supabase, Firebase and PocketBase | ${site.name}` },
@@ -58,7 +59,7 @@ export default function CompareBackend() {
 								<dl className="mt-4 flex-1 border-t border-line pt-4 text-sm">
 									<dt className="text-xs font-semibold uppercase tracking-wide text-muted">Their pricing</dt><dd className="mt-0.5">{c.pricing}</dd>
 								</dl>
-								<p className="mt-4 text-right text-xs font-medium text-ink transition-transform group-hover:translate-x-0.5">Compare →</p>
+								<p className="mt-4 flex items-center justify-end gap-1 text-xs font-medium text-ink transition-transform group-hover:translate-x-0.5">Compare <GeistChevronRight className="size-3 shrink-0" /></p>
 							</div>
 						</Link>
 					</li>

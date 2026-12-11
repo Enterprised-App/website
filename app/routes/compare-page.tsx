@@ -9,6 +9,7 @@ import { Card, DashMark, Dot, ENT, Heading, Heads, Logo, NotChecked, Price, SHOP
 import { JsonLd, faqLd } from "../lib/seo";
 import { themes } from "../lib/themes";
 import { en } from "../../content/en";
+import { GeistChevronRight } from "../components/icons/geist";
 
 export function loader({ params }: Route.LoaderArgs) {
 	const c = bySlug(params.slug);
@@ -129,7 +130,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 					{related.map((x) => (
 						<li key={x.slug}><Link to={`/compare/${slugOf(x)}`} className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-neutral-50">
 							<span className="flex items-center gap-3"><Logo src={SHOPIFY.logo} name="Shopify" size={20} /><Logo src={ENT.logo} name={site.name} size={20} /><span className="capitalize">{x.noun} store</span></span>
-							<span aria-hidden className="text-muted">→</span></Link></li>
+							<GeistChevronRight className="size-4 shrink-0 text-muted" /></Link></li>
 					))}
 				</ul>
 				<p className="mt-4 text-sm text-muted"><TextLink href="/compare/store-types">All store types</TextLink> · <TextLink href="/compare/ecommerce">Compare ecommerce platforms</TextLink> · <TextLink href="/blog/top-5-shopify-alternatives-in-india">Top 5 Shopify alternatives in India</TextLink></p>

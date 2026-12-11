@@ -11,6 +11,7 @@ import { CompLogo } from "../components/vs";
 import { PostCta } from "../components/blog";
 import { Accordion, Button } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
+import { GeistChevronRight } from "../components/icons/geist";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `Compare ecommerce platforms for India: Shopify, Dukaan, Wix and more | ${site.name}` },
@@ -76,7 +77,7 @@ export default function CompareEcommerce() {
 										</dl>
 										<p className="mt-4 flex items-center justify-between gap-2 text-xs">
 											<span className="rounded-full bg-surface px-2.5 py-1 text-ink">{c.group}</span>
-											<span className="font-medium text-ink transition-transform group-hover:translate-x-0.5">Compare →</span>
+											<span className="inline-flex items-center gap-1 font-medium text-ink transition-transform group-hover:translate-x-0.5">Compare <GeistChevronRight className="size-3 shrink-0" /></span>
 										</p>
 									</div>
 								</Link>

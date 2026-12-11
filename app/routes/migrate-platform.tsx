@@ -8,6 +8,7 @@ import { HowTag } from "../components/migrate";
 import { PostCta } from "../components/blog";
 import { Accordion, Button, DiscordButton } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
+import { GeistArrowRight } from "../components/icons/geist";
 
 export function loader({ params }: Route.LoaderArgs) {
 	if (!migrationBySlug(params.slug)) throw data("Not found", { status: 404 });
@@ -44,7 +45,7 @@ export default function MigratePlatform({ loaderData }: Route.ComponentProps) {
 			<JsonLd data={ld} /><JsonLd data={faqLd(faq)} />
 			<div className="text-center">
 				<div className="mx-auto flex w-fit items-center gap-2.5 sm:gap-4 rounded-full bg-white max-w-full px-4 py-3.5 sm:px-8 sm:py-5 shadow-[0_6px_30px_rgba(0,0,0,0.08)] ring-1 ring-black/5">
-					<CompLogo c={m} h={30} /><span className="text-lg text-muted sm:text-2xl" aria-hidden>→</span><img src="/logo.svg" alt="" className="size-7 sm:size-9" /><span className="text-lg font-semibold sm:text-2xl">{site.name}</span>
+					<CompLogo c={m} h={30} /><GeistArrowRight className="size-5 shrink-0 text-muted sm:size-6" /><img src="/logo.svg" alt="" className="size-7 sm:size-9" /><span className="text-lg font-semibold sm:text-2xl">{site.name}</span>
 				</div>
 				<p className="mt-8 text-sm text-muted"><Link to="/migrate" className="underline">Migrate</Link> / {m.name}</p>
 				<h1 className="mt-2 text-4xl font-medium md:text-6xl">{fresh ? `From ${m.name} to your own store` : `Move from ${m.name} to ${site.name}`}</h1>

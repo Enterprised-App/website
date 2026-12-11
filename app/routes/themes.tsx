@@ -9,6 +9,7 @@ import { Button, Select } from "../components/ui";
 import { RibbonEnd } from "../components/bits";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
+import { GeistChevronDown } from "../components/icons/geist";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `Free online store templates | ${site.name}` },
@@ -90,7 +91,7 @@ export default function Themes() {
 						<input type="search" name="q" defaultValue={sp.get("q") ?? ""} placeholder="Search templates" className="min-h-11 w-full rounded-full bg-surface px-4" /></label>
 					<button type="button" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen} aria-controls="template-filters"
 						className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-full border border-line px-4 font-medium lg:hidden">
-						<span>Filters{cat.length ? ` (${cat.length})` : ""}</span><span aria-hidden className={`transition-transform ${filtersOpen ? "rotate-180" : ""}`}>⌄</span></button>
+						<span>Filters{cat.length ? ` (${cat.length})` : ""}</span><GeistChevronDown className={`size-4 transition-transform ${filtersOpen ? "rotate-180" : ""}`} /></button>
 					<div id="template-filters" className={`space-y-6 ${filtersOpen ? "" : "max-lg:hidden"}`}>
 					<fieldset><legend className="mb-2 font-semibold">Category</legend>
 						{categories.map((c) => <label key={c} className="flex min-h-9 items-center gap-2"><input type="checkbox" name="category" value={c} defaultChecked={cat.includes(c)} className={box} />{c} <span className="text-muted">{count((t) => t.category === c)}</span></label>)}</fieldset>

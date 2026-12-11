@@ -6,6 +6,7 @@ import { site } from "../config/site";
 import redirects from "../../content/redirects.json";
 import { Feedback, CopyMarkdown, DocsSearchBox, SearchPalette } from "../components/docs";
 import { JsonLd } from "../lib/seo";
+import { GeistChevronLeft, GeistChevronRight } from "../components/icons/geist";
 
 export function loader({ params }: Route.LoaderArgs) {
 	const slug = params["*"].replace(/\/$/, "");
@@ -57,8 +58,8 @@ export default function DocsPage({ loaderData: { d, html, toc, prev, next, tree 
 				<div className="mt-8"><Feedback page={d.slug} /></div>
 				<p className="mt-4 text-sm"><a className="underline" href={`${site.docsRepoUrl}/edit/main/content/docs/${d.slug}.md`}>Edit this page</a></p>
 				<div className="mt-8 flex justify-between gap-4">
-					{prev ? <Link to={`/docs/${prev.slug}`} className="underline">← {prev.title}</Link> : <span />}
-					{next && <Link to={`/docs/${next.slug}`} className="underline">{next.title} →</Link>}</div>
+					{prev ? <Link to={`/docs/${prev.slug}`} className="inline-flex items-center gap-1 underline"><GeistChevronLeft className="size-3.5 shrink-0" />{prev.title}</Link> : <span />}
+					{next && <Link to={`/docs/${next.slug}`} className="inline-flex items-center gap-1 underline">{next.title}<GeistChevronRight className="size-3.5 shrink-0" /></Link>}</div>
 			</article>
 			<aside className="hidden lg:block"><nav aria-label="On this page" className="sticky top-20 text-sm"><p className="font-bold">On this page</p>
 				<ul className="mt-2 space-y-1">{toc.map((t) => <li key={t.id}><a href={`#${t.id}`} className="text-muted hover:text-accent-text">{t.text}</a></li>)}</ul></nav></aside>

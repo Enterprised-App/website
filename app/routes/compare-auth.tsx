@@ -8,6 +8,7 @@ import { AUTH_CHECKED_ON, authCompetitors, authPath } from "../../content/auth-c
 import { CompLogo } from "../components/vs";
 import { Accordion, Button } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
+import { GeistChevronRight } from "../components/icons/geist";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `Compare auth providers: Clerk, Auth0, Supabase Auth and Firebase Authentication | ${site.name}` },
@@ -61,7 +62,7 @@ export default function CompareAuth() {
 									<div><dt className="text-xs font-semibold uppercase tracking-wide text-muted">Free tier</dt><dd className="mt-0.5">{c.rows.free.note}</dd></div>
 									<div><dt className="text-xs font-semibold uppercase tracking-wide text-muted">Their pricing</dt><dd className="mt-0.5">{c.pricing}</dd></div>
 								</dl>
-								<p className="mt-4 text-right text-xs font-medium text-ink transition-transform group-hover:translate-x-0.5">Compare →</p>
+								<p className="mt-4 flex items-center justify-end gap-1 text-xs font-medium text-ink transition-transform group-hover:translate-x-0.5">Compare <GeistChevronRight className="size-3 shrink-0" /></p>
 							</div>
 						</Link>
 					</li>

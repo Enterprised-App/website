@@ -72,7 +72,7 @@ export function AgentSetup() {
 				<Box>
 					<Label>Connect from your terminal</Label>
 					<div className="mt-3 flex items-center gap-2 rounded-xl px-3 py-2.5 font-mono text-[14px]" style={{ background: SAND, color: INK }}>
-						<span aria-hidden="true" style={{ color: MUTED }}>›</span>
+						<GeistChevronRight className="size-3.5 shrink-0" style={{ color: MUTED }} />
 						<code className="min-w-0 flex-1 truncate" title={COMMAND}>claude mcp add <span style={{ color: "#b34700" }}>enterprised</span> {MCP}</code>
 						<button type="button" onClick={() => copy("cmd", COMMAND)} aria-label="Copy the command" className="shrink-0 cursor-pointer rounded-md p-1 transition-colors hover:bg-white"><CopyIcon done={done === "cmd"} /></button>
 					</div>
@@ -81,7 +81,7 @@ export function AgentSetup() {
 				<Box>
 					<Label>Build anything with Enterprised</Label>
 					<div className="mt-3 flex items-center gap-2 rounded-xl px-3 py-2.5 font-mono text-[14px]" style={{ background: SAND, color: INK }} aria-live="off">
-						<span aria-hidden="true" style={{ color: MUTED }}>›</span>
+						<GeistChevronRight className="size-3.5 shrink-0" style={{ color: MUTED }} />
 						<span className="min-w-0 flex-1 truncate">{typed}<i className="ml-px inline-block h-[1.1em] w-[2px] translate-y-[3px] animate-pulse" style={{ background: INK }} /></span>
 					</div>
 					<p className="mt-2 text-[13px]" style={{ color: MUTED }}>Ask in your agent, or in Claude inside your admin.</p>

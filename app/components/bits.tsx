@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { GeistChevronRight } from "./icons/geist";
 
 // Renders nothing when there is no real content. Dev placeholders sit behind a flag that is off in production.
 export const SHOW_PLACEHOLDER_PROOF = false;
@@ -94,13 +95,13 @@ export function Rail() {
 	return <div className="rail" aria-hidden>{RIBBON.map((_, i) => <i key={i} style={v(i, RIBBON[3 - i])} />)}</div>;
 }
 
-// "Learn [chip] [chip] More →" row under a section.
+// "Learn [chip] [chip] More >" row under a section.
 export function LearnRow({ links }: { links: [string, string][] }) {
 	return (
 		<div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
 			<span className="text-muted">Learn</span>
 			{links.slice(0, -1).map(([t, h]) => <a key={t} href={h} className="rounded-full border border-line bg-white px-3 py-1.5 hover:bg-black/5">{t}</a>)}
-			<a href={links[links.length - 1][1]} className="px-2 py-1.5 hover:underline">{links[links.length - 1][0]} →</a>
+			<a href={links[links.length - 1][1]} className="inline-flex items-center gap-1 px-2 py-1.5 hover:underline">{links[links.length - 1][0]} <GeistChevronRight className="size-3.5 shrink-0" /></a>
 		</div>
 	);
 }
@@ -112,7 +113,7 @@ export function StatTrio({ items }: { items: { big: string; text: string; href: 
 				<div key={s.big} className="border-t border-line pt-4">
 					<p className="tabular font-display text-xl sm:text-3xl sm:text-5xl font-medium tracking-tight">{s.big}</p>
 					<p className="mt-2">{s.text}</p>
-					<a href={s.href} className="mt-3 inline-block text-muted hover:text-ink">{s.cta} →</a>
+					<a href={s.href} className="mt-3 inline-flex items-center gap-1 text-muted hover:text-ink">{s.cta} <GeistChevronRight className="size-3.5 shrink-0" /></a>
 				</div>
 			))}
 		</div>

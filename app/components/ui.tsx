@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode, type ComponentProps } from "react";
 import { Link } from "react-router";
+import { GeistChevronRight } from "./icons/geist";
 
 export function Button({
 	href,
@@ -24,8 +25,8 @@ export function DiscordButton({ variant = "secondary", size, children = "Join ou
 
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
 	return (
-		<Link to={href} className="font-semibold text-accent-text underline-offset-4 hover:underline">
-			{children} <span aria-hidden>→</span>
+		<Link to={href} className="inline-flex items-center gap-1 font-semibold text-accent-text underline-offset-4 hover:underline">
+			{children} <GeistChevronRight className="size-3.5 shrink-0" />
 		</Link>
 	);
 }

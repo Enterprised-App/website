@@ -8,6 +8,7 @@ import { HowTag } from "../components/migrate";
 import { PostCta } from "../components/blog";
 import { Accordion, Button, DiscordButton } from "../components/ui";
 import { JsonLd, faqLd } from "../lib/seo";
+import { GeistArrowRight } from "../components/icons/geist";
 
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `Migrate your online store to ${site.name}: Shopify, WooCommerce, Wix and more | ${site.name}` },
@@ -43,8 +44,8 @@ export default function MigrateChoose() {
 				{migrations.map((m) => (
 					<li key={m.slug}><Link to={m.href ?? `/migrate/${m.slug}`} className="int-card relative flex h-full flex-col rounded-card border border-line bg-white p-3">
 						<div className="grid aspect-[16/9] place-items-center rounded-xl bg-surface">
-							{m.logo ? <span className="flex items-center gap-4"><CompLogo c={m} h={40} /><span className="text-xl text-muted" aria-hidden>→</span><img src="/logo.svg" alt="" className="size-9" /></span>
-								: <span className="flex items-center gap-4"><span className="grid size-10 place-items-center rounded-xl bg-[#111111] text-lg font-semibold text-white">{m.name[0]}</span><span className="text-xl text-muted" aria-hidden>→</span><img src="/logo.svg" alt="" className="size-9" /></span>}
+							{m.logo ? <span className="flex items-center gap-4"><CompLogo c={m} h={40} /><GeistArrowRight className="size-5 shrink-0 text-muted" /><img src="/logo.svg" alt="" className="size-9" /></span>
+								: <span className="flex items-center gap-4"><span className="grid size-10 place-items-center rounded-xl bg-[#111111] text-lg font-semibold text-white">{m.name[0]}</span><GeistArrowRight className="size-5 shrink-0 text-muted" /><img src="/logo.svg" alt="" className="size-9" /></span>}
 						</div>
 						<div className="flex flex-1 flex-col px-2 pb-2 pt-4">
 							<p className="text-xl font-semibold">From {m.name}</p>

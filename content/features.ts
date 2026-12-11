@@ -170,7 +170,7 @@ export const features: Feature[] = [
 		intro: "The same API that powers your store website, mobile app and MCP server is open to you.",
 		points: [
 			["Public routes", "Store info, products, cart pricing with coupons, checkout, payment confirmation and a buyer's own order."],
-			["Admin routes", "Orders and customers with a secret key from Settings → API keys."],
+			["Admin routes", "Orders and customers with a secret key from API keys in Settings."],
 			["Open CORS", "Call the public routes from any website."],
 		],
 		steps: ["Read products from /api/v1/stores/<your-store>/products.", "Create an API key in Settings for admin routes.", "Send it as Authorization: Bearer sk_…"],

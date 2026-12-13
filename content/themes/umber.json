@@ -1,0 +1,57 @@
+{
+  "slug": "umber",
+  "name": "Umber",
+  "tagline": "A dark, framed portfolio for brand designers, with italic serif type and a cursor image trail",
+  "category": "Portfolio",
+  "bestFor": "Independent brand designers who want a dark portfolio: a two-line serif title, pictures of their work that follow the cursor, a two-column project grid, a portrait with counted stats and a contact form.",
+  "tags": [
+    "Portfolio",
+    "Dark",
+    "Case studies",
+    "Blog",
+    "Contact form"
+  ],
+  "exampleProducts": [
+    "Identity system",
+    "Packaging",
+    "Art direction"
+  ],
+  "popularity": 4,
+  "sections": [
+    "Two-line serif title with side notes, and pictures of your work that follow the cursor",
+    "Selected work in a two-column grid, with a page for every project",
+    "About with a portrait that wipes into view and numbers that count up",
+    "Experience, disciplines, how you work and kind words",
+    "Notes (blog)",
+    "Contact form, delivered to the enquiries inbox in the admin",
+    "Privacy and terms pages",
+    "Every component and page is in the template, so Claude or Codex can change anything",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/umber-home.jpg",
+      "alt": "Umber home page with a two-line serif title in a dark frame, on desktop"
+    },
+    {
+      "src": "/themes/umber-project.jpg",
+      "alt": "Umber project page, on desktop"
+    },
+    {
+      "src": "/themes/umber-mobile.jpg",
+      "alt": "Umber home page on a phone"
+    }
+  ],
+  "previewUrl": "https://umber.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-13",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "note": "First release."
+    }
+  ]
+}

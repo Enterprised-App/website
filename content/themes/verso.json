@@ -1,0 +1,57 @@
+{
+  "slug": "verso",
+  "name": "Verso",
+  "tagline": "An editorial black-and-white studio website with big serif type and scroll animation",
+  "category": "Portfolio",
+  "bestFor": "Brand and design studios that want an editorial website: a giant serif name over a full-screen image, full-screen project panels that stack as you scroll, priced services, testimonials and a contact form.",
+  "tags": [
+    "Portfolio",
+    "Agency",
+    "Case studies",
+    "Blog",
+    "Contact form"
+  ],
+  "exampleProducts": [
+    "Brand identity",
+    "Visual design",
+    "Brand voice"
+  ],
+  "popularity": 4,
+  "sections": [
+    "Full-screen hero with your studio name in large serif type and a rotating services card",
+    "About statement that lights up word by word as you scroll",
+    "Full-screen project panels that stack as you scroll, with a page for every project",
+    "Services carousel with starting prices in the shopper's currency",
+    "Process steps, stacked testimonial cards, FAQ and blog",
+    "Contact form, delivered to the enquiries inbox in the admin",
+    "Privacy and terms pages",
+    "Every component and page is in the template, so Claude or Codex can change anything",
+    "No cart, checkout or payments"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/verso-home.jpg",
+      "alt": "Verso home page with a large serif studio name over a full-screen image, on desktop"
+    },
+    {
+      "src": "/themes/verso-project.jpg",
+      "alt": "Verso project page, on desktop"
+    },
+    {
+      "src": "/themes/verso-mobile.jpg",
+      "alt": "Verso home page on a phone"
+    }
+  ],
+  "previewUrl": "https://verso.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-13",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "note": "First release."
+    }
+  ]
+}

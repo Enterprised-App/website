@@ -31,7 +31,7 @@ export default function Dashboards() {
 			<JsonLd data={faqLd(faq)} />
 			<section className="section wrap">
 				<h1 className="max-w-3xl text-4xl font-medium md:text-5xl">Admin dashboards for stores and websites</h1>
-				<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Every site on {site.name} comes with its own admin dashboard, built for what that site does. Pick the kind of site you run, or open the live demo to see one.</p>
+				<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Every site on {site.name} comes with its own admin dashboard, built for what that site does, and you can <TextLink href="/features/dashboard">arrange a store dashboard your way</TextLink>. Pick the kind of site you run, or open the live demo to see one.</p>
 				<div className="mt-10 grid gap-4 sm:grid-cols-2">
 					{DASHBOARDS.map((d) => (
 						<article key={d.title} className="group relative flex flex-col gap-3 rounded-card bg-surface p-4 transition-shadow hover:shadow-[0_0_0_1px_rgb(0_0_0/.1),0_12px_32px_-16px_rgb(0_0_0/.35)]">

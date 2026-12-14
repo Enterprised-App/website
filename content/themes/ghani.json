@@ -1,0 +1,57 @@
+{
+  "slug": "ghani",
+  "name": "Ghani",
+  "tagline": "A quiet, square-cornered storefront with a split hero and a wholesale band",
+  "category": "Food",
+  "bestFor": "Cold-pressed oil, staple and made-to-order brands that also supply cafes and shops.",
+  "tags": [
+    "Split hero",
+    "How it works",
+    "Wholesale page"
+  ],
+  "exampleProducts": [
+    "Groundnut oil",
+    "Mustard oil",
+    "Coconut oil"
+  ],
+  "popularity": 3,
+  "sections": [
+    "Split hero with a picture",
+    "Featured products and view all",
+    "How it works in three steps",
+    "Wholesale band",
+    "Wholesale and contact pages",
+    "Product pages with reviews",
+    "Cart drawer and cart page",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delivery check on product pages",
+    "Track order page"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/ghani-home.jpg",
+      "alt": "Ghani home page on desktop"
+    },
+    {
+      "src": "/themes/ghani-product.jpg",
+      "alt": "Ghani product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/ghani-mobile.jpg",
+      "alt": "Ghani home page on a phone"
+    }
+  ],
+  "previewUrl": "https://ghani.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-15",
+      "note": "First release."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "cacao",
+  "name": "Cacao",
+  "tagline": "A product-first shop with category tabs and pack sizes on the card",
+  "category": "Food",
+  "bestFor": "Chocolate, coffee, tea and packaged food brands with several lines and more than one pack size.",
+  "tags": [
+    "Category tabs",
+    "Pack sizes",
+    "Notice bar"
+  ],
+  "exampleProducts": [
+    "Dark chocolate",
+    "Drinking chocolate",
+    "Cacao nibs"
+  ],
+  "popularity": 3,
+  "sections": [
+    "Notice bar",
+    "Category tabs",
+    "A shelf for each category",
+    "Pick a pack size and add to cart from the card",
+    "Your story on the home page",
+    "Product pages with reviews",
+    "Cart drawer and cart page",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delivery check on product pages",
+    "Track order page"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/cacao-home.jpg",
+      "alt": "Cacao home page on desktop"
+    },
+    {
+      "src": "/themes/cacao-product.jpg",
+      "alt": "Cacao product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/cacao-mobile.jpg",
+      "alt": "Cacao home page on a phone"
+    }
+  ],
+  "previewUrl": "https://cacao.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-15",
+      "note": "First release."
+    }
+  ]
+}

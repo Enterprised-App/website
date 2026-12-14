@@ -1,0 +1,56 @@
+{
+  "slug": "comb",
+  "name": "Comb",
+  "tagline": "A field-guide shop with bright cards for every origin",
+  "category": "Food",
+  "bestFor": "Honey and other single-origin produce where the place it comes from sells the product.",
+  "tags": [
+    "Origins",
+    "Colour cards",
+    "Jar sizes"
+  ],
+  "exampleProducts": [
+    "Forest honey",
+    "Jamun honey",
+    "Litchi honey"
+  ],
+  "popularity": 3,
+  "sections": [
+    "Large headline",
+    "Colour card for each product with jar size, Buy now and Add to cart",
+    "A card for each origin that filters the catalogue",
+    "About page",
+    "Product pages with reviews",
+    "Cart drawer and cart page",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delivery check on product pages",
+    "Track order page"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/comb-home.jpg",
+      "alt": "Comb home page on desktop"
+    },
+    {
+      "src": "/themes/comb-product.jpg",
+      "alt": "Comb product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/comb-mobile.jpg",
+      "alt": "Comb home page on a phone"
+    }
+  ],
+  "previewUrl": "https://comb.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-15",
+      "note": "First release."
+    }
+  ]
+}

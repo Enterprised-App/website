@@ -17,10 +17,13 @@
   "popularity": 3,
   "sections": [
     "Notice bar",
-    "Category tabs",
-    "A shelf for each category",
-    "Pick a pack size and add to cart from the card",
-    "Your story on the home page",
+    "Product search (Cmd or Ctrl+K) and a dropdown menu",
+    "Category tabs and a shelf for each category",
+    "Cards that show tasting notes on hover",
+    "\"Why this one?\" sheet",
+    "Pack sizes picked on the card",
+    "Two-question quiz to pick a product",
+    "Your story and a blog",
     "Product pages with reviews",
     "Cart drawer and cart page",
     "Checkout with Indian address and pincode lookup",
@@ -45,9 +48,14 @@
     }
   ],
   "previewUrl": "https://cacao.enterprised.app",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updatedAt": "2026-12-15",
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-15",
+      "note": "Tasting notes on hover, a Why sheet, search, a quiz and sample blog posts."
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-15",

@@ -43,7 +43,7 @@ export function PostCta({ children }: { children?: ReactNode }) {
 		<aside className="my-10 flex flex-col items-start gap-4 rounded-card bg-[var(--panel)] p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
 			<div className="flex items-center gap-4">
 				<span className="grid size-12 shrink-0 place-items-center rounded-full bg-white"><img src="/logo.svg" alt="" className="size-7" /></span>
-				<div><p className="!my-0 text-xl font-semibold md:text-2xl">{children ?? "Start your online store free"}</p><p className="!my-1 text-base text-muted">Free for 25 orders a month. Charged per order after that, never a % of your sales.</p></div>
+				<div><p className="!my-0 text-xl font-semibold md:text-2xl">{children ?? "Start your online store free"}</p><p className="!my-1 text-base text-muted">Free plan with enough usage to test the platform. We never take a % of your sales.</p></div>
 			</div>
 			<div className="flex shrink-0 flex-wrap gap-2"><Button href={site.signupUrl}>Start free</Button><Button href={site.loginUrl} variant="secondary">Sign in</Button></div>
 		</aside>

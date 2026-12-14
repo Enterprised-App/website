@@ -56,7 +56,7 @@ export default function Post({ loaderData: { post, html, toc, faq, minutes, rela
 							<div className="rounded-card bg-[var(--panel)] p-5">
 								<img src="/logo.svg" alt="" className="size-8" />
 								<p className="mt-3 font-medium">Build your store on {site.name}</p>
-								<p className="mt-1 text-sm text-muted">Free for 25 orders a month. Never a % of your sales.</p>
+								<p className="mt-1 text-sm text-muted">Free plan with enough usage to test the platform. Never a % of your sales.</p>
 								<div className="mt-4 flex flex-col gap-2"><Button href={site.signupUrl}>Start free</Button><Button href={site.loginUrl} variant="secondary">Sign in</Button></div>
 							</div>
 						</div>

@@ -33,7 +33,7 @@ export function Header() {
 	return (
 		<>
 		<div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-[#e9dcfb] px-4 pb-7 pt-3 text-base">
-			<p>{site.name} has a free plan: {money(0)} a month for up to 25 orders</p>
+			<p>{site.name} has a free plan: {money(0)} a month, with enough usage to test the platform</p>
 			<a href={site.signupUrl} className="btn btn-light !px-4 !py-2 text-sm">Start free</a>
 		</div>
 		<header ref={headerRef} className={`sticky top-0 z-40 -mt-4 bg-white/95 backdrop-blur transition-[border-radius] ${stuck ? "" : "rounded-t-[28px] border-t border-black/10"}`}>

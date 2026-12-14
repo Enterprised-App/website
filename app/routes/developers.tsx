@@ -77,7 +77,7 @@ export default function Developers() {
 			</ul>
 
 			<div className="mt-10 flex flex-wrap gap-3">
-				<Button href={site.signupUrl} size="lg">Start free trial</Button>
+				<Button href={site.signupUrl} size="lg">Start free</Button>
 				<Button href="https://docs.enterprised.app/docs/developers/mcp-server" variant="secondary" size="lg">Read the MCP docs</Button>
 			</div>
 

@@ -20,7 +20,7 @@ export default function StoreCalculator() {
 				<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">This online store pricing calculator shows what you would pay {site.name} and what you would pay an ecommerce platform that takes a percentage of every sale. Set your average order and the orders you get a month.</p>
 				<div className="mt-10"><Calculator /></div>
 				<div className="mt-10 flex flex-wrap gap-3">
-					<Button href={site.signupUrl} size="lg">Start free trial</Button>
+					<Button href={site.signupUrl} size="lg">Start free</Button>
 					<Button href="/pricing" variant="secondary" size="lg">See plans</Button>
 				</div>
 				<p className="mt-6 text-muted">Moving from Shopify? Read <TextLink href="/migrate-from-shopify">how migration works</TextLink> or the <TextLink href="/compare">full comparison</TextLink>.</p>

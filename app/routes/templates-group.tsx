@@ -32,7 +32,7 @@ export default function TemplatesGroup({ loaderData: { group } }: Route.Componen
 				<p className="mt-10 max-w-xl rounded-card bg-surface p-6">There are no {g.name.toLowerCase()} templates yet. Tell us what you need on the <TextLink href="/contact">contact page</TextLink>.</p>
 			)}
 			<div className="mt-10 flex flex-wrap gap-3">
-				<Button href={site.signupUrl} size="lg">Start free trial</Button>
+				<Button href={site.signupUrl} size="lg">Start free</Button>
 				<Button href="/templates" variant="secondary" size="lg">All templates</Button>
 			</div>
 			<p className="mt-6 text-muted">Compare <TextLink href="/pricing">plans</TextLink> or see the <TextLink href="/dashboards">admin dashboards</TextLink>.</p>

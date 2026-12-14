@@ -1,0 +1,58 @@
+{
+  "slug": "wharf",
+  "name": "Wharf",
+  "tagline": "A wholesale supplier's catalogue on warm paper, grouped by product line",
+  "category": "Food",
+  "bestFor": "Spice, grain, coffee and other suppliers who sell sample packs online and take bulk orders by email or WhatsApp.",
+  "tags": [
+    "Wholesale page",
+    "Grouped catalogue",
+    "Pack sizes"
+  ],
+  "exampleProducts": [
+    "Black pepper",
+    "Cardamom",
+    "Turmeric"
+  ],
+  "popularity": 3,
+  "sections": [
+    "Headline and short introduction",
+    "Products grouped by line, with badges and pack sizes",
+    "Why buy from us",
+    "Buyer questions",
+    "Email and WhatsApp buttons for bulk orders",
+    "Wholesale page",
+    "Product pages with reviews",
+    "Cart drawer and cart page",
+    "Checkout with Indian address and pincode lookup",
+    "Razorpay or Cashfree payments",
+    "Delivery check on product pages",
+    "Track order page"
+  ],
+  "price": "free",
+  "priceInr": null,
+  "screenshots": [
+    {
+      "src": "/themes/wharf-home.jpg",
+      "alt": "Wharf home page on desktop"
+    },
+    {
+      "src": "/themes/wharf-product.jpg",
+      "alt": "Wharf product page with Add to cart and Buy now"
+    },
+    {
+      "src": "/themes/wharf-mobile.jpg",
+      "alt": "Wharf home page on a phone"
+    }
+  ],
+  "previewUrl": "https://wharf.enterprised.app",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-15",
+      "note": "First release."
+    }
+  ]
+}

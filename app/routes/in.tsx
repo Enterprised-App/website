@@ -25,7 +25,7 @@ export default function India({ loaderData: { articles } }: Route.ComponentProps
 				{articles.map((a) => <li key={a.slug} className="relative"><h2 className="text-xl font-medium leading-snug"><Link to={`/blog/${a.slug}`} className="after:absolute after:inset-0">{a.title}</Link></h2><p className="mt-2 line-clamp-3 text-muted">{a.description}</p></li>)}
 			</ul>
 			<div className="mt-10 flex flex-wrap gap-3">
-				<Button href={site.signupUrl} size="lg">Start free trial</Button>
+				<Button href={site.signupUrl} size="lg">Start free</Button>
 				<Button href="/pricing" variant="secondary" size="lg">See plans</Button>
 			</div>
 			<p className="mt-6 text-muted">Looking for something else? Browse the <TextLink href="/blog">blog</TextLink> or the <TextLink href="/features">features</TextLink>.</p>

@@ -39,8 +39,6 @@ Open a GST-ready online store on your own domain. Customers pay straight into yo
 ${plans.map((p) => `- ${p.name}: ${inr(p.monthly)} a month, up to ${p.orders.toLocaleString("en-IN")} orders. ${p.tagline}`).join("\n")}
 - More than 3,000 orders: Scale plus ₹1 for each order above 3,000 (prepaid balance).
 
-14-day free trial, then ₹99 a month for the first 3 months.
-
 ## Features
 ${en.features.map(([t, d]) => `- ${t}: ${d}`).join("\n")}
 

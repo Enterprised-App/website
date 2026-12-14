@@ -23,7 +23,7 @@ export default function Gst() {
 				<ul className="list-disc space-y-2 pl-5">{en.gstBullets.map((b) => <li key={b}>{b}</li>)}</ul>
 			</div>
 			<p className="mt-6 text-sm text-muted">Tax rules change. We update rates centrally; confirm your filing with your CA, CPA or CFA.</p>
-			<div className="mt-8"><Button href={site.signupUrl}>Start free trial</Button></div>
+			<div className="mt-8"><Button href={site.signupUrl}>Start free</Button></div>
 		</section>
 	);
 }

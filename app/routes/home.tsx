@@ -26,7 +26,11 @@ export default function Home() {
 				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Reactive Agentic Platform for Everyone</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Enterprised is an admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B lead website, on your own domain. You, Claude, Codex and your own agents all run it from the same admin.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
-					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">Start free trial</Button></span>
+					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">
+						{/* white discs: the Codex mark is near black and the button is too */}
+						<span className="flex -space-x-1.5" aria-hidden>{["claude", "codex"].map((a) => <span key={a} className="grid size-6 place-items-center rounded-full bg-white ring-1 ring-black/10"><img src={`/${a}.svg`} alt="" width="15" height="15" /></span>)}</span>
+						Use your agents
+					</Button></span>
 					<Button href={site.demoUrl} variant="secondary" size="lg">See the live demo</Button>
 				</div>
 			</section>

@@ -5,7 +5,6 @@ import { Button, Card } from "../components/ui";
 import { PromptBand } from "../components/prompt-band";
 import { AgentSetup } from "../components/agent-setup";
 import { AgentStack, Cabinet } from "../components/agent-stack";
-import { Products } from "../components/products";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -24,12 +23,19 @@ export default function Home() {
 	return (
 		<>
 			<JsonLd data={org} />
-			<AgentStack />
-			<section className="wrap mt-10 max-w-[920px] md:mt-14">
+			{/* Tablets and desktops show these in the order written; phones reorder them (max-md:order-*):
+			    heading, set-up panel, Meet, then the drawing. */}
+			<div className="flex flex-col">
+			<div className="relative max-md:order-4">
+				<div className="md:hidden"><Rail /></div>
+				<AgentStack />
+			</div>
+			<section className="wrap mt-10 w-full max-w-[920px] max-md:order-2 md:mt-14">
 				<AgentSetup />
 				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
 			</section>
-			<section className="wrap mt-16 text-center md:mt-24">
+			<div className="max-md:order-1">
+			<section className="wrap mt-10 text-center md:mt-24">
 				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Reactive Agentic Platform for Everyone</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Enterprised is an admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B lead website, on your own domain. You, Claude, Codex and your own agents all run it from the same admin.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -42,15 +48,15 @@ export default function Home() {
 				</div>
 			</section>
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
-			<div className="ribbon-zone ribbon-fade">
+			</div>
+			<div className="ribbon-zone ribbon-fade max-md:order-3">
 			<RibbonArt />
 
 			<MeetPanel name={site.name} line="Your counterpart for selling" text="Selling online means fees, apps and paperwork. Enterprised gives you a tax-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account." />
 			</div>
+			</div>
 
 			<div className="relative"><Rail />
-
-			<Products />
 
 			<Section id="claude" eyebrow="Claude and Codex" title="An admin your agents can run" lead="Ask Claude or Codex about your business, or have it change your site and content. From your admin, or from the tools you already use.">
 				<Cabinet />

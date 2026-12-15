@@ -105,22 +105,12 @@ function Canvas({ onEdit }: { onEdit: () => void }) {
 		o.observe(svg.current!);
 		return () => { o.disconnect(); cancelAnimationFrame(settling.current); };
 	}, []);
-	const moved = useRef(new Map<Element, Pt>()); // where each picked-up letter has been put
-	const lift = useRef<{ el: SVGGElement; from: DOMPoint; at: Pt } | null>(null);
 	const local = (e: React.PointerEvent<SVGElement>) => new DOMPoint(e.clientX, e.clientY).matrixTransform((e.currentTarget as SVGSVGElement).getScreenCTM()!.inverse());
 
 	const down = (e: React.PointerEvent<SVGSVGElement>) => {
 		if (settling.current) finish();
 		const el = (e.target as Element).closest<SVGGElement>("[data-n]");
-		if (!el) {
-			// not a point: pick up the whole letter, above its neighbours
-			const letter = (e.target as Element).closest<SVGGElement>("[data-letter]");
-			if (!letter) return;
-			letter.parentElement!.appendChild(letter);
-			e.currentTarget.setPointerCapture(e.pointerId);
-			lift.current = { el: letter, from: local(e), at: moved.current.get(letter) ?? [0, 0] };
-			return;
-		}
+		if (!el) return;
 		const [line, i] = el.dataset.n!.split(":").map(Number);
 		const node = lines[line].nodes[i];
 		e.currentTarget.setPointerCapture(e.pointerId);
@@ -129,14 +119,6 @@ function Canvas({ onEdit }: { onEdit: () => void }) {
 	};
 	// Writes straight to the DOM: no React render while dragging.
 	const move = (e: React.PointerEvent<SVGSVGElement>) => {
-		const l = lift.current;
-		if (l) {
-			const to = local(e), at: Pt = [l.at[0] + to.x - l.from.x, l.at[1] + to.y - l.from.y];
-			moved.current.set(l.el, at);
-			l.el.setAttribute("transform", `translate(${at})`);
-			onEdit();
-			return;
-		}
 		const g = drag.current;
 		if (!g) return;
 		const to = local(e), dx = Math.round(to.x - g.from.x), dy = Math.round(to.y - g.from.y);
@@ -153,28 +135,27 @@ function Canvas({ onEdit }: { onEdit: () => void }) {
 	const up = () => {
 		if (drag.current) delete drag.current.el.dataset.on;
 		drag.current = null;
-		lift.current = null;
 		tip.current!.style.opacity = "0";
 	};
 
 	return (
 		<svg ref={svg} viewBox="0 0 1320 500" className="mx-auto block w-full max-w-[1100px] overflow-visible" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-hidden>
 			{[180, 415].map((base) => (
-				<g key={base} stroke="#27272a" strokeOpacity=".2" strokeDasharray="4 8" className="max-sm:hidden">
+				<g key={base} stroke="#27272a" strokeOpacity=".2" strokeDasharray="4 8">
 					<path d={`M-400 ${base}H1720M-400 ${base - 109}H1720`} />
-					<g fill="#71717a" stroke="none" fontSize="13"><text x="0" y={base - 8}>baseline</text><text x="0" y={base - 117}>x-height</text></g>
+					<g fill="#71717a" stroke="none" fontSize="13" className="max-sm:hidden"><text x="0" y={base - 8}>baseline</text><text x="0" y={base - 117}>x-height</text></g>
 				</g>
 			))}
 			{lines.map(({ nodes }, l) => (
 				<g key={l} transform={`translate(${(1320 - LINES[l].width) / 2} ${180 + l * 235})`}>
 					{LINES[l].glyphs.map((d, g) => {
 						return (
-							<g key={g} data-letter="">
-									<path ref={(el) => { paths.current[`${l}:${g}`] = el; }} d={toD(lines[l].letters[g])} data-letters="" className="cursor-grab active:cursor-grabbing" style={{ fill: hue(l, g), stroke: edge(hue(l, g)) }} strokeWidth="2" strokeLinejoin="round" />
+							<g key={g}>
+									<path ref={(el) => { paths.current[`${l}:${g}`] = el; }} d={toD(lines[l].letters[g])} data-letters="" style={{ fill: hue(l, g), stroke: edge(hue(l, g)) }} strokeWidth="2" strokeLinejoin="round" />
 									{nodes.map((n, i) => n.g === g && (
-						<g key={i} data-n={`${l}:${i}`} transform={`translate(${n.x} ${n.y})`} className="group cursor-grab touch-none active:cursor-grabbing max-sm:hidden">
+						<g key={i} data-n={`${l}:${i}`} transform={`translate(${n.x} ${n.y})`} className="group cursor-grab touch-none active:cursor-grabbing max-sm:pointer-events-none">
 							<circle r="11" fill="transparent" />
-							<g className="transition-transform duration-150 group-hover:scale-[1.8] group-data-on:scale-[1.8]" style={{ stroke: edge(hue(l, n.g)), fill: tint(hue(l, n.g), 25) }} strokeWidth="2">
+							<g className="transition-transform duration-150 group-hover:scale-[1.8] group-data-on:scale-[1.8] max-sm:scale-[1.6]" style={{ stroke: edge(hue(l, n.g)), fill: tint(hue(l, n.g), 25) }} strokeWidth="2">
 								{n.square ? <rect x="-5.5" y="-5.5" width="11" height="11" rx="1.5" /> : <circle r="4.5" />}
 							</g>
 						</g>
@@ -658,7 +639,7 @@ export function AgentStack() {
 							{extra.node}
 						</svg>
 				</div>
-				{/* above the sections that follow, so a letter carried down stays in view */}
+				{/* above the sections that follow, so a point pulled down stays in view */}
 				<div className="relative z-10 mt-6 md:mt-8"><Letters /></div>
 			</div>
 		</section>

@@ -63,14 +63,14 @@ export function MeetPanel({ name, line, text }: { name: string; line: string; te
 		<section className="section wrap">
 			<div className="relative z-10 grid items-center gap-8 rounded-[28px] bg-[var(--panel)] p-8 md:grid-cols-2 md:p-14">
 				<div>
-					<h2 className="flex flex-wrap items-center gap-3 text-2xl sm:text-4xl md:text-5xl">
+					<h2 className="flex flex-wrap items-center gap-3 text-2xl sm:text-4xl lg:text-5xl">
 						Meet
 						<span className="inline-flex items-center gap-2 rounded-2xl bg-white px-3 py-1"><img src="/logo.svg" alt="" width="36" height="36" />{name}</span>
 					</h2>
-					<p className="mt-2 font-display text-2xl sm:text-4xl font-light tracking-tight md:text-5xl">{line}</p>
+					<p className="mt-2 font-display text-2xl sm:text-4xl font-light tracking-tight lg:text-5xl">{line}</p>
 					<p className="mt-6 max-w-md text-lg text-muted">{text}</p>
 				</div>
-				<Shapes className="mx-auto w-56 md:absolute md:-top-8 md:right-[-24px] md:mx-0 md:w-[22rem]" />
+				<Shapes className="mx-auto w-56 md:absolute md:-top-8 md:right-[-24px] md:mx-0 md:w-72 lg:w-[22rem]" />
 			</div>
 		</section>
 	);

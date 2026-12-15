@@ -61,7 +61,6 @@ Plain white bordered cards are boring. Use a tint.
 
 - **Content width:** 960px for text and grids, `.wrap` at 1200px for header and footer.
 - **Section spacing:** `.section` is 56px top and bottom on mobile, 96px on desktop.
-- **Product grid** (home, `components/products.tsx`): pill tabs, then square surface tiles with one line icon, name with a chevron and one line of text. It replaced three large tinted cards, which were good for search but heavy to look at. All tiles stay in the HTML.
 - **Section titles are centred** on the home page. Page heroes are left-aligned, with an illustration on the right on desktop.
 - **Mobile:**
   - Hamburger menu.
@@ -196,8 +195,8 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
 - **NAS drive:** no name on its lid ("Backend" was tried and removed); six bays, the last one empty. An orange drive, "New B2B project", lies flat on the floor to its right (not floating upright). After about 4s, or on a click or a drag to the bay, it stands up and flies into the empty bay; click it to take it out again.
 - **Agent keys:** three small keys (Claude, Codex, Grok) on the floor beside the NAS, drawn like it, each a cap sunk into a shell (no line along the cap's bottom), cabled from the shell into the side of the drive. A press sends a shock up the cable; keys never scroll the page or navigate. Labels lie flat like the drive labels: no extruded 3D text or logos (rejected).
 - **Right and front of the drive:** Stripe and Cashfree are two separate keys on the right, cabled into the front; a press sends a shock up the cable with a sound: a mechanical-keyboard click only (a plain clack was rejected as fake, and an electric zap after it as too much) (every key; sound only ever on a press). The domains (graycup.com, graycup.in, graythrift.com) are flat name plates, not buttons, cabled into the middle of the front.
-- **Headline letters:** keep their places but start with their points jumbled, unreadable, and pull into shape in 0.45s as soon as any part of the headline shows (4s, 2s and 0.9s were too slow; moving whole letters about was rejected). A letter can be picked up by its fill and put anywhere (it stays visible over the sections below, never clipped); its points still reshape it. Reset replays the settle.
-- **Home order:** the agent stack is the hero (the NAS drive, then the headline letters, no other copy: the sentence, five-row list and drag hints were removed), then the set-up-with-your-agent panel, then the "Reactive Agentic Platform" heading (still the H1) with its buttons and prompt band.
+- **Headline letters:** keep their places but start with their points jumbled, unreadable, and pull into shape in 0.45s as soon as any part of the headline shows (4s, 2s and 0.9s were too slow; moving whole letters about was rejected). Whole letters cannot be moved (tried and removed). Points reshape them on desktop; phones show the same points (drawn larger) and dashed guides, but they are not draggable there, so swipes scroll. Reset replays the settle.
+- **Home order:** tablet and desktop: the NAS drive and headline letters as the hero, the set-up-with-your-agent panel, the "Reactive Agentic Platform" heading (the H1) with buttons and prompt band, then Meet Enterprised. Phones (below 768px) differ: the "Reactive Agentic Platform" heading is the hero, then the set-up panel, then Meet Enterprised, then the drawing. Done with CSS order in one DOM, never two copies.
 - **Agent stack** (home): a white band (dark and orange versions were rejected) with no background grid (removed by the owner); chosen over a solid orange band. Each headline letter is a solid colour, drawn as font outlines with anchor points the visitor can drag (Reset puts them back). The agent stack has its own bright set, from a reference the owner liked: purple `#5b1cf0`, green `#3fd06b`, cyan `#3cc4ee`, yellow `#f2b522`, pink `#ee3a78` (the one exception to the ribbon colours). Drawers are tinted, patterned, with a dot on each corner, and take turns sliding out on a 10s loop. The home page shows the same five parts twice, in separate places and never behind a switch: as a NAS drive with upright bays above the headline, and as the drawer cabinet in the Claude and Codex section.
 - **Not draggable:** no image or logo can be dragged anywhere on the site (`app.css` + a `dragstart` guard in `root.tsx`).
 - **Not selectable:** illustrations and decorative mock-ups use `select-none` (and `pointer-events-none` when nothing in them is clickable), so text and logos inside them can't be highlighted or dragged.
@@ -259,7 +258,8 @@ Our signature element: four parallel stripes in brown, orange, purple and lilac,
 
 - The ↗ up-right arrow icon (lucide `ArrowUpRight`), anywhere: website, docs, app and themes. Links and buttons that leave the page are text only.
 - Floating chips and dots around the hero.
-- Icon tiles above card titles. The one exception is the home product grid.
+- Icon tiles above card titles.
+- A product grid or three large site-type cards on the home page (both tried and removed).
 - "Most popular" badges on plans.
 - A 0% fee chip on every plan. There's a dedicated no-fee section instead.
 - A "2 months free" yearly toggle.

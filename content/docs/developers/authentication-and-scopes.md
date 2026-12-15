@@ -1,38 +1,35 @@
 ---
 title: Authentication and scopes
-description: Authentication and scopes for your store. Coming soon.
+description: Secret keys for the REST API, tokens for MCP, and what each can do.
 group: Developers
-order: 2
-lastReviewed: 2026-12-02
+order: 3
+lastReviewed: 2026-12-15
 tags: [developers]
 ---
 
-[COMING SOON] [CONFIRM LABELS WITH PRODUCT]
+## REST: secret keys
 
-## What you will do
+1. In your store admin, open **Settings**, then **API and MCP**.
+2. Name the key and choose what it can do.
+3. Click **Create key** and copy it. It starts with `sk_` and is shown once.
 
-Authentication and scopes: one sentence to be written once the product behaviour is final.
+Send it as `Authorization: Bearer sk_…`. A key works for one store.
 
-## Before you start
+| Access | Can use |
+| --- | --- |
+| **Orders only** | Orders, refunds, customers and stock |
+| **Full access** | Every owner operation, including products, settings, content and code |
 
-- [ ] To be listed.
+Give a key the least it needs. Keys made before 15 December 2026 are **Orders only**.
 
-## Steps
+> [!WARNING]
+> A secret key can refund money. Keep it on your server, never in a website or app that others can read.
 
-1. To be written. Use the exact button labels in **bold**.
+## MCP: tokens
 
-[SCREENSHOT: describe the screen]
-
-## Check that it worked
-
-To be written.
-
-## If something goes wrong
-
-- To be written (3 to 5 common problems with fixes).
+A token from [app.enterprised.app/agent](https://app.enterprised.app/agent) starts with `ent_` and covers every store you own, with full access. MCP clients can also sign in with OAuth.
 
 ## Related
 
-- [Documentation home](/docs)
-- [Contact support](/docs/trust/contact-support)
-- [Pricing](/pricing)
+- [API reference](/docs/developers/api-reference)
+- [MCP server](/docs/developers/mcp-server)

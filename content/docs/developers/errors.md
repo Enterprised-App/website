@@ -1,38 +1,38 @@
 ---
 title: Errors
-description: Errors for your store. Coming soon.
+description: What API errors mean and how to handle them.
 group: Developers
 order: 5
-lastReviewed: 2026-12-02
+lastReviewed: 2026-12-15
 tags: [developers]
 ---
 
-[COMING SOON] [CONFIRM LABELS WITH PRODUCT]
+## REST
 
-## What you will do
+Errors are JSON with the reason in words, and the field when one is at fault:
 
-Errors: one sentence to be written once the product behaviour is final.
+```json
+{ "error": "price must be number" }
+```
 
-## Before you start
+| Status | Meaning |
+| --- | --- |
+| 400 | Invalid input. Fix what the message names. |
+| 401 | Missing or wrong key. |
+| 403 | The key's access is too low. |
+| 404 | No such thing. |
+| 409 | It changed, or it clashes. Read again before retrying. |
+| 502 | An outside service (payment gateway, courier) failed. |
+| 503 | Not switched on, for example publishing or payments. |
 
-- [ ] To be listed.
+## MCP
 
-## Steps
+A failed tool returns text starting with a kind: `invalid_input`, `not_found`, `conflict`, `limit_reached`, `upstream_error`, `unavailable` or `confirm_required`.
 
-1. To be written. Use the exact button labels in **bold**.
+## Retrying money
 
-[SCREENSHOT: describe the screen]
-
-## Check that it worked
-
-To be written.
-
-## If something goes wrong
-
-- To be written (3 to 5 common problems with fixes).
+If a refund or a shipment times out, check the order or shipment list before you try again.
 
 ## Related
 
-- [Documentation home](/docs)
-- [Contact support](/docs/trust/contact-support)
-- [Pricing](/pricing)
+- [API reference](/docs/developers/api-reference)

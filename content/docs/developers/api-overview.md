@@ -1,38 +1,33 @@
 ---
 title: API overview
-description: API overview for your store. Coming soon.
+description: Two ways to manage a store from code: MCP for AI agents and REST for everything else.
 group: Developers
-order: 1
-lastReviewed: 2026-12-02
+order: 2
+lastReviewed: 2026-12-15
 tags: [developers]
 ---
 
-[COMING SOON] [CONFIRM LABELS WITH PRODUCT]
+## Choose a door
 
-## What you will do
+- **MCP** for AI agents: `https://app.enterprised.app/mcp`. One token covers all your stores. See [MCP server](/docs/developers/mcp-server).
+- **REST** for apps and scripts: `https://app.enterprised.app/api/v1/stores/{slug}`. Public endpoints (products, cart, checkout) need no key; owner endpoints under `/admin` need a [secret key](/docs/developers/authentication-and-scopes).
 
-API overview: one sentence to be written once the product behaviour is final.
+Both do the same owner operations under the same names: `create_product`, `refund_order`, `set_stock` and the rest.
 
-## Before you start
+## First call
 
-- [ ] To be listed.
+```sh
+curl -H "Authorization: Bearer sk_your_key" \
+  "https://app.enterprised.app/api/v1/stores/your-store/admin/orders?status=paid"
+```
 
-## Steps
+## Machine-readable
 
-1. To be written. Use the exact button labels in **bold**.
-
-[SCREENSHOT: describe the screen]
-
-## Check that it worked
-
-To be written.
-
-## If something goes wrong
-
-- To be written (3 to 5 common problems with fixes).
+- [OpenAPI 3.1](https://app.enterprised.app/api/v1/openapi.json)
+- [Agent guide](https://app.enterprised.app/api/v1/agent-guide.md)
 
 ## Related
 
-- [Documentation home](/docs)
-- [Contact support](/docs/trust/contact-support)
-- [Pricing](/pricing)
+- [API reference](/docs/developers/api-reference)
+- [Building with AI agents](/docs/developers/ai-agents)
+- [Errors](/docs/developers/errors)

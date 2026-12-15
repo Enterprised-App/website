@@ -39,6 +39,7 @@
 	"private": true,
 	"scripts": {
 		"build": "react-router build",
+		"gen:api": "node scripts/gen-api-docs.mjs",
 		"check:docs": "node scripts/check-docs.mjs",
 		"cf-typegen": "wrangler types",
 		"deploy": "npm run build && wrangler deploy",

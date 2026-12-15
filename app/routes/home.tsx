@@ -4,6 +4,8 @@ import { facts } from "../../content/facts";
 import { Button, Card } from "../components/ui";
 import { PromptBand } from "../components/prompt-band";
 import { AgentSetup } from "../components/agent-setup";
+import { AgentStack, Cabinet } from "../components/agent-stack";
+import { Products } from "../components/products";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -22,7 +24,12 @@ export default function Home() {
 	return (
 		<>
 			<JsonLd data={org} />
-			<section className="wrap pt-10 text-center md:pt-14">
+			<AgentStack />
+			<section className="wrap mt-10 max-w-[920px] md:mt-14">
+				<AgentSetup />
+				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
+			</section>
+			<section className="wrap mt-16 text-center md:mt-24">
 				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Reactive Agentic Platform for Everyone</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Enterprised is an admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B lead website, on your own domain. You, Claude, Codex and your own agents all run it from the same admin.</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -35,10 +42,6 @@ export default function Home() {
 				</div>
 			</section>
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
-			<section className="wrap mt-10 max-w-[920px] md:mt-14">
-				<AgentSetup />
-				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
-			</section>
 			<div className="ribbon-zone ribbon-fade">
 			<RibbonArt />
 
@@ -47,27 +50,10 @@ export default function Home() {
 
 			<div className="relative"><Rail />
 
-			<Section eyebrow="One platform" title="The admin, and the site on top of it" lead="Pick the site you want built. All three come with the same admin and backend, and your agents can use it too.">
-				<div className="grid gap-4 md:grid-cols-3">
-					<Card tone="purple" className="flex flex-col items-start gap-2">
-						<h3 className="text-[20px] font-medium">Online store</h3>
-						<p className="text-muted">A tax-ready store on your own domain. Customers pay straight into your own Razorpay or Cashfree account, and we charge per order, never a percentage of what you sell.</p>
-						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a store</Button><Button href="/online-store-pricing-calculator" variant="secondary">Pricing calculator</Button></div>
-					</Card>
-					<Card tone="sand" className="flex flex-col items-start gap-2">
-						<h3 className="text-[20px] font-medium">Personal website with a blog</h3>
-						<p className="text-muted">A personal or portfolio website with your own pages and a blog, plus analytics, on your own domain.</p>
-						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a personal website</Button><Button href="/templates" variant="secondary">See templates</Button></div>
-					</Card>
-					<Card tone="orange" className="flex flex-col items-start gap-2">
-						<h3 className="text-[20px] font-medium">Lead website for B2B</h3>
-						<p className="text-muted">A website with a page for every service and city you cover, and an enquiry inbox in your admin. For businesses that sell by quote, not by cart.</p>
-						<div className="mt-auto flex flex-wrap gap-3 pt-4"><Button href={site.signupUrl}>Open a lead website</Button><Button href="/templates" variant="secondary">See templates</Button></div>
-					</Card>
-				</div>
-			</Section>
+			<Products />
 
 			<Section id="claude" eyebrow="Claude and Codex" title="An admin your agents can run" lead="Ask Claude or Codex about your business, or have it change your site and content. From your admin, or from the tools you already use.">
+				<Cabinet />
 				<div className="grid gap-4 md:grid-cols-2">
 					<Card tone="sand" className="flex flex-col items-start gap-2">
 						<span className="mb-2 flex gap-2"><img src="/claude.svg" alt="" width="32" height="32" /><img src="/codex.svg" alt="" width="32" height="32" /></span>

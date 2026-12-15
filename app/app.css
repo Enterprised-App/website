@@ -320,3 +320,25 @@ img, svg { -webkit-user-drag: none; user-select: none; }
 @keyframes prompt-drift { to { transform: translateX(-50%); } }
 .prompt-drift { animation: prompt-drift 130s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .prompt-drift { animation: none; } }
+
+/* Home agent stack: one drawer at a time slides out, and its tiles light. */
+@media (prefers-reduced-motion: no-preference) {
+	.stack-pull { animation: stack-pull 10s ease-in-out infinite; }
+	.stack-blink { animation: stack-blink 10s ease-in-out infinite; }
+}
+@keyframes stack-pull { 0%, 26%, 100% { transform: none; } 8%, 18% { transform: translate(-52px, 30px); } }
+@keyframes stack-blink { 0%, 20%, 100% { fill-opacity: .45; } 8% { fill-opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+	.stack-eject { animation: stack-eject 10s ease-in-out infinite; }
+	.stack-led { animation: stack-led 1.6s steps(1) infinite; }
+}
+@keyframes stack-eject { 0%, 26%, 100% { transform: none; } 8%, 18% { transform: translate(104px, 60px); } }
+@keyframes stack-led { 50% { fill-opacity: .25; } }
+@media (prefers-reduced-motion: no-preference) {
+	.stack-flow { animation: stack-flow 1.2s linear infinite; }
+}
+@keyframes stack-flow { to { stroke-dashoffset: -24; } }
+.stack-shock { stroke-dasharray: 18 200; stroke-dashoffset: 18; animation: stack-shock .7s ease-in forwards; }
+.stack-spark { opacity: 0; animation: stack-spark .45s ease-out .6s; }
+@keyframes stack-shock { to { stroke-dashoffset: -100; } }
+@keyframes stack-spark { from { opacity: 1; scale: .3; } to { opacity: 0; scale: 1.2; } }

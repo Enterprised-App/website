@@ -4,7 +4,7 @@ import { en } from "../../content/en";
 import { Button } from "../components/ui";
 import { Eyebrow } from "../components/bits";
 
-export const meta = (_: Route.MetaArgs) => [{ title: `GST invoices for online stores in India | ${site.name}` }, { tagName: "link", rel: "canonical", href: `https://${site.domain}/in/gst` }, { name: "description", content: "GST-ready invoices: HSN codes, CGST, SGST and IGST split, credit notes and GSTR-1 export." }];
+export const meta = (_: Route.MetaArgs) => [{ title: `GST invoices for online stores in India | ${site.name}` }, { tagName: "link", rel: "canonical", href: `https://${site.domain}/in/gst` }, { name: "description", content: "GST-ready invoices: HSN codes, CGST, SGST and IGST split, credit notes and monthly GSTR-1 figures." }];
 
 export default function Gst() {
 	return (
@@ -22,7 +22,7 @@ export default function Gst() {
 				</div>
 				<ul className="list-disc space-y-2 pl-5">{en.gstBullets.map((b) => <li key={b}>{b}</li>)}</ul>
 			</div>
-			<p className="mt-6 text-sm text-muted">Tax rules change. We update rates centrally; confirm your filing with your CA, CPA or CFA.</p>
+			<p className="mt-6 text-sm text-muted">Tax rules change. You set your rates; confirm your filing with your CA, CPA or CFA.</p>
 			<div className="mt-8"><Button href={site.signupUrl}>Start free</Button></div>
 		</section>
 	);

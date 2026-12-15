@@ -73,7 +73,7 @@ export const integrations: Integration[] = [
 		lead: "Work on your store with Claude: ask about orders and customers, set up coupons, or change your theme, from the admin or from Claude itself.",
 		does: ["Chat with Claude in the store admin in Ask or Build mode", "Connect Claude Code to your store with the Enterprised MCP", "List orders and customers, create coupons, edit and deploy your theme's code", "Changes go live only when deployed"],
 		steps: [["Open the assistant", "In your store admin, open Assistant and connect Claude."], ["Or connect through MCP", "Create a token on the Agent page, then run: claude mcp add --transport http enterprised https://app.enterprised.app/mcp --header \"Authorization: Bearer <token>\""], ["Ask", "Ask about this week's orders, set up a festival coupon, or change your theme."]],
-		faq: [["Can Claude refund customers?", "No. It can cancel an order, but refunds happen in your payment gateway."], ["Is AI usage included?", "Built-in commerce AI is included on paid plans."]] },
+		faq: [["Can Claude refund customers?", "Yes, after you agree to it: it has to tell you what it will refund first."], ["Is AI usage included?", "Built-in commerce AI is included on paid plans."]] },
 	{ slug: "codex", name: "Codex", category: "AI", logo: "codex", status: "available",
 		text: "Use Codex in the store admin to ask questions or build changes.",
 		lead: "Use Codex inside your store admin to answer questions about your store or build changes to it.",

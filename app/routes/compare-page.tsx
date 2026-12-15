@@ -54,7 +54,7 @@ export default function ComparePage({ loaderData }: Route.ComponentProps) {
 		["Multi-currency stores", "yes", "yes"],
 		["No percentage of the order value on third-party gateway sales", "no", "yes"],
 		["Free plan", "check", "yes"],
-		["GST invoices with HSN and GSTR-1 export", "check", "yes"],
+		["GST invoices with HSN and monthly GSTR-1 figures", "check", "yes"],
 		["COD with fee, order limits and pincode rules", "check", "yes"],
 		["Delhivery shipping", "check", "yes"],
 		["Unlimited products", "check", "yes"],

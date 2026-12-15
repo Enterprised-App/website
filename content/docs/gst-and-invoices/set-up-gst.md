@@ -1,49 +1,36 @@
 ---
 title: Set up GST
-description: Enter your GSTIN, set tax on products, choose invoice numbering and preview a sample invoice before you go live.
+description: Enter your GSTIN and tax rates so prices show the GST inside them and every paid order gets a numbered tax invoice.
 group: GST and invoices
 order: 1
-lastReviewed: 2026-12-02
+lastReviewed: 2026-12-15
 tags: [gst, invoices]
 ---
 
-[CONFIRM LABELS WITH PRODUCT]
-
 ## What you will do
 
-Set up GST so every order gets a correct, numbered tax invoice.
+Set up GST so every order gets a numbered tax invoice with the tax split out.
 
 ## Before you start
 
-- Your GSTIN and the legal name on your GST certificate (if you are registered).
-- HSN code and GST rate for each product. Ask your CA, CPA or CFA if unsure.
+- Your GSTIN, legal name and registered address.
+- The GST rate and HSN code of what you sell. Ask your CA, CPA or CFA if unsure.
 
 ## Steps
 
-1. Open **Settings > Tax and invoices**.
-2. Enter your **GSTIN** and **Legal name**.
-3. Choose your **Registration type**: **Registered**, **Unregistered** or **Composition**. Unregistered and composition sellers do not charge GST on invoices.
-4. Open each product and fill **HSN code** and **GST rate**. Use **Bulk edit** for many products.
-5. Choose **Prices include tax** or **Prices exclude tax**. Inclusive means the price on the product page is what the customer pays.
-6. Set **Invoice prefix** (for example `INV-`) and **Financial year** (April to March). Numbers run in sequence without gaps.
-7. Click **Preview sample invoice** and check the GSTIN, HSN, taxable value and tax lines.
+1. In your store admin, open **Checkout**.
+2. Under **GST**, fill in **GSTIN**, **Legal name**, **Registered address**, **State** and **Usual GST rate (%)**.
+3. Optionally set an **Invoice prefix** of 1 to 3 letters.
+4. Click **Save**. It applies at checkout straight away.
+5. For products with a different rate, open the product and fill in **HSN code** and **GST rate (%)**.
 
-[SCREENSHOT: Settings > Tax and invoices]
+## How the tax is worked out
 
-## Inter-state orders
+Your prices include GST. A buyer in your own state pays it as **CGST** and **SGST**, half each. A buyer in another state pays it as **IGST**. Orders delivered outside India carry no GST. Delivery and cash on delivery fees are taxed at the highest rate in the cart.
 
-When the delivery state differs from your state, the invoice shows **IGST** at the full rate. Same-state orders split into **CGST** and **SGST**, half each. For an item of ₹1,000 at 18%: same state is ₹90 CGST + ₹90 SGST, other state is ₹180 IGST.
+## If you are not registered
 
-## Check that it worked
-
-- Place a test order. The invoice number follows your prefix.
-- The tax split matches the delivery state.
-
-## If something goes wrong
-
-- **"Invalid GSTIN":** check all 15 characters. The state code is the first two digits.
-- **No tax on invoice:** the product has no GST rate, or your registration type is Unregistered.
-- **Wrong invoice number:** you changed the prefix mid-year. Invoices already issued keep their numbers.
+Leave the GSTIN empty. Buyers still get a numbered invoice, without tax lines. There is no separate setting for composition dealers yet.
 
 > [!WARNING]
 > Tax rules change. Check your filing with your CA, CPA or CFA.
@@ -51,5 +38,5 @@ When the delivery state differs from your state, the invoice shows **IGST** at t
 ## Related
 
 - [HSN codes and tax rates](/docs/gst-and-invoices/hsn-codes-and-tax-rates)
-- [Credit notes and returns](/docs/gst-and-invoices/credit-notes-and-returns)
+- [Invoice numbering](/docs/gst-and-invoices/invoice-numbering)
 - [GSTR-1 export](/docs/gst-and-invoices/gstr-1-export)

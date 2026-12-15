@@ -120,9 +120,31 @@ export const features: Feature[] = [
 		steps: ["Open Integrations and choose Razorpay or Cashfree.", "Paste your API keys.", "Choose which one to use at checkout and publish."],
 		faq: [
 			["Does Enterprised charge a percentage?", "No. The gateway charges its own fee. Enterprised charges only your plan."],
-			["Can I refund from Enterprised?", "Refund in your gateway's dashboard, then cancel the order in Enterprised."],
+			["Can I refund from Enterprised?", "Yes. Refund all or part of an order from its page, and the money goes back through the gateway that took it."],
+			["Is cash on delivery supported?", "Yes, with an optional fee, order limits and pincode rules."],
 		],
 		posts: ["razorpay-vs-cashfree-for-your-online-store", "how-much-does-an-online-store-cost-in-india"],
+	},
+	{
+		slug: "gst-cod-and-refunds",
+		name: "GST, COD and refunds",
+		h1: "GST invoices, cash on delivery and refunds for Indian stores",
+		metaTitle: "GST invoices, COD and refunds for your online store",
+		description: "Numbered GST invoices with CGST, SGST or IGST, cash on delivery with fees and pincode rules, delivery charges, stock counts and refunds to Razorpay or Cashfree.",
+		intro: "What an Indian store needs after the cart: the right total at checkout, a proper invoice after it, and a way to send money back.",
+		points: [
+			["GST invoices", "Tax split by state, HSN codes, numbered invoices and credit notes, and monthly figures for your GSTR-1."],
+			["Cash on delivery", "Offer it with a fee, order limits and pincode rules."],
+			["Delivery and stock", "Charge for delivery by state or make it free above a value, and stop selling what has run out."],
+			["Refunds and disputes", "Refund all or part of an order from its page, and hear about chargebacks with the date to reply by."],
+		],
+		steps: ["Open Checkout in your store admin.", "Set delivery charges and cash on delivery.", "Enter your GSTIN if you are registered."],
+		faq: [
+			["Do my prices include GST?", "Yes. The invoice shows the tax inside each price."],
+			["Can I upload the GSTR-1 file to the portal?", "Not directly. You get spreadsheets of the figures to fill in your return."],
+			["Is e-invoicing included?", "No, not yet."],
+		],
+		posts: ["cash-on-delivery-for-online-stores-india"],
 	},
 	{
 		slug: "shipping",
@@ -156,7 +178,7 @@ export const features: Feature[] = [
 		],
 		steps: ["Open Agent in app.enterprised.app and create a token.", "Run: claude mcp add --transport http enterprised https://app.enterprised.app/mcp --header \"Authorization: Bearer <token>\"", "Ask Claude about your store."],
 		faq: [
-			["Can it refund customers?", "No. It can cancel an order, but refunds happen in your payment gateway."],
+			["Can it refund customers?", "Yes, after you agree to it: the assistant has to tell you what it will refund first."],
 			["Are file changes live at once?", "No. Changes go live when you or the assistant deploy."],
 		],
 		posts: ["make-your-online-store-agent-friendly"],

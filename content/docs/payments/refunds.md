@@ -1,38 +1,34 @@
 ---
 title: Refunds
-description: Refunds for your store. Draft page, steps to be confirmed.
+description: Refund all or part of an order from your store admin, and see payment disputes.
 group: Payments
 order: 5
-lastReviewed: 2026-12-02
+lastReviewed: 2026-12-15
 tags: [payments]
 ---
 
-[DRAFT] [CONFIRM LABELS WITH PRODUCT]
+## Refund an order
 
-## What you will do
+1. Open the order.
+2. Under **Refunds**, enter an amount, or leave it empty to refund everything left.
+3. Add a reason if you like, and click **Refund**.
 
-Refunds: one sentence to be written once the product behaviour is final.
+The money goes back through the gateway that took it, and the buyer is emailed. A refund shows **pending** until the gateway finishes it. For cash on delivery orders the refund is only recorded: return the money to the buyer yourself.
 
-## Before you start
+## Keep statuses current
 
-- [ ] To be listed.
+In your Razorpay dashboard, tick **refund.processed**, **refund.failed** and the **payment.dispute** events on your webhook. In Cashfree, add your webhook for refunds and for disputes.
 
-## Steps
+## Payment disputes
 
-1. To be written. Use the exact button labels in **bold**.
+When a buyer's bank disputes a payment, the order shows it with the date to reply by, and you get an email and a notification on the iPhone app if you use it. Send your proof from your gateway's dashboard.
 
-[SCREENSHOT: describe the screen]
+## If a refund fails
 
-## Check that it worked
-
-To be written.
-
-## If something goes wrong
-
-- To be written (3 to 5 common problems with fixes).
+- **The gateway refuses it:** the message says why, often low balance in your gateway account. Nothing is recorded as refunded.
+- **The gateway did not answer:** check its dashboard before trying again, so the buyer is not paid twice.
 
 ## Related
 
-- [Documentation home](/docs)
-- [Contact support](/docs/trust/contact-support)
-- [Pricing](/pricing)
+- [Credit notes and returns](/docs/gst-and-invoices/credit-notes-and-returns)
+- [Order lifecycle](/docs/orders-and-shipping/order-lifecycle)

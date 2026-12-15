@@ -2,7 +2,7 @@
 export const en = {
 	worksWith: ["Razorpay", "Cashfree", "Delhivery", "WhatsApp", "Tally", "Zoho Books"],
 	features: [
-		["GST-ready by default", "HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and GSTR-1 export."],
+		["GST-ready by default", "HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and monthly GSTR-1 figures."],
 		["Checkout that fits India", "UPI first, then cards, netbanking and wallets. COD with fees and pincode checks."],
 		["Shipping sorted", "Delhivery: rates, labels, tracking and RTO status in one place."],
 		["WhatsApp and email updates", "Order, shipping and delivery messages sent in your own brand."],
@@ -15,7 +15,7 @@ export const en = {
 		"Every old product URL redirects, so Google traffic stays",
 		"You preview the new store first and switch DNS when ready",
 	],
-	gstBullets: ["State-based tax split (CGST and SGST, or IGST)", "Immutable invoices with credit notes", "GSTR-1 export in the portal's format", "E-invoicing add-on for larger businesses", "8-year record retention"],
+	gstBullets: ["State-based tax split (CGST and SGST, or IGST)", "Immutable invoices with credit notes", "Monthly figures for your GSTR-1", "E-invoicing (coming soon) for larger businesses", "8-year record retention"],
 	dataCards: [["Point-in-time restore", "Roll back deleted products or settings within your plan's restore window."], ["Daily backups kept up to 90 days", "Restore windows are 7, 30 or 90 days, depending on your plan."], ["Weekly copy stored outside our main cloud", "An encrypted off-platform copy, once a week."]],
 	export: ["Export everything", "One click downloads your products, customers, orders, invoices and redirects."],
 	exportList: ["Products", "Customers", "Orders", "Invoices", "Redirects"],
@@ -26,7 +26,7 @@ export const en = {
 		{ q: "Is there a free plan?", a: "Yes. It has unlimited products and a subdomain only. Paid plans add your own domain and more." },
 		{ q: "Is there a limit on products or staff accounts?", a: "No. Every plan has unlimited products and unlimited staff accounts." },
 		{ q: "Can I run a blog?", a: "Yes. The Growth and Scale plans include a CMS for blogs." },
-		{ q: "Does it handle GST?", a: "Yes: HSN, tax split by state, sequential invoices, credit notes and GSTR-1 export." },
+		{ q: "Does it handle GST?", a: "Yes: HSN, tax split by state, sequential invoices, credit notes and monthly GSTR-1 figures." },
 		{ q: "Can I accept COD?", a: "Yes, with an optional COD fee, order limits and pincode rules." },
 		{ q: "What if I want to leave?", a: "Export everything in one click: products, customers, orders and invoices." },
 		{ q: "Will I lose my Google ranking if I move from Shopify?", a: "We create redirects for your product, collection and page URLs, which protects most of it, but no one can promise rankings." },

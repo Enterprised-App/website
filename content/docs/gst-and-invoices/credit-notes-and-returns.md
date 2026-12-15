@@ -1,38 +1,26 @@
 ---
 title: Credit notes and returns
-description: Credit notes and returns for your store. Draft page, steps to be confirmed.
+description: Refunding an invoiced order creates a numbered credit note.
 group: GST and invoices
 order: 4
-lastReviewed: 2026-12-02
+lastReviewed: 2026-12-15
 tags: [gst-and-invoices]
 ---
 
-[DRAFT] [CONFIRM LABELS WITH PRODUCT]
+## What happens
 
-## What you will do
-
-Credit notes and returns: one sentence to be written once the product behaviour is final.
-
-## Before you start
-
-- [ ] To be listed.
+When you refund an order that has an invoice, a numbered credit note is made against that invoice. A part refund takes the same share of each line and its tax.
 
 ## Steps
 
-1. To be written. Use the exact button labels in **bold**.
+1. Open the order.
+2. Under **Refunds**, enter the amount, or leave it empty to refund everything left.
+3. Tick **Put items back in stock** for a full refund of goods you have back.
+4. Click **Refund**, then open the credit note from the list.
 
-[SCREENSHOT: describe the screen]
-
-## Check that it worked
-
-To be written.
-
-## If something goes wrong
-
-- To be written (3 to 5 common problems with fixes).
+> A part refund for one particular item is shared across all lines of the order. If your return needs the credit note to name that item alone, ask your CA how to record it.
 
 ## Related
 
-- [Documentation home](/docs)
-- [Contact support](/docs/trust/contact-support)
-- [Pricing](/pricing)
+- [Refunds](/docs/payments/refunds)
+- [Invoice numbering](/docs/gst-and-invoices/invoice-numbering)

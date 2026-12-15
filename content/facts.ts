@@ -12,7 +12,7 @@ export const facts = {
 		"Shopify India merchants who want to move without losing products, orders and search traffic",
 	],
 	does: [
-		"GST invoices: HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and GSTR-1 export",
+		"GST invoices: HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and monthly GSTR-1 figures",
 		"Checkout for India: UPI first, then cards, netbanking and wallets, plus cash on delivery with fees, order limits and pincode rules",
 		"Shipping with Delhivery: pincode checks, shipments, labels and tracking",
 		"Your own domain with SSL on any paid plan, and a subdomain on the Free plan",

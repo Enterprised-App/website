@@ -19,7 +19,7 @@ Enterprised runs a [Model Context Protocol](https://modelcontextprotocol.io) ser
 3. Copy the token. It starts with `ent_` and is shown only once.
 
 <Callout type="warn">
-A token can change and publish every store you own. Treat it like a password and keep it out of code you share.
+A token can change and publish every store you own, and refund orders. Treat it like a password and keep it out of code you share.
 </Callout>
 
 ## Connect Claude Code
@@ -50,16 +50,11 @@ The server address is `https://app.enterprised.app/mcp`. It uses Streamable HTTP
 
 ## Tools
 
-Every tool except `list_stores` takes the store's address (its slug), so one token covers all your stores.
+The tools cover your whole store: products and stock, orders and refunds, checkout and GST settings, coupons, shipping, pages and posts, collections, members, webhooks and code, plus your projects. Store tools take the store's address (its slug), so one token covers all your stores.
 
-| Tool | What it does |
-| --- | --- |
-| `list_stores` | Your stores and their live addresses. |
-| `list_files` | The files in a store's code: `worker.js`, `theme.css`, `store.json` and the rest. |
-| `read_file` | Read one file. |
-| `write_file` | Create or replace a file. Shoppers see nothing until you publish. |
-| `delete_file` | Delete a file. |
-| `deploy` | Publish the store with its current files. |
+Tools that can't be undone, such as refunds and deletes, refuse until the agent passes `confirm: true`, which it should do only after you agree.
+
+See every operation in [Building with AI agents](/docs/developers/ai-agents). An agent can read the same guide through the `read_docs` tool with page `agents`.
 
 ## Things to ask
 

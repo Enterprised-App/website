@@ -241,7 +241,6 @@ function NasCase({ target }: { target: boolean }) {
 			<polygon points={poly(nas(0, 0, NH), nas(0, ND, NH), nas(NW, ND, NH), nas(NW, 0, NH))} style={{ fill: tint(PURPLE, 14) }} />
 			<polygon points={poly(nas(0, 0, NH), nas(0, ND, NH), nas(0, ND, 0), nas(0, 0, 0))} style={{ fill: tint(PURPLE, 28) }} />
 			{[0, 1, 2, 3, 4, 5].map((i) => <polyline key={i} points={poly(nas(0, 80 + i * 30, 90), nas(0, 80 + i * 30, 270))} strokeWidth="7" strokeLinecap="round" />)}
-			<text transform={`matrix(${C} -.5 ${C} .5 ${nas(0, ND, NH)})`} x={NW / 2} y={ND / 2 + 24} textAnchor="middle" fill={PURPLE} stroke="none" fontSize="72" fontWeight="700">Backend</text>
 			<polygon points={poly(...front)} style={{ fill: tint(PURPLE, 20) }} />
 			{[0, 1, 2, 3, 4, NEW_BAY].map((i) => {
 				const x = 20 + i * BAY, empty = i === NEW_BAY;

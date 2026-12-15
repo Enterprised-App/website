@@ -64,7 +64,7 @@ function Letters() {
 	const [version, setVersion] = useState(0); // bumping it throws away the edits
 	const [edited, setEdited] = useState(false);
 	return (
-		<div className="relative">
+		<div>
 			<Canvas key={version} onEdit={() => setEdited(true)} />
 			<div className="mt-2 flex h-8 items-center justify-center gap-3 text-[13px] text-muted max-sm:hidden">
 				{edited && <button type="button" onClick={() => { setVersion(version + 1); setEdited(false); }} className="cursor-pointer rounded-full border border-(--border) px-3 py-1 text-ink hover:bg-(--brand) hover:text-white">Reset</button>}
@@ -626,7 +626,7 @@ export function AgentStack() {
 	// Presses so far, per key. A new number restarts that cable's shock.
 	const [shocks, setShocks] = useState(KEYS.map(() => 0));
 	return (
-		<section className="relative overflow-hidden px-4 pt-4 pb-10 select-none md:pt-6 md:pb-14">
+		<section className="relative overflow-x-clip px-4 pt-4 pb-10 select-none md:pt-6 md:pb-14">
 			<div className="relative">
 				<h2 className="sr-only">Your website, run by agents</h2>
 				<div className="mx-auto max-w-[800px]">
@@ -658,7 +658,8 @@ export function AgentStack() {
 							{extra.node}
 						</svg>
 				</div>
-				<div className="mt-6 md:mt-8"><Letters /></div>
+				{/* above the sections that follow, so a letter carried down stays in view */}
+				<div className="relative z-10 mt-6 md:mt-8"><Letters /></div>
 			</div>
 		</section>
 	);

@@ -1,13 +1,13 @@
 ---
 title: API reference
-description: All 113 endpoints: the owner API, the public storefront API and the platform.
+description: All 123 endpoints: the owner API, the public storefront API and the platform.
 group: Developers
 order: 3
-lastReviewed: 2026-12-15
+lastReviewed: 2026-12-16
 tags: [developers, api, ai]
 ---
 
-All 113 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 123 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
 
@@ -156,6 +156,15 @@ Remove a product and its stock counts. Live after deploy.
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
 
+### import_products
+
+`POST /api/v1/stores/{slug}/admin/products/import` · full access key
+
+Add many products from an export file: Shopify or WooCommerce CSV, products.json, a WordPress XML export, or any spreadsheet with a name and a price column. Pass the file's text. Names already in the store are skipped. Returns how many were added and what was skipped, and why. Live after deploy.
+
+  - `slug` (string, in the path, required)
+  - `content` (string, required): The whole file, as text
+
 ### list_stock
 
 `GET /api/v1/stores/{slug}/admin/stock` · orders or full access key
@@ -168,11 +177,32 @@ Stock counts by product id or "id::choice". Untracked products aren't listed.
 
 `POST /api/v1/stores/{slug}/admin/stock` · orders or full access key
 
-Set how many are in stock. qty null or left out stops counting.
+Set how many are in stock, and optionally the level that triggers an inventory.low webhook. qty null or left out stops counting.
 
   - `slug` (string, in the path, required)
   - `item` (string, required): Product id, or "id::choice"
   - `qty` (number or null)
+  - `lowAt` (number): Warn when the count falls to this. 0 warns only at sold out.
+
+### adjust_stock
+
+`POST /api/v1/stores/{slug}/admin/stock/adjust` · orders or full access key
+
+Add or take off some stock, e.g. delta 20 when a delivery arrives or -1 for a damaged item. Safe to run at the same time as sales. The item must already be counted.
+
+  - `slug` (string, in the path, required)
+  - `item` (string, required): Product id, or "id::choice"
+  - `delta` (number, required): Whole number, negative to take off
+
+### list_stock_moves
+
+`GET /api/v1/stores/{slug}/admin/stock/moves` · orders or full access key
+
+Every change to stock, newest first: sale, release (an unpaid or cancelled order gave it back), adjust, import. They add up to the count.
+
+  - `slug` (string, in the path, required)
+  - `item` (string, query): Only this product id or "id::choice"
+  - `limit` (number, query): Default 50, at most 200
 
 ## Orders
 
@@ -209,13 +239,56 @@ Mark a paid order fulfilled (the buyer is emailed), a cash on delivery order ful
 
 `POST /api/v1/stores/{slug}/admin/orders/{order}/refunds` · orders or full access key · can't be undone
 
-Send money back through the gateway that took it and email the buyer. Leave amount out to refund all that's left. restock applies to a full refund.
+Send money back through the gateway that took it and email the buyer. Leave amount out to refund all that's left, or give lines to refund just those items (their price after the order's discount, plus delivery if shipping is true). restock puts those items back in stock. A refund the gateway refuses is listed as failed and can be tried again.
 
   - `slug` (string, in the path, required)
   - `order` (string, in the path, required): Order id (ord_…) or number (1001)
   - `amount` (number): Paise
   - `reason` (string)
   - `restock` (boolean)
+  - `lines` (array): [{ id: "tee::M", qty: 1 }]: ids as in get_order lines
+  - `shipping` (boolean): Also refund the delivery charge, with lines
+
+### list_return_requests
+
+`GET /api/v1/stores/{slug}/admin/returns` · orders or full access key
+
+Return requests from shoppers, newest first, with the order number and the items.
+
+  - `slug` (string, in the path, required)
+  - `status` (`requested` or `approved` or `rejected` or `refunding` or `refunded`, query)
+
+### approve_return
+
+`POST /api/v1/stores/{slug}/admin/returns/{id}/approve` · orders or full access key
+
+Accept a return request. The buyer is emailed.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `note` (string): Shown to the buyer, e.g. where to send it
+
+### reject_return
+
+`POST /api/v1/stores/{slug}/admin/returns/{id}/reject` · orders or full access key
+
+Turn a return request down. The buyer is emailed the note.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `note` (string): Why
+
+### refund_return
+
+`POST /api/v1/stores/{slug}/admin/returns/{id}/refund` · orders or full access key · can't be undone
+
+Refund an approved return once the items are back: refunds those items through the gateway and puts them back in stock (restock false if they can't be resold).
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `restock` (boolean): Default true
+  - `amount` (number): Paise, to refund a different amount
+  - `shipping` (boolean)
 
 ### list_customers
 
@@ -632,7 +705,7 @@ Call an https URL when something happens. Returns the signing secret once.
 
   - `slug` (string, in the path, required)
   - `url` (string, required)
-  - `events` (array, required): From: "order.paid", "order.refunded", "entry.created", "lead.created", "member.created", "newsletter.subscribed"
+  - `events` (array, required): From: "order.paid", "order.refunded", "return.requested", "return.approved", "inventory.low", "inventory.out", "inventory.adjusted", "entry.created", "lead.created", "member.created", "newsletter.subscribed"
 
 ### test_webhook
 
@@ -717,6 +790,15 @@ One product.
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required)
 
+### GET /products/{id}/availability
+
+`GET /api/v1/stores/{slug}/products/{id}/availability`
+
+Whether a product and each of its choices can be bought now: { available, choices: [{ value, available }] }.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required)
+
 ### POST /cart
 
 `POST /api/v1/stores/{slug}/cart`
@@ -746,6 +828,24 @@ Confirm an online payment: { orderId, paymentId?, signature? }.
 `GET /api/v1/stores/{slug}/orders/{ref}`
 
 A buyer's own order; needs ?email= matching the order.
+
+  - `slug` (string, in the path, required)
+  - `ref` (string, in the path, required)
+
+### GET /orders/{ref}/returns
+
+`GET /api/v1/stores/{slug}/orders/{ref}/returns`
+
+A buyer's return requests on their order; needs ?email=.
+
+  - `slug` (string, in the path, required)
+  - `ref` (string, in the path, required)
+
+### POST /orders/{ref}/returns
+
+`POST /api/v1/stores/{slug}/orders/{ref}/returns`
+
+Ask to return items: { email, lines: [{ id, qty }], reason? }. Needs the order's email; allowed for a few days after payment (commerce.returns.days, default 7).
 
   - `slug` (string, in the path, required)
   - `ref` (string, in the path, required)

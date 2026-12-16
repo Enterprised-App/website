@@ -3,7 +3,7 @@ title: "Building with AI agents"
 description: "What an AI agent needs to manage a store: how to connect, the rules, common jobs and every operation."
 ---
 
-_Last reviewed 2026-12-15_
+_Last reviewed 2026-12-16_
 
 Enterprised runs online stores for Indian sellers. You can manage a whole store through two equal doors: MCP tools, or REST. Every owner operation below exists in both, under the same name.
 
@@ -50,17 +50,24 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `list_products` · `GET /products`: Every product with its price in paise.
 - `get_product` · `GET /products/{id}`: One product. Input: id.
 - `create_product` · `POST /products`: Add a product. Returns it with its new id. Live after deploy. Input: name, price, description?, image?, inStock?, choiceLabel?, choiceValues?, seoTitle?, seoDescription?, hsn?, gst?.
+- `import_products` · `POST /products/import`: Add many products from an export file: Shopify or WooCommerce CSV, products.json, a WordPress XML export, or any spreadsheet with a name and a price column. Pass the file's text. Names already in the store are skipped. Returns how many were added and what was skipped, and why. Live after deploy. Input: content.
 - `update_product` · `PATCH /products/{id}`: Change some fields of a product. Live after deploy. Input: id, name?, price?, description?, image?, inStock?, choiceLabel?, choiceValues?, seoTitle?, seoDescription?, hsn?, gst?.
 - `delete_product` ⚠️ confirm · `DELETE /products/{id}`: Remove a product and its stock counts. Live after deploy. Input: id.
 - `list_stock` · `GET /stock` · orders key: Stock counts by product id or "id::choice". Untracked products aren't listed.
-- `set_stock` · `POST /stock` · orders key: Set how many are in stock. qty null or left out stops counting. Input: item, qty?.
+- `set_stock` · `POST /stock` · orders key: Set how many are in stock, and optionally the level that triggers an inventory.low webhook. qty null or left out stops counting. Input: item, qty?, lowAt?.
+- `adjust_stock` · `POST /stock/adjust` · orders key: Add or take off some stock, e.g. delta 20 when a delivery arrives or -1 for a damaged item. Safe to run at the same time as sales. The item must already be counted. Input: item, delta.
+- `list_stock_moves` · `GET /stock/moves` · orders key: Every change to stock, newest first: sale, release (an unpaid or cancelled order gave it back), adjust, import. They add up to the count. Input: item?, limit?.
 
 ### Orders
 
 - `list_orders` · `GET /orders` · orders key: Orders, newest first. Amounts in paise. Input: status?, limit?.
 - `get_order` · `GET /orders/{order}` · orders key: One order with items, buyer, address, refunds, disputes and invoice link. Input: order.
 - `set_order_status` ⚠️ confirm · `PATCH /orders/{order}` · orders key: Mark a paid order fulfilled (the buyer is emailed), a cash on delivery order fulfilled once delivered and paid, or cancel one that isn't fulfilled (stock goes back). Cancelling doesn't refund. Input: order, status.
-- `refund_order` ⚠️ confirm · `POST /orders/{order}/refunds` · orders key: Send money back through the gateway that took it and email the buyer. Leave amount out to refund all that's left. restock applies to a full refund. Input: order, amount?, reason?, restock?.
+- `refund_order` ⚠️ confirm · `POST /orders/{order}/refunds` · orders key: Send money back through the gateway that took it and email the buyer. Leave amount out to refund all that's left, or give lines to refund just those items (their price after the order's discount, plus delivery if shipping is true). restock puts those items back in stock. A refund the gateway refuses is listed as failed and can be tried again. Input: order, amount?, reason?, restock?, lines?, shipping?.
+- `list_return_requests` · `GET /returns` · orders key: Return requests from shoppers, newest first, with the order number and the items. Input: status?.
+- `approve_return` · `POST /returns/{id}/approve` · orders key: Accept a return request. The buyer is emailed. Input: id, note?.
+- `reject_return` · `POST /returns/{id}/reject` · orders key: Turn a return request down. The buyer is emailed the note. Input: id, note?.
+- `refund_return` ⚠️ confirm · `POST /returns/{id}/refund` · orders key: Refund an approved return once the items are back: refunds those items through the gateway and puts them back in stock (restock false if they can't be resold). Input: id, restock?, amount?, shipping?.
 - `list_customers` · `GET /customers` · orders key: Customers with paid order count and spend (paise).
 
 ### Checkout and GST
@@ -138,10 +145,13 @@ No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 - `GET /`: Store name, tagline, currency, website and payment provider.
 - `GET /products`: Every product. Prices in the currency's minor units.
 - `GET /products/{id}`: One product.
+- `GET /products/{id}/availability`: Whether a product and each of its choices can be bought now: \{ available, choices: [\{ value, available \}] \}.
 - `POST /cart`: Price a cart: \{ items: [\{ id, qty \}], coupon?, buyer?: \{ email, state, city, pincode \}, method?: "cod" \}. Returns lines, discount, shipping, codFee, tax and total.
 - `POST /checkout`: Place an order: \{ items, customer, coupon?, method?: "cod", idempotencyKey?, returnUrl? \}. Online orders return what the payment provider's checkout needs.
 - `POST /checkout/verify`: Confirm an online payment: \{ orderId, paymentId?, signature? \}.
 - `GET /orders/{ref}`: A buyer's own order; needs ?email= matching the order.
+- `GET /orders/{ref}/returns`: A buyer's return requests on their order; needs ?email=.
+- `POST /orders/{ref}/returns`: Ask to return items: \{ email, lines: [\{ id, qty \}], reason? \}. Needs the order's email; allowed for a few days after payment (commerce.returns.days, default 7).
 - `GET /invoice/{order}`: Printable invoice or credit note; needs the signed ?t= from the buyer's link.
 - `POST /webhooks/{provider}`: Payment, refund and dispute events from razorpay, cashfree or stripe. Signed by the provider.
 - `GET /reviews`: Reviews of a product: ?product=\<id>.

@@ -120,7 +120,7 @@ export const features: Feature[] = [
 		steps: ["Open Integrations and choose Razorpay or Cashfree.", "Paste your API keys.", "Choose which one to use at checkout and publish."],
 		faq: [
 			["Does Enterprised charge a percentage?", "No. The gateway charges its own fee. Enterprised charges only your plan."],
-			["Can I refund from Enterprised?", "Refund in your gateway's dashboard, then cancel the order in Enterprised."],
+			["Can I refund from Enterprised?", "Yes. Open the order, choose Refund, and the money goes back through Razorpay, Cashfree or Stripe, whichever took it. You can refund a part, or just some of the items and put them back in stock. The buyer is emailed and a GST credit note is made. For cash on delivery it only records the refund, because you return that money yourself."],
 		],
 		posts: ["razorpay-vs-cashfree-for-your-online-store", "how-much-does-an-online-store-cost-in-india"],
 	},
@@ -156,7 +156,7 @@ export const features: Feature[] = [
 		],
 		steps: ["Open Agent in app.enterprised.app and create a token.", "Run: claude mcp add --transport http enterprised https://app.enterprised.app/mcp --header \"Authorization: Bearer <token>\"", "Ask Claude about your store."],
 		faq: [
-			["Can it refund customers?", "No. It can cancel an order, but refunds happen in your payment gateway."],
+			["Can it refund customers?", "Yes, with refund_order or refund_return. It refunds through your payment gateway and emails the buyer. The operations are marked as not reversible, so most assistants ask you first."],
 			["Are file changes live at once?", "No. Changes go live when you or the assistant deploy."],
 		],
 		posts: ["make-your-online-store-agent-friendly"],

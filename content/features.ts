@@ -120,7 +120,7 @@ export const features: Feature[] = [
 		steps: ["Open Integrations and choose Razorpay or Cashfree.", "Paste your API keys.", "Choose which one to use at checkout and publish."],
 		faq: [
 			["Does Enterprised charge a percentage?", "No. The gateway charges its own fee. Enterprised charges only your plan."],
-			["Can I refund from Enterprised?", "Yes. Refund all or part of an order from its page, and the money goes back through the gateway that took it."],
+			["Can I refund from Enterprised?", "Yes. Open the order, choose Refund, and the money goes back through Razorpay, Cashfree or Stripe, whichever took it. You can refund a part, or just some of the items and put them back in stock. The buyer is emailed and a GST credit note is made. For cash on delivery it only records the refund, because you return that money yourself."],
 			["Is cash on delivery supported?", "Yes, with an optional fee, order limits and pincode rules."],
 		],
 		posts: ["razorpay-vs-cashfree-for-your-online-store", "how-much-does-an-online-store-cost-in-india"],

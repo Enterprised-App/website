@@ -19,7 +19,7 @@ export const meta = (_: Route.MetaArgs) => [
 const EVERY: [string, string][] = [
 	["Build on a preview link", "Your old store keeps selling while you set up the new one."],
 	["Bring your data", "Products, customers and URLs come across; we help where there's no importer."],
-	["Keep your rankings", "Old URLs redirect (301) to their new pages, and you resubmit your sitemap."],
+	["Keep your rankings", "You add 301 redirects from your old URLs (Shopify's redirect export can be imported), and you resubmit your sitemap."],
 	["Switch when ready", "Point your domain at Enterprised outside a sale. No downtime."],
 ];
 const faq = [

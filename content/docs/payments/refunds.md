@@ -3,7 +3,7 @@ title: Refunds
 description: Refund all or part of an order from your store admin, and see payment disputes.
 group: Payments
 order: 5
-lastReviewed: 2026-12-17
+lastReviewed: 2026-12-18
 tags: [payments]
 ---
 
@@ -29,7 +29,11 @@ In your Razorpay dashboard, tick **refund.processed**, **refund.failed** and the
 
 ## Payment disputes
 
-When a buyer's bank disputes a payment, the order shows it with the date to reply by, and you get an email and a notification on the iPhone app if you use it. Send your proof from your gateway's dashboard.
+When a buyer's bank disputes a payment, you can't refund that order until the dispute is answered, so the buyer isn't paid twice. See [Disputes and chargebacks](/docs/payments/disputes).
+
+## Part-paid cash on delivery orders
+
+If a buyer paid part of a cash on delivery order online, the gateway can only return that part. The refund records the rest as an amount you return by hand.
 
 ## If a refund fails
 
@@ -38,5 +42,6 @@ When a buyer's bank disputes a payment, the order shows it with the date to repl
 
 ## Related
 
+- [Disputes and chargebacks](/docs/payments/disputes)
 - [Credit notes and returns](/docs/gst-and-invoices/credit-notes-and-returns)
 - [Order lifecycle](/docs/orders-and-shipping/order-lifecycle)

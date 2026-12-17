@@ -131,7 +131,7 @@ export const integrations: Integration[] = [
 	{ slug: "whatsapp", name: "WhatsApp", category: "Marketing", logo: "whatsapp", status: "soon",
 		text: "Order updates and chats with customers on WhatsApp.",
 		lead: "Send order updates and talk to customers on WhatsApp, from your store.",
-		does: ["Order confirmation, dispatch and delivery updates on WhatsApp", "Chat with customers from your admin", "Abandoned checkout reminders"],
+		does: ["Order confirmation, dispatch and delivery updates on WhatsApp", "Chat with customers from your admin", "Abandoned cart reminders on WhatsApp (coming soon; email reminders already work)"],
 		steps: [["Set up WhatsApp Business", "Register a WhatsApp Business account through Meta."], ["Connect it", "Open WhatsApp under Integrations and connect your number."], ["Choose messages", "Turn on the order updates you want to send; message templates are approved by Meta."]],
 		faq: [["Does WhatsApp charge per message?", "Meta charges for some conversations; you will see the cost before anything is sent."]] },
 	{ slug: "instagram", name: "Instagram", category: "Marketing", logo: "instagram", status: "soon",

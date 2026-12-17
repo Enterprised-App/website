@@ -12,7 +12,7 @@ export type Migration = {
 
 const usual = (theme: string): [string, string][] => [
 	["Products and variants", "Yes, from your export"], ["Categories or collections", "Yes"], ["Customers", "Yes, where your platform can export them"],
-	["Past orders", "On request, for your records"], ["Old URLs", "Kept or redirected (301) so search traffic stays"], ["Theme and design", theme], ["Apps and plugins", "Rebuilt with built-in features or integrations"],
+	["Past orders", "On request, for your records"], ["Old URLs", "Redirected (301) by you, one by one or from a CSV, so search traffic stays"], ["Theme and design", theme], ["Apps and plugins", "Rebuilt with built-in features or integrations"],
 ];
 const commonFaq = (name: string): [string, string][] => [
 	[`Will my store go offline while I move from ${name}?`, "No. You build and test on a preview link, and switch your domain only when you're ready."],
@@ -22,7 +22,7 @@ const commonFaq = (name: string): [string, string][] => [
 
 export const migrations: Migration[] = [
 	{ slug: "shopify", name: "Shopify", logo: "shopify", how: "importer", href: "/migrate-from-shopify", vs: "shopify",
-		line: "Import products, customers and orders, with redirects for your old URLs.", exportSteps: [], moves: [], faq: [] },
+		line: "Import products, then add redirects for your old URLs.", exportSteps: [], moves: [], faq: [] },
 	{ slug: "woocommerce", name: "WooCommerce", logo: "woocommerce", how: "assisted", vs: "woocommerce",
 		line: "Export products from WordPress and bring your catalogue across.",
 		exportSteps: [["Export your products", "In WordPress, open Products, choose Export and download the CSV. It includes variations and categories."], ["Export customers and orders", "WooCommerce doesn't export these on its own; use an export plugin you trust, or ask us."], ["List your top URLs", "From Google Search Console, note your most-visited product and category pages so you can check their redirects."]],

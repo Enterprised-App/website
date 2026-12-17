@@ -1,9 +1,10 @@
 {
   "title": "Developers",
   "pages": [
-    "ai-agents",
     "mcp-server",
     "claude-in-your-admin",
+    "shopper-agents",
+    "ai-agents",
     "api-overview",
     "api-reference",
     "authentication-and-scopes",

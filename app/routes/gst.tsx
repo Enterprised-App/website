@@ -13,7 +13,7 @@ export default function Gst() {
 			<h1 className="text-2xl sm:text-4xl font-medium md:text-5xl">Invoices your accountant will not argue with</h1>
 			<div className="mt-10 grid gap-8 md:grid-cols-2">
 				<div className="tabular rounded-card bg-surface p-5 text-sm" aria-label="Sample invoice">
-					<p className="font-bold">Sample Store · Tax invoice INV-0001</p>
+					<p className="font-bold">Sample Store · Tax invoice INV/26-27/00001</p>
 					<p className="text-muted">GSTIN 29ABCDE1234F1Z5 (sample)</p>
 					<table className="mt-3 w-full"><thead><tr className="text-left"><th>Item</th><th>HSN</th><th className="text-right">Taxable</th></tr></thead>
 						<tbody><tr><td>Cotton kurta</td><td>6104</td><td className="text-right">₹1,000.00</td></tr>

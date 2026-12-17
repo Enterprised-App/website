@@ -16,7 +16,7 @@ function parse(path: string, src: string): Doc {
 	};
 }
 
-const groupOrder = ["Getting started","Payments","GST and invoices","Orders and shipping","Email and WhatsApp","Migrate from Shopify","Data and backups","Account and billing","Developers","Trust"];
+const groupOrder = ["Getting started","Payments","GST and invoices","Orders and shipping","Sell and market","Email and WhatsApp","Migrate from Shopify","Data and backups","Account and billing","Developers","Trust"];
 export const docs = Object.entries(files).map(([p, s]) => parse(p, s))
 	.sort((a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group) || a.order - b.order);
 

@@ -10,7 +10,7 @@ export type Integration = {
 	faq: [string, string][];
 	docs?: string;
 };
-export const categories = ["Payments", "Shipping", "AI", "Marketing", "Notifications", "Storage", "Analytics", "Accounting"] as const;
+export const categories = ["Payments", "Shipping", "AI", "Marketing", "Notifications", "Storage", "Code", "Analytics", "Accounting"] as const;
 export type Category = (typeof categories)[number];
 
 const D = "https://docs.enterprised.app/docs";
@@ -159,6 +159,12 @@ export const integrations: Integration[] = [
 		does: ["New uploads from the editor and Media go to your bucket", "Files are served through your store, so the bucket can stay private", "Files you uploaded before keep working from Enterprised storage", "Keys are checked with Backblaze when you save them and stored encrypted"],
 		steps: [["Create a bucket", "In Backblaze, create a private bucket and note its S3 endpoint, for example https://s3.us-west-004.backblazeb2.com."], ["Create an application key", "Under Application Keys, add a key with read and write access to that bucket. The master key does not work with the S3 API."], ["Connect it in Enterprised", "Open Backblaze B2 under Integrations in your store admin, paste the bucket name, endpoint, key ID and key. Enterprised checks them before saving."], ["Upload as usual", "Media shows where new uploads go. Disconnect any time to go back to Enterprised storage."]],
 		faq: [["Do I have to use Backblaze?", "No. Uploads use Enterprised storage by default. Backblaze is for stores that want files in their own account."], ["What happens to files I uploaded before?", "They stay in Enterprised storage and keep working. Only new uploads go to your bucket."], ["Who bills me for Backblaze storage?", "Backblaze bills you directly for your bucket."]] },
+	{ slug: "github", name: "GitHub", category: "Code", logo: "github", status: "available",
+		text: "Keep your store's files in a GitHub repo, with a history of every change.",
+		lead: "Connect a GitHub repo so your team can change the store the way they change code, or start from someone else's repo. Every change is also saved in History inside Enterprised.",
+		does: ["Pull a repo's store.json, custom.css and other text files into your store, public repos with no token", "Pull automatically the moment anyone pushes to the branch", "Push your store's files back to the repo as one commit", "Every change, from you, an agent or GitHub, is kept in History and can be restored", "Tokens are checked with GitHub when you save them and stored encrypted"],
+		steps: [["Pick a repo", "Use your own, or a public one to start from. The files sit at the top of the repo, or in a folder you name."], ["Connect it in Enterprised", "Open GitHub under Integrations in your store admin and paste the repo name. Add a fine-grained token with Contents: read and write for a private repo or to push."], ["Pull or push", "Open History in your store admin and press Pull from GitHub or Push to GitHub."], ["Optional: pull on every push", "In the repo's Settings, Webhooks, add the URL shown on the integration page with a secret, and paste the same secret into Enterprised."]],
+		faq: [["Do I need GitHub?", "No. History works without it: every save is kept and can be restored. GitHub is for teams and for starting from a repo."], ["Can pulling delete my files?", "No. Pulling adds and updates files and never deletes one. Older versions stay in History."], ["Who can change my store through GitHub?", "Anyone who can push to the branch you connected, so give it to people you trust."], ["Does it run code from the repo?", "No. Only your files are stored. Hosting stores and projects starts when Workers for Platforms is enabled."]] },
 	{ slug: "google-analytics", name: "Google Analytics", category: "Analytics", logo: "googleanalytics", status: "soon",
 		text: "See where visitors come from and what they buy.",
 		lead: "See where your visitors come from, what they look at and what they buy, with Google Analytics on your store.",

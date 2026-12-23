@@ -9,7 +9,6 @@ const NAV = [
 const STATS = [["Products", "6"], ["Orders", "44"], ["Revenue", "₹60,343.00"], ["Average order", "₹1,371.43"]];
 const DAYS = [50, 52, 18, 8, 90, 56, 8, 12, 24, 42, 58, 52, 40, 36, 38, 52, 50, 40, 22, 16, 18, 30, 46, 34, 4, 0, 0, 0, 0, 0];
 const REVIEWS = [["Priya", "Best beans I've had in months."], ["Karan", "Arrived fresh, and the grind was right."], ["Meera", "My Monday morning sorted."]];
-const PRODUCTS = [["House blend", "house-blend", "Best beans I've had in months."], ["Single origin", "single-origin", "Bright, and arrived fresh."], ["Cold brew pack", "cold-brew-pack", "My Monday morning sorted."]];
 const COMMANDS = [
 	{ say: "Add a review section to my products.", reply: "Done. Every product page now has a reviews section.", view: "product" },
 	{ say: "Show the latest reviews on my dashboard.", reply: "Added. Your dashboard now lists the newest reviews.", view: "dashboard" },
@@ -28,7 +27,7 @@ const Bubble = ({ me, children }: { me?: boolean; children: React.ReactNode }) =
 );
 
 export function DashboardShowcase() {
-	const final = { msgs: COMMANDS.flatMap((c): Msg[] => [{ me: true, text: c.say }, { text: c.reply }]).slice(-3), typed: "", thinking: false, applied: 3, view: "home" as View };
+	const final = { msgs: COMMANDS.flatMap((c): Msg[] => [{ me: true, text: c.say }, { text: c.reply }]).slice(-3), typed: "", thinking: false, applied: 3, scroll: false, view: "home" as View };
 	const [s, setS] = useState(final); // the finished picture, which is what you get without scripts or with reduced motion
 	const root = useRef<HTMLElement>(null);
 	useEffect(() => {
@@ -39,7 +38,7 @@ export function DashboardShowcase() {
 		const add = (m: Msg) => !dead && setS((o) => ({ ...o, msgs: [...o.msgs, m].slice(-4) }));
 		const play = async () => {
 			while (!dead) {
-				set({ msgs: [], typed: "", thinking: false, applied: 0, view: "dashboard" });
+				set({ msgs: [], typed: "", thinking: false, applied: 0, scroll: false, view: "dashboard" });
 				await sleep(700);
 				for (const [i, c] of COMMANDS.entries()) {
 					for (let k = 1; k <= c.say.length && !dead; k++) { set({ typed: c.say.slice(0, k) }); await sleep(11); }
@@ -48,7 +47,8 @@ export function DashboardShowcase() {
 					await sleep(250); set({ thinking: true }); await sleep(750); set({ thinking: false });
 					add({ text: c.reply });
 					await sleep(350);
-					set({ view: c.view }); await sleep(c.view === "dashboard" ? 0 : 450);
+					set({ view: c.view }); await sleep(c.view === "dashboard" ? 0 : 600);
+					if (c.view === "product") { set({ scroll: true }); await sleep(1100); } // open the product page, scroll down, then add the section
 					set({ applied: i + 1 });
 					await sleep(i === 0 ? 1700 : 1900);
 					if (i === 0) { set({ view: "dashboard" }); await sleep(1300); } // the reviews are set up on the site, then it shows on the dashboard
@@ -58,11 +58,11 @@ export function DashboardShowcase() {
 		};
 		const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); void play(); } });
 		o.observe(root.current!);
-		set({ msgs: [], typed: "", thinking: false, applied: 0, view: "dashboard" }); // start from the empty picture until it scrolls into view
+		set({ msgs: [], typed: "", thinking: false, applied: 0, scroll: false, view: "dashboard" }); // start from the empty picture until it scrolls into view
 		return () => { dead = true; o.disconnect(); };
 	}, []);
 	const line = curve(DAYS, 1000, 150);
-	const { applied, view } = s;
+	const { applied, view, scroll } = s;
 	return (
 		<section ref={root} className="wrap w-full max-w-[1180px]" aria-label="An agent changes a store's dashboard and website when you ask">
 			<div className="rounded-[28px] bg-[#3a14e0] p-3 sm:p-5 md:p-7">
@@ -135,29 +135,33 @@ export function DashboardShowcase() {
 						) : (
 							<div key={view} className="showcase-in min-h-[540px] bg-surface p-4 md:p-6">
 								<div className="overflow-hidden rounded-xl bg-white ring-1 ring-black/10">
-									<div className="flex items-center gap-2 border-b border-black/5 px-3 py-2"><span className="flex gap-1.5">{[0, 1, 2].map((d) => <span key={d} className="size-2.5 rounded-full bg-black/10" />)}</span><span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-surface px-3 py-1 text-[12px] text-muted">enterprised-demo.stores.enterprised.app{view === "product" ? "/products" : ""}</span></div>
+									<div className="flex items-center gap-2 border-b border-black/5 px-3 py-2"><span className="flex gap-1.5">{[0, 1, 2].map((d) => <span key={d} className="size-2.5 rounded-full bg-black/10" />)}</span><span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-surface px-3 py-1 text-[12px] text-muted">enterprised-demo.stores.enterprised.app{view === "product" ? "/products/house-blend" : ""}</span></div>
 									<div className="flex items-center justify-between px-6 py-4 text-[14px]"><span className="font-semibold">Hill Roast Coffee</span><span className="flex gap-5 text-muted"><span>Shop</span><span>Cart</span></span></div>
 									{view === "product" ? (
-										<div className="grid gap-3 px-4 pb-5 pt-1 sm:grid-cols-3 max-sm:[&>*:nth-child(n+2)]:hidden">
-											{PRODUCTS.map(([name, path, q], i) => (
-												<div key={path} className="overflow-hidden rounded-lg ring-1 ring-black/10">
-													<div className="truncate bg-surface px-2.5 py-1 text-[10px] text-muted">/products/{path}</div>
-													<div className="p-3">
-														<div className="aspect-[5/3] rounded-md bg-surface" />
-														<div className="mt-2 text-[14px] font-medium">{name}</div>
-														<span className="mt-1.5 inline-block rounded-full bg-brand px-3 py-1 text-[11px] font-medium text-white">Add to cart</span>
-													</div>
-													<div className="min-h-[118px] border-t border-black/5 px-3 py-2.5">
-														{applied >= 1 && (
-															<div className="showcase-in" style={{ animationDelay: `${i * 0.22}s` }}>
-																<div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-wide text-muted"><span>Reviews</span><span className="normal-case tracking-normal text-ink">★★★★★</span></div>
-																<div className="mt-1.5 rounded-md bg-surface p-2 text-[11px] leading-snug">“{q}”</div>
-																<span className="mt-1.5 inline-block rounded-full border border-black/10 px-2.5 py-0.5 text-[11px]">Write a review</span>
-															</div>
-														)}
+										<div className="h-[310px] overflow-hidden">
+											<div className="transition-transform duration-1000 ease-in-out" style={{ transform: scroll ? "translateY(-262px)" : "none" }}>
+												<div className="grid gap-5 px-6 pb-4 pt-1 sm:grid-cols-2">
+													<div className="aspect-[4/3] rounded-lg bg-surface" />
+													<div className="self-center">
+														<div className="text-2xl font-medium tracking-tight">House blend</div>
+														<div className="mt-1 text-[14px] text-muted">Whole beans, 250 g</div>
+														<span className="mt-4 inline-block rounded-full bg-brand px-5 py-2 text-[14px] font-medium text-white">Add to cart</span>
 													</div>
 												</div>
-											))}
+												<div className="space-y-1.5 px-6 pb-5 text-[13px] text-muted">
+													<div className="h-2 w-full rounded bg-surface" /><div className="h-2 w-11/12 rounded bg-surface" /><div className="h-2 w-2/3 rounded bg-surface" />
+													<div className="pt-3 text-ink">Roast: medium · Notes: cocoa, hazelnut</div>
+												</div>
+												<div className="min-h-[190px] border-t border-black/5 px-6 py-4">
+													{applied >= 1 && (
+														<div className="showcase-in">
+															<div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-wide text-muted"><span>Reviews</span><span className="normal-case tracking-normal text-ink">★★★★★ 3 reviews</span></div>
+															<div className="mt-2 grid gap-2 sm:grid-cols-2">{REVIEWS.slice(0, 2).map(([n, q]) => <div key={n} className="rounded-lg bg-surface px-3 py-2 text-[13px]">“{q}”<div className="mt-1 text-[12px] text-muted">{n} · ★★★★★</div></div>)}</div>
+															<span className="mt-3 inline-block rounded-full border border-black/10 px-3 py-1 text-[12px]">Write a review</span>
+														</div>
+													)}
+												</div>
+											</div>
 										</div>
 									) : (
 										<>

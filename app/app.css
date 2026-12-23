@@ -342,3 +342,10 @@ img, svg { -webkit-user-drag: none; user-select: none; }
 .stack-spark { opacity: 0; animation: stack-spark .45s ease-out .6s; }
 @keyframes stack-shock { to { stroke-dashoffset: -100; } }
 @keyframes stack-spark { from { opacity: 1; scale: .3; } to { opacity: 0; scale: 1.2; } }
+/* The home page's dashboard demo: what an agent just changed flashes, and new things slide in. */
+@keyframes showcase-flash { from { background-color: #e4dfff; } to { background-color: transparent; } }
+@keyframes showcase-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes showcase-dots { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.showcase-flash { animation: showcase-flash 1.6s ease-out; }
+.showcase-in { animation: showcase-in .5s ease-out both; }
+.showcase-dot { animation: showcase-dots 1s infinite; }

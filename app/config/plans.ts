@@ -103,3 +103,21 @@ export function compare(sales: number, orderCount?: number) {
 }
 
 export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+// Usage rates (₹, ex GST). Each is priced at least 3.3x what it costs us (cost: Workers for Platforms overage $0.30 per million requests plus CPU at 10 ms a request,
+// Gemini 2.5 Flash-Lite output $0.40 per million tokens, Cloudflare Email Sending $0.35 per 1,000, all at ₹85 to $1), so every unit keeps a 70% margin.
+// Metering and overage billing are not live yet: the page says so. Only the AI chat allowance is enforced today.
+export const USD_RATE = 85; // ₹ per US$, the same rate the app uses for its price parity
+export const usageRates = [
+	{ unit: "Requests", what: "Store pages, API and MCP calls, dashboard reads", perMillion: 149, perThousand: 0.149 },
+	{ unit: "AI chat tokens", what: "The shopper chat on your store", perMillion: 120, perThousand: 0.12 },
+	{ unit: "Emails sent", what: "Order mail, cart recovery, campaigns", perMillion: 110000, perThousand: 110 },
+] as const;
+/** Included each month: requests, AI chat tokens, emails. A lead website gets half. Free has no AI chat. */
+export const allowances: Record<PlanId, [number, number, number]> = {
+	free: [100_000, 0, 100], starter: [1_000_000, 1_000_000, 1_000], growth: [3_000_000, 2_000_000, 4_000], scale: [10_000_000, 5_000_000, 12_000],
+};
+// Convex, from https://www.convex.dev/pricing (US East, checked 24 December 2026). Their other regions cost 1.3x. Recheck quarterly.
+export const CONVEX_CHECKED_ON = "24 December 2026";
+export const CONVEX_SOURCE = "https://www.convex.dev/pricing";
+export const convex = { callsStarter: 2.2, callsPro: 2, seatPro: 25, includedCallsPro: 25_000_000, includedCallsFree: 1_000_000 };

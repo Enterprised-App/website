@@ -4,6 +4,7 @@ import { site } from "../config/site";
 import { BADGE_DISCOUNT, CREDIT_PRICE, type Interval, type Kind, customPrice, featureGroups, GST_PERCENT, plans } from "../config/plans";
 import { useCurrency, useMoney } from "../lib/currency";
 import { PlanCards, useTaxNote } from "../components/pricing";
+import { UsageRates } from "../components/usage-rates";
 import { en } from "../../content/en";
 import { Accordion, Button, TextLink } from "../components/ui";
 import { NoFeeSection, RibbonEnd } from "../components/bits";
@@ -220,7 +221,7 @@ function Switch<T extends string>({ label, value, onChange, options }: { label: 
 
 export default function Pricing() {
 	const money = useMoney(), { cur } = useCurrency();
-	const [kind, setKind] = useState<Kind>("shop"), [interval, setInterval_] = useState<Interval>("month");
+	const [tab, setTab] = useState<"ecommerce" | "platform">("ecommerce"), [kind, setKind] = useState<Kind>("shop"), [interval, setInterval_] = useState<Interval>("month");
 	const cardsBox = useRef<HTMLDivElement>(null), page = useRef<PageDraw | null>(null);
 	const ld = {
 		"@context": "https://schema.org", "@graph": plans.map((p) => ({
@@ -231,6 +232,8 @@ export default function Pricing() {
 	return (
 		<>
 			<JsonLd data={ld} /><JsonLd data={faqLd(en.pricingFaq)} />
+			<div className="wrap flex justify-center pt-8"><Switch label="Pricing" value={tab} onChange={setTab} options={[["ecommerce", "E-commerce"], ["platform", "Platform usage"]]} /></div>
+			{tab === "platform" ? <UsageRates /> : <>
 			<section className="section wrap">
 				<div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
 					<div>
@@ -282,8 +285,8 @@ export default function Pricing() {
 					</div>
 				))}
 			</section>
-
 			<NoFeeSection points={en.noFee} />
+			</>}
 
 			<section className="section wrap prose-w">
 				<h2 className="mb-6 text-3xl font-medium">Pricing questions</h2>

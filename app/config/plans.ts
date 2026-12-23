@@ -104,20 +104,25 @@ export function compare(sales: number, orderCount?: number) {
 
 export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 
-// Usage rates (₹, ex GST). Each is priced at least 3.3x what it costs us (cost: Workers for Platforms overage $0.30 per million requests plus CPU at 10 ms a request,
-// Gemini 2.5 Flash-Lite output $0.40 per million tokens, Cloudflare Email Sending $0.35 per 1,000, all at ₹85 to $1), so every unit keeps a 70% margin.
-// Requests, emails and AI tokens are metered per store (app: workers/lib/usage.ts). Beyond the allowance is billed the next month to stores with autopay (app: workers/lib/billing.ts raiseUsageCharges); stores without autopay stop at it.
-export const USD_RATE = 85; // ₹ per US$, the same rate the app uses for its price parity
+// Usage rates, in US$ only. Each is priced at least 3.3x what it costs us (Workers for Platforms overage $0.30 per million requests plus CPU at 10 ms a request = $0.50,
+// Gemini 2.5 Flash-Lite output $0.40 per million tokens, Cloudflare Email Sending $0.35 per 1,000), so every unit keeps a 70% margin or more.
+// A store billed in another currency pays the equivalent at ₹85 to $1 (app: workers/lib/billing-pure.ts usageMinor). Mirrors the app's usage-pure.ts OVERAGE_USD.
 export const usageRates = [
-	{ unit: "Requests", what: "Store pages, API and MCP calls, dashboard reads", perMillion: 149, perThousand: 0.149 },
-	{ unit: "AI chat tokens", what: "The shopper chat on your store", perMillion: 120, perThousand: 0.12 },
-	{ unit: "Emails sent", what: "Order mail, cart recovery, campaigns", perMillion: 110000, perThousand: 110 },
+	{ unit: "Requests", what: "Store pages, API and MCP calls, dashboard reads", perMillion: 1.75, perThousand: 0.00175 },
+	{ unit: "AI chat tokens", what: "The shopper chat on your store", perMillion: 1.4, perThousand: 0.0014 },
+	{ unit: "Emails sent", what: "Order mail, cart recovery, campaigns", perMillion: 1300, perThousand: 1.3 },
 ] as const;
-/** Included each month: requests, AI chat tokens, emails. A lead website gets half. Free has no AI chat. */
-export const allowances: Record<PlanId, [number, number, number]> = {
-	free: [100_000, 0, 100], starter: [1_000_000, 1_000_000, 1_000], growth: [3_000_000, 2_000_000, 4_000], scale: [10_000_000, 5_000_000, 12_000],
+/** Object storage (Cloudflare R2: $0.0185 per GB-month, $4.50 per million writes and lists, $0.36 per million reads, no egress charge). Priced at 70% margin or more, in US$. */
+export const storageRates = { perGbMonth: 0.07, writesPerMillion: 16, readsPerMillion: 1.3 } as const;
+/** Included each month: requests, AI chat tokens, emails, object storage in GB, writes and lists, reads. A lead website gets half. Free has no AI chat. */
+export type Allowance = { requests: number; tokens: number; emails: number; storageGb: number; writes: number; reads: number };
+export const allowances: Record<PlanId, Allowance> = {
+	free: { requests: 100_000, tokens: 0, emails: 100, storageGb: 1, writes: 10_000, reads: 100_000 },
+	starter: { requests: 1_000_000, tokens: 1_000_000, emails: 1_000, storageGb: 10, writes: 50_000, reads: 500_000 },
+	growth: { requests: 3_000_000, tokens: 2_000_000, emails: 4_000, storageGb: 50, writes: 50_000, reads: 500_000 },
+	scale: { requests: 10_000_000, tokens: 5_000_000, emails: 12_000, storageGb: 75, writes: 50_000, reads: 500_000 },
 };
 // Convex, from https://www.convex.dev/pricing (US East, checked 24 December 2026). Their other regions cost 1.3x. Recheck quarterly.
 export const CONVEX_CHECKED_ON = "24 December 2026";
 export const CONVEX_SOURCE = "https://www.convex.dev/pricing";
-export const convex = { callsStarter: 2.2, callsPro: 2, seatPro: 25, includedCallsPro: 25_000_000, includedCallsFree: 1_000_000 };
+export const convex = { callsStarter: 2.2, callsPro: 2, seatPro: 25, includedCallsPro: 25_000_000, includedCallsFree: 1_000_000, filePerGbPro: 0.03, egressPerGbPro: 0.12 };

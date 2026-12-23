@@ -221,7 +221,7 @@ function Switch<T extends string>({ label, value, onChange, options }: { label: 
 
 export default function Pricing() {
 	const money = useMoney(), { cur } = useCurrency();
-	const [tab, setTab] = useState<"ecommerce" | "platform">("ecommerce"), [kind, setKind] = useState<Kind>("shop"), [interval, setInterval_] = useState<Interval>("month");
+	const [tab, setTab] = useState<"usage" | "ecommerce">("usage"), [kind, setKind] = useState<Kind>("shop"), [interval, setInterval_] = useState<Interval>("month");
 	const cardsBox = useRef<HTMLDivElement>(null), page = useRef<PageDraw | null>(null);
 	const ld = {
 		"@context": "https://schema.org", "@graph": plans.map((p) => ({
@@ -232,8 +232,8 @@ export default function Pricing() {
 	return (
 		<>
 			<JsonLd data={ld} /><JsonLd data={faqLd(en.pricingFaq)} />
-			<div className="wrap flex justify-center pt-8"><Switch label="Pricing" value={tab} onChange={setTab} options={[["ecommerce", "E-commerce"], ["platform", "Platform usage"]]} /></div>
-			{tab === "platform" ? <UsageRates /> : <>
+			<div className="wrap flex justify-center pt-8"><Switch label="Pricing" value={tab} onChange={setTab} options={[["usage", "Pay per usage"], ["ecommerce", "E-commerce"]]} /></div>
+			{tab === "usage" ? <UsageRates /> : <>
 			<section className="section wrap">
 				<div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
 					<div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LINES } from "./blueprint-letters";
+import { PREFIX, WORDS } from "./hero-words";
 
 const PURPLE = "#5b1cf0", GREEN = "#3fd06b", CYAN = "#3cc4ee", YELLOW = "#f2b522", PINK = "#ee3a78";
 const PALETTE = [PURPLE, GREEN, CYAN, YELLOW, PINK];
@@ -12,8 +13,24 @@ type Cmd = { c: string; pts: Pt[] };
 const hue = (l: number, g: number) => PALETTE[(g + l * 2) % PALETTE.length];
 const edge = (color: string) => `color-mix(in srgb, ${color} 60%, black)`;
 
+// The headline's pieces. Row 0 is "your" and then one of WORDS, which take turns; row 1 never changes.
+// hl and g0 only pick the colours, so a word keeps the colours it would have in the whole line.
+type Part = { row: number; hl: number; g0: number; glyphs: string[]; corners: string };
+const PARTS: Part[] = [
+	{ row: 0, hl: 0, g0: 0, glyphs: PREFIX, corners: WORDS[0].corners },
+	...WORDS.map((w): Part => ({ row: 0, hl: 0, g0: 4, glyphs: w.glyphs, corners: w.corners })),
+	...LINES.map((line, i): Part => ({ row: i + 1, hl: i + 1, g0: 0, ...line })),
+];
+const TAILS = WORDS.length; // the words are parts 1 to TAILS
+const HOLD = 1400, MORPH = 1800; // ms a word stays, and ms it takes to change into the next
+const N = 120; // points each outline is sampled into while it changes
+const sm = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); }; // eased 0 to 1
+// Row 0 changes width with its word, so it is centred again (and shrunk if it won't fit) as the word changes.
+const VB = 1500; // the headline's width in the svg; a row wider than VB minus a margin shrinks to fit
+const rowAt = (row: number, w: number) => { const s = Math.min(1, (VB - 60) / w); return { s, t: `translate(${(VB - w * s) / 2} ${180 + row * 235}) scale(${s})` }; };
+
 /** Splits each letter's path into commands, and notes which points follow each anchor. */
-function parse({ glyphs, corners }: (typeof LINES)[number]) {
+function parse({ glyphs, corners }: { glyphs: string[]; corners: string }) {
 	const square = new Set(corners.split(","));
 	const nodes = new Map<string, Node & { set: Set<Pt> }>();
 	const letters = glyphs.map((d, g) => {
@@ -60,6 +77,90 @@ function jumble(line: ReturnType<typeof parse>, l: number) {
 }
 
 /** The headline as a font editor would show it. Every anchor point can be dragged. */
+// While a word changes into the next, every outline is sampled into N points and each point travels to its place in the
+// matching outline of the next word, so the edges themselves bend from one letter into the other.
+type Contour = { pts: Pt[]; anchors: { i: number; at: Pt; square: boolean }[]; area: number; mid: Pt };
+const dist = (a: Pt, b: Pt) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+const lerp = (a: Pt, b: Pt, e: number): Pt => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
+const nearest = (pts: Pt[], at: Pt) => pts.reduce((best, p, i) => (dist(p, at) < dist(pts[best], at) ? i : best), 0);
+
+/** A glyph is one path with an M per outline. Samples each outline evenly along its length. */
+function sample(d: string, corners: Set<string>, host: SVGElement): Contour[] {
+	const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+	host.appendChild(el);
+	const out = d.split(/(?=M)/).map((part): Contour => {
+		el.setAttribute("d", part);
+		const len = el.getTotalLength();
+		const pts = Array.from({ length: N }, (_, i): Pt => { const q = el.getPointAtLength((len * i) / N); return [q.x, q.y]; });
+		const seen = new Set<string>();
+		const anchors = [...part.matchAll(/([MLQ])([^MLQZ]*)/g)].flatMap(([, , a]) => {
+			const at = a.trim().split(" ").slice(-2).map(Number) as Pt, key = at.join(" ");
+			if (seen.has(key)) return [];
+			seen.add(key);
+			return [{ at, square: corners.has(key), i: nearest(pts, at) }];
+		});
+		const area = pts.reduce((sum, q, i) => sum + (q[0] * pts[(i + 1) % N][1] - pts[(i + 1) % N][0] * q[1]) / 2, 0);
+		return { pts, anchors, area, mid: [pts.reduce((m, q) => m + q[0], 0) / N, pts.reduce((m, q) => m + q[1], 0) / N] };
+	});
+	el.remove();
+	return out;
+}
+
+/** Turns b round (and over, if it winds the other way) until its points sit as near as they can to a's. */
+function fit(a: Contour, b: Contour): [Contour, Contour] {
+	const flip = a.area * b.area < 0;
+	const pts = flip ? [...b.pts].reverse() : b.pts, at = (i: number) => (flip ? (N - i) % N : i);
+	let shift = 0, least = Infinity;
+	for (let s = 0; s < N; s++) {
+		const sum = a.pts.reduce((m, q, i) => m + dist(q, pts[(i + s) % N]), 0);
+		if (sum < least) { least = sum; shift = s; }
+	}
+	return [a, { ...b, pts: a.pts.map((_, i) => pts[(i + shift) % N]), anchors: b.anchors.map((k) => ({ ...k, i: (at(k.i) - shift + N) % N })) }];
+}
+
+type Mark = { from: Pt; to: Pt; idx: number; square: boolean; lone: boolean };
+/** Every point keeps its size and travels: when the next letter has fewer or more points, two share one place or one splits in two. */
+function pairMarks(a: Contour, b: Contour): Mark[] {
+	const S = [...a.anchors].sort((x, y) => x.i - y.i), T = [...b.anchors].sort((x, y) => x.i - y.i);
+	if (!T.length) return S.map((k) => ({ from: k.at, to: b.mid, idx: k.i, square: k.square, lone: true }));
+	if (!S.length) return T.map((k) => ({ from: a.mid, to: k.at, idx: k.i, square: k.square, lone: true }));
+	const split = S.length <= T.length, few = split ? S : T, many = split ? T : S;
+	const of = (j: number) => few[many.length === 1 ? 0 : Math.round((j * (few.length - 1)) / (many.length - 1))];
+	return many.map((k, j) => ({ from: split ? of(j).at : k.at, to: split ? k.at : of(j).at, idx: k.i, square: k.square, lone: false }));
+}
+/** A person dragging points moves them one after another, and lets each overshoot a little before it settles. */
+const byHand = (u: number, at: number) => {
+	const x = (u - 0.3 * at) / 0.7;
+	if (x >= 1) return 1;
+	if (x <= 0) return 0;
+	const k = sm(x) - 1;
+	return 1 + 1.9 * k ** 3 + 0.9 * k ** 2;
+};
+
+type Pair = { outlines: [Contour, Contour][]; from: string; to: string };
+/** What becomes what when word c changes into word n: letters in order, spread evenly, the odd one out shrinks or grows. */
+function planWords(c: number, n: number, host: SVGElement): Pair[] {
+	const A = WORDS[c], B = WORDS[n], m = A.glyphs.length, k = B.glyphs.length;
+	const ca = new Set(A.corners.split(",")), cb = new Set(B.corners.split(","));
+	const links: [number | null, number | null][] = [];
+	const [few, many] = m <= k ? [m, k] : [k, m];
+	const used = new Set<number>();
+	for (let i = 0; i < few; i++) { const j = few === 1 ? 0 : Math.round((i * (many - 1)) / (few - 1)); used.add(j); links.push(m <= k ? [i, j] : [j, i]); }
+	for (let j = 0; j < many; j++) if (!used.has(j)) links.push(m <= k ? [null, j] : [j, null]);
+	links.sort((x, y) => (x[1] ?? x[0]! + 0.5) - (y[1] ?? y[0]! + 0.5));
+	return links.map(([i, j]) => {
+		const a = i === null ? [] : sample(A.glyphs[i], ca, host).sort((x, y) => Math.abs(y.area) - Math.abs(x.area));
+		const b = j === null ? [] : sample(B.glyphs[j], cb, host).sort((x, y) => Math.abs(y.area) - Math.abs(x.area));
+		const outlines = Array.from({ length: Math.max(a.length, b.length) }, (_, o): [Contour, Contour] => {
+			if (a[o] && b[o]) return fit(a[o], b[o]);
+			const lone = (a[o] || b[o])!, dot: Contour = { pts: lone.pts.map(() => lone.mid), anchors: [], area: 0, mid: lone.mid };
+			return a[o] ? [a[o], dot] : [dot, b[o]];
+		});
+		const from = hue(0, 4 + (i ?? j!)), to = hue(0, 4 + (j ?? i!));
+		return { outlines, from, to };
+	});
+}
+
 function Letters() {
 	const [version, setVersion] = useState(0); // bumping it throws away the edits
 	const [edited, setEdited] = useState(false);
@@ -74,44 +175,104 @@ function Letters() {
 }
 
 function Canvas({ onEdit }: { onEdit: () => void }) {
-	const [lines] = useState(() => LINES.map((line, l) => jumble(parse(line), l)));
+	const [lines] = useState(() => PARTS.map((part, p) => { const line = jumble(parse(part), p); line.settle(1); return line; }));
 	const drag = useRef<{ node: Node; line: number; el: SVGGElement; from: DOMPoint; start: Pt[]; dx: number; dy: number } | null>(null);
 	const paths = useRef<Record<string, SVGPathElement | null>>({});
+	const partEl = useRef<(SVGGElement | null)[]>([]);
+	const rowEl = useRef<(SVGGElement | null)[]>([]);
+	const layer = useRef<SVGGElement>(null); // where the outlines are drawn while a word changes
 	const tip = useRef<SVGGElement>(null);
 	const svg = useRef<SVGSVGElement>(null);
-	const settling = useRef(0); // the animation frame, 0 once done
-	const draw = (k: number) => {
-		lines.forEach((line, l) => {
-			line.settle(k);
-			line.letters.forEach((cmds, g) => paths.current[`${l}:${g}`]?.setAttribute("d", toD(cmds)));
-		});
-		svg.current?.querySelectorAll<SVGGElement>("[data-n]").forEach((el) => {
-			const [l, i] = el.dataset.n!.split(":").map(Number);
-			el.setAttribute("transform", `translate(${lines[l].nodes[i].x} ${lines[l].nodes[i].y})`);
-		});
+	const cycling = useRef(0); // the frame of the word-changing loop, 0 when it isn't running
+	const live = useRef<{ end: () => void; n: number; x: number } | null>(null); // a change in progress
+	const word = useRef(0); // which word is showing
+	const moved = useRef(false); // true once a point has been dragged: the words stop changing for good
+	const scale = useRef(1); // row 0's scale, to turn pointer movement into font units
+	const lay = (w: number) => {
+		const { s, t } = rowAt(0, w);
+		scale.current = s;
+		rowEl.current[0]?.setAttribute("transform", t);
 	};
-	const finish = () => { cancelAnimationFrame(settling.current); settling.current = 0; draw(1); };
-	// As soon as any of it shows, the points pull back into shape in under half a second.
-	useEffect(() => {
-		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
-		let start = 0;
-		const step = (ms: number) => {
-			start ||= ms;
-			const k = Math.min(1, (ms - start) / 450);
-			draw(k * k * (3 - 2 * k));
-			settling.current = k < 1 ? requestAnimationFrame(step) : 0;
+	const show = (w: number) => {
+		word.current = w;
+		partEl.current.forEach((el, p) => { if (el && p >= 1 && p <= TAILS) el.style.display = p === 1 + w ? "" : "none"; });
+		lay(WORDS[w].width);
+	};
+	/** Starts word c changing into word n: draws the travelling outlines and points until end(). */
+	const begin = (c: number, n: number) => {
+		const pairs = planWords(c, n, svg.current!), host = layer.current!, ns = "http://www.w3.org/2000/svg";
+		const make = <K extends keyof SVGElementTagNameMap>(tag: K, parent: Element) => parent.appendChild(document.createElementNS(ns, tag));
+		const parts = pairs.map((pair) => {
+			const path = make("path", host);
+			path.setAttribute("stroke-width", "2");
+			path.setAttribute("stroke-linejoin", "round");
+			const marks = pair.outlines.flatMap(([a, b]) => pairMarks(a, b)).map((m) => {
+				const g = make("g", host), shape = make(m.square ? "rect" : "circle", g);
+				if (m.square) { shape.setAttribute("x", "-5.5"); shape.setAttribute("y", "-5.5"); shape.setAttribute("width", "11"); shape.setAttribute("height", "11"); shape.setAttribute("rx", "1.5"); } else shape.setAttribute("r", "4.5");
+				shape.setAttribute("stroke-width", "2");
+				return { ...m, g, shape };
+			});
+			return { pair, path, marks };
+		});
+		partEl.current[1 + c]!.style.display = "none";
+		const frame = (x: number) => {
+			parts.forEach(({ pair, path, marks }, k) => {
+				const u = Math.min(1, Math.max(0, (x - (k / parts.length) * 0.4) / 0.6)); // each letter starts a little after the one before
+				path.setAttribute("d", pair.outlines.map(([a, b]) => "M" + a.pts.map((q, i) => lerp(q, b.pts[i], byHand(u, i / N)).map((v) => v.toFixed(1)).join(" ")).join("L") + "Z").join(""));
+				const color = `color-mix(in srgb, ${pair.to} ${sm(u) * 100}%, ${pair.from})`;
+				path.style.fill = color;
+				path.style.stroke = edge(color);
+				marks.forEach((m) => {
+					const [px, py] = lerp(m.from, m.to, byHand(u, m.idx / N)), z = m.lone ? 1 - sm((u - 0.8) * 5) : 1; // a point on a letter that goes away shrinks only at the very end
+					m.g.setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${z.toFixed(3)})`);
+					m.shape.style.fill = tint(color, 25);
+					m.shape.style.stroke = edge(color);
+				});
+			});
+			lay(WORDS[c].width + (WORDS[n].width - WORDS[c].width) * sm(x));
+			live.current!.x = x;
 		};
-		const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); settling.current = requestAnimationFrame(step); } });
+		live.current = { end: () => { host.replaceChildren(); live.current = null; }, n, x: 0 };
+		frame(0);
+		return frame;
+	};
+	const stopCycle = () => {
+		if (!cycling.current) return;
+		cancelAnimationFrame(cycling.current);
+		cycling.current = 0;
+		const run = live.current;
+		if (run) { const w = run.x > 0.5 ? run.n : word.current; run.end(); show(w); } // part way through a change: land on the nearer word
+	};
+	// The words take turns: each one's outlines bend into the next one's.
+	const cycle = () => {
+		let t0 = performance.now(), frame: ((x: number) => void) | null = null, n = 0;
+		const step = (now: number) => {
+			const t = now - t0;
+			if (t >= HOLD && !frame) { n = (word.current + 1) % TAILS; frame = begin(word.current, n); }
+			if (frame) {
+				const x = Math.min(1, (t - HOLD) / MORPH);
+				frame(x);
+				if (x >= 1) { live.current?.end(); show(n); frame = null; t0 = now; }
+			}
+			cycling.current = requestAnimationFrame(step);
+		};
+		cycling.current = requestAnimationFrame(step);
+	};
+	// Starts once the headline is on screen.
+	useEffect(() => {
+		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); cycle(); } });
 		o.observe(svg.current!);
-		return () => { o.disconnect(); cancelAnimationFrame(settling.current); };
+		return () => { o.disconnect(); cancelAnimationFrame(cycling.current); };
 	}, []);
 	const local = (e: React.PointerEvent<SVGElement>) => new DOMPoint(e.clientX, e.clientY).matrixTransform((e.currentTarget as SVGSVGElement).getScreenCTM()!.inverse());
 
 	const down = (e: React.PointerEvent<SVGSVGElement>) => {
-		if (settling.current) finish();
 		const el = (e.target as Element).closest<SVGGElement>("[data-n]");
 		if (!el) return;
 		const [line, i] = el.dataset.n!.split(":").map(Number);
+		stopCycle(); // an edit ends the word changing, so the point under the pointer stays put
+		if (line >= 1 && line <= TAILS && line !== 1 + word.current) return; // that word has just gone
 		const node = lines[line].nodes[i];
 		e.currentTarget.setPointerCapture(e.pointerId);
 		el.dataset.on = "";
@@ -121,7 +282,7 @@ function Canvas({ onEdit }: { onEdit: () => void }) {
 	const move = (e: React.PointerEvent<SVGSVGElement>) => {
 		const g = drag.current;
 		if (!g) return;
-		const to = local(e), dx = Math.round(to.x - g.from.x), dy = Math.round(to.y - g.from.y);
+		const to = local(e), z = PARTS[g.line].row ? rowAt(PARTS[g.line].row, LINES[PARTS[g.line].row - 1].width).s : scale.current, dx = Math.round((to.x - g.from.x) / z), dy = Math.round((to.y - g.from.y) / z);
 		g.node.moves.forEach((p, i) => { p[0] = g.start[i][0] + dx; p[1] = g.start[i][1] + dy; });
 		g.node.x = g.dx + dx;
 		g.node.y = g.dy + dy;
@@ -130,39 +291,46 @@ function Canvas({ onEdit }: { onEdit: () => void }) {
 		tip.current!.setAttribute("transform", `translate(${to.x + 18} ${to.y - 18})`);
 		tip.current!.querySelector("text")!.textContent = `${g.node.x}, ${-g.node.y}`;
 		tip.current!.style.opacity = "1";
-		if (dx || dy) onEdit();
+		if (dx || dy) { moved.current = true; onEdit(); }
 	};
 	const up = () => {
 		if (drag.current) delete drag.current.el.dataset.on;
 		drag.current = null;
+		if (!moved.current && !cycling.current) cycle(); // a click that moved nothing is no edit
 		tip.current!.style.opacity = "0";
 	};
 
 	return (
-		<svg ref={svg} viewBox="0 0 1320 500" className="mx-auto block w-full max-w-[1100px] overflow-visible" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-hidden>
-			{[180, 415].map((base) => (
+		<svg ref={svg} viewBox={`0 0 ${VB} 735`} className="mx-auto block w-full max-w-[1100px] overflow-visible" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-hidden>
+			{[180, 415, 650].map((base) => (
 				<g key={base} stroke="#27272a" strokeOpacity=".2" strokeDasharray="4 8">
 					<path d={`M-400 ${base}H1720M-400 ${base - 109}H1720`} />
 					<g fill="#71717a" stroke="none" fontSize="13" className="max-sm:hidden"><text x="0" y={base - 8}>baseline</text><text x="0" y={base - 117}>x-height</text></g>
 				</g>
 			))}
-			{lines.map(({ nodes }, l) => (
-				<g key={l} transform={`translate(${(1320 - LINES[l].width) / 2} ${180 + l * 235})`}>
-					{LINES[l].glyphs.map((d, g) => {
-						return (
-							<g key={g}>
-									<path ref={(el) => { paths.current[`${l}:${g}`] = el; }} d={toD(lines[l].letters[g])} data-letters="" style={{ fill: hue(l, g), stroke: edge(hue(l, g)) }} strokeWidth="2" strokeLinejoin="round" />
-									{nodes.map((n, i) => n.g === g && (
-						<g key={i} data-n={`${l}:${i}`} transform={`translate(${n.x} ${n.y})`} className="group cursor-grab touch-none active:cursor-grabbing max-sm:pointer-events-none">
-							<circle r="11" fill="transparent" />
-							<g className="transition-transform duration-150 group-hover:scale-[1.8] group-data-on:scale-[1.8] max-sm:scale-[1.6]" style={{ stroke: edge(hue(l, n.g)), fill: tint(hue(l, n.g), 25) }} strokeWidth="2">
-								{n.square ? <rect x="-5.5" y="-5.5" width="11" height="11" rx="1.5" /> : <circle r="4.5" />}
-							</g>
+			{[0, 1, 2].map((row) => (
+				<g key={row} ref={(el) => { rowEl.current[row] = el; }} transform={rowAt(row, row ? LINES[row - 1].width : WORDS[0].width).t}>
+					{PARTS.map((part, p) => part.row === row && (
+						<g key={p} ref={(el) => { partEl.current[p] = el; }} style={{ display: p > 1 && p <= TAILS ? "none" : undefined }}>
+							{part.glyphs.map((_, g) => {
+								const color = hue(part.hl, part.g0 + g);
+								return (
+									<g key={g}>
+										<path ref={(el) => { paths.current[`${p}:${g}`] = el; }} d={toD(lines[p].letters[g])} data-letters="" style={{ fill: color, stroke: edge(color) }} strokeWidth="2" strokeLinejoin="round" />
+										{lines[p].nodes.map((n, i) => n.g === g && (
+											<g key={i} data-n={`${p}:${i}`} transform={`translate(${n.x} ${n.y})`} className="group cursor-grab touch-none active:cursor-grabbing max-sm:pointer-events-none">
+												<circle r="11" fill="transparent" />
+												<g className="transition-transform duration-150 group-hover:scale-[1.8] group-data-on:scale-[1.8] max-sm:scale-[1.6]" style={{ stroke: edge(color), fill: tint(color, 25) }} strokeWidth="2">
+													{n.square ? <rect x="-5.5" y="-5.5" width="11" height="11" rx="1.5" /> : <circle r="4.5" />}
+												</g>
+											</g>
+										))}
+									</g>
+								);
+							})}
 						</g>
 					))}
-							</g>
-						);
-					})}
+					{row === 0 && <g ref={layer} />}
 				</g>
 			))}
 			{/* the point's coordinates, beside the pointer */}
@@ -609,7 +777,7 @@ export function AgentStack() {
 	return (
 		<section className="relative overflow-x-clip px-4 pt-4 pb-10 select-none md:pt-6 md:pb-14">
 			<div className="relative">
-				<h2 className="sr-only">Your website, run by agents</h2>
+				<h2 className="sr-only">Your web app and dashboard, made by agents</h2>
 				<div className="mx-auto max-w-[800px]">
 					<svg ref={rack} viewBox="-440 -835 1790 1125" className="block w-full overflow-visible" onPointerMove={extra.onPointerMove} onPointerUp={extra.onPointerUp} onPointerCancel={extra.onPointerUp} role="group" aria-label="A NAS drive with a bay for your online store, blog, enquiries, payments and analytics, cabled to your domain names, payment gateways and agents">
 							<NasCase target={extra.target} />

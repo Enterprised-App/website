@@ -106,7 +106,7 @@ export const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 // Usage rates (₹, ex GST). Each is priced at least 3.3x what it costs us (cost: Workers for Platforms overage $0.30 per million requests plus CPU at 10 ms a request,
 // Gemini 2.5 Flash-Lite output $0.40 per million tokens, Cloudflare Email Sending $0.35 per 1,000, all at ₹85 to $1), so every unit keeps a 70% margin.
-// Requests, emails and AI tokens are metered per store (app: workers/lib/usage.ts). Overage billing is not live yet: the page says so. Only the AI chat allowance is enforced.
+// Requests, emails and AI tokens are metered per store (app: workers/lib/usage.ts). Beyond the allowance is billed the next month to stores with autopay (app: workers/lib/billing.ts raiseUsageCharges); stores without autopay stop at it.
 export const USD_RATE = 85; // ₹ per US$, the same rate the app uses for its price parity
 export const usageRates = [
 	{ unit: "Requests", what: "Store pages, API and MCP calls, dashboard reads", perMillion: 149, perThousand: 0.149 },

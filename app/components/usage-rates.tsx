@@ -14,7 +14,7 @@ export function UsageRates() {
 		<section className="section wrap" aria-labelledby="usage">
 			<h1 id="usage" className="text-4xl font-medium md:text-5xl">Pay per million, not per seat</h1>
 			<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Dashboards, APIs, agents and stores run on the same meter. Every plan includes a monthly allowance. Beyond it, these are the rates. Prices exclude {GST_PERCENT}% GST.</p>
-			<p className="mt-3 max-w-2xl rounded-card border border-line bg-white px-4 py-3 text-sm text-muted">Your usage is counted for each store and shown under Billing in your dashboard. Charging beyond the allowance is coming soon, and nothing extra is billed until then. The AI chat allowance is already enforced.</p>
+			<p className="mt-3 max-w-2xl rounded-card border border-line bg-white px-4 py-3 text-sm text-muted">Your usage is counted for each store and shown under Billing in your dashboard. With autopay on, anything beyond the allowance is billed at these rates the next month, and amounts under ₹10 are waived. Without autopay, and on the Free plan, a store stops at its allowance. AI chat always stops at its allowance.</p>
 
 			<h2 className="mt-10 text-2xl font-medium">Rates</h2>
 			<div className="mt-4 overflow-x-auto rounded-card border border-line bg-white">

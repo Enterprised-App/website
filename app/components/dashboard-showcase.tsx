@@ -9,6 +9,7 @@ const NAV = [
 const STATS = [["Products", "6"], ["Orders", "44"], ["Revenue", "₹60,343.00"], ["Average order", "₹1,371.43"]];
 const DAYS = [50, 52, 18, 8, 90, 56, 8, 12, 24, 42, 58, 52, 40, 36, 38, 52, 50, 40, 22, 16, 18, 30, 46, 34, 4, 0, 0, 0, 0, 0];
 const REVIEWS = [["Priya", "Best beans I've had in months."], ["Karan", "Arrived fresh, and the grind was right."], ["Meera", "My Monday morning sorted."]];
+const PRODUCTS = [["House blend", "house-blend", "Best beans I've had in months."], ["Single origin", "single-origin", "Bright, and arrived fresh."], ["Cold brew pack", "cold-brew-pack", "My Monday morning sorted."]];
 const COMMANDS = [
 	{ say: "Add a review section to my products.", reply: "Done. Every product page now has a reviews section.", view: "product" },
 	{ say: "Show the latest reviews on my dashboard.", reply: "Added. Your dashboard now lists the newest reviews.", view: "dashboard" },
@@ -134,26 +135,30 @@ export function DashboardShowcase() {
 						) : (
 							<div key={view} className="showcase-in min-h-[540px] bg-surface p-4 md:p-6">
 								<div className="overflow-hidden rounded-xl bg-white ring-1 ring-black/10">
-									<div className="flex items-center gap-2 border-b border-black/5 px-3 py-2"><span className="flex gap-1.5">{[0, 1, 2].map((d) => <span key={d} className="size-2.5 rounded-full bg-black/10" />)}</span><span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-surface px-3 py-1 text-[12px] text-muted">enterprised-demo.stores.enterprised.app{view === "product" ? "/products/house-blend" : ""}</span></div>
+									<div className="flex items-center gap-2 border-b border-black/5 px-3 py-2"><span className="flex gap-1.5">{[0, 1, 2].map((d) => <span key={d} className="size-2.5 rounded-full bg-black/10" />)}</span><span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-surface px-3 py-1 text-[12px] text-muted">enterprised-demo.stores.enterprised.app{view === "product" ? "/products" : ""}</span></div>
 									<div className="flex items-center justify-between px-6 py-4 text-[14px]"><span className="font-semibold">Hill Roast Coffee</span><span className="flex gap-5 text-muted"><span>Shop</span><span>Cart</span></span></div>
 									{view === "product" ? (
-										<>
-											<div className="grid gap-5 px-6 pb-6 pt-2 sm:grid-cols-2">
-												<div className="aspect-[4/3] rounded-lg bg-surface" />
-												<div className="flex flex-col justify-center"><div className="text-2xl font-medium tracking-tight">House blend</div><div className="mt-1 text-[14px] text-muted">Whole beans, 250 g</div><span className="mt-4 inline-block w-fit rounded-full bg-brand px-5 py-2 text-[14px] font-medium text-white">Add to cart</span></div>
-											</div>
-											<div className="min-h-[190px] border-t border-black/5 px-6 py-5">
-												{applied >= 1 && (
-													<div className="showcase-in">
-														<div className="flex items-center justify-between"><span className="text-[12px] font-medium uppercase tracking-wide text-muted">Reviews</span><span className="text-[13px]">★★★★★ <span className="text-muted">3 reviews</span></span></div>
-														<div className="mt-3 grid gap-3 sm:grid-cols-2">
-															{REVIEWS.slice(0, 2).map(([who, q]) => <div key={who} className="rounded-lg bg-surface p-3 text-[13px]"><div>“{q}”</div><div className="mt-1 text-muted">{who} · ★★★★★</div></div>)}
-														</div>
-														<span className="mt-3 inline-block rounded-full border border-black/10 px-3.5 py-1 text-[13px]">Write a review</span>
+										<div className="grid gap-3 px-4 pb-5 pt-1 sm:grid-cols-3 max-sm:[&>*:nth-child(n+2)]:hidden">
+											{PRODUCTS.map(([name, path, q], i) => (
+												<div key={path} className="overflow-hidden rounded-lg ring-1 ring-black/10">
+													<div className="truncate bg-surface px-2.5 py-1 text-[10px] text-muted">/products/{path}</div>
+													<div className="p-3">
+														<div className="aspect-[5/3] rounded-md bg-surface" />
+														<div className="mt-2 text-[14px] font-medium">{name}</div>
+														<span className="mt-1.5 inline-block rounded-full bg-brand px-3 py-1 text-[11px] font-medium text-white">Add to cart</span>
 													</div>
-												)}
-											</div>
-										</>
+													<div className="min-h-[118px] border-t border-black/5 px-3 py-2.5">
+														{applied >= 1 && (
+															<div className="showcase-in" style={{ animationDelay: `${i * 0.22}s` }}>
+																<div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-wide text-muted"><span>Reviews</span><span className="normal-case tracking-normal text-ink">★★★★★</span></div>
+																<div className="mt-1.5 rounded-md bg-surface p-2 text-[11px] leading-snug">“{q}”</div>
+																<span className="mt-1.5 inline-block rounded-full border border-black/10 px-2.5 py-0.5 text-[11px]">Write a review</span>
+															</div>
+														)}
+													</div>
+												</div>
+											))}
+										</div>
 									) : (
 										<>
 											<div className="px-6 pb-8 pt-6 text-center">

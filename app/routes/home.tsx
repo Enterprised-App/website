@@ -5,6 +5,7 @@ import { Button, Card } from "../components/ui";
 import { PromptBand } from "../components/prompt-band";
 import { AgentSetup } from "../components/agent-setup";
 import { AgentStack, Cabinet } from "../components/agent-stack";
+import { DashboardShowcase } from "../components/dashboard-showcase";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -26,7 +27,7 @@ export default function Home() {
 			{/* Tablets and desktops show these in the order written; phones reorder them (max-md:order-*):
 			    heading, set-up panel, Meet, then the drawing. */}
 			<div className="flex flex-col">
-			<div className="relative max-md:order-4">
+			<div className="relative max-md:order-5">
 				<div className="md:hidden"><Rail /></div>
 				<AgentStack />
 			</div>
@@ -34,6 +35,7 @@ export default function Home() {
 				<AgentSetup />
 				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
 			</section>
+			<div className="mt-10 max-md:order-3 md:mt-24"><DashboardShowcase /></div>
 			<div className="max-md:order-1">
 			<section className="wrap mt-10 text-center md:mt-24">
 				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Reactive Agentic Platform for Everyone</h1>
@@ -49,7 +51,7 @@ export default function Home() {
 			</section>
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
 			</div>
-			<div className="ribbon-zone ribbon-fade max-md:order-3">
+			<div className="ribbon-zone ribbon-fade max-md:order-4">
 			<RibbonArt />
 
 			<MeetPanel name={site.name} line="Your counterpart for selling" text="Selling online means fees, apps and paperwork. Enterprised gives you a tax-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account." />

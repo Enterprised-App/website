@@ -18,11 +18,12 @@ export function UsageRates() {
 			<h2 className="mt-10 text-2xl font-medium">Rates</h2>
 			<div className="mt-4 overflow-x-auto rounded-card border border-line bg-white">
 				<table className="w-full min-w-[640px] border-collapse text-left text-sm sm:text-base">
-					<thead className="bg-surface"><tr><th className={th}>What</th><th className={th}>Per 1,000</th><th className={th}>Per 1 million</th></tr></thead>
+					<thead className="bg-surface"><tr><th className={th}>What</th><th className={th}>Per 1,000</th><th className={th}>Per 10,000</th><th className={th}>Per 1 million</th></tr></thead>
 					<tbody>{usageRates.map((r) => (
 						<tr key={r.unit}>
 							<th className={`${td} font-normal`}>{r.unit}<span className="block text-sm text-muted">{r.what}</span></th>
 							<td className={`${td} tabular`}>{usd(r.perThousand)}</td>
+							<td className={`${td} tabular${r.unit === "Emails sent" ? " font-medium" : ""}`}>{usd(r.perThousand * 10)}</td>
 							<td className={`${td} tabular font-medium`}>{usd(r.perMillion)}</td>
 						</tr>
 					))}</tbody>
@@ -34,12 +35,12 @@ export function UsageRates() {
 			<p className="mt-2 max-w-2xl text-muted">Images, files and uploads. Downloads are never charged for: there is no egress fee.</p>
 			<div className="mt-4 overflow-x-auto rounded-card border border-line bg-white">
 				<table className="w-full min-w-[640px] border-collapse text-left text-sm sm:text-base">
-					<thead className="bg-surface"><tr><th className={th}>What</th><th className={th}>Per 1,000</th><th className={th}>Per 1 million</th></tr></thead>
+					<thead className="bg-surface"><tr><th className={th}>What</th><th className={th}>Per 1,000</th><th className={th}>Per 10,000</th><th className={th}>Per 1 million</th></tr></thead>
 					<tbody>
-						<tr><th className={`${td} font-normal`}>Stored data<span className="block text-sm text-muted">Per GB, per month</span></th><td className={`${td} text-muted`}>n/a</td><td className={`${td} tabular font-medium`}>{usd(storageRates.perGbMonth)} per GB</td></tr>
-						<tr><th className={`${td} font-normal`}>Writes and lists<span className="block text-sm text-muted">Uploading, copying and listing files</span></th><td className={`${td} tabular`}>{usd(storageRates.writesPerMillion / 1000)}</td><td className={`${td} tabular font-medium`}>{usd(storageRates.writesPerMillion)}</td></tr>
-						<tr><th className={`${td} font-normal`}>Reads<span className="block text-sm text-muted">Serving and fetching files</span></th><td className={`${td} tabular`}>{usd(storageRates.readsPerMillion / 1000)}</td><td className={`${td} tabular font-medium`}>{usd(storageRates.readsPerMillion)}</td></tr>
-						<tr><th className={`${td} font-normal`}>Downloads (egress)</th><td className={`${td} font-medium`} colSpan={2}>Free</td></tr>
+						<tr><th className={`${td} font-normal`}>Stored data<span className="block text-sm text-muted">Per GB, per month</span></th><td className={`${td} tabular font-medium`} colSpan={3}>{usd(storageRates.perGbMonth)} per GB a month <span className="font-normal text-muted">· 100 GB is {usd(storageRates.perGbMonth * 100)} a month, 1 TB is {usd(storageRates.perGbMonth * 1000)}</span></td></tr>
+						<tr><th className={`${td} font-normal`}>Writes and lists<span className="block text-sm text-muted">Uploading, copying and listing files</span></th><td className={`${td} tabular`}>{usd(storageRates.writesPerMillion / 1000)}</td><td className={`${td} tabular`}>{usd(storageRates.writesPerMillion / 100)}</td><td className={`${td} tabular font-medium`}>{usd(storageRates.writesPerMillion)}</td></tr>
+						<tr><th className={`${td} font-normal`}>Reads<span className="block text-sm text-muted">Serving and fetching files</span></th><td className={`${td} tabular`}>{usd(storageRates.readsPerMillion / 1000)}</td><td className={`${td} tabular`}>{usd(storageRates.readsPerMillion / 100)}</td><td className={`${td} tabular font-medium`}>{usd(storageRates.readsPerMillion)}</td></tr>
+						<tr><th className={`${td} font-normal`}>Downloads (egress)<span className="block text-sm text-muted">Per GB</span></th><td className={`${td} font-medium`} colSpan={3}>Free, no charge per GB</td></tr>
 					</tbody>
 				</table>
 			</div>

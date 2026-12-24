@@ -13,7 +13,7 @@ export function UsageRates() {
 		<section className="section wrap" aria-labelledby="usage">
 			<h1 id="usage" className="text-4xl font-medium md:text-5xl">Pay per million, not per seat</h1>
 			<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Dashboards, APIs, agents and stores run on the same meter. Every plan includes a monthly allowance. Beyond it, these are the rates. Prices are in US dollars. A store billed in rupees, euros or pounds pays the equivalent, and Indian bills add GST.</p>
-			<p className="mt-3 max-w-2xl rounded-card border border-line bg-white px-4 py-3 text-sm text-muted">Your usage is counted for each store and shown under Billing in your dashboard. Add dollars to your account balance, or turn on autopay, and anything beyond the allowance is billed at these rates the next month, with amounts under $0.10 waived. With neither, a store stops at its allowance. AI chat always stops at its allowance. Coming soon: metering and billing for object storage.</p>
+			<p className="mt-3 max-w-2xl rounded-card border border-line bg-white px-4 py-3 text-sm text-muted">Your usage is counted for each store and shown under Billing in your dashboard. Add dollars to your account balance, or turn on autopay, and anything beyond the allowance is billed at these rates the next month, with amounts under $0.10 waived. With neither, a store stops at its allowance. AI chat always stops at its allowance. Object storage is counted once a day and billed on the month's average. Coming soon: metering for writes, lists and reads, which for now are included in fair use.</p>
 
 			<h2 className="mt-10 text-2xl font-medium">Rates</h2>
 			<div className="mt-4 overflow-x-auto rounded-card border border-line bg-white">

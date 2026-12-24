@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "All 123 endpoints: the owner API, the public storefront API and the platform."
+description: "All 239 endpoints: the owner API, the public storefront API and the platform."
 ---
 
-_Last reviewed 2026-12-16_
+_Last reviewed 2026-12-24_
 
-All 123 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 239 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
 
@@ -25,6 +25,7 @@ The store's settings: name, address, theme, currency, contact and storefront con
 
 Change storefront details. Send only what changes. Live after deploy.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `name` (string)
   - `tagline` (string)
@@ -35,7 +36,7 @@ Change storefront details. Send only what changes. Live after deploy.
   - `contact` (object): \{ email, phone, whatsapp, address, instagram \}
   - `highlights` (array): [\{ title, text \}]
   - `faqs` (array): [\{ q, a \}]
-  - `seo` (object): \{ title, description, image, robots, mcp \}: search engine and AI settings. Send all you want to keep.
+  - `seo` (object): \{ title, description, image, robots, mcp, mcpOff \}: search engine and AI settings. mcp: false turns off the shoppers' MCP server; mcpOff: [tool names] turns off single tools. Send all you want to keep.
 
 ### list_themes
 
@@ -51,6 +52,7 @@ Themes the store can use.
 
 Switch the look. Products and settings stay. Live after deploy.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `theme` (string, required): id from list_themes
 
@@ -58,9 +60,41 @@ Switch the look. Products and settings stay. Live after deploy.
 
 `POST /api/v1/stores/{slug}/admin/deploy` · full access key
 
-Publish the store's current files to its live website.
+Publish the store's current files as a release. It must pass its checks (store.json, build, a private preview, page tests, size) before it goes live, and the live store is untouched if any fails. Returns every step with its result; failedStep says which check failed. dryRun runs only the first two checks. If done is false, call get_release until it is.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `message` (string): A note for the release list
+  - `dryRun` (boolean): Run the schema and build checks only; nothing is uploaded
+
+### list_releases
+
+`GET /api/v1/stores/{slug}/admin/releases` · full access key
+
+Past publishes, newest first, with status (queued, validating, previewing, ready, promoting, live, failed, superseded, rolled_back), who started them and each step's result.
 
   - `slug` (string, in the path, required)
+  - `cursor` (string, query): nextCursor from the last page
+  - `limit` (number, query): Up to 100. Default 20.
+
+### get_release
+
+`GET /api/v1/stores/{slug}/admin/releases/{id}` · full access key
+
+One release: its status and every step's result. Poll this after deploy while done is false.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+
+### rollback_release
+
+`POST /api/v1/stores/{slug}/admin/releases/rollback` · full access key · can't be undone
+
+Put an earlier release live again, from its stored build (no rebuild). Leave id out for the release before the current one. Only the website goes back: orders, customers, members and stock are never changed, and products and content stay as they are now.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string): Release id from list_releases. Only releases that went live and stayed healthy.
 
 ### get_plan
 
@@ -82,10 +116,53 @@ Connected services. Keys are never returned; the owner connects services in the 
 
 `GET /api/v1/stores/{slug}/admin/sales` · full access key
 
-Paid orders, revenue after refunds (paise), customers and a daily revenue series.
+Paid orders, revenue after refunds (paise), customers, a daily revenue series, and prepaid and cash on delivery apart (with what is still to be collected).
 
   - `slug` (string, in the path, required)
   - `period` (`7` or `30` or `90`, query): Days. Default 30.
+
+### get_usage
+
+`GET /api/v1/stores/{slug}/admin/usage` · full access key
+
+This month's use against the plan's allowance: requests that reached the store, AI chat tokens and emails sent (used), and what the plan includes (included). Requests lag by up to a minute.
+
+  - `slug` (string, in the path, required)
+
+### get_balance
+
+`GET /api/v1/stores/{slug}/admin/balance` · full access key
+
+The owner's account balance in US$ cents (balanceCents) and its last 20 entries. The balance pays for usage beyond the plan's allowance. Only the owner adds to it, in the dashboard.
+
+  - `slug` (string, in the path, required)
+
+## Reports
+
+### compare_periods
+
+`GET /api/v1/stores/{slug}/admin/reports/compare` · full access key
+
+Orders, money paid, refunds, net sales and average order of one period beside another, per currency, with the percent change. Answers 'how did last week go?'. Minor units.
+
+  - `slug` (string, in the path, required)
+  - `from` (string, query): YYYY-MM-DD, Indian time. Default 29 days before to.
+  - `to` (string, query): YYYY-MM-DD, last day. Default today.
+  - `compareFrom` (string, query): Default: the same number of days just before from
+  - `compareTo` (string, query)
+
+### get_report
+
+`GET /api/v1/stores/{slug}/admin/reports/{name}` · full access key
+
+A report as columns, rows, totals and notes: sales (group by day, week or month; day gives sparkline data), products, customers (cohorts and repeat rate), channels, markets, payments, discounts, returns, funnel, stock (now) and gst. Money in minor units, currencies never added together. Read the notes before quoting a figure.
+
+  - `slug` (string, in the path, required)
+  - `name` (`sales` or `products` or `customers` or `channels` or `markets` or `payments` or `discounts` or `returns` or `funnel` or `stock` or `gst`, in the path, required)
+  - `from` (string, query): YYYY-MM-DD, Indian time. Default 29 days before to.
+  - `to` (string, query): YYYY-MM-DD, last day. Default today.
+  - `group` (`day` or `week` or `month`, query): Sales only. Default day.
+  - `format` (`json` or `csv`, query): csv returns \{ csv \} with money in major units
 
 ## Products
 
@@ -103,6 +180,7 @@ Every product with its price in paise.
 
 Add a product. Returns it with its new id. Live after deploy.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `name` (string, required)
   - `price` (number, required): Paise: ₹499 is 49900
@@ -115,6 +193,8 @@ Add a product. Returns it with its new id. Live after deploy.
   - `seoDescription` (string)
   - `hsn` (string): 4 to 8 digits
   - `gst` (number): GST percentage, if not the store's usual one
+  - `weight` (number): Grams, used by weight shipping rates
+  - `shipsSeparately` (boolean): Each unit goes as its own parcel and is charged shipping on its own
 
 ### get_product
 
@@ -131,6 +211,7 @@ One product.
 
 Change some fields of a product. Live after deploy.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
   - `name` (string)
@@ -144,6 +225,8 @@ Change some fields of a product. Live after deploy.
   - `seoDescription` (string)
   - `hsn` (string): 4 to 8 digits
   - `gst` (number): GST percentage, if not the store's usual one
+  - `weight` (number): Grams, used by weight shipping rates
+  - `shipsSeparately` (boolean): Each unit goes as its own parcel and is charged shipping on its own
 
 ### delete_product
 
@@ -151,6 +234,7 @@ Change some fields of a product. Live after deploy.
 
 Remove a product and its stock counts. Live after deploy.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
 
@@ -160,6 +244,7 @@ Remove a product and its stock counts. Live after deploy.
 
 Add many products from an export file: Shopify or WooCommerce CSV, products.json, a WordPress XML export, or any spreadsheet with a name and a price column. Pass the file's text. Names already in the store are skipped. Returns how many were added and what was skipped, and why. Live after deploy.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `content` (string, required): The whole file, as text
 
@@ -177,6 +262,7 @@ Stock counts by product id or "id::choice". Untracked products aren't listed.
 
 Set how many are in stock, and optionally the level that triggers an inventory.low webhook. qty null or left out stops counting.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `item` (string, required): Product id, or "id::choice"
   - `qty` (number or null)
@@ -188,6 +274,7 @@ Set how many are in stock, and optionally the level that triggers an inventory.l
 
 Add or take off some stock, e.g. delta 20 when a delivery arrives or -1 for a damaged item. Safe to run at the same time as sales. The item must already be counted.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `item` (string, required): Product id, or "id::choice"
   - `delta` (number, required): Whole number, negative to take off
@@ -202,23 +289,116 @@ Every change to stock, newest first: sale, release (an unpaid or cancelled order
   - `item` (string, query): Only this product id or "id::choice"
   - `limit` (number, query): Default 50, at most 200
 
+## Sales channels
+
+### list_channels
+
+`GET /api/v1/stores/{slug}/admin/channels` · full access key
+
+Google, Meta (Facebook and Instagram), WhatsApp and marketplace feeds: which are connected and their settings.
+
+  - `slug` (string, in the path, required)
+
+### update_channel
+
+`PATCH /api/v1/stores/{slug}/admin/channels/{kind}` · full access key
+
+Set the brand and Google product category a channel's feed uses for products without their own. Empty text clears one.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `kind` (`google` or `meta` or `whatsapp` or `marketplace`, in the path, required): Sales channel
+  - `brand` (string)
+  - `googleProductCategory` (string): Google taxonomy id or full path
+
+### connect_channel
+
+`POST /api/v1/stores/{slug}/admin/channels/{kind}/feed` · full access key · can't be undone
+
+Make a channel's secret feed address, to add in Merchant Center, Commerce Manager or a marketplace. Returned once. An older address of the channel stops working.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `kind` (`google` or `meta` or `whatsapp` or `marketplace`, in the path, required): Sales channel
+
+### revoke_channel_feed
+
+`DELETE /api/v1/stores/{slug}/admin/channels/{kind}/feed` · full access key · can't be undone
+
+Stop a channel's feed address at once.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `kind` (`google` or `meta` or `whatsapp` or `marketplace`, in the path, required): Sales channel
+
+### get_feed_report
+
+`GET /api/v1/stores/{slug}/admin/channels/{kind}/report` · full access key
+
+What a channel's feed holds now and what is wrong with it: errors (the item is left out) and warnings (missing brand, GTIN or description, price mismatches).
+
+  - `slug` (string, in the path, required)
+  - `kind` (`google` or `meta` or `whatsapp` or `marketplace`, in the path, required): Sales channel
+
+### refresh_feed
+
+`POST /api/v1/stores/{slug}/admin/channels/{kind}/refresh` · full access key
+
+Build a channel's feed now and report on it. Feeds are always built fresh when fetched; the channel picks changes up at its own next fetch, which this cannot trigger.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `kind` (`google` or `meta` or `whatsapp` or `marketplace`, in the path, required): Sales channel
+
+### list_channel_products
+
+`GET /api/v1/stores/{slug}/admin/channels/{kind}/products` · full access key
+
+Every product with whether the channel carries it and its overrides there.
+
+  - `slug` (string, in the path, required)
+  - `kind` (`google` or `meta` or `whatsapp` or `marketplace`, in the path, required): Sales channel
+
+### set_channel_products
+
+`PUT /api/v1/stores/{slug}/admin/channels/{kind}/products` · full access key
+
+Keep products off a channel, or change what it is told about them. Applies to the feed at once. Send dryRun first to check.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `kind` (`google` or `meta` or `whatsapp` or `marketplace`, in the path, required): Sales channel
+  - `products` (array, required): [\{ id, included?: false, overrides?: \{ title?, price?, salePrice?, saleFrom?: "YYYY-MM-DD", saleTo?, brand?, gtin?, mpn?, googleProductCategory? \} | null \}]. Prices in paise. overrides replaces all of a product's overrides.
+  - `dryRun` (boolean)
+
 ## Orders
 
 ### list_orders
 
 `GET /api/v1/stores/{slug}/admin/orders` · orders or full access key
 
-Orders, newest first. Amounts in paise.
+Orders, newest first, with paymentStatus (pending, paid, due_on_delivery, partially_refunded, refunded...), fulfilmentStatus (unfulfilled, partially_fulfilled, fulfilled) and tags. Amounts in paise. Pass next as before (REST: cursor) for the next page. updatedSince (unix seconds) returns only what changed after, to keep a copy in sync.
 
   - `slug` (string, in the path, required)
+  - `unconfirmed` (boolean, query): Only cash on delivery orders still waiting for the buyer to confirm
   - `status` (`pending` or `cod` or `paid` or `fulfilled` or `cancelled`, query)
-  - `limit` (number, query)
+  - `paymentStatus` (`pending` or `voided` or `due_on_delivery` or `partially_paid` or `paid` or `partially_refunded` or `refunded`, query)
+  - `fulfilmentStatus` (`unfulfilled` or `partially_fulfilled` or `fulfilled`, query)
+  - `tag` (string, query)
+  - `q` (string, query): Name, email, phone or order number
+  - `source` (string, query): web, app, api or manual
+  - `from` (string, query): YYYY-MM-DD, Indian time
+  - `to` (string, query): YYYY-MM-DD, last day
+  - `updatedSince` (number, query): Unix seconds
+  - `before` (number, query): The next value from the last answer: only orders numbered below it. Agents on MCP use this, since cursor is the generic page cursor there.
+  - `cursor` (number, query): Same as before, for REST callers
+  - `limit` (number, query): Default 50, at most 100
 
 ### get_order
 
 `GET /api/v1/stores/{slug}/admin/orders/{order}` · orders or full access key
 
-One order with items, buyer, address, refunds, disputes and invoice link.
+One order with items (and how many of each shipped, were refunded and are left), buyer, address, parcels with tracking, refunds, disputes, tags, notes, the timeline of everything that happened to it, and invoice link.
 
   - `slug` (string, in the path, required)
   - `order` (string, in the path, required): Order id (ord_…) or number (1001)
@@ -227,11 +407,109 @@ One order with items, buyer, address, refunds, disputes and invoice link.
 
 `PATCH /api/v1/stores/{slug}/admin/orders/{order}` · orders or full access key · can't be undone
 
-Mark a paid order fulfilled (the buyer is emailed), a cash on delivery order fulfilled once delivered and paid, or cancel one that isn't fulfilled (stock goes back). Cancelling doesn't refund.
+Mark a paid order fulfilled, shipping whatever is left as one more parcel (the buyer is emailed), a cash on delivery order fulfilled once delivered and paid, or cancel one that isn't fulfilled (stock goes back). Cancelling doesn't refund.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `order` (string, in the path, required): Order id (ord_…) or number (1001)
   - `status` (`fulfilled` or `cancelled`, required)
+
+### fulfil_order
+
+`POST /api/v1/stores/{slug}/admin/orders/{order}/fulfilments` · orders or full access key
+
+Ship some or all of an order as one parcel, with a carrier and tracking number. Leave lines out to ship everything left. The buyer is emailed (notify false stops that). The order becomes fulfilled when its last item ships; before that it is partially_fulfilled. A cash on delivery order still needs set_order_status fulfilled once delivered and paid.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
+  - `lines` (array): [\{ id: "tee::M", qty: 1 \}]: ids as in get_order lines; qty defaults to all that is left
+  - `carrier` (string)
+  - `trackingNumber` (string)
+  - `notify` (boolean)
+
+### update_fulfilment
+
+`PATCH /api/v1/stores/{slug}/admin/orders/{order}/fulfilments/{fulfilment}` · orders or full access key
+
+Add or fix a parcel's carrier and tracking number (a new tracking number is emailed to the buyer), or mark it delivered.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
+  - `fulfilment` (string, in the path, required): Fulfilment id, from get_order
+  - `carrier` (string)
+  - `trackingNumber` (string)
+  - `delivered` (boolean)
+  - `notify` (boolean)
+
+### edit_order
+
+`PATCH /api/v1/stores/{slug}/admin/orders/{order}/edit` · orders or full access key · can't be undone
+
+Change an order before anything ships. lines: new quantities (\{ id, qty \}, 0 removes a line). An order paid online can only get smaller: what comes off is refunded through the gateway and put back in stock. A cash on delivery order, before its invoice exists, can change either way and its totals, tax and stock are recalculated. An order waiting for online payment can't change items. address / name change where it goes. internalNote and assignee are for your team. dryRun shows the new totals, the refund and the stock change without doing anything. Every edit is on the timeline with before and after.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
+  - `lines` (array): [\{ id: "tee::M", qty: 1 \}]: ids as in get_order lines
+  - `address` (object): \{ address, landmark, city, state, pincode, country \}: send only what changes
+  - `name` (string)
+  - `internalNote` (string or null)
+  - `assignee` (string or null)
+  - `dryRun` (boolean)
+
+### add_order_note
+
+`POST /api/v1/stores/{slug}/admin/orders/{order}/notes` · orders or full access key
+
+Write a note on the order's timeline. Internal by default. With visible true the buyer sees it on their order page and is emailed it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
+  - `text` (string, required): Up to 2000 characters
+  - `visible` (boolean)
+
+### tag_orders
+
+`POST /api/v1/stores/{slug}/admin/orders/tags` · orders or full access key
+
+Add and remove tags on up to 1000 orders in one call. Run with dryRun true first to see how many orders match and change.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `orders` (array, required): Order numbers or ids, up to 1000
+  - `add` (array): Tags to add: letters, digits, spaces, _ : . -
+  - `remove` (array): Tags to take off
+  - `dryRun` (boolean)
+
+### confirm_order
+
+`POST /api/v1/stores/{slug}/admin/orders/{order}/confirm` · orders or full access key
+
+Confirm a cash on delivery order yourself, e.g. after calling the buyer. Unconfirmed ones can't be fulfilled and are cancelled in time.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
+
+### list_disputes
+
+`GET /api/v1/stores/{slug}/admin/disputes` · orders or full access key
+
+Payment disputes with their reply deadline and outcome, and a report: open, won, lost, money lost, win rate and dispute rate.
+
+  - `slug` (string, in the path, required)
+
+### get_dispute_evidence
+
+`GET /api/v1/stores/{slug}/admin/disputes/{id}/evidence` · orders or full access key
+
+What to send the bank for one dispute: order, buyer, invoice link, tracking and a timeline. Submit it from the payment gateway's Disputes page.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
 
 ### refund_order
 
@@ -239,6 +517,7 @@ Mark a paid order fulfilled (the buyer is emailed), a cash on delivery order ful
 
 Send money back through the gateway that took it and email the buyer. Leave amount out to refund all that's left, or give lines to refund just those items (their price after the order's discount, plus delivery if shipping is true). restock puts those items back in stock. A refund the gateway refuses is listed as failed and can be tried again.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `order` (string, in the path, required): Order id (ord_…) or number (1001)
   - `amount` (number): Paise
@@ -262,6 +541,7 @@ Return requests from shoppers, newest first, with the order number and the items
 
 Accept a return request. The buyer is emailed.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
   - `note` (string): Shown to the buyer, e.g. where to send it
@@ -272,6 +552,7 @@ Accept a return request. The buyer is emailed.
 
 Turn a return request down. The buyer is emailed the note.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
   - `note` (string): Why
@@ -282,6 +563,7 @@ Turn a return request down. The buyer is emailed the note.
 
 Refund an approved return once the items are back: refunds those items through the gateway and puts them back in stock (restock false if they can't be resold).
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
   - `restock` (boolean): Default true
@@ -295,6 +577,195 @@ Refund an approved return once the items are back: refunds those items through t
 Customers with paid order count and spend (paise).
 
   - `slug` (string, in the path, required)
+
+### get_packing_slip_link
+
+`GET /api/v1/stores/{slug}/admin/orders/{order}/packing-slip` · orders or full access key
+
+A link to the order's packing slip PDF: address, items and what to collect, no prices.
+
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
+
+## Draft orders
+
+### create_draft_order
+
+`POST /api/v1/stores/{slug}/admin/draft-orders` · full access key
+
+Build an order by hand for a buyer: items from the catalogue (\{ id, qty \}) and custom items (\{ name, price, qty \}), an optional discount and delivery charge. Nothing is sold or held until you send the payment link or mark it paid. dryRun shows the totals.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `customer` (object, required): \{ name, dial: "+91", phone, email, address, city, state, pincode, country?, landmark? \}
+  - `items` (array, required): [\{ id: "tee::M", qty: 1 \}, \{ name: "Gift wrap", price: 5000, qty: 1 \}]: price in paise
+  - `discount` (object): \{ kind: "percent"|"fixed", value, reason? \}: value is a percent or paise
+  - `shipping` (number): Paise. Left out: the store's delivery rules.
+  - `note` (string)
+  - `dryRun` (boolean)
+
+### list_draft_orders
+
+`GET /api/v1/stores/{slug}/admin/draft-orders` · full access key
+
+Draft orders, newest first, with the order number once a payment link was sent.
+
+  - `slug` (string, in the path, required)
+
+### send_draft_payment_link
+
+`POST /api/v1/stores/{slug}/admin/draft-orders/{id}/send-payment-link` · full access key
+
+Turn a draft into an unpaid order (its stock is held for a while) and email the buyer a secure payment link that works for 7 days. Returns the link once; sending again replaces it. email false only returns the link, to send it yourself on WhatsApp.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `email` (boolean): Default true
+
+### mark_draft_paid
+
+`POST /api/v1/stores/{slug}/admin/draft-orders/{id}/mark-paid` · full access key · can't be undone
+
+Record that you were paid outside the gateway (cash, bank transfer, UPI). The order is placed and paid; refunds on it are recorded and returned by you by hand. A payment link already sent stops working.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `method` (`cash` or `bank_transfer` or `upi` or `other`, required)
+  - `reference` (string): e.g. the transfer reference
+
+### delete_draft_order
+
+`DELETE /api/v1/stores/{slug}/admin/draft-orders/{id}` · full access key · can't be undone
+
+Throw away a draft that has no order yet.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+
+## Cart reminders
+
+### list_abandoned_carts
+
+`GET /api/v1/stores/{slug}/admin/abandoned-carts` · full access key
+
+Carts with an email that were not bought, newest first, with the abandoned value, recovered orders and recovery rate. Amounts in minor units of currency.
+
+  - `slug` (string, in the path, required)
+  - `days` (number, query): Default 30
+
+### send_recovery
+
+`POST /api/v1/stores/{slug}/admin/abandoned-carts/{id}/send` · full access key · can't be undone
+
+Email one cart its next reminder now. dryRun shows the message without sending (still needs confirm). Refused without consent, after an unsubscribe or an order, and past the daily limit.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `dryRun` (boolean)
+
+### get_recovery_settings
+
+`GET /api/v1/stores/{slug}/admin/recovery/settings` · full access key
+
+Whether cart reminders are on, their timing, discount, quiet hours and daily limit.
+
+  - `slug` (string, in the path, required)
+
+### set_recovery_sequence
+
+`PUT /api/v1/stores/{slug}/admin/recovery/settings` · full access key
+
+Turn cart reminders on or off and set them. Send only what changes. Once on, shoppers who agreed are emailed automatically.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `enabled` (boolean)
+  - `steps` (array): [\{ hours: 1 \}, \{ hours: 24, discount: true \}]: 1 to 5, hours after the cart was last changed
+  - `discount` (object or null): The single-use code for steps with discount: true: \{ kind: "percent"|"fixed", value \} (percent, or paise)
+  - `quietFrom` (number): Hour 0-23, Indian time
+  - `quietTo` (number): Hour 0-23
+  - `dailyCap` (number): Reminders per 24 hours, at most 500
+
+## Emails
+
+### list_email_templates
+
+`GET /api/v1/stores/{slug}/admin/emails` · full access key
+
+Every email the store sends shoppers, with its subject, message, variables and whether it is on, and the footer branding.
+
+  - `slug` (string, in the path, required)
+
+### update_email_template
+
+`PUT /api/v1/stores/{slug}/admin/emails/{event}` · full access key · can't be undone
+
+Edit the wording of one email, or turn it off. Plain text with \{\{variables\}\} from list_email_templates; **bold** works, HTML is shown as typed. Links and codes shoppers need are added by us. reset goes back to our wording. dryRun renders it with sample data and saves nothing.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `event` (`order_paid` or `order_confirmation` or `cod_confirm` or `order_shipped` or `order_part_shipped` or `order_delivered` or `order_cancelled` or `invoice` or `refund` or `return_approved` or `return_rejected` or `cart_reminder` or `review_request` or `referral_reward` or `signin_code` or `newsletter_confirm`, in the path, required)
+  - `subject` (string)
+  - `body` (string)
+  - `enabled` (boolean)
+  - `reset` (boolean)
+  - `dryRun` (boolean)
+
+### set_email_branding
+
+`PUT /api/v1/stores/{slug}/admin/email-branding` · full access key
+
+The colour, logo and postal address on every email. Send only what changes; an empty string clears it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `colour` (string): #rrggbb
+  - `logo` (string): https:// image URL
+  - `address` (string): Footer address
+
+### send_test_email
+
+`POST /api/v1/stores/{slug}/admin/emails/{event}/test` · full access key
+
+Email one template, filled with sample data, to the store owner's own address.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `event` (`order_paid` or `order_confirmation` or `cod_confirm` or `order_shipped` or `order_part_shipped` or `order_delivered` or `order_cancelled` or `invoice` or `refund` or `return_approved` or `return_rejected` or `cart_reminder` or `review_request` or `referral_reward` or `signin_code` or `newsletter_confirm`, in the path, required)
+
+### list_email_log
+
+`GET /api/v1/stores/{slug}/admin/emails/log` · full access key
+
+Emails sent to shoppers, newest first: sent, failed, bounced or suppressed. Addresses are stored as hashes. Pass next as cursor for older ones.
+
+  - `slug` (string, in the path, required)
+  - `cursor` (string, query)
+  - `limit` (number, query): Default 100, at most 500
+
+### allow_email_address
+
+`POST /api/v1/stores/{slug}/admin/emails/allow` · full access key
+
+Send to an address again after it bounced.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `email` (string, required)
+
+### send_invoice_email
+
+`POST /api/v1/stores/{slug}/admin/orders/{order}/invoice/email` · full access key · can't be undone
+
+Email the buyer their order's invoice.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
 
 ## Checkout and GST
 
@@ -310,21 +781,58 @@ Delivery charges, cash on delivery and GST settings. Amounts in paise.
 
 `PUT /api/v1/stores/{slug}/admin/checkout-settings` · full access key · can't be undone
 
-Set delivery, COD or GST. A section you send replaces that section; null removes it. Applies to the next checkout at once.
+Set delivery, COD, GST or the invoice footer. A section you send replaces that section; null removes it. Applies to the next checkout at once.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
+  - `maxDiscountPercent` (number or null): Discounts never take more than this percent off the goods
   - `shipping` (object or null): \{ fee, freeOver?, states?: \{ "Kerala": 8000 \} \}, paise
-  - `cod` (object or null): \{ enabled, fee?, min?, max?, pincodes?: ["56"] \}, paise
+  - `cod` (object or null): \{ enabled, fee?, min?, max?, pincodes?: ["56"], confirm?: true (buyer confirms by emailed link), confirmHours?: 24, advance?: \{ type: "percent"|"fixed", value \} paid online first, customers?: "returning"|"members" \}, paise
   - `gst` (object or null): \{ gstin, legalName, address, state, rate, prefix? \}
+  - `invoiceFooter` (string or null): Printed at the foot of every new invoice, e.g. bank details or your returns line
 
 ### list_invoices
 
 `GET /api/v1/stores/{slug}/admin/invoices` · full access key
 
-Invoices and credit notes (negative totals) with tax amounts, paise.
+Invoices and credit notes (negative totals) with tax amounts, paise. For a month, or from and to.
 
   - `slug` (string, in the path, required)
   - `month` (string, query): YYYY-MM, Indian time. Leave out for the latest.
+  - `from` (string, query): YYYY-MM-DD, Indian time
+  - `to` (string, query): YYYY-MM-DD, last day
+
+### get_invoice_link
+
+`GET /api/v1/stores/{slug}/admin/orders/{order}/invoice` · orders or full access key
+
+Links to one order's invoice (web page and PDF) to send the buyer. With credit, the credit note of that refund.
+
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
+  - `credit` (string, query): Refund id, from get_order
+
+### regenerate_invoice
+
+`POST /api/v1/stores/{slug}/admin/orders/{order}/invoice/regenerate` · orders or full access key · can't be undone
+
+Make the stored PDF again from the order as it was sold, replacing the one kept. The number and figures don't change.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `order` (string, in the path, required): Order id (ord_…) or number (1001)
+  - `credit` (string): Refund id, for its credit note
+
+### export_invoices
+
+`GET /api/v1/stores/{slug}/admin/invoices/export` · full access key
+
+A link, good for an hour, to a zip for the accountant: every invoice and credit note PDF of a month (or from and to) and a CSV register.
+
+  - `slug` (string, in the path, required)
+  - `month` (string, query): YYYY-MM, Indian time. Leave out for the latest.
+  - `from` (string, query): YYYY-MM-DD
+  - `to` (string, query): YYYY-MM-DD, last day
 
 ### get_gst_summary
 
@@ -351,6 +859,7 @@ Coupons with their rules and uses, and the referral program. Amounts in paise.
 
 Create a coupon. Amounts here are in RUPEES. Lists are comma separated.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `code` (string, required): 3-30 letters, numbers, - or _
   - `kind` (`percent` or `fixed`, required)
@@ -373,6 +882,7 @@ Create a coupon. Amounts here are in RUPEES. Lists are comma separated.
 
 Turn a coupon on or off.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `code` (string, in the path, required)
   - `active` (boolean, required)
@@ -383,6 +893,7 @@ Turn a coupon on or off.
 
 Delete a coupon.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `code` (string, in the path, required)
 
@@ -392,6 +903,7 @@ Delete a coupon.
 
 Turn the referral program on or off and set both rewards. Amounts in RUPEES.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `active` (boolean, required)
   - `friendKind` (`percent` or `fixed`, required)
@@ -400,7 +912,150 @@ Turn the referral program on or off and set both rewards. Amounts in RUPEES.
   - `referrerValue` (number, required)
   - `minOrder` (number): Rupees
 
+### list_discounts
+
+`GET /api/v1/stores/{slug}/admin/discounts` · full access key
+
+Automatic and code discounts beyond coupons, with rules and uses. Amounts in paise.
+
+  - `slug` (string, in the path, required)
+
+### create_discount
+
+`POST /api/v1/stores/{slug}/admin/discounts` · full access key
+
+Create a discount that applies by itself (automatic) or with a code: percent, fixed, bxgy (buy X get Y), tiered or free shipping. Amounts in PAISE. Send dryRun first to see its effect on 5 sample carts without saving.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `name` (string, required): Buyers see it, e.g. Buy 2 get 1 free
+  - `kind` (`percent` or `fixed` or `bxgy` or `tiered` or `shipping`, required)
+  - `method` (`automatic` or `code`, required)
+  - `code` (string): For method code
+  - `rules` (object, required): percent: \{ value: 10, maxDiscount? \}. fixed: \{ value: 10000 \}. bxgy: \{ buy: \{ qty: 2, items? \}, get: \{ qty: 1, items? \}, value: percent off, 100 is free \}. tiered: \{ by: "qty"|"amount", tiers: [\{ min: 3, percent: 10 \} or \{ min, amount \}] \}. shipping: \{\}. All but tiered also take minSubtotal; percent, fixed and shipping minQty; all but bxgy items: product ids or "id::choice".
+  - `stack` (boolean): Combines with other stackable discounts. Otherwise used alone.
+  - `priority` (number): 0 to 1000; lower applies first
+  - `startsAt` (string): YYYY-MM-DD
+  - `endsAt` (string): YYYY-MM-DD, last day
+  - `usageLimit` (number)
+  - `perCustomer` (number): Matched by the order's email
+  - `dryRun` (boolean)
+
+### disable_discount
+
+`POST /api/v1/stores/{slug}/admin/discounts/{id}/disable` · full access key
+
+Turn a discount off. Send active: true to turn it back on.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `active` (boolean)
+
 ## Shipping
+
+### list_shipping_zones
+
+`GET /api/v1/stores/{slug}/admin/shipping/zones` · full access key
+
+Shipping zones in the order they are matched, each with its rates. Amounts in paise, weights in grams. With no active rate anywhere, checkout charges by get_checkout_settings' shipping instead.
+
+  - `slug` (string, in the path, required)
+
+### create_shipping_zone
+
+`POST /api/v1/stores/{slug}/admin/shipping/zones` · full access key · can't be undone
+
+Add a zone. An address belongs to the first zone, by position, that matches all the lists it has; empty lists match everything (a zone with only states or pincodes is in India). Once any rate is active, addresses in no zone, or in a zone with no active rate, cannot order.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `name` (string, required)
+  - `countries` (array): Country names, e.g. ["India"]
+  - `states` (array): Indian states, e.g. ["Kerala"]
+  - `pincodes` (array): Pincodes, first digits or ranges: ["560001", "56", "600001-600099"]
+  - `position` (number): Lower is matched first. Default: last
+
+### update_shipping_zone
+
+`PATCH /api/v1/stores/{slug}/admin/shipping/zones/{zone}` · full access key · can't be undone
+
+Edit a zone. Applies to the next checkout at once.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `zone` (string, in the path, required): Id from the matching list call
+  - `name` (string)
+  - `countries` (array): Country names, e.g. ["India"]
+  - `states` (array): Indian states, e.g. ["Kerala"]
+  - `pincodes` (array): Pincodes, first digits or ranges: ["560001", "56", "600001-600099"]
+  - `position` (number): Lower is matched first. Default: last
+
+### delete_shipping_zone
+
+`DELETE /api/v1/stores/{slug}/admin/shipping/zones/{zone}` · full access key · can't be undone
+
+Delete a zone and its rates.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `zone` (string, in the path, required): Id from the matching list call
+
+### create_shipping_rate
+
+`POST /api/v1/stores/{slug}/admin/shipping/zones/{zone}/rates` · full access key · can't be undone
+
+Add a delivery option to a zone. Applies to the next checkout at once; dryRun true checks it without saving. Amounts in paise.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `zone` (string, in the path, required): Id from the matching list call
+  - `name` (string, required): Shoppers see it, e.g. Standard
+  - `kind` (`flat` or `item` or `weight` or `price` or `free_over` or `pickup`, required): flat, item (per unit), weight (tiers), price (tiers on the goods total), free_over, pickup
+  - `amount` (number): Paise: flat, per item, pickup, or the charge below the free threshold
+  - `rules` (object): weight: \{ tiers: [\{ upTo: 500, amount: 4000 \}, \{ amount: 9000 \}] \} (grams; a tier without upTo takes any weight). price: \{ tiers: [\{ min: 0, amount: 5000 \}, \{ min: 99900, amount: 0 \}] \}. free_over: \{ over: 99900 \}. Any kind: cutoff: "14:00".
+  - `etaDays` (string): Delivery estimate shoppers see, e.g. 2-4 days
+  - `active` (boolean)
+  - `position` (number): Order in the zone; the first that isn't pickup is preselected
+  - `dryRun` (boolean)
+
+### update_shipping_rate
+
+`PATCH /api/v1/stores/{slug}/admin/shipping/rates/{rate}` · full access key · can't be undone
+
+Edit a rate. Applies to the next checkout at once.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `rate` (string, in the path, required): Id from the matching list call
+  - `name` (string): Shoppers see it, e.g. Standard
+  - `kind` (`flat` or `item` or `weight` or `price` or `free_over` or `pickup`): flat, item (per unit), weight (tiers), price (tiers on the goods total), free_over, pickup
+  - `amount` (number): Paise: flat, per item, pickup, or the charge below the free threshold
+  - `rules` (object): weight: \{ tiers: [\{ upTo: 500, amount: 4000 \}, \{ amount: 9000 \}] \} (grams; a tier without upTo takes any weight). price: \{ tiers: [\{ min: 0, amount: 5000 \}, \{ min: 99900, amount: 0 \}] \}. free_over: \{ over: 99900 \}. Any kind: cutoff: "14:00".
+  - `etaDays` (string): Delivery estimate shoppers see, e.g. 2-4 days
+  - `active` (boolean)
+  - `position` (number): Order in the zone; the first that isn't pickup is preselected
+
+### delete_shipping_rate
+
+`DELETE /api/v1/stores/{slug}/admin/shipping/rates/{rate}` · full access key · can't be undone
+
+Delete a rate.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `rate` (string, in the path, required): Id from the matching list call
+
+### test_shipping
+
+`POST /api/v1/stores/{slug}/admin/shipping/test` · full access key
+
+What a shopper at an address would be offered for a cart: whether you deliver, each option and its price. Changes nothing.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `items` (array, required): [\{ id: "tee::M", qty: 2 \}]
+  - `address` (object, required): \{ country?: "India", state?, pincode? \}
 
 ### check_pincode
 
@@ -425,6 +1080,7 @@ Shipments, newest first.
 
 Book a Delhivery pickup. This creates a real shipment on the owner's account.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `orderRef` (string, required): Order number
   - `customerName` (string, required)
@@ -456,6 +1112,7 @@ Blog posts or pages.
 
 Write a blog post or page. A draft until status is published; live after deploy.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `type` (`post` or `page`, required)
   - `title` (string, required)
@@ -484,6 +1141,7 @@ One post or page with its HTML.
 
 Change some fields of a post or page. Sending html replaces the whole body.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
   - `title` (string)
@@ -503,6 +1161,7 @@ Change some fields of a post or page. Sending html replaces the whole body.
 
 Delete a post or page.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
 
@@ -510,9 +1169,22 @@ Delete a post or page.
 
 `GET /api/v1/stores/{slug}/admin/reviews` · full access key
 
-Product reviews.
+Product reviews, newest first. status pending is the moderation queue; only approved ones are public.
 
   - `slug` (string, in the path, required)
+  - `status` (`pending` or `approved` or `rejected`, query)
+  - `limit` (number, query): Default 200, at most 500
+
+### moderate_review
+
+`PATCH /api/v1/stores/{slug}/admin/reviews/{id}` · full access key
+
+Approve or reject one review (pending puts it back in the queue).
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `status` (`pending` or `approved` or `rejected`, required)
 
 ### delete_review
 
@@ -520,6 +1192,91 @@ Product reviews.
 
 Delete a review.
 
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+
+### moderate_reviews
+
+`POST /api/v1/stores/{slug}/admin/reviews/moderate` · full access key
+
+Approve or reject many reviews at once. Run with dryRun true first to see which would change.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `ids` (array, required): Up to 200 review ids
+  - `status` (`pending` or `approved` or `rejected`, required)
+  - `dryRun` (boolean)
+
+### reply_to_review
+
+`PUT /api/v1/stores/{slug}/admin/reviews/{id}/reply` · full access key
+
+Write the store's public reply under a review. Empty text removes it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `text` (string, required)
+
+### import_reviews
+
+`POST /api/v1/stores/{slug}/admin/reviews/import` · full access key
+
+Bring reviews from another shop as CSV with columns product (id or name), rating, text, and optionally name, date, reply. They arrive approved.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `content` (string, required): The whole CSV, as text
+
+### set_review_settings
+
+`PUT /api/v1/stores/{slug}/admin/review-settings` · full access key
+
+Email buyers asking for a review this many days after their order is marked fulfilled (1 to 60; 0 sends none).
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `requestDays` (number, required)
+
+### list_questions
+
+`GET /api/v1/stores/{slug}/admin/questions` · full access key
+
+Shoppers' questions about products.
+
+  - `slug` (string, in the path, required)
+  - `status` (`pending` or `approved` or `rejected`, query)
+
+### answer_question
+
+`PUT /api/v1/stores/{slug}/admin/questions/{id}/answer` · full access key
+
+Answer a question. The question and answer become public on the product.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `text` (string, required)
+
+### moderate_question
+
+`PATCH /api/v1/stores/{slug}/admin/questions/{id}` · full access key
+
+Approve or reject a question.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `status` (`pending` or `approved` or `rejected`, required)
+
+### delete_question
+
+`DELETE /api/v1/stores/{slug}/admin/questions/{id}` · full access key · can't be undone
+
+Delete a question.
+
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
 
@@ -537,8 +1294,69 @@ Uploaded images and videos with their URLs.
 
 Delete an uploaded file.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `key` (string, query, required): From list_media
+
+## Redirects
+
+### list_redirects
+
+`GET /api/v1/stores/{slug}/admin/redirects` · full access key
+
+Every redirect with how often it was used, and the other hosts redirects may send to.
+
+  - `slug` (string, in the path, required)
+
+### create_redirects
+
+`POST /api/v1/stores/{slug}/admin/redirects` · full access key
+
+Send old addresses somewhere else; a redirect with the same from is replaced. It applies only where the website has nothing at that address, at once. from and to are paths; "/old/*" → "/new/*" moves everything under a prefix. Rules that would loop or chain more than 5 times are skipped, with why; dryRun reports that without saving.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `redirects` (array, required): [\{ from: "/old-page", to: "/pages/new", status?: 301 or 302 \}]
+  - `dryRun` (boolean)
+
+### import_redirects
+
+`POST /api/v1/stores/{slug}/admin/redirects/import` · full access key
+
+Add redirects from a CSV when moving from another platform. Columns "Redirect from" and "Redirect to" (Shopify's export) or source and target, and optionally status. Pass the file's text.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `content` (string, required): The whole CSV, as text
+  - `dryRun` (boolean)
+
+### delete_redirect
+
+`DELETE /api/v1/stores/{slug}/admin/redirects/{id}` · full access key · can't be undone
+
+Remove a redirect.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+
+### set_redirect_hosts
+
+`PUT /api/v1/stores/{slug}/admin/redirects/hosts` · full access key · can't be undone
+
+Replace the list of other hosts redirects may send shoppers to. Empty means this website only.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `hosts` (array, required): e.g. ["blog.example.com"]
+
+### list_404s
+
+`GET /api/v1/stores/{slug}/admin/redirects/404s` · full access key
+
+Addresses shoppers and search engines asked for that don't exist, most hit first, with the last time and the referring host. Fix them with create_redirects.
+
+  - `slug` (string, in the path, required)
 
 ## Collections
 
@@ -556,6 +1374,7 @@ The store's own content types and their fields.
 
 Replace all content types. A type left out is deleted with its entries, so send get_collections' list with your change.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `collections` (array, required): [\{ id, name, titleField, page, home, form, api, fields: [\{ key, label, type, options?, required? \}] \}]
 
@@ -574,6 +1393,7 @@ Entries of one collection, pending ones too.
 
 Add an entry. values holds the collection's field keys.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `collection` (string, in the path, required)
   - `values` (object, required)
@@ -584,6 +1404,7 @@ Add an entry. values holds the collection's field keys.
 
 Replace an entry's values; send all of them.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `collection` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
@@ -595,6 +1416,7 @@ Replace an entry's values; send all of them.
 
 Delete an entry.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `collection` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
@@ -605,9 +1427,28 @@ Delete an entry.
 
 Publish an entry that came in through the public form.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `collection` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
+
+### list_templates
+
+`GET /api/v1/stores/{slug}/admin/templates` · full access key
+
+Ready-made starting points for things other than a shop (bookings, contacts and deals, a time tracker, a feedback inbox): each is a collection and the dashboard widgets that read it.
+
+  - `slug` (string, in the path, required)
+
+### apply_template
+
+`POST /api/v1/stores/{slug}/admin/templates/{id}/apply` · full access key
+
+Add a template's collection and append its widgets to the dashboard. Nothing is removed; a collection with the same id is kept as it is. Its data is private (no website page, form or public API).
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (`bookings` or `crm` or `tracker` or `feedback`, in the path, required): From list_templates
 
 ## People
 
@@ -625,6 +1466,7 @@ Members and newsletter subscribers.
 
 Turn member sign-in and the newsletter box on the website on or off. Live after deploy.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `accounts` (boolean, required)
   - `newsletter` (boolean, required)
@@ -635,6 +1477,7 @@ Turn member sign-in and the newsletter box on the website on or off. Live after 
 
 Block or unblock a member.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
   - `status` (`active` or `blocked`, required)
@@ -645,6 +1488,7 @@ Block or unblock a member.
 
 Delete a member.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
 
@@ -671,6 +1515,7 @@ One enquiry.
 
 Move an enquiry along or add a note.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
   - `status` (string)
@@ -682,10 +1527,34 @@ Move an enquiry along or add a note.
 
 Delete an enquiry.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
 
 ## Automation
+
+### list_events
+
+`GET /api/v1/stores/{slug}/admin/events` · full access key
+
+Everything that happened in the store (orders, refunds, returns, products, stock, customers, leads…), oldest first, kept 30 days. Pass the returned cursor as `after` next time to get only what is new: poll this and you miss nothing.
+
+  - `slug` (string, in the path, required)
+  - `after` (number, query): Cursor from the last call. Leave out to start from the oldest kept.
+  - `type` (`order.created` or `order.paid` or `order.updated` or `order.cancelled` or `order.fulfilled` or `order.refunded` or `refund.created` or `refund.processed` or `refund.failed` or `return.requested` or `return.approved` or `return.rejected` or `return.refunded` or `dispute.created` or `dispute.updated` or `cart.abandoned` or `product.created` or `product.updated` or `product.deleted` or `inventory.low` or `inventory.out` or `inventory.adjusted` or `customer.created` or `customer.updated` or `entry.created` or `lead.created` or `member.created` or `newsletter.subscribed` or `revision.created` or `email.bounced`, query)
+  - `limit` (number, query): Default 100, at most 200
+
+### replay_events
+
+`POST /api/v1/stores/{slug}/admin/events/replay` · full access key · can't be undone
+
+Send past events to webhooks again, e.g. after an outage or to fill a new integration. from and to are event seq numbers from list_events. Event ids are unchanged, so receivers can skip ones they have. At most 1000 deliveries a call.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `from` (number, required): First seq
+  - `to` (number): Last seq. Leave out for all since.
+  - `webhook` (string): Only this webhook id
 
 ### list_webhooks
 
@@ -701,18 +1570,22 @@ Webhooks and their recent deliveries. Secrets aren't returned.
 
 Call an https URL when something happens. Returns the signing secret once.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `url` (string, required)
-  - `events` (array, required): From: "order.paid", "order.refunded", "return.requested", "return.approved", "inventory.low", "inventory.out", "inventory.adjusted", "entry.created", "lead.created", "member.created", "newsletter.subscribed"
+  - `events` (array, required): "*" for everything, or from: order.created, order.paid, order.updated, order.cancelled, order.fulfilled, order.refunded, refund.created, refund.processed, refund.failed, return.requested, return.approved, return.rejected, return.refunded, dispute.created, dispute.updated, cart.abandoned, product.created, product.updated, product.deleted, inventory.low, inventory.out, inventory.adjusted, customer.created, customer.updated, entry.created, lead.created, member.created, newsletter.subscribed, revision.created, email.bounced
 
-### test_webhook
+### update_webhook
 
-`POST /api/v1/stores/{slug}/admin/webhooks/{id}/test` · full access key
+`PATCH /api/v1/stores/{slug}/admin/webhooks/{id}` · full access key
 
-Send a test event and report the answer.
+Change a webhook's events, or pause it. A paused one holds its deliveries until resumed.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
+  - `events` (array): "*" for everything, or from: order.created, order.paid, order.updated, order.cancelled, order.fulfilled, order.refunded, refund.created, refund.processed, refund.failed, return.requested, return.approved, return.rejected, return.refunded, dispute.created, dispute.updated, cart.abandoned, product.created, product.updated, product.deleted, inventory.low, inventory.out, inventory.adjusted, customer.created, customer.updated, entry.created, lead.created, member.created, newsletter.subscribed, revision.created, email.bounced
+  - `paused` (boolean)
 
 ### delete_webhook
 
@@ -720,8 +1593,61 @@ Send a test event and report the answer.
 
 Remove a webhook.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
+
+### rotate_webhook_secret
+
+`POST /api/v1/stores/{slug}/admin/webhooks/{id}/rotate-secret` · full access key · can't be undone
+
+Replace a webhook's signing secret. Returns the new one once. The old one also signs for graceHours, so the receiver can switch without missing anything.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `graceHours` (number): Default 24, 0 to 168. 0 stops the old secret at once.
+
+### list_failed_deliveries
+
+`GET /api/v1/stores/{slug}/admin/webhooks/deliveries` · full access key
+
+Deliveries that gave up after all retries (or pass state for others), with what was sent and what the endpoint answered.
+
+  - `slug` (string, in the path, required)
+  - `state` (`failed` or `pending` or `done`, query): Default failed
+  - `webhook` (string, query): Only this webhook id
+  - `limit` (number, query): Default 50, at most 200
+
+### replay_delivery
+
+`POST /api/v1/stores/{slug}/admin/webhooks/{id}/replay/{delivery}` · full access key
+
+Send one delivery again now, with fresh retries.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Webhook id
+  - `delivery` (string, in the path, required): Delivery id
+
+### test_webhook
+
+`POST /api/v1/stores/{slug}/admin/webhooks/{id}/test` · full access key
+
+Send a test event and report the answer.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+
+### list_activity
+
+`GET /api/v1/stores/{slug}/admin/activity` · full access key
+
+The history of what AI agents and API keys did in this store, newest first: tool, key name, outcome and time.
+
+  - `slug` (string, in the path, required)
+  - `limit` (number, query): Default 200, at most 1000
 
 ## Code
 
@@ -746,8 +1672,9 @@ Read a file.
 
 `PUT /api/v1/stores/{slug}/admin/file` · full access key
 
-Create or replace a file. Live after deploy, except dashboard.json and store.json's commerce, which apply at once. dashboard.json is the owner's admin dashboard: \{ widgets: [\{ type: stat|chart|top-products|recent-orders|setup, metric?, period?, width?, title? \}] \}; read_docs has the choices.
+Create or replace a file. Live after deploy, except dashboard.json and store.json's commerce, which apply at once. dashboard.json is the owner's admin dashboard: \{ widgets: [\{ type: stat|chart|top-products|recent-orders|setup|data-stat|data-chart|data-list|data-breakdown, metric?, period?, width?, title?, collection?, agg?: count|sum|avg, field?, dateField?, by? \}; data-* widgets chart any collection: count entries, or sum/avg a number field, by the day added or by a date field; data-breakdown groups by a select field] \}; read_docs has the choices.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `path` (string, required): e.g. custom.css
   - `content` (string, required)
@@ -758,8 +1685,164 @@ Create or replace a file. Live after deploy, except dashboard.json and store.jso
 
 Delete a file.
 
+  - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `path` (string, query, required)
+
+### get_snapshot
+
+`GET /api/v1/stores/{slug}/admin/snapshot` · full access key
+
+Every file of the store's codebase in one read, with the revision they are at (revision; pass it back as base when pushing). Secrets, orders, customers and members are never in it.
+
+  - `slug` (string, in the path, required)
+
+### get_bundle
+
+`GET /api/v1/stores/{slug}/admin/bundle` · full access key
+
+The Worker the store would publish, to run it locally: modules, static assets (base64) and the store's data and CSS. No integration keys.
+
+  - `slug` (string, in the path, required)
+
+### check_files
+
+`POST /api/v1/stores/{slug}/admin/check` · full access key
+
+Run the release checks (store.json, build) on the store's files with these edits applied, without saving anything. files maps a path to its new content; remove lists paths to delete.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `files` (object): \{ path: content \}
+  - `remove` (array): Paths to delete
+
+### push_files
+
+`POST /api/v1/stores/{slug}/admin/push` · full access key
+
+Save edits as one revision and publish them as a release. base is the revision the edits were made on (get_snapshot's revision): if the store has moved on, nothing is written and the answer shows what changed (conflict: true). Checks run first; a failing check writes nothing. release false saves without publishing. force overwrites. dryRun checks and reports what would be written.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `base` (string, required): Revision the edits are based on
+  - `files` (object): \{ path: content \}
+  - `remove` (array): Paths to delete
+  - `message` (string): Release note
+  - `release` (boolean): Default true; false saves the files without publishing
+  - `force` (boolean): Overwrite even if the store moved on
+  - `dryRun` (boolean)
+
+### github_pull
+
+`POST /api/v1/stores/{slug}/admin/github/pull` · full access key
+
+Bring a GitHub repo's changed text files into the store (never deleting any). repo: owner/name[@branch] or a github.com link; leave out to use the repo connected in Integrations. Any public repo works without a token. The old versions stay in list_history.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `repo` (string): owner/name, e.g. acme/shop@main
+
+### github_push
+
+`POST /api/v1/stores/{slug}/admin/github/push` · full access key · can't be undone
+
+Commit the store's files to the connected GitHub repo. Refuses if the repo has changes not pulled yet; force overwrites them there.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `message` (string): Commit message
+  - `force` (boolean)
+
+## History
+
+### list_history
+
+`GET /api/v1/stores/{slug}/admin/history` · full access key
+
+Every change to the store's files, pages and posts, newest first: who (actor), where from (dashboard, api, mcp, import, system), when, a message and which files or records changed. Pass nextCursor back as cursor for older ones.
+
+  - `slug` (string, in the path, required)
+  - `cursor` (number, query): nextCursor of the last answer
+  - `limit` (number, query): Default 50, at most 100
+  - `source` (`dashboard` or `api` or `mcp` or `import` or `system` or `git`, query)
+  - `actor` (string, query): Exactly as shown, e.g. a key's name
+  - `kind` (`file` or `post`, query): Only revisions that changed this kind
+  - `path` (string, query): Only revisions that changed this file (custom.css) or record (post:\<id>)
+
+### get_revision
+
+`GET /api/v1/stores/{slug}/admin/history/{id}` · full access key
+
+One revision with its changes and every file and record it holds (path, size, hash). id may be head.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Revision id from list_history, or head
+
+### diff_revisions
+
+`GET /api/v1/stores/{slug}/admin/history/{a}/diff/{b}` · full access key
+
+What changed between two revisions (a to b; either may be head). With path, the line diff of that file (code, JSON, HTML) or the changed fields of that page or post (post:\<id>).
+
+  - `slug` (string, in the path, required)
+  - `a` (string, in the path, required)
+  - `b` (string, in the path, required)
+  - `path` (string, query): A file's path, or post:\<id>
+
+### restore_revision
+
+`POST /api/v1/stores/{slug}/admin/history/{id}/restore` · full access key
+
+Put files and pages back as they were in a revision. paths limits it to those files or records (custom.css, post:\<id>); without paths the whole store goes back and wholeStore: true is required (files and pages added since are removed). Always recorded as a new revision on top: nothing in history is rewritten, so a restore can be undone with another restore. dryRun lists what would change. Secrets are never part of history and are not touched.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Revision id from list_history
+  - `paths` (array): Files (custom.css) or records (post:\<id>) to restore; omit for the whole store
+  - `message` (string)
+  - `dryRun` (boolean)
+  - `wholeStore` (boolean): Required when paths is omitted: yes, restore every file and page
+
+## Approval
+
+### list_pending_changes
+
+`GET /api/v1/stores/{slug}/admin/changes` · full access key
+
+Proposals waiting for the owner's approval (from draft-mode keys, or held by the approval rules), newest first, with status (pending, approved, rejected, expired, failed), who sent it and a summary. The owner approves or rejects them in the dashboard; a key cannot.
+
+  - `slug` (string, in the path, required)
+  - `status` (`pending` or `approved` or `rejected` or `expired` or `failed`, query): Default: all
+
+### describe_change
+
+`GET /api/v1/stores/{slug}/admin/changes/{id}` · full access key
+
+One proposal: the operation and the exact input applied if approved, a preview of before and after, and conflicts (paths the store gained since it was proposed).
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id (chg_…) from list_pending_changes or from the answer to a write
+
+### get_approval_rules
+
+`GET /api/v1/stores/{slug}/admin/approval-rules` · full access key
+
+When a change waits for the owner's approval even if the key is in direct mode: price changes above a percentage, deleting products, edits to many rows at once, and tax or payment settings.
+
+  - `slug` (string, in the path, required)
+
+### set_approval_rules
+
+`PUT /api/v1/stores/{slug}/admin/approval-rules` · full access key
+
+Change the approval rules. Send only what changes; 0 turns a number rule off. This change itself always waits for the owner's approval when a key makes it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `priceChangePercent` (number): A price change above this percent waits. Default 20
+  - `deleteProducts` (boolean): Deleting a product waits. Default true
+  - `bulkRows` (number): An edit or import of more rows than this waits. Default 25
+  - `taxAndPayment` (boolean): Tax and payment settings wait. Default true
 
 ## Storefront (public)
 
@@ -801,7 +1884,63 @@ Whether a product and each of its choices can be bought now: \{ available, choic
 
 `POST /api/v1/stores/{slug}/cart`
 
-Price a cart: \{ items: [\{ id, qty \}], coupon?, buyer?: \{ email, state, city, pincode \}, method?: "cod" \}. Returns lines, discount, shipping, codFee, tax and total.
+Price a cart: \{ items: [\{ id, qty \}], coupon?, buyer?: \{ email, state, city, pincode \}, method?: "cod", shippingRate? \}. Returns lines (each with its discount), discount, discounts (what each offer saved; delivery: true for free delivery), shipping, codFee, tax and total. Automatic discounts apply by themselves. With shipping zones: serviceable, shippingRates [\{ id, name, amount, eta \}], the shippingRate priced in and a shippingNote when none.
+
+  - `slug` (string, in the path, required)
+
+### POST /shipping/rates
+
+`POST /api/v1/stores/{slug}/shipping/rates`
+
+Delivery options for a cart and an address: \{ items, address: \{ country?, state?, pincode? \}, coupon? \}. Returns serviceable (false: not delivered there; null: more address needed), shippingRates, shippingRate and shippingNote.
+
+  - `slug` (string, in the path, required)
+
+### POST /cart/save
+
+`POST /api/v1/stores/{slug}/cart/save`
+
+Remember a cart for reminders: \{ email, items: [\{ id, qty \}], consent? \}. Does nothing unless the store has cart reminders on.
+
+  - `slug` (string, in the path, required)
+
+### GET /cart/restore
+
+`GET /api/v1/stores/{slug}/cart/restore`
+
+The link in a cart reminder; needs the signed ?token=. A browser is sent to checkout with the cart; otherwise returns it, priced now.
+
+  - `slug` (string, in the path, required)
+
+### GET /cart/unsubscribe
+
+`GET /api/v1/stores/{slug}/cart/unsubscribe`
+
+Stop cart reminders (link in the email, signed).
+
+  - `slug` (string, in the path, required)
+
+### POST /cart/unsubscribe
+
+`POST /api/v1/stores/{slug}/cart/unsubscribe`
+
+One-click unsubscribe from cart reminders, for mail apps.
+
+  - `slug` (string, in the path, required)
+
+### GET /email/unsubscribe
+
+`GET /api/v1/stores/{slug}/email/unsubscribe`
+
+Stop offers and reminders (link in the email, signed).
+
+  - `slug` (string, in the path, required)
+
+### POST /email/unsubscribe
+
+`POST /api/v1/stores/{slug}/email/unsubscribe`
+
+One-click unsubscribe, for mail apps.
 
   - `slug` (string, in the path, required)
 
@@ -809,7 +1948,7 @@ Price a cart: \{ items: [\{ id, qty \}], coupon?, buyer?: \{ email, state, city,
 
 `POST /api/v1/stores/{slug}/checkout`
 
-Place an order: \{ items, customer, coupon?, method?: "cod", idempotencyKey?, returnUrl? \}. Online orders return what the payment provider's checkout needs.
+Place an order: \{ items, customer, coupon?, method?: "cod", idempotencyKey?, returnUrl?, shippingRate? \}. Online orders return what the payment provider's checkout needs.
 
   - `slug` (string, in the path, required)
 
@@ -825,7 +1964,61 @@ Confirm an online payment: \{ orderId, paymentId?, signature? \}.
 
 `GET /api/v1/stores/{slug}/orders/{ref}`
 
-A buyer's own order; needs ?email= matching the order.
+A buyer's own order; needs ?email= matching the order. Includes its parcels (carrier, tracking, items) and notes the store made visible.
+
+  - `slug` (string, in the path, required)
+  - `ref` (string, in the path, required)
+
+### GET /pay/\{token\}
+
+`GET /api/v1/stores/{slug}/pay/{token}`
+
+The page behind a draft order's payment link: what is being paid, and a Pay button. Single-use: it stops working once paid, and expires after 7 days.
+
+  - `slug` (string, in the path, required)
+  - `token` (string, in the path, required)
+
+### POST /pay/\{token\}
+
+`POST /api/v1/stores/{slug}/pay/{token}`
+
+The Pay button: opens the payment gateway for that draft order.
+
+  - `slug` (string, in the path, required)
+  - `token` (string, in the path, required)
+
+### POST /pay/\{token\}/verify
+
+`POST /api/v1/stores/{slug}/pay/{token}/verify`
+
+Razorpay's browser handler reports a payment here: \{ paymentId, signature \}.
+
+  - `slug` (string, in the path, required)
+  - `token` (string, in the path, required)
+
+### GET /pay/\{token\}/done
+
+`GET /api/v1/stores/{slug}/pay/{token}/done`
+
+Where the gateway sends the buyer back to; confirms the payment and shows the result.
+
+  - `slug` (string, in the path, required)
+  - `token` (string, in the path, required)
+
+### GET /orders/\{ref\}/confirm
+
+`GET /api/v1/stores/{slug}/orders/{ref}/confirm`
+
+The page behind the confirmation link of a cash on delivery order; needs the signed ?token=.
+
+  - `slug` (string, in the path, required)
+  - `ref` (string, in the path, required)
+
+### POST /orders/\{ref\}/confirm
+
+`POST /api/v1/stores/{slug}/orders/{ref}/confirm`
+
+Confirm a cash on delivery order (the button on that page).
 
   - `slug` (string, in the path, required)
   - `ref` (string, in the path, required)
@@ -857,6 +2050,41 @@ Printable invoice or credit note; needs the signed ?t= from the buyer's link.
   - `slug` (string, in the path, required)
   - `order` (string, in the path, required)
 
+### GET /orders/\{ref\}/invoice.pdf
+
+`GET /api/v1/stores/{slug}/orders/{ref}/invoice.pdf`
+
+The invoice as a PDF; needs ?email= and the signed ?token= from the buyer's link. ?credit=\<refund id> for its credit note.
+
+  - `slug` (string, in the path, required)
+  - `ref` (string, in the path, required)
+
+### GET /me/orders/\{ref\}/invoice.pdf
+
+`GET /api/v1/stores/{slug}/me/orders/{ref}/invoice.pdf`
+
+A signed-in member's own invoice as a PDF (Authorization: Bearer mt_…).
+
+  - `slug` (string, in the path, required)
+  - `ref` (string, in the path, required)
+
+### GET /orders/\{ref\}/packing-slip.pdf
+
+`GET /api/v1/stores/{slug}/orders/{ref}/packing-slip.pdf`
+
+A packing slip, from the signed link get_packing_slip_link returns.
+
+  - `slug` (string, in the path, required)
+  - `ref` (string, in the path, required)
+
+### GET /invoices/export.zip
+
+`GET /api/v1/stores/{slug}/invoices/export.zip`
+
+Every invoice and credit note of a period as PDFs with a register, from the signed link export_invoices returns.
+
+  - `slug` (string, in the path, required)
+
 ### POST /webhooks/\{provider\}
 
 `POST /api/v1/stores/{slug}/webhooks/{provider}`
@@ -866,11 +2094,19 @@ Payment, refund and dispute events from razorpay, cashfree or stripe. Signed by 
   - `slug` (string, in the path, required)
   - `provider` (string, in the path, required)
 
+### POST /webhooks/github
+
+`POST /api/v1/stores/{slug}/webhooks/github`
+
+GitHub's push event for the store's connected repo: pulls the repo's changes. Signed with the webhook secret.
+
+  - `slug` (string, in the path, required)
+
 ### GET /reviews
 
 `GET /api/v1/stores/{slug}/reviews`
 
-Reviews of a product: ?product=\<id>.
+Approved reviews of a product, 20 a page: ?productId=\<id>&cursor=. Returns \{ reviews, rating: \{ count, average \}, next \}.
 
   - `slug` (string, in the path, required)
 
@@ -878,7 +2114,31 @@ Reviews of a product: ?product=\<id>.
 
 `POST /api/v1/stores/{slug}/reviews`
 
-Add a review: \{ product, name, rating, text \}.
+Send a review for moderation: \{ product, name, rating, text, email? \} as JSON, or multipart/form-data with up to 3 photos (JPEG, PNG or WebP, 5 MB each). The email that paid for the product gets a verified badge.
+
+  - `slug` (string, in the path, required)
+
+### GET /questions
+
+`GET /api/v1/stores/{slug}/questions`
+
+Approved questions and answers about a product: ?productId=\<id>.
+
+  - `slug` (string, in the path, required)
+
+### POST /questions
+
+`POST /api/v1/stores/{slug}/questions`
+
+Ask about a product, held for the owner: \{ product, name, text \}.
+
+  - `slug` (string, in the path, required)
+
+### POST /collect
+
+`POST /api/v1/stores/{slug}/collect`
+
+The storefront funnel beacon: \{ event: "product_view"|"add_to_cart"|"checkout_started" \}. Send only with the shopper's consent where needed. Stores a daily count per country, nothing about the shopper.
 
   - `slug` (string, in the path, required)
 
@@ -1040,7 +2300,7 @@ Home and product pages as Markdown.
 
 `POST /api/v1/stores/{slug}/mcp`
 
-The shopper's MCP server: browse, price a cart, get a checkout link, check an order.
+The shopper's MCP server: search, availability, delivery, quotes, checkout link, order status, return requests.
 
   - `slug` (string, in the path, required)
 
@@ -1108,6 +2368,18 @@ OAuth: register a client.
 
 OAuth: exchange or refresh a token.
 
+### POST /oauth/device
+
+`POST /oauth/device`
+
+The developer CLI: start a device-code login. Returns a code for the owner to approve at /cli/authorize.
+
+### POST /oauth/device/token
+
+`POST /oauth/device/token`
+
+The developer CLI: collect the store keys once the owner approved (400 authorization_pending until then).
+
 ### GET /api/auth/*
 
 `GET /api/auth/*`
@@ -1161,4 +2433,13 @@ Subscription payments, signed by Cashfree.
 An uploaded image or video.
 
   - `store` (string, in the path, required)
+  - `file` (string, in the path, required)
+
+### GET /feeds/\{token\}/\{file\}
+
+`GET /feeds/{token}/{file}`
+
+A sales channel's product feed (google.xml, meta.csv, whatsapp.csv, catalogue.json, catalogue.csv), at the address connect_channel returns.
+
+  - `token` (string, in the path, required)
   - `file` (string, in the path, required)

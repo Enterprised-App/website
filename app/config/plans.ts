@@ -122,7 +122,3 @@ export const allowances: Record<PlanId, Allowance> = {
 	growth: { requests: 3_000_000, tokens: 2_000_000, emails: 4_000, storageGb: 50, writes: 50_000, reads: 500_000 },
 	scale: { requests: 10_000_000, tokens: 5_000_000, emails: 12_000, storageGb: 75, writes: 50_000, reads: 500_000 },
 };
-// Convex, from https://www.convex.dev/pricing (US East, checked 24 December 2026). Their other regions cost 1.3x. Recheck quarterly.
-export const CONVEX_CHECKED_ON = "24 December 2026";
-export const CONVEX_SOURCE = "https://www.convex.dev/pricing";
-export const convex = { callsStarter: 2.2, callsPro: 2, seatPro: 25, includedCallsPro: 25_000_000, includedCallsFree: 1_000_000, filePerGbPro: 0.03, egressPerGbPro: 0.12 };

@@ -1,7 +1,7 @@
 // Programmatic comparison pages: /compare/shopify-vs-enterprised-for-<slug>-store
 // Rules: only claim features Enterprised actually lists (COD with fee, order limits and pincode rules; GST invoices with HSN;
 // Delhivery; WhatsApp and email updates; unlimited products and staff; custom domain on paid plans; blog CMS on Growth and Scale;
-// Shopify importer with redirects; export and backups). Never claim anything about Shopify beyond its public prices.
+// Shopify product importer, redirects you add or import; export and backups). Never claim anything about Shopify beyond its public prices.
 export type Category = {
 	slug: string; noun: string; theme: "Fashion" | "Beauty" | "Food" | "Home and gifts" | "Electronics" | "General";
 	intro: string; needs: [string, string][]; watch: string; faq: [string, string][];
@@ -15,7 +15,7 @@ export const categories: Category[] = [
 	{ slug: "tea", noun: "tea", theme: "Food", intro: "Tea stores sell blends, flushes and gift sets at modest order values, so a percentage fee on every order adds up quietly.",
 	  needs: [["Gift sets and bundles", "Unlimited products means every blend, tin and gift box can be its own listing."], ["COD for first-time buyers", "Many first orders prefer cash on delivery. Add a COD fee and an order limit."], ["Order updates on WhatsApp", "Send order, shipping and delivery messages in your brand."], ["Own domain and blog", "Connect your domain on any paid plan and, on Growth and Scale, publish brewing and origin stories."]],
 	  watch: "Low order values mean fixed costs matter more than headline features. Compare total monthly cost at your real sales.",
-	  faq: [["Is there a free plan for a small tea store?", "Yes. The Free plan has unlimited products on a subdomain only. Connecting your own domain needs a paid plan."], ["Can I move from Shopify without losing URLs?", "We create redirects for products, collections and pages. No one can promise search rankings."]] },
+	  faq: [["Is there a free plan for a small tea store?", "Yes. The Free plan has unlimited products on a subdomain only. Connecting your own domain needs a paid plan."], ["Can I move from Shopify without losing URLs?", "The importer brings your products across but doesn't create redirects. You add them, and can import Shopify's own redirect export. No one can promise search rankings."]] },
 	{ slug: "spices", noun: "spice", theme: "Food", intro: "Spice and masala brands sell small packs in many sizes, often with combo boxes. Packaging, weights and repeat orders make the cost per order matter.",
 	  needs: [["Pack sizes and combos", "Unlimited products and variants cover 50g to 1kg packs and combo boxes."], ["GST per product", "Set HSN and rate on every product and get sequential invoices and credit notes."], ["Pincode serviceability", "Check delivery pincodes before the customer pays."], ["COD with fee", "Keep COD for local buyers with an optional fee and order limits."]],
 	  watch: "Food products can sit in different GST slabs. Set the rate per product and confirm with your CA, CPA or CFA.",
@@ -79,7 +79,7 @@ export const categories: Category[] = [
 	{ slug: "baby-products", noun: "baby products", theme: "General", intro: "Parents shop on trust and repeat purchase. Clear policies, quick delivery and your own brand matter more than a long app list.",
 	  needs: [["Your own domain", "Connect your own domain on any paid plan."], ["Trust signals", "Clear returns, GST invoices and WhatsApp order updates."], ["Pincode rules", "Serve the pincodes you can reach quickly."], ["Content", "Growth and Scale include a blog CMS for parenting guides."]],
 	  watch: "Safety standards for baby products apply. Keep product details and certificates accurate.",
-	  faq: [["Can I offer COD?", "Yes, with an optional fee, order limits and pincode rules."], ["Can I move my Shopify store?", "Yes. Use the importer and check the redirect report."]] },
+	  faq: [["Can I offer COD?", "Yes, with an optional fee, order limits and pincode rules."], ["Can I move my Shopify store?", "Yes. The importer brings your products across. Add redirects for your old addresses and check the Missing pages report."]] },
 	{ slug: "pet-supplies", noun: "pet supplies", theme: "General", intro: "Pet supply stores depend on repeat orders for food and consumables. Predictable costs make repeat-heavy businesses easier to plan.",
 	  needs: [["Repeat buyers", "Repeat orders are charged per order, never a share of their value."], ["Many sizes and brands", "Unlimited products and variants."], ["Shipping", "Delhivery with tracking and RTO status."], ["Order messages", "WhatsApp and email updates."]],
 	  watch: "Heavy bags of food cost more to ship. Check courier rates for weight slabs.",

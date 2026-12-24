@@ -71,8 +71,8 @@ export const features: Feature[] = [
 		points: [
 			["llms.txt", "A short file listing your store and every product with its price, at /llms.txt."],
 			["Markdown pages", "Your home page and every product page also exist as .md, linked from the page head, with price, stock and a buy link."],
-			["Shopper MCP server", "Assistants can search products, price a cart with a coupon, give the shopper a checkout link and look up an order. They never handle payment."],
-			["You decide", "Turn the MCP off in Settings if you don't want it. llms.txt then leaves it out."],
+			["Shopper MCP server", "Assistants can search products, price a cart with a coupon, check delivery to a pincode, give the shopper a checkout link, look up an order and ask for a return. They never handle payment."],
+			["You decide", "Turn the MCP off under SEO in your store admin (Customer MCP server), or switch off single tools there. llms.txt then leaves it out."],
 		],
 		steps: ["Write product descriptions that answer what a buyer would ask.", "Check yoursite/llms.txt reads well.", "Share your store's MCP address with customers who use AI assistants."],
 		faq: [

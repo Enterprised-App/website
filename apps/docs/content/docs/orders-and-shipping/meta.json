@@ -2,6 +2,7 @@
   "title": "Orders and shipping",
   "pages": [
     "order-lifecycle",
+    "shipping-zones-and-rates",
     "delhivery",
     "pincode-serviceability",
     "returns-and-rto"

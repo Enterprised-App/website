@@ -4,7 +4,7 @@ import path from "node:path";
 
 const SRC = path.resolve("../../content/docs");
 const OUT = path.resolve("content/docs");
-const GROUPS = ["Getting started","Payments","GST and invoices","Orders and shipping","Email and WhatsApp","Migrate from Shopify","Data and backups","Account and billing","Developers","Trust"];
+const GROUPS = ["Getting started","Payments","GST and invoices","Orders and shipping","Sell and market","Email and WhatsApp","Migrate from Shopify","Data and backups","Account and billing","Developers","Trust"];
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const MARKETING = "https://enterprised.app";
 

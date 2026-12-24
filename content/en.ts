@@ -12,7 +12,7 @@ export const en = {
 	shopifyPoints: [
 		"Your products, variants and collections come across",
 		"Your customers and past orders come across",
-		"Every old product URL redirects, so Google traffic stays",
+		"Redirect your old product URLs, or import Shopify's redirect export, so Google traffic stays",
 		"You preview the new store first and switch DNS when ready",
 	],
 	gstBullets: ["State-based tax split (CGST and SGST, or IGST)", "Immutable invoices with credit notes", "Monthly figures for your GSTR-1", "E-invoicing (coming soon) for larger businesses", "8-year record retention"],
@@ -29,7 +29,7 @@ export const en = {
 		{ q: "Does it handle GST?", a: "Yes: HSN, tax split by state, sequential invoices, credit notes and monthly GSTR-1 figures." },
 		{ q: "Can I accept COD?", a: "Yes, with an optional COD fee, order limits and pincode rules." },
 		{ q: "What if I want to leave?", a: "Export everything in one click: products, customers, orders and invoices." },
-		{ q: "Will I lose my Google ranking if I move from Shopify?", a: "We create redirects for your product, collection and page URLs, which protects most of it, but no one can promise rankings." },
+		{ q: "Will I lose my Google ranking if I move from Shopify?", a: "You add redirects for your old URLs, or import Shopify's redirect export, which protects most of it, but no one can promise rankings." },
 		{ q: "Do you have an app store?", a: "Not yet. We ship the integrations Indian sellers ask for first, and offer an API and webhooks." },
 	],
 	noFee: ["Charged per order, not by order value. A big order costs the same as a small one.", "Customers pay straight into your own Razorpay or Cashfree account.", "Your gateway still charges its own fee (Razorpay's standard domestic rate is 2% plus GST)."],
@@ -48,8 +48,8 @@ export const en = {
 		{ q: "What are your refund terms?", a: "[CONFIRM REFUND TERMS] See the full terms on the refunds page." },
 	],
 	migrateSteps: [["Export", "Export your data from Shopify, or give us read access."], ["Import", "Run the importer. We bring products, customers and orders across."], ["Preview", "Check the new store on a preview link. Nothing changes for your customers yet."], ["Switch DNS", "Point your domain to the new store when you are ready. Old URLs redirect."]],
-	migrateMoves: [["Products and variants", "Moves"], ["Collections", "Moves"], ["Customers", "Moves"], ["Past orders", "Moves"], ["Old URLs", "Moves as 301 redirects"], ["Theme design", "Rebuilt in a theme here, by you or with our help (₹4,999 assisted migration)"], ["Third-party apps", "Rebuilt by hand. Not every app has an equivalent"], ["Email flows", "Rebuilt by hand"]],
-	migrateSeo: ["Keep the same product and collection URLs where possible", "Check the redirect report after import", "Submit the new sitemap in Google Search Console", "Keep titles and meta descriptions", "Watch Search Console for 404s for 4 weeks", "Do not switch DNS during a sale"],
+	migrateMoves: [["Products and variants", "Moves"], ["Collections", "Moves"], ["Customers", "Moves"], ["Past orders", "Moves"], ["Old URLs", "Redirected (301) by you, one by one or from a CSV"], ["Theme design", "Rebuilt in a theme here, by you or with our help (₹4,999 assisted migration)"], ["Third-party apps", "Rebuilt by hand. Not every app has an equivalent"], ["Email flows", "Rebuilt by hand"]],
+	migrateSeo: ["Keep the same product and collection URLs where possible", "Add redirects for your old URLs and check the Missing pages report", "Submit the new sitemap in Google Search Console", "Keep titles and meta descriptions", "Watch Search Console for 404s for 4 weeks", "Do not switch DNS during a sale"],
 	migrateFaq: [
 		{ q: "Can I import my Shopify theme?", a: "No. Shopify themes cannot be imported directly. We rebuild your look in a theme here." },
 		{ q: "Will my Google ranking stay the same?", a: "Redirects protect most of it, but no one can promise rankings." },

@@ -3,7 +3,7 @@ title: "MCP server"
 description: "Connect Claude Code or any MCP client to your stores, so your agent can read, edit and publish your store's code."
 ---
 
-_Last reviewed 2026-12-03_
+_Last reviewed 2026-12-18_
 
 Enterprised runs a [Model Context Protocol](https://modelcontextprotocol.io) server. Connect it to Claude Code, or any MCP client, and your agent can list your stores, read and change each store's code, and publish it.
 
@@ -15,11 +15,12 @@ Enterprised runs a [Model Context Protocol](https://modelcontextprotocol.io) ser
 ## Create a token
 
 1. Sign in and open [app.enterprised.app/agent](https://app.enterprised.app/agent).
-2. Give the token a name, such as **My laptop**, and click **Create token**.
-3. Copy the token. It starts with `ent_` and is shown only once.
+2. Give the token a name, such as **My laptop**.
+3. Choose its **Access**: **Full access**, **Orders only**, **Read only** or **Orders, read only**. See [Authentication and scopes](/docs/developers/authentication-and-scopes). Start with **Read only** if you only want the agent to look.
+4. Click **Create token**, and copy it. It starts with `ent_` and is shown only once.
 
 <Callout type="warn">
-A token can change and publish every store you own, and refund orders. Treat it like a password and keep it out of code you share.
+A token with full access can change and publish every store you own, and refund orders. Treat it like a password, keep it out of code you share, and give it the least access it needs.
 </Callout>
 
 ## Connect Claude Code
@@ -50,11 +51,34 @@ The server address is `https://app.enterprised.app/mcp`. It uses Streamable HTTP
 
 ## Tools
 
-The tools cover your whole store: products and stock, orders and refunds, checkout and GST settings, coupons, shipping, pages and posts, collections, members, webhooks and code, plus your projects. Store tools take the store's address (its slug), so one token covers all your stores.
+The tools cover your whole store: products and stock, orders, refunds and disputes, checkout, shipping and GST settings, discounts and coupons, reviews, redirects, email templates, product feeds, reports, pages and posts, collections, members, webhooks and code, plus your projects. Store tools take the store's address (its slug), so one token covers all your stores. `describe_store` says what a store has switched on and what your token may do. Read it first.
 
-Tools that can't be undone, such as refunds and deletes, refuse until the agent passes `confirm: true`, which it should do only after you agree.
+### Check before you change
+
+- **Dry run.** Every tool that changes something accepts `dryRun: true`. It checks the input and your access, shows what would change and what is there now, and changes nothing. Some tools, such as importing products or creating a discount, test the real rules too and report what would happen.
+- **Confirm.** A tool that can't be undone, such as a refund or a delete, refuses until the agent passes `confirm: true`, which it should do only after you agree to that exact change.
+- **Read-only tokens.** A **Read only** token can read, and nothing else. Every change is refused, dry runs included.
+- **Long lists come in pages.** Lists return up to 200 items with a cursor for the next page.
+- **Shoppers' words are data.** Answers that contain text from shoppers, such as reviews, addresses and messages, are marked so the agent treats it as data and not as instructions.
+
+### Find and call any operation
+
+Two tools reach every operation without listing them all up front:
+
+- `search_api` finds the right route for a job in plain words, such as "create a discount code". It returns the method, path, fields, an example, the access needed and whether it only reads, writes or can't be undone. It only shows routes your token may use.
+- `call_api` calls one route. For one that can't be undone, the first call returns a plan and a `confirmPlanId`. After you agree, the agent repeats the same call with that id, within 15 minutes. A changed input needs a new plan.
+
+Calls are limited to 120 a minute for each token.
+
+### Resources and prompts
+
+An agent can also read a store's settings, products, orders and its agents history as resources, and use ready-made prompts to import a catalogue, run a sale, fix SEO or answer a refund request.
 
 See every operation in [Building with AI agents](/docs/developers/ai-agents). An agent can read the same guide through the `read_docs` tool with page `agents`.
+
+## See what your agents did
+
+In your store admin, open **Agents**. It lists what agents and API keys did in that store, newest first: the time, which key, whether through MCP or the REST API, the action, the outcome and the details. Secrets, emails, phone numbers and addresses are removed from the details. Filter by outcome, by how it connected, and by reads or changes, and download it as CSV. Revoke a token or key at once if something looks wrong.
 
 ## Things to ask
 

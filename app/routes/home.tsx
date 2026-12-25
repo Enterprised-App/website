@@ -5,6 +5,7 @@ import { Button, Card } from "../components/ui";
 import { PromptBand } from "../components/prompt-band";
 import { AgentSetup } from "../components/agent-setup";
 import { AgentStack, Cabinet } from "../components/agent-stack";
+import { HeroBuild } from "../components/hero-build";
 import { DashboardShowcase } from "../components/dashboard-showcase";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd, appLd, orgLd } from "../lib/seo";
@@ -65,6 +66,7 @@ export default function Home() {
 					<Button href={site.demoUrl} variant="secondary" size="lg">See the live demo</Button>
 				</div>
 			</section>
+			<HeroBuild />
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
 			</div>
 			<div className="ribbon-zone ribbon-fade max-md:order-4">

@@ -2,9 +2,10 @@ import type { Route } from "./+types/home";
 import { site } from "../config/site";
 import { facts } from "../../content/facts";
 import { Button, Card } from "../components/ui";
+import { AgentHeadline } from "../components/agent-setup";
 import { PromptBand } from "../components/prompt-band";
 import { AgentSetup } from "../components/agent-setup";
-import { AgentStack, Cabinet } from "../components/agent-stack";
+import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
 import { HeroBuild } from "../components/hero-build";
 import { DashboardShowcase } from "../components/dashboard-showcase";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
@@ -41,19 +42,21 @@ export default function Home() {
 		<>
 			<JsonLd data={org} />
 			{/* Same order on every screen:
-			    heading, set-up panel, Meet, then the drawing. */}
+			    heading with the drawing, set-up panel, showcase, Meet. */}
 			<div className="flex flex-col">
-			<div className="relative order-5">
-				<div className="md:hidden"><Rail /></div>
-				<AgentStack />
-			</div>
-			<section className="wrap mt-10 w-full max-w-[920px] order-2 md:mt-14">
+			<section className="wrap mt-10 w-full max-w-[920px] order-3 md:mt-14">
+				<AgentHeadline />
 				<AgentSetup />
 				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
 			</section>
-			<div className="mt-10 order-3 md:mt-24"><DashboardShowcase /></div>
+			<div className="mt-10 order-4 md:mt-24"><DashboardShowcase /></div>
 			<div className="order-1">
-			<section className="wrap mt-10 text-center md:mt-24">
+			{/* the cabinet drawing leads the page, above the heading */}
+			<div className="relative mx-auto mt-4 w-full max-w-[900px] md:mt-8">
+				<div className="md:hidden"><Rail /></div>
+				<AgentStack letters={false} />
+			</div>
+			<section className="wrap mt-4 text-center md:mt-10">
 				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Build and run anything, without code</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Websites, web apps, dashboards, internal tools and online stores, from one place. Everything you'd need Supabase, Cloudflare and WordPress for, without needing a developer.</p>
 				<p className="mx-auto mt-4 max-w-2xl text-base text-muted">{facts.oneLine}</p>
@@ -67,9 +70,11 @@ export default function Home() {
 				</div>
 			</section>
 			<HeroBuild />
+			{/* the big blueprint lettering, below the prompt and dashboard */}
+			<div className="relative z-10 mt-10 md:mt-14"><Letters /></div>
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
 			</div>
-			<div className="ribbon-zone ribbon-fade order-4">
+			<div className="ribbon-zone ribbon-fade order-5">
 			<RibbonArt />
 
 			<MeetPanel name={site.name} line="Your counterpart for building" text="Building online usually means a developer, a database, hosting, an admin panel and email, all bought separately. Enterprised puts them in one place. If you sell, it also gives you a tax-ready store, with payments going straight to your own Razorpay or Cashfree account." />

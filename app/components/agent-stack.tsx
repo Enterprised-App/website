@@ -161,7 +161,7 @@ function planWords(c: number, n: number, host: SVGElement): Pair[] {
 	});
 }
 
-function Letters() {
+export function Letters() {
 	const [version, setVersion] = useState(0); // bumping it throws away the edits
 	const [edited, setEdited] = useState(false);
 	return (
@@ -769,7 +769,7 @@ function useNewDrive(rack: React.RefObject<SVGSVGElement | null>, open: boolean,
 	return { node, behind, target: busy, onPointerMove, onPointerUp };
 }
 
-export function AgentStack() {
+export function AgentStack({ letters = true }: { letters?: boolean } = {}) {
 	const { rack, open, active, setActive, hover, handle, paused } = useRack(1, () => 14, 240);
 	const extra = useNewDrive(rack, open, setActive);
 	// Presses so far, per key. A new number restarts that cable's shock.
@@ -808,7 +808,7 @@ export function AgentStack() {
 						</svg>
 				</div>
 				{/* above the sections that follow, so a point pulled down stays in view */}
-				<div className="relative z-10 mt-6 md:mt-8"><Letters /></div>
+				{letters && <div className="relative z-10 mt-6 md:mt-8"><Letters /></div>}
 			</div>
 		</section>
 	);

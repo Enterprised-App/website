@@ -51,6 +51,18 @@ const CopyIcon = ({ done }: { done: boolean }) => done
 const Label = ({ children }: { children: string }) => <p className="font-mono text-[12.5px] uppercase tracking-[0.12em]" style={{ color: MUTED }}>{children}</p>;
 const Box = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => <div className={`min-w-0 rounded-2xl bg-white p-4 md:p-5 ${className}`} style={{ boxShadow: `inset 0 0 0 1px ${LINE}` }}>{children}</div>;
 
+const SAYS = ["open a store for my bakery", "build a dashboard for my orders", "add a page for every city we serve", "set up a booking site", "write and publish a blog post", "show this month's enquiries", "build an internal tool for my team"];
+
+/** A line above the set-up panel whose last words keep changing. Plain first phrase when scripts are off or motion is reduced. */
+export function AgentHeadline() {
+	const text = useTyping(SAYS);
+	return (
+		<h2 className="mb-6 text-center text-2xl font-medium md:text-4xl" aria-label="Ask your agent to build anything">
+			<span aria-hidden>Ask your agent to <span className="text-[#cc3f00]">{text}<span className="animate-pulse">|</span></span></span>
+		</h2>
+	);
+}
+
 export function AgentSetup() {
 	const { done, copy } = useCopy();
 	const typed = useTyping(ASKS);

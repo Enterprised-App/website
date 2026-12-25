@@ -1,0 +1,142 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Enterprised",
+  "colors": {
+    "primary": "#ff4f01",
+    "light": "#ff4f01",
+    "dark": "#ff4f01"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Overview",
+        "pages": [
+          "index"
+        ]
+      },
+      {
+        "group": "Getting started",
+        "pages": [
+          "getting-started/create-your-store",
+          "getting-started/add-products",
+          "getting-started/choose-and-edit-a-theme",
+          "getting-started/connect-your-domain",
+          "getting-started/go-live-checklist",
+          "getting-started/customise-your-dashboard"
+        ]
+      },
+      {
+        "group": "Payments",
+        "pages": [
+          "payments/connect-razorpay",
+          "payments/connect-cashfree",
+          "payments/upi-cards-netbanking-and-wallets",
+          "payments/cash-on-delivery",
+          "payments/refunds",
+          "payments/disputes",
+          "payments/settlements-and-reconciliation"
+        ]
+      },
+      {
+        "group": "GST and invoices",
+        "pages": [
+          "gst-and-invoices/set-up-gst",
+          "gst-and-invoices/hsn-codes-and-tax-rates",
+          "gst-and-invoices/invoice-numbering",
+          "gst-and-invoices/pdf-invoices-and-accountant-zip",
+          "gst-and-invoices/credit-notes-and-returns",
+          "gst-and-invoices/gstr-1-export",
+          "gst-and-invoices/e-invoicing",
+          "gst-and-invoices/record-keeping"
+        ]
+      },
+      {
+        "group": "Orders and shipping",
+        "pages": [
+          "orders-and-shipping/order-lifecycle",
+          "orders-and-shipping/shipping-zones-and-rates",
+          "orders-and-shipping/delhivery",
+          "orders-and-shipping/pincode-serviceability",
+          "orders-and-shipping/returns-and-rto"
+        ]
+      },
+      {
+        "group": "Sell and market",
+        "pages": [
+          "sell-and-market/discounts",
+          "sell-and-market/reviews-and-questions",
+          "sell-and-market/product-feeds",
+          "sell-and-market/reports"
+        ]
+      },
+      {
+        "group": "Email and WhatsApp",
+        "pages": [
+          "email-and-whatsapp/verify-your-sending-domain",
+          "email-and-whatsapp/edit-email-templates",
+          "email-and-whatsapp/cart-reminders",
+          "email-and-whatsapp/set-up-whatsapp",
+          "email-and-whatsapp/email-limits-and-top-ups",
+          "email-and-whatsapp/bounces-and-unsubscribes"
+        ]
+      },
+      {
+        "group": "Migrate from shopify",
+        "pages": [
+          "migrate-from-shopify/before-you-start",
+          "migrate-from-shopify/export-from-shopify",
+          "migrate-from-shopify/run-the-importer",
+          "migrate-from-shopify/redirects-and-seo-checklist",
+          "migrate-from-shopify/switch-your-domain",
+          "migrate-from-shopify/after-you-switch"
+        ]
+      },
+      {
+        "group": "Data and backups",
+        "pages": [
+          "data-and-backups/how-backups-work",
+          "data-and-backups/restore-deleted-items",
+          "data-and-backups/export-everything",
+          "data-and-backups/delete-your-data"
+        ]
+      },
+      {
+        "group": "Account and billing",
+        "pages": [
+          "account-and-billing/plans-and-limits",
+          "account-and-billing/your-subscription-invoice-and-gst",
+          "account-and-billing/staff-roles-and-2fa",
+          "account-and-billing/cancel-your-plan"
+        ]
+      },
+      {
+        "group": "Developers",
+        "pages": [
+          "developers/quickstart",
+          "developers/mcp-server",
+          "developers/claude-in-your-admin",
+          "developers/shopper-agents",
+          "developers/ai-agents",
+          "developers/api-overview",
+          "developers/api-reference",
+          "developers/storefront-api",
+          "developers/javascript-sdk",
+          "developers/authentication-and-scopes",
+          "developers/webhooks",
+          "developers/rate-limits",
+          "developers/errors",
+          "developers/changelog"
+        ]
+      },
+      {
+        "group": "Trust",
+        "pages": [
+          "trust/security-and-privacy",
+          "trust/status-page",
+          "trust/contact-support"
+        ]
+      }
+    ]
+  }
+}

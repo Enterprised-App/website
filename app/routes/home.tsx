@@ -40,19 +40,19 @@ export default function Home() {
 	return (
 		<>
 			<JsonLd data={org} />
-			{/* Tablets and desktops show these in the order written; phones reorder them (max-md:order-*):
+			{/* Same order on every screen:
 			    heading, set-up panel, Meet, then the drawing. */}
 			<div className="flex flex-col">
-			<div className="relative max-md:order-5">
+			<div className="relative order-5">
 				<div className="md:hidden"><Rail /></div>
 				<AgentStack />
 			</div>
-			<section className="wrap mt-10 w-full max-w-[920px] max-md:order-2 md:mt-14">
+			<section className="wrap mt-10 w-full max-w-[920px] order-2 md:mt-14">
 				<AgentSetup />
 				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
 			</section>
-			<div className="mt-10 max-md:order-3 md:mt-24"><DashboardShowcase /></div>
-			<div className="max-md:order-1">
+			<div className="mt-10 order-3 md:mt-24"><DashboardShowcase /></div>
+			<div className="order-1">
 			<section className="wrap mt-10 text-center md:mt-24">
 				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Build and run anything, without code</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Websites, web apps, dashboards, internal tools and online stores, from one place. Everything you'd need Supabase, Cloudflare and WordPress for, without needing a developer.</p>
@@ -69,7 +69,7 @@ export default function Home() {
 			<HeroBuild />
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
 			</div>
-			<div className="ribbon-zone ribbon-fade max-md:order-4">
+			<div className="ribbon-zone ribbon-fade order-4">
 			<RibbonArt />
 
 			<MeetPanel name={site.name} line="Your counterpart for building" text="Building online usually means a developer, a database, hosting, an admin panel and email, all bought separately. Enterprised puts them in one place. If you sell, it also gives you a tax-ready store, with payments going straight to your own Razorpay or Cashfree account." />

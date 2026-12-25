@@ -1,13 +1,53 @@
 ---
 title: "API reference"
-description: "All 239 endpoints: the owner API, the public storefront API and the platform."
+description: "All 282 endpoints: the owner API, the public storefront API and the platform."
 ---
 
-_Last reviewed 2026-12-24_
+_Last reviewed 2026-12-25_
 
-All 239 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 282 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
+
+## Headless
+
+### create_storefront_key
+
+`POST /api/v1/stores/{slug}/admin/storefront-keys` · full access key
+
+Make a publishable key (pk_…) for a custom storefront or app. It can read the catalogue and use server-held carts and start checkout (/api/v1/stores/\{slug\}/carts…), nothing else: it never works on admin routes. The key is returned once. origins are the browser origins allowed to use it (https://shop.example.com); leave empty for server-side use only.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `name` (string): A label, e.g. Next.js site
+  - `origins` (array): Allowed browser origins, exact match, no wildcards
+
+### list_storefront_keys
+
+`GET /api/v1/stores/{slug}/admin/storefront-keys` · full access key
+
+Publishable keys of this store with their origins and when each was last used. The key itself is never shown again.
+
+  - `slug` (string, in the path, required)
+
+### revoke_storefront_key
+
+`DELETE /api/v1/stores/{slug}/admin/storefront-keys/{id}` · full access key · can't be undone
+
+Revoke a publishable key at once; the carts made with it go with it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): From list_storefront_keys
+
+### reset_sandbox
+
+`POST /api/v1/stores/{slug}/admin/sandbox/reset` · full access key · can't be undone
+
+Developer sandbox: make this store a sandbox with sample products and cash on delivery only, or put an existing sandbox back to that, and start its 7 days again. It deletes the store's orders, customers, carts and stock, and the sandbox store is deleted when it expires. Refused for a store that has orders and is not already a sandbox. Make the store first with create_store.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
 
 ## Store
 
@@ -1844,6 +1884,384 @@ Change the approval rules. Send only what changes; 0 turns a number rule off. Th
   - `bulkRows` (number): An edit or import of more rows than this waits. Default 25
   - `taxAndPayment` (boolean): Tax and payment settings wait. Default true
 
+## Access
+
+### list_roles
+
+`GET /api/v1/stores/{slug}/admin/access/roles` · full access key
+
+The built-in roles (admin, merchandiser, support, marketer, developer, viewer) and the owner's own, each with its policies and the keys and agents using it. A policy is area:action: area is an operation's tag (products, orders…), action is read, write or destructive (confirm-first); area:* is all three, * is everything, op:\<name> is one operation, a leading ! denies and always wins.
+
+  - `slug` (string, in the path, required)
+
+### create_role
+
+`POST /api/v1/stores/{slug}/admin/access/roles` · full access key
+
+Make a custom role from policies, e.g. a merchandiser that edits products and discounts but cannot refund: ["products:*", "discounts:*", "orders:read"]. Deny by default. dryRun shows which operations the role would allow. Give it to a key or agent with assign_role.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `name` (string, required)
+  - `policies` (array, required): e.g. ["products:write", "!op:delete_product"]
+  - `dryRun` (boolean): true: show what would change, change nothing
+
+### update_role
+
+`PUT /api/v1/stores/{slug}/admin/access/roles/{id}` · full access key
+
+Replace a custom role's policies. It applies to every key and agent using it on their next request. dryRun (or simulate_role) lists the operations they would gain and lose. Built-in roles can't be changed: make a custom one.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Role id from list_roles
+  - `policies` (array, required)
+  - `name` (string): New name
+  - `dryRun` (boolean): true: show what would change, change nothing
+
+### delete_role
+
+`DELETE /api/v1/stores/{slug}/admin/access/roles/{id}` · full access key · can't be undone
+
+Delete a custom role. Refused while a key or agent uses it: assign them another role first.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Role id from list_roles
+  - `dryRun` (boolean, query): true: show what would change, change nothing
+
+### assign_role
+
+`POST /api/v1/stores/{slug}/admin/access/assign` · full access key
+
+Limit an API key or an agent token (the ent_ tokens in the owner's Agents page) to a role, or take its role away (leave roleId out). The key then does only what its scope and the role both allow. Applies on its next request.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `kind` (`key` or `agent`, required): key: a store API key. agent: an ent_ token from /agent.
+  - `id` (string, required): The key's or token's id from get_access_review
+  - `roleId` (string): From list_roles. Leave out to remove the role
+  - `dryRun` (boolean): true: show what would change, change nothing
+
+### check_access
+
+`GET /api/v1/stores/{slug}/admin/access/check` · full access key
+
+Could this role, key or agent token call this operation? Answers yes or no with the policy that decided and in words. For a key it also checks its scope (orders or full, read only). Use it before granting.
+
+  - `slug` (string, in the path, required)
+  - `operation` (string, query, required): Operation name, e.g. refund_order
+  - `roleId` (string, query): A role to test
+  - `keyKind` (`key` or `agent`, query)
+  - `keyId` (string, query): Or a key or agent token to test
+
+### simulate_role
+
+`GET /api/v1/stores/{slug}/admin/access/roles/{id}/simulate` · full access key
+
+What a proposed list of policies would change for a role: the operations it would gain and lose, and who uses the role. Nothing is saved.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Role id from list_roles
+  - `policies` (string, query, required): Proposed policies, comma separated
+
+### get_access_review
+
+`GET /api/v1/stores/{slug}/admin/access/review` · full access key
+
+Every API key and agent token of the owner: its access, role, IP allowlist and when it was last used, with the ones unused for 90 days or never flagged. Also the ids that assign_role and set_key_allowlist take.
+
+  - `slug` (string, in the path, required)
+
+### get_access_policy
+
+`GET /api/v1/stores/{slug}/admin/access/policy` · full access key
+
+The addresses allowed to open this store's dashboard (empty: anyone) and the address this request came from (yourIp), so you can check it is on the list before setting one.
+
+  - `slug` (string, in the path, required)
+
+### set_dashboard_allowlist
+
+`PUT /api/v1/stores/{slug}/admin/access/dashboard-allowlist` · full access key · can't be undone
+
+Limit who can open the dashboard to these IP addresses or ranges (IPv4 and IPv6, like 203.0.113.7 or 203.0.113.0/24). Empty list: anyone. Lock-out guard: myIp, the address the owner opens the dashboard from, must be on the list, or this is refused. The API and storefront are not affected, and payment webhooks (checked by signature) never are. An API key can undo it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `cidrs` (array, required): Addresses and ranges; empty to allow anyone
+  - `myIp` (string): The owner's own address; required for a non-empty list
+  - `dryRun` (boolean): true: show what would change, change nothing
+
+### set_key_allowlist
+
+`PUT /api/v1/stores/{slug}/admin/access/key-allowlist` · full access key
+
+Limit an API key or agent token to these IP addresses or ranges (empty list: anywhere). Checked on every call. Lock-out guard: if this request's own address is not on a non-empty list, it is refused unless force is true, so a key can't cut itself off by mistake. dryRun says whether the caller is on it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `kind` (`key` or `agent`, required): key: a store API key. agent: an ent_ token from /agent.
+  - `id` (string, required): From get_access_review
+  - `cidrs` (array, required): Addresses and ranges; empty to allow anywhere
+  - `force` (boolean): Apply even though this request's address is not on the list
+  - `dryRun` (boolean): true: show what would change, change nothing
+
+## Home
+
+### search_store
+
+`GET /api/v1/stores/{slug}/admin/search` · full access key
+
+One search over orders (number, name, email, phone), customers, leads, products, pages and admin pages. Results are grouped; each has a dashboard path under /stores/\{slug\}.
+
+  - `slug` (string, in the path, required)
+  - `q` (string, query, required): At least 2 characters, or an order number
+  - `limit` (number, query): Per group, 1 to 10. Default 5
+
+### get_home_summary
+
+`GET /api/v1/stores/{slug}/admin/home` · full access key
+
+What needs attention: today's paid orders and revenue (in the store's currency, paise), and counts of orders to fulfil, COD orders to confirm, low stock, returns, disputes, new enquiries, changes awaiting approval and a failed publish. Lists what the app does not record.
+
+  - `slug` (string, in the path, required)
+
+### list_notifications
+
+`GET /api/v1/stores/{slug}/admin/notifications` · full access key
+
+Events worth the owner's attention (paid orders, returns, disputes, low stock, enquiries, bounced email), newest first, with read state. Pass next as before for the next page.
+
+  - `slug` (string, in the path, required)
+  - `unread` (boolean, query)
+  - `before` (number, query): next from the previous page
+  - `limit` (number, query)
+
+### mark_notifications_read
+
+`POST /api/v1/stores/{slug}/admin/notifications/read` · full access key
+
+Mark notifications read: the ids given, or all of them when ids is left out.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `ids` (array): Ids from list_notifications
+
+### get_onboarding_status
+
+`GET /api/v1/stores/{slug}/admin/onboarding` · full access key
+
+Setup progress for a new site: the answers given, the checklist (first product, payments, published, first order) from what the app records, and when the first order came.
+
+  - `slug` (string, in the path, required)
+
+### complete_onboarding_step
+
+`PUT /api/v1/stores/{slug}/admin/onboarding` · full access key
+
+Record the setup step the owner is on (products, payments, publish, first-order, done) and any extra answers. Ticks on the checklist come from real data, not from this call.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `step` (`products` or `payments` or `publish` or `first-order` or `done`)
+  - `answers` (object)
+
+## Automation rules
+
+### create_automation
+
+`POST /api/v1/stores/{slug}/admin/automations` · full access key
+
+A rule: when an event happens (trigger), and every condition holds, run the actions. It only acts on events after it is made. Event data is as list_events returns it. Conditions: [\{ field: "total", is: "gte", value: 1000000 \}]; field is a path into the event data (customer.email), is is one of eq, ne, gt, gte, lt, lte, contains, in, exists; all must hold. Actions: \{ type: "op", name: "tag_orders", args: \{...\} \} calls any operation that can be undone (not automations); \{ type: "webhook", url \} posts the event to an https address; \{ type: "email_owner", subject, body \} emails the store owner. \{\{field\}\} in args, subject and body is filled from the event. At most 5 actions (stops at the first failure), maxPerHour runs an hour (default 30), and an event the rule's own actions cause is not run again. Use test_automation to see what it would have done.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `name` (string, required)
+  - `trigger` (`order.created` or `order.paid` or `order.updated` or `order.cancelled` or `order.fulfilled` or `order.refunded` or `refund.created` or `refund.processed` or `refund.failed` or `return.requested` or `return.approved` or `return.rejected` or `return.refunded` or `dispute.created` or `dispute.updated` or `cart.abandoned` or `product.created` or `product.updated` or `product.deleted` or `inventory.low` or `inventory.out` or `inventory.adjusted` or `customer.created` or `customer.updated` or `entry.created` or `lead.created` or `member.created` or `newsletter.subscribed` or `revision.created` or `email.bounced`, required): An event type, as in list_events
+  - `conditions` (array): [\{ field, is, value \}]
+  - `actions` (array, required): [\{ type, … \}] as described above
+  - `maxPerHour` (number): 1 to 120, default 30
+  - `enabled` (boolean): Default true
+
+### list_automations
+
+`GET /api/v1/stores/{slug}/admin/automations` · full access key
+
+Automation rules with whether they are on, when they last ran and how often today.
+
+  - `slug` (string, in the path, required)
+
+### set_automation_enabled
+
+`PATCH /api/v1/stores/{slug}/admin/automations/{id}` · full access key
+
+Turn a rule on or off. Turning it on starts from now: it does not act on what happened while it was off.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+  - `enabled` (boolean, required)
+
+### delete_automation
+
+`DELETE /api/v1/stores/{slug}/admin/automations/{id}` · full access key · can't be undone
+
+Delete a rule and its runs.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+
+### test_automation
+
+`POST /api/v1/stores/{slug}/admin/automations/{id}/test` · full access key
+
+Dry run on history: how many of the trigger's last 200 events the rule would have acted on, with examples. Runs no actions.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+
+### list_automation_runs
+
+`GET /api/v1/stores/{slug}/admin/automation-runs` · full access key
+
+What rules did, newest first: status ok, failed (with the error), limited (over the hourly cap) or loop (caused by its own actions), the data the rule saw and each action's result. Rules whose conditions did not hold are not logged. Kept 30 days.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, query): Only this rule
+  - `status` (`ok` or `failed` or `limited` or `loop`, query)
+  - `limit` (number, query): Default 50, at most 200
+
+## Connectors
+
+### list_connector_triggers
+
+`GET /api/v1/stores/{slug}/admin/connectors` · full access key
+
+What Zapier, Make and n8n can trigger on (new order, paid order, new product, low stock, new enquiry, new member), each with a sample payload, and the operations they use as actions. Subscribe a REST hook with subscribe_hook or poll with poll_trigger.
+
+  - `slug` (string, in the path, required)
+
+### poll_trigger
+
+`GET /api/v1/stores/{slug}/admin/connectors/triggers/{trigger}` · full access key
+
+Polling trigger: the newest events of a trigger, newest first, as flat objects with a unique `id` to dedupe on. With no events yet it returns the sample (sample: true) so the tool can map fields. Pass updatedSince (unix seconds) to get only newer ones.
+
+  - `slug` (string, in the path, required)
+  - `trigger` (`new_order` or `paid_order` or `new_product` or `updated_product` or `low_stock` or `new_lead` or `new_member`, in the path, required): new_order (New order), paid_order (Order paid), new_product (New product), updated_product (Product changed), low_stock (Stock is low), new_lead (New enquiry), new_member (New member)
+  - `limit` (number, query): Default 25, at most 100
+  - `updatedSince` (number, query): Unix seconds
+
+### subscribe_hook
+
+`POST /api/v1/stores/{slug}/admin/connectors/hooks` · full access key
+
+REST hook: call this https URL (signed, retried, like any webhook) when a trigger fires. Subscribing the same URL and trigger again returns the same hook. Returns the id to unsubscribe with and the signing secret. Separate from the 5 webhooks you add by hand: up to 25.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `trigger` (`new_order` or `paid_order` or `new_product` or `updated_product` or `low_stock` or `new_lead` or `new_member`, required): new_order (New order), paid_order (Order paid), new_product (New product), updated_product (Product changed), low_stock (Stock is low), new_lead (New enquiry), new_member (New member)
+  - `url` (string, required): https:// address of the tool's catch-hook
+
+### list_connector_hooks
+
+`GET /api/v1/stores/{slug}/admin/connectors/hooks` · full access key
+
+Hooks that Zapier, Make or n8n subscribed, with the trigger and whether deliveries are failing. Remove one to revoke a tool's access.
+
+  - `slug` (string, in the path, required)
+
+### unsubscribe_hook
+
+`DELETE /api/v1/stores/{slug}/admin/connectors/hooks/{id}` · full access key · can't be undone
+
+Remove a hook made by subscribe_hook. Other webhooks can't be removed here.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from the matching list call
+
+## Security
+
+### list_key_safety
+
+`GET /api/v1/stores/{slug}/admin/safety` · full access key
+
+Every REST key and agent token of the store with its limits (writes a minute and an hour, refund paise a day; null is no limit), whether it is frozen, and the latest anomalies the system noticed (volume spikes, many refused calls, repeated deletes, export then delete).
+
+  - `slug` (string, in the path, required)
+
+### set_key_limits
+
+`PUT /api/v1/stores/{slug}/admin/keys/{id}/limits` · full access key
+
+Cap what one key or agent may do: writes a minute, writes an hour, refund paise a day. null removes a cap. A call over a cap fails with 429 and changes nothing. A key can't change its own limits.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Key id from list_key_safety
+  - `writesPerMinute` (number or null): Changes a minute
+  - `writesPerHour` (number or null): Changes an hour
+  - `refundPerDay` (number or null): Paise refunded a day; refunds must then say their amount
+
+### freeze_key
+
+`POST /api/v1/stores/{slug}/admin/keys/{id}/freeze` · full access key
+
+Stop one key or agent now: its next call, and every call after, fails with 423. Only the owner can unfreeze it, in the dashboard (Agent safety). A key may freeze itself.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Key id from list_key_safety
+  - `reason` (string)
+
+### freeze_all_keys
+
+`POST /api/v1/stores/{slug}/admin/keys/freeze-all` · full access key · can't be undone
+
+The kill switch: stop every key and agent of the store, this one too. Their next call fails with 423 until the owner unfreezes them in the dashboard (Agent safety).
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `reason` (string)
+
+### search_audit_log
+
+`GET /api/v1/stores/{slug}/admin/audit` · full access key
+
+The tamper-evident trail, newest first: what was done, by whom, and whether it was allowed, denied or failed. Filters combine. Pass nextCursor back as cursor for older ones.
+
+  - `slug` (string, in the path, required)
+  - `action` (string, query): Operation name, e.g. refund_order
+  - `actor` (string, query): Key id or name
+  - `outcome` (`allowed` or `denied` or `failed`, query)
+  - `resource` (string, query): First part of the route, e.g. orders
+  - `requestId` (string, query)
+  - `from` (number, query): Since (unix seconds)
+  - `to` (number, query): Until (unix seconds)
+  - `cursor` (number, query): nextCursor of the last answer
+  - `limit` (number, query): Default 50, at most 500
+
+### get_audit_event
+
+`GET /api/v1/stores/{slug}/admin/audit/event/{id}` · full access key
+
+One record of the trail with its hashes.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Id from search_audit_log
+
+### verify_audit_chain
+
+`GET /api/v1/stores/{slug}/admin/audit/verify` · full access key
+
+Check the whole trail: every record must hold the hash of the one before it. Returns ok, how many were checked, the head hash (note it somewhere else to notice a deleted end) and, if broken, the first record that fails and why. Read only: nothing in the trail can be edited or deleted through the API.
+
+  - `slug` (string, in the path, required)
+
 ## Storefront (public)
 
 ### GET /
@@ -1943,6 +2361,41 @@ Stop offers and reminders (link in the email, signed).
 One-click unsubscribe, for mail apps.
 
   - `slug` (string, in the path, required)
+
+### POST /carts
+
+`POST /api/v1/stores/{slug}/carts`
+
+Headless: start a cart held on the server: \{ items?: [\{ id, qty \}], coupon? \}. Needs a publishable key (pk_…, from create_storefront_key) as Authorization: Bearer or x-publishable-key; its origins list decides which browsers may call. Returns the id and the priced cart.
+
+  - `slug` (string, in the path, required)
+
+### GET /carts/\{id\}
+
+`GET /api/v1/stores/{slug}/carts/{id}`
+
+Headless: the cart, priced now. Needs the publishable key it was made with.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required)
+
+### PATCH /carts/\{id\}/lines
+
+`PATCH /api/v1/stores/{slug}/carts/{id}/lines`
+
+Headless: set quantities \{ items: [\{ id, qty \}] \} (qty 0 removes a line) and/or \{ coupon \} (null clears it). Returns the priced cart.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required)
+
+### POST /carts/\{id\}/checkout
+
+`POST /api/v1/stores/{slug}/carts/{id}/checkout`
+
+Headless: place the order for the cart: \{ customer, method?: "cod", returnUrl?, shippingRate?, idempotencyKey? \}. Items and coupon come from the cart, so a browser cannot change the price. Same answer as POST /checkout.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required)
 
 ### POST /checkout
 

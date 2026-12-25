@@ -3,7 +3,7 @@ title: "Building with AI agents"
 description: "What an AI agent needs to manage a store: how to connect, the rules, common jobs and every operation."
 ---
 
-_Last reviewed 2026-12-24_
+_Last reviewed 2026-12-25_
 
 Enterprised runs online stores for Indian sellers. You can manage a whole store through two equal doors: MCP tools, or REST. Every owner operation below exists in both, under the same name.
 
@@ -37,6 +37,13 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - **No server to receive them?** Poll `list_events` with the last `cursor`.
 
 ## Every owner operation
+
+### Headless
+
+- `create_storefront_key` · `POST /storefront-keys`: Make a publishable key (pk_…) for a custom storefront or app. It can read the catalogue and use server-held carts and start checkout (/api/v1/stores/\{slug\}/carts…), nothing else: it never works on admin routes. The key is returned once. origins are the browser origins allowed to use it (https://shop.example.com); leave empty for server-side use only. Input: name?, origins?.
+- `list_storefront_keys` · `GET /storefront-keys`: Publishable keys of this store with their origins and when each was last used. The key itself is never shown again.
+- `revoke_storefront_key` ⚠️ confirm · `DELETE /storefront-keys/{id}`: Revoke a publishable key at once; the carts made with it go with it. Input: id.
+- `reset_sandbox` ⚠️ confirm · `POST /sandbox/reset`: Developer sandbox: make this store a sandbox with sample products and cash on delivery only, or put an existing sandbox back to that, and start its 7 days again. It deletes the store's orders, customers, carts and stock, and the sandbox store is deleted when it expires. Refused for a store that has orders and is not already a sandbox. Make the store first with create_store.
 
 ### Store
 
@@ -258,6 +265,56 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `get_approval_rules` · `GET /approval-rules`: When a change waits for the owner's approval even if the key is in direct mode: price changes above a percentage, deleting products, edits to many rows at once, and tax or payment settings.
 - `set_approval_rules` · `PUT /approval-rules`: Change the approval rules. Send only what changes; 0 turns a number rule off. This change itself always waits for the owner's approval when a key makes it. Input: priceChangePercent?, deleteProducts?, bulkRows?, taxAndPayment?.
 
+### Access
+
+- `list_roles` · `GET /access/roles`: The built-in roles (admin, merchandiser, support, marketer, developer, viewer) and the owner's own, each with its policies and the keys and agents using it. A policy is area:action: area is an operation's tag (products, orders…), action is read, write or destructive (confirm-first); area:* is all three, * is everything, op:\<name> is one operation, a leading ! denies and always wins.
+- `create_role` · `POST /access/roles`: Make a custom role from policies, e.g. a merchandiser that edits products and discounts but cannot refund: ["products:*", "discounts:*", "orders:read"]. Deny by default. dryRun shows which operations the role would allow. Give it to a key or agent with assign_role. Input: name, policies, dryRun?.
+- `update_role` · `PUT /access/roles/{id}`: Replace a custom role's policies. It applies to every key and agent using it on their next request. dryRun (or simulate_role) lists the operations they would gain and lose. Built-in roles can't be changed: make a custom one. Input: id, policies, name?, dryRun?.
+- `delete_role` ⚠️ confirm · `DELETE /access/roles/{id}`: Delete a custom role. Refused while a key or agent uses it: assign them another role first. Input: id, dryRun?.
+- `assign_role` · `POST /access/assign`: Limit an API key or an agent token (the ent_ tokens in the owner's Agents page) to a role, or take its role away (leave roleId out). The key then does only what its scope and the role both allow. Applies on its next request. Input: kind, id, roleId?, dryRun?.
+- `check_access` · `GET /access/check`: Could this role, key or agent token call this operation? Answers yes or no with the policy that decided and in words. For a key it also checks its scope (orders or full, read only). Use it before granting. Input: operation, roleId?, keyKind?, keyId?.
+- `simulate_role` · `GET /access/roles/{id}/simulate`: What a proposed list of policies would change for a role: the operations it would gain and lose, and who uses the role. Nothing is saved. Input: id, policies.
+- `get_access_review` · `GET /access/review`: Every API key and agent token of the owner: its access, role, IP allowlist and when it was last used, with the ones unused for 90 days or never flagged. Also the ids that assign_role and set_key_allowlist take.
+- `get_access_policy` · `GET /access/policy`: The addresses allowed to open this store's dashboard (empty: anyone) and the address this request came from (yourIp), so you can check it is on the list before setting one.
+- `set_dashboard_allowlist` ⚠️ confirm · `PUT /access/dashboard-allowlist`: Limit who can open the dashboard to these IP addresses or ranges (IPv4 and IPv6, like 203.0.113.7 or 203.0.113.0/24). Empty list: anyone. Lock-out guard: myIp, the address the owner opens the dashboard from, must be on the list, or this is refused. The API and storefront are not affected, and payment webhooks (checked by signature) never are. An API key can undo it. Input: cidrs, myIp?, dryRun?.
+- `set_key_allowlist` · `PUT /access/key-allowlist`: Limit an API key or agent token to these IP addresses or ranges (empty list: anywhere). Checked on every call. Lock-out guard: if this request's own address is not on a non-empty list, it is refused unless force is true, so a key can't cut itself off by mistake. dryRun says whether the caller is on it. Input: kind, id, cidrs, force?, dryRun?.
+
+### Home
+
+- `search_store` · `GET /search`: One search over orders (number, name, email, phone), customers, leads, products, pages and admin pages. Results are grouped; each has a dashboard path under /stores/\{slug\}. Input: q, limit?.
+- `get_home_summary` · `GET /home`: What needs attention: today's paid orders and revenue (in the store's currency, paise), and counts of orders to fulfil, COD orders to confirm, low stock, returns, disputes, new enquiries, changes awaiting approval and a failed publish. Lists what the app does not record.
+- `list_notifications` · `GET /notifications`: Events worth the owner's attention (paid orders, returns, disputes, low stock, enquiries, bounced email), newest first, with read state. Pass next as before for the next page. Input: unread?, before?, limit?.
+- `mark_notifications_read` · `POST /notifications/read`: Mark notifications read: the ids given, or all of them when ids is left out. Input: ids?.
+- `get_onboarding_status` · `GET /onboarding`: Setup progress for a new site: the answers given, the checklist (first product, payments, published, first order) from what the app records, and when the first order came.
+- `complete_onboarding_step` · `PUT /onboarding`: Record the setup step the owner is on (products, payments, publish, first-order, done) and any extra answers. Ticks on the checklist come from real data, not from this call. Input: step?, answers?.
+
+### Automation rules
+
+- `create_automation` · `POST /automations`: A rule: when an event happens (trigger), and every condition holds, run the actions. It only acts on events after it is made. Event data is as list_events returns it. Conditions: [\{ field: "total", is: "gte", value: 1000000 \}]; field is a path into the event data (customer.email), is is one of eq, ne, gt, gte, lt, lte, contains, in, exists; all must hold. Actions: \{ type: "op", name: "tag_orders", args: \{...\} \} calls any operation that can be undone (not automations); \{ type: "webhook", url \} posts the event to an https address; \{ type: "email_owner", subject, body \} emails the store owner. \{\{field\}\} in args, subject and body is filled from the event. At most 5 actions (stops at the first failure), maxPerHour runs an hour (default 30), and an event the rule's own actions cause is not run again. Use test_automation to see what it would have done. Input: name, trigger, conditions?, actions, maxPerHour?, enabled?.
+- `list_automations` · `GET /automations`: Automation rules with whether they are on, when they last ran and how often today.
+- `set_automation_enabled` · `PATCH /automations/{id}`: Turn a rule on or off. Turning it on starts from now: it does not act on what happened while it was off. Input: id, enabled.
+- `test_automation` · `POST /automations/{id}/test`: Dry run on history: how many of the trigger's last 200 events the rule would have acted on, with examples. Runs no actions. Input: id.
+- `list_automation_runs` · `GET /automation-runs`: What rules did, newest first: status ok, failed (with the error), limited (over the hourly cap) or loop (caused by its own actions), the data the rule saw and each action's result. Rules whose conditions did not hold are not logged. Kept 30 days. Input: id?, status?, limit?.
+- `delete_automation` ⚠️ confirm · `DELETE /automations/{id}`: Delete a rule and its runs. Input: id.
+
+### Connectors
+
+- `list_connector_triggers` · `GET /connectors`: What Zapier, Make and n8n can trigger on (new order, paid order, new product, low stock, new enquiry, new member), each with a sample payload, and the operations they use as actions. Subscribe a REST hook with subscribe_hook or poll with poll_trigger.
+- `poll_trigger` · `GET /connectors/triggers/{trigger}`: Polling trigger: the newest events of a trigger, newest first, as flat objects with a unique `id` to dedupe on. With no events yet it returns the sample (sample: true) so the tool can map fields. Pass updatedSince (unix seconds) to get only newer ones. Input: trigger, limit?, updatedSince?.
+- `subscribe_hook` · `POST /connectors/hooks`: REST hook: call this https URL (signed, retried, like any webhook) when a trigger fires. Subscribing the same URL and trigger again returns the same hook. Returns the id to unsubscribe with and the signing secret. Separate from the 5 webhooks you add by hand: up to 25. Input: trigger, url.
+- `list_connector_hooks` · `GET /connectors/hooks`: Hooks that Zapier, Make or n8n subscribed, with the trigger and whether deliveries are failing. Remove one to revoke a tool's access.
+- `unsubscribe_hook` ⚠️ confirm · `DELETE /connectors/hooks/{id}`: Remove a hook made by subscribe_hook. Other webhooks can't be removed here. Input: id.
+
+### Security
+
+- `list_key_safety` · `GET /safety`: Every REST key and agent token of the store with its limits (writes a minute and an hour, refund paise a day; null is no limit), whether it is frozen, and the latest anomalies the system noticed (volume spikes, many refused calls, repeated deletes, export then delete).
+- `set_key_limits` · `PUT /keys/{id}/limits`: Cap what one key or agent may do: writes a minute, writes an hour, refund paise a day. null removes a cap. A call over a cap fails with 429 and changes nothing. A key can't change its own limits. Input: id, writesPerMinute?, writesPerHour?, refundPerDay?.
+- `freeze_key` · `POST /keys/{id}/freeze`: Stop one key or agent now: its next call, and every call after, fails with 423. Only the owner can unfreeze it, in the dashboard (Agent safety). A key may freeze itself. Input: id, reason?.
+- `freeze_all_keys` ⚠️ confirm · `POST /keys/freeze-all`: The kill switch: stop every key and agent of the store, this one too. Their next call fails with 423 until the owner unfreezes them in the dashboard (Agent safety). Input: reason?.
+- `search_audit_log` · `GET /audit`: The tamper-evident trail, newest first: what was done, by whom, and whether it was allowed, denied or failed. Filters combine. Pass nextCursor back as cursor for older ones. Input: action?, actor?, outcome?, resource?, requestId?, from?, to?, cursor?, limit?.
+- `get_audit_event` · `GET /audit/event/{id}`: One record of the trail with its hashes. Input: id.
+- `verify_audit_chain` · `GET /audit/verify`: Check the whole trail: every record must hold the hash of the one before it. Returns ok, how many were checked, the head hash (note it somewhere else to notice a deleted end) and, if broken, the first record that fails and why. Read only: nothing in the trail can be edited or deleted through the API.
+
 ## Public storefront endpoints
 
 No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
@@ -274,6 +331,10 @@ No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 - `POST /cart/unsubscribe`: One-click unsubscribe from cart reminders, for mail apps.
 - `GET /email/unsubscribe`: Stop offers and reminders (link in the email, signed).
 - `POST /email/unsubscribe`: One-click unsubscribe, for mail apps.
+- `POST /carts`: Headless: start a cart held on the server: \{ items?: [\{ id, qty \}], coupon? \}. Needs a publishable key (pk_…, from create_storefront_key) as Authorization: Bearer or x-publishable-key; its origins list decides which browsers may call. Returns the id and the priced cart.
+- `GET /carts/{id}`: Headless: the cart, priced now. Needs the publishable key it was made with.
+- `PATCH /carts/{id}/lines`: Headless: set quantities \{ items: [\{ id, qty \}] \} (qty 0 removes a line) and/or \{ coupon \} (null clears it). Returns the priced cart.
+- `POST /carts/{id}/checkout`: Headless: place the order for the cart: \{ customer, method?: "cod", returnUrl?, shippingRate?, idempotencyKey? \}. Items and coupon come from the cart, so a browser cannot change the price. Same answer as POST /checkout.
 - `POST /checkout`: Place an order: \{ items, customer, coupon?, method?: "cod", idempotencyKey?, returnUrl?, shippingRate? \}. Online orders return what the payment provider's checkout needs.
 - `POST /checkout/verify`: Confirm an online payment: \{ orderId, paymentId?, signature? \}.
 - `GET /orders/{ref}`: A buyer's own order; needs ?email= matching the order. Includes its parcels (carrier, tracking, items) and notes the store made visible.

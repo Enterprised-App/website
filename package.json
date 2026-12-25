@@ -41,6 +41,7 @@
 		"build": "react-router build",
 		"gen:api": "node scripts/gen-api-docs.mjs",
 		"check:docs": "node scripts/check-docs.mjs",
+		"check:llms": "node scripts/check-llms-full.mjs",
 		"cf-typegen": "wrangler types",
 		"deploy": "npm run build && wrangler deploy",
 		"dev": "react-router dev",

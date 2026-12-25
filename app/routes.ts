@@ -34,6 +34,7 @@ export default [
 	route("index.md", "routes/resources.ts", { id: "r-index" }),
 	route("AGENTS.md", "routes/resources.ts", { id: "r-agents" }),
 	route("llms.txt", "routes/resources.ts", { id: "r-llms" }),
+	route("llms-full.txt", "routes/resources.ts", { id: "r-llms-full" }),
 	route(".well-known/api-catalog", "routes/well-known.ts", { id: "wk-api-catalog" }),
 	route(".well-known/mcp/server-card.json", "routes/well-known.ts", { id: "wk-server-card" }),
 	route(".well-known/poppy.json", "routes/well-known.ts", { id: "wk-poppy" }),

@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "All 545 endpoints: the owner API, the public storefront API and the platform."
+description: "All 550 endpoints: the owner API, the public storefront API and the platform."
 ---
 
 _Last reviewed 2026-12-25_
 
-All 545 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 550 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
 
@@ -174,6 +174,14 @@ This month's use against the plan's allowance: requests that reached the store, 
 `GET /api/v1/stores/{slug}/admin/balance` · full access key
 
 The owner's account balance in US$ cents (balanceCents) and its last 20 entries. The balance pays for usage beyond the plan's allowance. Only the owner adds to it, in the dashboard.
+
+  - `slug` (string, in the path, required)
+
+### get_dashboard
+
+`GET /api/v1/stores/{slug}/admin/dashboard` · full access key
+
+The dashboard as data: the store's widgets (stat, chart, top-products, recent-orders and the data-* ones) each with its computed value, daily series or rows, as the admin shows them. Money is in minor units of the store's currency. Setup widgets are left out.
 
   - `slug` (string, in the path, required)
 
@@ -4708,6 +4716,46 @@ Delete a test and all its numbers. Visitors see the original at once.
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Experiment id (exp_…) from list_experiments
+
+## Domains
+
+### list_domains
+
+`GET /api/v1/stores/{slug}/admin/domains` · full access key
+
+The store's own domains with their status (pending, active, failed), the DNS records still to add at the domain company, how many the plan allows (cap) and whether the feature is switched on.
+
+  - `slug` (string, in the path, required)
+
+### add_domain
+
+`POST /api/v1/stores/{slug}/admin/domains` · full access key
+
+Connect the store's own domain, e.g. shop.example.com. Returns the DNS records to add at the domain company (a CNAME, and sometimes a TXT). It serves the store once they are right and the security certificate is issued, usually within minutes; check_domain asks again. Needs a paid plan; the plan sets how many. A bare domain (example.com) works only if the domain company supports CNAME flattening or ALIAS. Once active, the store's enterprised.dev address redirects to it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `hostname` (string, required): The domain, e.g. shop.example.com. No https://, no path, no wildcard
+
+### check_domain
+
+`POST /api/v1/stores/{slug}/admin/domains/{id}/check` · full access key
+
+Ask Cloudflare again whether the DNS records and certificate are ready, and update the status. Domains still pending are also checked every few minutes.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Domain id (dom_…) from list_domains
+
+### remove_domain
+
+`DELETE /api/v1/stores/{slug}/admin/domains/{id}` · full access key · can't be undone
+
+Disconnect a domain. Visitors can no longer reach the store there, and the store's enterprised.dev address stops redirecting to it. The owner can then delete the DNS records at the domain company.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Domain id (dom_…) from list_domains
 
 ## Storefront (public)
 

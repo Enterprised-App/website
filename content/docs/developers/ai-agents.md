@@ -62,6 +62,7 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `get_sales` · `GET /sales`: Paid orders, revenue after refunds (paise), customers, a daily revenue series, and prepaid and cash on delivery apart (with what is still to be collected). Input: period?.
 - `get_usage` · `GET /usage`: This month's use against the plan's allowance: requests that reached the store, AI chat tokens and emails sent (used), and what the plan includes (included). Requests lag by up to a minute.
 - `get_balance` · `GET /balance`: The owner's account balance in US$ cents (balanceCents) and its last 20 entries. The balance pays for usage beyond the plan's allowance. Only the owner adds to it, in the dashboard.
+- `get_dashboard` · `GET /dashboard`: The dashboard as data: the store's widgets (stat, chart, top-products, recent-orders and the data-* ones) each with its computed value, daily series or rows, as the admin shows them. Money is in minor units of the store's currency. Setup widgets are left out.
 
 ### Reports
 
@@ -607,6 +608,13 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `stop_experiment` ⚠️ confirm · `POST /experiments/{id}/stop`: Stop a running test: everyone sees the original again straight away. The numbers are kept; a stopped test can't be restarted. Input: id.
 - `get_experiment_results` · `GET /experiments/{id}/results`: Visitors, conversions and conversion rate (with a 95% range) for each version, and a verdict: collecting, winner, control_wins or no_difference. Before every version has reached sampleGoal visitors (and the test has 30 conversions) the verdict is always collecting and no p-value or winner is shown. Conversions are what the storefront reported. Input: id.
 - `delete_experiment` ⚠️ confirm · `DELETE /experiments/{id}`: Delete a test and all its numbers. Visitors see the original at once. Input: id.
+
+### Domains
+
+- `list_domains` · `GET /domains`: The store's own domains with their status (pending, active, failed), the DNS records still to add at the domain company, how many the plan allows (cap) and whether the feature is switched on.
+- `add_domain` · `POST /domains`: Connect the store's own domain, e.g. shop.example.com. Returns the DNS records to add at the domain company (a CNAME, and sometimes a TXT). It serves the store once they are right and the security certificate is issued, usually within minutes; check_domain asks again. Needs a paid plan; the plan sets how many. A bare domain (example.com) works only if the domain company supports CNAME flattening or ALIAS. Once active, the store's enterprised.dev address redirects to it. Input: hostname.
+- `check_domain` · `POST /domains/{id}/check`: Ask Cloudflare again whether the DNS records and certificate are ready, and update the status. Domains still pending are also checked every few minutes. Input: id.
+- `remove_domain` ⚠️ confirm · `DELETE /domains/{id}`: Disconnect a domain. Visitors can no longer reach the store there, and the store's enterprised.dev address stops redirecting to it. The owner can then delete the DNS records at the domain company. Input: id.
 
 ## Public storefront endpoints
 

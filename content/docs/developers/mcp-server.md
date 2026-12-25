@@ -3,7 +3,7 @@ title: MCP server
 description: Connect Claude Code or any MCP client to your stores, so your agent can read, edit and publish your store's code.
 group: Developers
 order: 0
-lastReviewed: 2026-12-18
+lastReviewed: 2026-12-26
 tags: [developers, mcp, claude, ai]
 ---
 
@@ -55,6 +55,16 @@ The server address is `https://app.enterprised.app/mcp`. It uses Streamable HTTP
 ## Tools
 
 The tools cover your whole store: products and stock, orders, refunds and disputes, checkout, shipping and GST settings, discounts and coupons, reviews, redirects, email templates, product feeds, reports, pages and posts, collections, members, webhooks and code, plus your projects. Store tools take the store's address (its slug), so one token covers all your stores. `describe_store` says what a store has switched on and what your token may do. Read it first.
+
+### Start with `get_context`
+
+An agent should call `get_context` first. It returns who the token is and what it may do, every store and project it can reach, the plan and this month's usage, which integrations are connected (names only, never keys), test mode, and a `nextSteps` list worked out from what is missing, such as no products yet or no payment account connected. Leave out the store address to see the whole account.
+
+Every result from an admin tool also carries `_meta`: whether the tool reads, writes or can't be undone, and the tools worth calling next. When a token's access is too low, the refusal says which access was needed and that only you can change it, in Dashboard, then Agent, or in the store's Settings.
+
+### Projects
+
+The same server manages your projects, the hosted backends you build with the [CLI](/docs/developers/build-apps-with-the-cli): create one, define tables, read and change documents, set who can read what, deploy a site, read jobs and logs, and set environment variables. `connect_project_integration` and its three companions connect services such as Stripe or Claude to a project, with the key sent in once and never returned. See [Connect services to a project](/docs/developers/connect-services-to-a-project). Every project also has [built-in sign-in](/docs/developers/sign-in-for-your-apps) for the people who use the app.
 
 ### Check before you change
 

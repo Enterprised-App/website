@@ -3,13 +3,20 @@ title: Changelog
 description: What changed in the API, MCP tools and developer features, newest first, and how changes are handled.
 group: Developers
 order: 6
-lastReviewed: 2026-12-25
+lastReviewed: 2026-12-26
 tags: [developers]
 ---
 
 ## How changes are made
 
 The API is version 1 (`/api/v1`). We aim to change it by adding things (new fields, routes and tools), and to announce anything removed here before it goes. The `Deprecation` and `Sunset` response headers are **coming soon**: they are not sent yet, so read this page.
+
+## 26 Dec 2026
+
+- **MCP.** New `get_context` tool: who the token is, what it reaches, plan and usage, and the next steps worth taking. Tool results carry `_meta` with the effect (read, write or can't be undone) and follow-up tools. Refusals now say which access was needed. See [MCP server](/docs/developers/mcp-server).
+- **Projects.** Built-in sign-in by email code for the people who use a project's app, and a Users page for the owner. See [Sign-in for your apps](/docs/developers/sign-in-for-your-apps).
+- **Project integrations.** Connect Claude, Codex, Gemini, Sarvam or Stripe to a project, and call them from functions without holding the key. Four new MCP tools. See [Connect services to a project](/docs/developers/connect-services-to-a-project).
+- **CLI login.** The device login can now give the CLI an account token (`POST /oauth/device` with `kind: "account"`), and `GET /api/whoami` says who a token belongs to. The `enterprised login` command comes with the next `enterprised-sdk` release. See [Build apps with the CLI](/docs/developers/build-apps-with-the-cli).
 
 ## 25 Dec 2026
 

@@ -64,7 +64,7 @@ Every result from an admin tool also carries `_meta`: whether the tool reads, wr
 
 ### Projects
 
-The same server manages your projects, the hosted backends you build with the [CLI](/docs/developers/build-apps-with-the-cli): create one, define tables, read and change documents, set who can read what, deploy a site, read jobs and logs, and set environment variables. `connect_project_integration` and its three companions connect services such as Stripe or Claude to a project, with the key sent in once and never returned. See [Connect services to a project](/docs/developers/connect-services-to-a-project). Every project also has [built-in sign-in](/docs/developers/sign-in-for-your-apps) for the people who use the app.
+The same server manages your projects, the hosted backends you build with the [CLI](/docs/developers/build-apps-with-the-cli): create one, define tables, read and change documents, set who can read what, deploy a site, read jobs and logs, and set environment variables. `connect_project_integration` and its three companions connect services such as Stripe or Claude to a project, with the key sent in once and never returned. See [Connect services to a project](/docs/developers/connect-services-to-a-project). Every project also has [built-in sign-in](/docs/developers/sign-in-for-your-apps) for the people who use the app, and `list_project_users`, `disable_project_user` and `delete_project_user` manage those people. Deleting asks the agent to confirm first.
 
 ### Check before you change
 

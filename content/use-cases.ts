@@ -90,6 +90,7 @@ export const useCases: UseCase[] = [
 			["Keep going with your agent", "Ask for a new column, a new page or a new filter and it is added to the same app."],
 		],
 		limits: [
+			"Hosting apps and databases for your own projects is in development, so treat internal tools as early access.",
 			"Today an internal tool is an admin-style app built on tables or collections, used by you and the people you give an admin role or a key to.",
 			"There are no separate staff logins with their own pages and permissions beyond the admin and API-key roles that exist today. If every employee needs their own sign-in and their own view, this is not ready for that yet.",
 			"There is no automated move from other tools. Your agent can set up the tables, and you bring the records in.",
@@ -125,6 +126,7 @@ export const useCases: UseCase[] = [
 			["Plans by use", "Plans are based on use: requests, AI chat, emails and storage. See the pricing page."],
 		],
 		limits: [
+			"Hosting apps and databases for your own projects is in development. Stores, lead sites and blogs are live today. Do not rely on a custom app for your business yet.",
 			"The agent that builds the app is yours (Claude, Codex or another). There is no prompt box on Enterprised that builds the app for you yet.",
 			"Your own domain name is coming soon. Until then the app runs on an Enterprised address.",
 			"Custom sign-in for your app's own users, beyond the admin and key roles that exist today, is not something we promise yet.",

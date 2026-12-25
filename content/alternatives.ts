@@ -39,7 +39,7 @@ export const alternatives: Alt[] = [
 		rows: {
 			setup: ["Open an account, then describe what you want to Claude, Codex or another AI agent, or use the built-in admin.", "Create a project, then design tables and connect your own app to it."],
 			coding: ["No. Your AI agent or the admin does the building.", "Yes. It is a toolkit for developers; you write or generate the app that uses it."],
-			database: ["Included. Backend projects have tables, records and a live connection point. Today an AI agent or developer tools manage them, not a point-and-click screen.", "A Postgres database with sign-in, file storage, live updates and server functions."],
+			database: ["In development. Backend projects have tables, records and a live connection point. Today an AI agent or developer tools manage them, not a point-and-click screen.", "A Postgres database with sign-in, file storage, live updates and server functions."],
 			admin: ["Included: about 80 pages for the things you run.", "A dashboard with a table editor and SQL editor for the data. It is not a finished admin panel for your customers or staff."],
 			dashboards: ["Included, with templates and a live demo.", "You build your own, or connect another tool."],
 			emails: ["Order, enquiry and sign-in emails work. Email campaigns and your own sender address are built but not switched on yet (coming soon).", "Check their docs for which emails are included. Marketing emails usually need a separate email service."],
@@ -77,7 +77,7 @@ export const alternatives: Alt[] = [
 		rows: {
 			setup: ["Open an account, then describe what you want to your AI agent, or use the built-in admin.", "Create a project and write your app and its server functions in code, usually with a coding agent."],
 			coding: ["No.", "Yes. Database queries are written as TypeScript code."],
-			database: ["Included. Backend projects have tables, records and a live connection point, managed today by an AI agent or developer tools.", "A database that updates your screen automatically when data changes, plus a place for your server functions."],
+			database: ["In development. Backend projects have tables, records and a live connection point, managed today by an AI agent or developer tools.", "A database that updates your screen automatically when data changes, plus a place for your server functions."],
 			admin: ["Included: about 80 pages for the things you run.", "A dashboard to view data and function logs. It is for developers, not a finished admin panel for your team."],
 			dashboards: ["Included, with templates and a live demo.", "You build your own. Convex's dashboard is for monitoring your project."],
 			emails: ["Order, enquiry and sign-in emails work. Campaigns and custom sender addresses are coming soon.", "Not included as a ready feature. Your code calls an email service."],
@@ -115,7 +115,7 @@ export const alternatives: Alt[] = [
 		rows: {
 			setup: ["Open an account and describe what you want, or use the admin. Publishing is included.", "Sign up, then write code and deploy it with their command-line tool or dashboard."],
 			coding: ["No.", "Yes, to build anything on Workers. Their docs list JavaScript and other languages."],
-			database: ["Included. Backend projects have tables and records, managed today by an AI agent or developer tools.", "Separate products you choose and connect: for example key-value storage and object storage (R2)."],
+			database: ["In development. Backend projects have tables and records, managed today by an AI agent or developer tools.", "Separate products you choose and connect: for example key-value storage and object storage (R2)."],
 			admin: ["Included: about 80 pages for the things you run.", "A dashboard for managing your Cloudflare account and resources. It is not an admin panel for your business."],
 			dashboards: ["Included, with templates and a live demo.", "Not a business-dashboard product. You build your own."],
 			emails: ["Order, enquiry and sign-in emails work. Campaigns and custom sender addresses are coming soon.", "Email products exist; you set them up yourself."],

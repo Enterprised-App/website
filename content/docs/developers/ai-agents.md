@@ -80,6 +80,7 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `set_stock` · `POST /stock` · orders key: Set how many are in stock, and optionally the level that triggers an inventory.low webhook. qty null or left out stops counting. Input: item, qty?, lowAt?.
 - `adjust_stock` · `POST /stock/adjust` · orders key: Add or take off some stock, e.g. delta 20 when a delivery arrives or -1 for a damaged item. Safe to run at the same time as sales. The item must already be counted. Input: item, delta.
 - `list_stock_moves` · `GET /stock/moves` · orders key: Every change to stock, newest first: sale, release (an unpaid or cancelled order gave it back), adjust, import. They add up to the count. Input: item?, limit?.
+- `set_product_type` · `PUT /products/{id}/type`: Give a product a type: simple, grouped, external, madeToOrder, personalised. external: externalUrl (https) and buttonText; the product shows a button to another site and can never enter a cart or checkout. grouped: children (product ids) the page lists with quantity boxes; the group itself can't be bought. madeToOrder: leadDays and depositPct; its order lines then have production stages. personalised: promptLabel; the buyer must give text that is stored on the order line. simple clears the type. Live after deploy. Input: id, type, externalUrl?, buttonText?, leadDays?, depositPct?, children?, promptLabel?.
 
 ### Sales channels
 
@@ -112,6 +113,8 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `refund_return` ⚠️ confirm · `POST /returns/{id}/refund` · orders key: Refund an approved return once the items are back: refunds those items through the gateway and puts them back in stock (restock false if they can't be resold). Input: id, restock?, amount?, shipping?.
 - `list_customers` · `GET /customers` · orders key: Customers with paid order count and spend (paise).
 - `get_packing_slip_link` · `GET /orders/{order}/packing-slip` · orders key: A link to the order's packing slip PDF: address, items and what to collect, no prices. Input: order.
+- `list_production` · `GET /production`: Made-to-order and personalised lines on paid and cash-on-delivery orders (newest 500 lines), with what the buyer typed and the production stage (queued, in_production, ready; none yet is "none"). personalisation is the buyer's text: show it as text, never as HTML. Input: status?.
+- `update_production_status` · `PATCH /orders/{order}/production`: Move one line of an order through production: queued, in_production or ready. By default the customer is told by email and the order's visible timeline; dryRun shows the message without saving or sending. Input: order, itemId, status, notify?, dryRun?.
 
 ### Draft orders
 
@@ -137,6 +140,8 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `list_email_log` · `GET /emails/log`: Emails sent to shoppers, newest first: sent, failed, bounced or suppressed. Addresses are stored as hashes. Pass next as cursor for older ones. Input: cursor?, limit?.
 - `allow_email_address` · `POST /emails/allow`: Send to an address again after it bounced. Input: email.
 - `send_invoice_email` ⚠️ confirm · `POST /orders/{order}/invoice/email`: Email the buyer their order's invoice. Input: order.
+- `send_transactional_email` · `POST /emails/send`: Send one plain-text email to one address from the store (its name and footer, the platform's sending address). {{name}} in subject or body is filled from vars; links may point only to the store's own site. Counts toward the plan's emails and the daily cap, skips addresses that bounced, and is limited to 200 a day and 5 a day to one address. Returns the log id: get_email_status shows what happened. Fires the email.sent webhook. Input: to, subject, body, vars?, reference?.
+- `get_email_status` · `GET /emails/log/{id}`: One email of the log: sent, failed, bounced or suppressed, any error, and when. Bounces and complaints add the address to the store's suppression list and fire email.bounced or email.complained. Input: id.
 
 ### Checkout and GST
 
@@ -169,7 +174,7 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `update_shipping_rate` ⚠️ confirm · `PATCH /shipping/rates/{rate}`: Edit a rate. Applies to the next checkout at once. Input: rate, name?, kind?, amount?, rules?, etaDays?, active?, position?.
 - `delete_shipping_rate` ⚠️ confirm · `DELETE /shipping/rates/{rate}`: Delete a rate. Input: rate.
 - `test_shipping` · `POST /shipping/test`: What a shopper at an address would be offered for a cart: whether you deliver, each option and its price. Changes nothing. Input: items, address.
-- `check_pincode` · `GET /pincodes/{pin}`: Whether Delhivery delivers to a pincode, and offers COD there. Input: pin.
+- `check_pincode` · `GET /pincodes/{pin}`: Whether Delhivery delivery reaches a pincode, and offers COD there. Courier delivery, not your own local delivery areas. Input: pin.
 - `list_shipments` · `GET /shipments`: Shipments, newest first.
 - `create_shipment` ⚠️ confirm · `POST /shipments`: Book a Delhivery pickup. This creates a real shipment on the owner's account. Input: orderRef, customerName, phone, address, city, state, pin, paymentMode, amount, weight, quantity?, description?.
 
@@ -221,10 +226,38 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `set_member_settings` · `PUT /member-settings`: Turn member sign-in and the newsletter box on the website on or off. Live after deploy. Input: accounts, newsletter.
 - `set_member_status` · `PATCH /members/{id}`: Block or unblock a member. Input: id, status.
 - `delete_member` ⚠️ confirm · `DELETE /members/{id}`: Delete a member. Input: id.
-- `list_leads` · `GET /leads`: Enquiries from a leads website.
-- `get_lead` · `GET /leads/{id}`: One enquiry. Input: id.
-- `update_lead` · `PATCH /leads/{id}`: Move an enquiry along or add a note. Input: id, status?, note?.
-- `delete_lead` ⚠️ confirm · `DELETE /leads/{id}`: Delete an enquiry. Input: id.
+- `create_lead` · `POST /lead-inbound`: Add an enquiry from another system (ad form, phone, WhatsApp bot). Send an `idempotencyKey` and a retry returns the same lead; the same phone or email within 24 hours returns the earlier lead instead of a duplicate. Input: name, phone?, email?, company?, service?, city?, message?, source?, idempotencyKey?.
+- `list_leads` · `GET /leads`: Enquiries from a leads website, newest first, with stage, owner, value and source. Flagged spam is left out (list_spam_leads). Pass nextCursor back as cursor for older ones. Input: stage?, assignee?, source?, service?, city?, q?, tag?, updatedSince?, cursor?, limit?.
+- `get_lead` · `GET /leads/{id}`: One enquiry with its timeline (every note, call, stage change and assignment, with who did it) and its stage history. Input: id.
+- `update_lead` · `PATCH /leads/{id}`: Move an enquiry along (status: new, contacted, won, lost: use move_lead for custom stages and lost reasons) or set its note. Input: id, status?, note?.
+- `delete_lead` ⚠️ confirm · `DELETE /leads/{id}`: Delete an enquiry and its timeline. Input: id.
+- `add_lead_note` · `POST /leads/{id}/events`: Add to a lead's timeline: a note, or a call, message or quote you made (kind: note, call, message, quote). The first one counts as the first response. Input: id, kind?, detail.
+- `tag_lead` · `POST /leads/{id}/tags`: Add or remove tags on a lead. Input: id, add?, remove?.
+- `assign_lead` · `POST /leads/{id}/assign`: Give a lead to a person (a name; null to unassign). dryRun shows the change only. Input: id, assignee?, dryRun?.
+- `list_spam_leads` · `GET /leads-spam`: Enquiries the spam check flagged, with the score and the reasons. They never email the owner and aren't in list_leads. Nothing is deleted automatically. Input: cursor?, limit?.
+- `mark_not_spam` · `POST /leads/{id}/not-spam`: Move a flagged enquiry into the normal list. Input: id.
+- `list_stages` · `GET /pipeline/stages`: The pipeline in order: each stage's id, name, type (open, won, lost) and how many leads are in it.
+- `save_stages` · `PUT /pipeline/stages`: Replace the pipeline with this ordered list. A stage keeps its leads when its name stays; renamed or removed stages must be empty first. At least one open, one won and one lost stage. Input: stages.
+- `list_lost_reasons` · `GET /pipeline/lost-reasons`: The reasons a lead can be lost for.
+- `save_lost_reasons` · `PUT /pipeline/lost-reasons`: Replace the list of lost reasons (1 to 20). A reason already used by a lead stays. Input: reasons.
+- `move_lead` · `POST /leads/{id}/stage`: Move a lead to a stage. A lost stage needs lostReasonId; value (paise) records the deal. Moving to the stage it is in changes nothing, so it is safe to repeat. dryRun shows the move only. Input: id, stageId, lostReasonId?, value?, dryRun?.
+- `bulk_move_leads` · `POST /leads/bulk`: Move up to 100 leads to one stage. dryRun says how many would change. Refused as a whole if any move is not allowed. Input: ids, stageId, lostReasonId?, value?, dryRun?.
+- `get_stage_times` · `GET /pipeline/times`: How long leads spend in each stage on average, from the recorded stage history of the last days. Input: days?.
+- `list_contacts` · `GET /contacts`: People who sent enquiries, once each, with how many enquiries they sent.
+- `find_contact` · `GET /contacts/find`: Find a person by phone or email, with all their enquiries. contact is null when nobody matches. Input: phone?, email?.
+- `get_contact` · `GET /contacts/{id}`: One person with all their enquiries. Input: id.
+- `merge_contacts` ⚠️ confirm · `POST /contacts/{id}/merge`: Fold the contact `from` into this one: its enquiries and their history move here, and it stays as a record pointing at the survivor. dryRun says how many enquiries would move. Not undone through the API. Input: id, from, dryRun?.
+- `list_tasks` · `GET /tasks`: Open follow-up tasks by due time. due=today also includes what is overdue; done=true lists finished ones. Input: assignee?, due?, done?, leadId?.
+- `create_task` · `POST /tasks`: A follow-up (kind: call, visit, quote, other) due at a unix time, optionally on a lead. It goes to the lead's owner unless assignee is given. Input: title, kind?, dueAt, leadId?, assignee?, notes?.
+- `update_task` · `PATCH /tasks/{id}`: Mark a task done (done: true), snooze it (a new dueAt) or give it to someone. Input: id, done?, dueAt?, assignee?.
+- `list_overdue_leads` · `GET /sla/overdue`: Leads nobody has acted on yet (no note, call, assignment or move by staff) older than `minutes`. Input: minutes?.
+- `get_sla_report` · `GET /sla/report`: First response time over the last days: leads, answered, answered within the target, still waiting past it, and the average wait. The first staff action on a lead is its first response. Input: minutes?, days?.
+- `get_routing` · `GET /routing`: The rules that give new leads an owner, in order. The first rule whose conditions all match picks the assignee who was given a lead longest ago.
+- `set_routing` · `PUT /routing`: Replace the rules. Each: { conditions: { service?, city?, source? }, assignees: [names] }. A lead no rule matches stays unassigned. There are no staff accounts yet, so assignees are plain names. Input: rules.
+- `list_lead_forms` · `GET /lead-forms`: The store's lead forms with fields, public key and allowed sites. Public: POST /forms/lead/{slug}; embed: GET /embed/form/{publicKey}.js.
+- `create_lead_form` · `POST /lead-forms`: Make a form. fields: [{ key, label, type (text, textarea, phone, email, number, date, select, checkbox), required?, options? (select), step? (1 to 5, for multi-step), showIf? { key, equals } }]. Needs a name field and a phone or email field; keys name, phone, email, company, service, city, message fill the lead's own columns, others are kept on the timeline. allowedOrigins (https sites, space or comma separated) lets other sites embed it; empty means only the store's own site. dryRun checks the fields and saves nothing. Input: name, fields, settings?, allowedOrigins?, dryRun?.
+- `update_lead_form` · `PATCH /lead-forms/{id}`: Replace a form's fields and settings (send them all). active: false switches it off. Input: id, name, fields, settings?, allowedOrigins?, active?.
+- `delete_lead_form` ⚠️ confirm · `DELETE /lead-forms/{id}`: Delete a form. Its enquiries stay. Input: id.
 
 ### Automation
 
@@ -252,6 +285,10 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `push_files` · `POST /push`: Save edits as one revision and publish them as a release. base is the revision the edits were made on (get_snapshot's revision): if the store has moved on, nothing is written and the answer shows what changed (conflict: true). Checks run first; a failing check writes nothing. release false saves without publishing. force overwrites. dryRun checks and reports what would be written. Input: base, files?, remove?, message?, release?, force?, dryRun?.
 - `github_pull` · `POST /github/pull`: Bring a GitHub repo's changed text files into the store (never deleting any). repo: owner/name[@branch] or a github.com link; leave out to use the repo connected in Integrations. Any public repo works without a token. The old versions stay in list_history. Input: repo?.
 - `github_push` ⚠️ confirm · `POST /github/push`: Commit the store's files to the connected GitHub repo. Refuses if the repo has changes not pulled yet; force overwrites them there. Input: message?, force?.
+- `get_git_remote` · `GET /git`: The store's own git remote: its URL, branches, the clone command, who can push, the rules and limits, and the latest pushes. Use a store key (sk_…) as the password; a read-only key can clone and fetch. Dashboard edits appear as commits on main. A push to main writes the files as one History revision (source git) and starts a release; other branches are stored, not released. store.json, secrets, orders and customers are never in git.
+- `list_git_pushes` · `GET /git/pushes`: Every push to the store's git remote, newest first: who (the key's name), which branch, from and to which commit, whether it was accepted and why not. Input: limit?.
+- `delete_git_branch` ⚠️ confirm · `DELETE /git/branches`: Delete a branch of the store's git remote. main can't be deleted. A deleted branch's commits are gone from the remote. Input: name.
+- `list_github_events` · `GET /github/events`: What GitHub's webhook sent for the connected repo and what was done: pulled, ignored, replay (a repeated delivery id, not acted on again) or failed. Input: limit?.
 
 ### History
 
@@ -280,6 +317,14 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `get_access_policy` · `GET /access/policy`: The addresses allowed to open this store's dashboard (empty: anyone) and the address this request came from (yourIp), so you can check it is on the list before setting one.
 - `set_dashboard_allowlist` ⚠️ confirm · `PUT /access/dashboard-allowlist`: Limit who can open the dashboard to these IP addresses or ranges (IPv4 and IPv6, like 203.0.113.7 or 203.0.113.0/24). Empty list: anyone. Lock-out guard: myIp, the address the owner opens the dashboard from, must be on the list, or this is refused. The API and storefront are not affected, and payment webhooks (checked by signature) never are. An API key can undo it. Input: cidrs, myIp?, dryRun?.
 - `set_key_allowlist` · `PUT /access/key-allowlist`: Limit an API key or agent token to these IP addresses or ranges (empty list: anywhere). Checked on every call. Lock-out guard: if this request's own address is not on a non-empty list, it is refused unless force is true, so a key can't cut itself off by mistake. dryRun says whether the caller is on it. Input: kind, id, cidrs, force?, dryRun?.
+- `invite_org_staff` · `POST /orgs/{id}/staff`: Invite one person (or an agency) to every store in the organisation with a preset (developer, designer, marketer). They get an emailed link; accepting gives them one key per store, limited by the preset's role, ending after expiresInDays (default 30). Revoke any time with revoke_collaborator on each store. dryRun lists the stores and what the role allows. Input: id, email, preset, expiresInDays?, name?, agency?, dryRun?.
+- `invite_collaborator` · `POST /collaborators`: Give a developer, designer or marketer (or an agency) access to this store without sharing a password. They get an emailed link (7 days); accepting makes a key limited by the preset's role and ending after expiresInDays (default 30, at most 365). The key never reaches billing, secrets or access settings by default. Everything they do is in the audit trail under their name. dryRun shows the role's permissions. Input: email, preset, expiresInDays?, name?, agency?, dryRun?.
+- `list_collaborators` · `GET /collaborators`: People and agencies invited to this store: pending and active, with their preset, when access ends and when they accepted.
+- `revoke_collaborator` ⚠️ confirm · `DELETE /collaborators/{id}`: End a collaborator's access now: their key stops working on its next call. A pending invitation can no longer be accepted. To give access back, invite again. Input: id, dryRun?.
+- `start_store_transfer` ⚠️ confirm · `POST /transfer`: Hand this store to someone else. They get an emailed link (7 days) and must sign in with that address to accept. On accepting: every API key of the store is deleted and every collaborator revoked, so the new owner starts clean. The store, its data and its billing settings move with it. Until then you can cancel with cancel_store_transfer. Input: email, dryRun?.
+- `cancel_store_transfer` · `DELETE /transfer`: Cancel the transfer that is waiting for the new owner.
+- `grant_support_access` · `POST /support-access`: Let one Enterprised support person look at this store for a limited time, with a reason. It ends by itself (default 24 hours, at most 7 days) and shows in the organisation trail. Revoke it any time with revoke_support_access. Input: staffId, reason, hours?, dryRun?.
+- `revoke_support_access` · `DELETE /support-access/{id}`: End a support access grant now. Input: id.
 
 ### Home
 
@@ -307,6 +352,55 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `list_connector_hooks` · `GET /connectors/hooks`: Hooks that Zapier, Make or n8n subscribed, with the trigger and whether deliveries are failing. Remove one to revoke a tool's access.
 - `unsubscribe_hook` ⚠️ confirm · `DELETE /connectors/hooks/{id}`: Remove a hook made by subscribe_hook. Other webhooks can't be removed here. Input: id.
 
+### Lead follow-up
+
+- `create_followup_flow` · `POST /lead-flows`: A timed email sequence for new enquiries: step 1 goes `afterMinutes` after the enquiry arrives (0 = within a minute), each next step that many minutes after the one before. It stops by itself when the lead's status becomes one of stopOn (default contacted, won, lost), after maxPerLead messages, when the address unsubscribed or bounced, or has no email. Sends are held outside the quiet hours (default 21:00 to 08:00 at tzOffsetMin, 330 = India; set quietStart equal to quietEnd for none, as in the instant reply). A step with marketing: true needs a recorded consent for the address. Variables: {{name}} (first name), {{fullName}}, {{service}}, {{city}}, {{store}}. Every mail has an unsubscribe link. Starts off: use set_followup_flow_active. Applies only to enquiries that arrive after it is switched on. See list_followup_templates. Input: name, steps, stopOn?, maxPerLead?, quietStart?, quietEnd?, tzOffsetMin?.
+- `list_followup_templates` · `GET /lead-flows/templates`: Ready-made flows to pass to create_followup_flow: reply in 1 minute, remind after 2 days.
+- `list_followup_flows` · `GET /lead-flows`: The store's follow-up flows.
+- `set_followup_flow_active` · `PATCH /lead-flows/{id}`: Switch a flow on or off. On: it starts from now and writes to enquiries that arrive after. Off: runs in progress stop. Input: id, active.
+- `preview_followup_flow` · `GET /lead-flows/{id}/preview`: Dry run: which enquiries of the last 30 days the flow would write to and when the first message would go. Sends nothing. Input: id.
+- `test_followup_flow` · `POST /lead-flows/{id}/test`: Send the first step, with sample values, to the owner's own email address. Input: id.
+- `list_followup_runs` · `GET /lead-flows/runs`: What flows did: each run's step, status and why it stopped, and the log of messages sent or skipped (with the reason). Filter by flow or lead. Input: flowId?, leadId?, limit?.
+- `delete_followup_flow` ⚠️ confirm · `DELETE /lead-flows/{id}`: Delete a flow, its runs and its log. Input: id.
+- `record_marketing_consent` · `POST /lead-consent`: Record that an address agreed (or withdrew) to marketing email, with where it was given. Marketing steps are only sent to addresses with granted consent. Input: address, granted, source?.
+
+### Bookings
+
+- `list_booking_setup` · `GET /booking/setup`: Bookable services (minutes, buffer, price and deposit in paise) and resources (weekly hours, time zone, lead time, whether bookings confirm at once).
+- `save_booking_service` · `PUT /booking/services`: Add a service, or change one when id is given. minutes 5 to 480; bufferMin is kept free after it. Input: id?, name, minutes, bufferMin?, price?, deposit?, active?.
+- `save_booking_resource` · `PUT /booking/resources`: Add a person, room or chair that can be booked, or change one when id is given. hours is weekly: { mon: [["09:00", "13:00"], ["14:00", "18:00"]], tue: [...] } in the resource's own time zone (IANA name, default Asia/Kolkata). autoConfirm false: bookings wait as requested until set_booking_status confirms them. Input: id?, name, hours, timezone?, leadHours?, maxDays?, autoConfirm?, active?.
+- `get_availability` · `GET /booking/availability`: Open start times for a service, up to 31 days, from every resource or one. Time zones and DST are handled; booked and blocked times are left out. Input: serviceId, resourceId?, from?, to?.
+- `create_booking` · `POST /booking/bookings`: Book a slot for a customer (the owner or an agent on their behalf). The slot is taken atomically: if two calls ask for it, one gets 409. dryRun only says whether it is open. It makes a lead, so the pipeline and follow-ups see it. Returns the customer's manage token, shown once. Input: serviceId, resourceId, startsAt, name, phone?, email?, dryRun?.
+- `list_bookings` · `GET /booking/bookings`: Bookings by start time, with service and resource. Filter by status, resource or time range. Input: status?, resourceId?, from?, to?, limit?.
+- `set_booking_status` · `PATCH /booking/bookings/{id}`: Move a booking along: requested to confirmed, declined or cancelled; confirmed to cancelled, completed or no_show. Cancelled and declined free the slot at once. The customer is emailed on confirm and cancel. Input: id, status.
+- `block_time` · `POST /booking/blocks`: Block a resource for a time range (holiday, lunch, out of office). Existing bookings are not moved. Input: resourceId, fromAt, toAt, note?.
+- `unblock_time` · `DELETE /booking/blocks/{id}`: Remove a block made by block_time. Input: id.
+
+### Lead reports
+
+- `get_lead_report` · `GET /lead-reports`: Leads grouped by service, city, page, day or month with how many were contacted, won and lost and the win rate. Totals equal the lead list for the same dates. With spend from set_lead_spend: cost per lead and per win (paise). Says what is not recorded yet: source, response time, won value. Input: by, from?, to?.
+- `best_sources` · `GET /lead-reports/best`: Services, cities or pages ranked by win rate (3 or more leads each). Input: by.
+- `weekly_summary` · `GET /lead-reports/weekly`: The last seven days against the seven before: leads, won, still new and the top service. Plain numbers for an agent to narrate.
+- `set_lead_spend` · `PUT /lead-reports/spend`: What the owner spent on getting leads in a month, in paise, for cost per lead. An entry by the owner, not measured. Input: month, amount.
+
+### Lead privacy
+
+- `export_leads` · `POST /lead-export`: Leads as CSV (default) or JSON for a date range. Name, phone, email, message, company and note are masked unless reveal is true, which needs a reason. Cells that start with = + - @ are made safe for spreadsheets. Every export is written to the access log. A key limited with set_lead_scope exports only its own leads. Input: from?, to?, format?, reveal?, reason?.
+- `reveal_lead` · `POST /leads/{id}/reveal`: One lead with its personal details, for a stated reason. Logged. (list_leads and get_lead return details unmasked for full-access keys; use export_leads for masked data.) Input: id, reason.
+- `get_lead_access_log` · `GET /lead-access-log`: Who exported or revealed leads and why, newest first. Append-only. Input: limit?.
+- `set_lead_scope` · `PUT /lead-scope`: Limit what one key sees in lead reports and exports: all, service:<name>, city:<name> or assigned (needs lead assignment, not built yet, so it sees nothing). `actor` is the key's name. Does not yet limit list_leads or get_lead. Input: actor, scope.
+- `get_retention_policy` · `GET /lead-retention`: How long leads are kept before they are anonymised or deleted. None by default.
+- `set_retention_policy` ⚠️ confirm · `PUT /lead-retention`: Anonymise (default) or delete leads older than leadMonths (3 to 120), checked daily. Name, contact details, message and note go; the lead's service, city, status and dates stay so reports add up. null turns it off. Not undoable for the leads it reaches. Input: leadMonths, mode?.
+- `erase_lead` ⚠️ confirm · `POST /leads/{id}/erase`: Right to erasure for one lead: anonymises the lead and removes its follow-up runs, bookings' contact details, consent and event copies. dryRun lists everything affected. Without confirm: true nothing changes. Cannot be undone. Input: id, dryRun?, confirm?.
+
+### SEO pages
+
+- `count_seo_urls` · `POST /seo/urls/count`: How many URLs a list of services and cities makes (services + cities + services x cities), before you save it. Input: services, cities.
+- `list_seo_urls` · `GET /seo/urls`: Every service, city and service-in-city URL with whether it is indexable, its quality (0 to 100) and flags. URLs never audited show the current check. Input: kind?, indexable?, q?, limit?.
+- `audit_seo_pages` · `POST /seo/pages/audit`: Find thin pages (under 40 words the owner wrote: intro, FAQs and the notes on the service and city) and near copies of a sibling. Only service-in-city pages are judged. apply: true stores the result and sets flagged pages to noindex (and indexable ones back); without it nothing changes. Nothing is invented: a page gets longer only when the owner writes more (set_page_content). Input: apply?.
+- `set_page_content` · `PUT /seo/pages`: Set the intro and FAQs of pages, or turn a page off (disabled: true: noindex and out of the sitemap shards), up to 200 at once. dryRun lists what would change. Text is stored as plain text and escaped when shown. Themes read it from GET /seo/page. Input: pages, dryRun?.
+- `prune_pages` ⚠️ confirm · `POST /seo/pages/prune`: Turn off the flagged pages that have almost no text (under 40 words). Without confirm: true it only lists them. Add redirects for them separately. Input: confirm?.
+
 ### Security
 
 - `list_key_safety` · `GET /safety`: Every REST key and agent token of the store with its limits (writes a minute and an hour, refund paise a day; null is no limit), whether it is frozen, and the latest anomalies the system noticed (volume spikes, many refused calls, repeated deletes, export then delete).
@@ -316,16 +410,224 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `search_audit_log` · `GET /audit`: The tamper-evident trail, newest first: what was done, by whom, and whether it was allowed, denied or failed. Filters combine. Pass nextCursor back as cursor for older ones. Input: action?, actor?, outcome?, resource?, requestId?, from?, to?, cursor?, limit?.
 - `get_audit_event` · `GET /audit/event/{id}`: One record of the trail with its hashes. Input: id.
 - `verify_audit_chain` · `GET /audit/verify`: Check the whole trail: every record must hold the hash of the one before it. Returns ok, how many were checked, the head hash (note it somewhere else to notice a deleted end) and, if broken, the first record that fails and why. Read only: nothing in the trail can be edited or deleted through the API.
+- `get_security_posture` · `GET /security/posture`: The security checklist with pass, warn or fail for each check, what to do (fix names an operation), a percentage over the checks the app can measure and the top three actions. Checks it cannot measure yet say so and are left out of the percentage. It never claims the store is secure.
+- `list_security_notices` · `GET /security/notices`: Security notices, newest first: a leaked key found (and frozen), a log drain that paused.
+- `mark_security_notices_read` · `POST /security/notices/read`: Mark every security notice read.
+- `get_csp_settings` · `GET /security/csp`: The Content Security Policy of the store's pages: mode (report: only reports violations, the default; enforce: the browser blocks them; off) and the extra hosts allowed for scripts, frames and connections. The store's own host, its payment provider and Turnstile are always allowed. Every page also gets nosniff, a referrer policy, a permissions policy and HSTS.
+- `set_csp_settings` · `PUT /security/csp`: Change the policy mode and/or the extra hosts (https://host, no path; replaces the list). Start in report, read list_csp_reports, then enforce: enforcing can block a third-party script the page needs. Input: mode?, hosts?.
+- `list_csp_reports` · `GET /security/csp/reports`: What browsers reported the policy would block (or did): directive, blocked address, page and how many times.
+- `scan_for_secrets` · `POST /security/scan`: Look for keys and tokens in the store's files and its last 200 webhook responses. A platform key found is frozen at once; every finding adds a notice. Findings keep a fingerprint and the place, never the secret. Pages, posts and other logs are not scanned yet.
+- `list_secret_findings` · `GET /security/findings`: Secrets found by scan_for_secrets: kind, where (file:line), status. Input: status?.
+- `resolve_secret_finding` · `POST /security/findings/{id}/resolve`: Mark a finding resolved once the secret is removed and rotated. Input: id.
+- `rotate_key` · `POST /keys/{id}/rotate`: Make a new key with the same access as a REST or CLI key. The new key is shown once. The old key keeps working until you delete it in Settings, so tools can switch first. Input: id.
+- `list_log_drains` · `GET /log-drains`: Log drains: places the audit log is sent, with the last success, the last error and failures in a row. A drain pauses itself after 5 failures in a row.
+- `create_log_drain` · `POST /log-drains`: Send the audit log (from now on, a batch a minute) to https JSON lines (signed with x-enterprised-signature; the signing secret is returned once), Splunk HEC or Datadog (give their token). https addresses only, no IP addresses. Up to 3. Only the audit log is sent so far; request logs and other sources are coming soon. IPs are already shortened to a prefix. Input: kind, url, token?.
+- `set_log_drain` · `PATCH /log-drains/{id}`: Turn a drain on or off. Turning it on clears its failure count. Input: id, active.
+- `delete_log_drain` ⚠️ confirm · `DELETE /log-drains/{id}`: Remove a drain and its delivery list. Nothing already sent is recalled. Input: id.
+- `test_log_drain` · `POST /log-drains/{id}/test`: Send one test line now and report what the destination answered. Input: id.
+- `list_log_drain_deliveries` · `GET /log-drains/{id}/deliveries`: The last 50 batches of a drain: when, how many lines, the status and any error. Input: id.
+
+### Organisation
+
+- `list_orgs` · `GET /orgs`: The owner's organisations with the stores in each, and the stores not in one yet. An organisation groups stores for shared staff, reports and templates.
+- `create_org` · `POST /orgs`: Make an organisation and put this store in it. More stores join with add_store_to_org. Input: name, dryRun?.
+- `add_store_to_org` · `POST /orgs/{id}/stores`: Put one of the owner's stores in the organisation (this store if store is left out). A store belongs to one organisation: this moves it. Staff invited to the organisation get access to every store in it. Input: id, store?, dryRun?.
+- `remove_store_from_org` · `DELETE /orgs/{id}/stores/{store}`: Take a store out of the organisation. Staff invited through the organisation keep their keys on it until they expire or are revoked (revoke_collaborator). Input: id, store, dryRun?.
+- `get_org_report` · `GET /orgs/{id}/report`: Revenue and paid orders per store of the organisation, one row per store and currency (paid and fulfilled orders, minor units). Nothing is added across currencies. Costs, tax and profit are not recorded by the app. Input: id, from?, to?.
+- `clone_store` · `POST /clone`: Start a new store from this one, or from a template (give template). Copies settings, pages, theme choice, collection structure and code; add products and content with include. Never copies customers, orders, members, keys, secrets, webhooks or domains. The new store is not live. dryRun lists what would be copied. It joins this store's organisation. Input: toName, slug?, template?, include?, dryRun?.
+- `list_store_templates` · `GET /store-templates`: Stores saved as templates: the owner's own (private or public) and every public one. Use an id with clone_store.
+- `create_store_template` · `POST /store-templates`: Save this store as a template. private: only its owner can start stores from it. public: anyone can (what they get is what clone_store copies: settings, pages, theme, code, never customers, orders, keys or secrets; products only if they ask and you allow it by publishing). Input: name, visibility, dryRun?.
+- `delete_store_template` ⚠️ confirm · `DELETE /store-templates/{id}`: Stop offering a template. Stores already started from it are not affected. Input: id, dryRun?.
+
+### Support access
+
+- `list_support_access` · `GET /support-access`: Every time support access was granted to this store: who, why, until when, and whether it is still active.
+
+### Visitor access
+
+- `get_access_mode` · `GET /visitor-access`: Who can see the storefront: open, password, comingSoon or maintenance, with the allowed IP list, country rule, age gate and message. The password is never returned (hasPassword says whether one is set).
+- `set_access_mode` · `PUT /visitor-access`: Control who sees the storefront. password: visitors enter a shared password (give password; allowIps skip it). comingSoon: a page with email capture, hidden from search unless indexable. maintenance: 503 with Retry-After and a message. Country rules allow or block countries; ageGate asks visitors to confirm their age (the owner owns legal compliance). Payment webhooks, /api, health checks and the unlock form always pass, so payments keep working. Switching a LIVE open store to anything else needs confirm: true. dryRun explains the effect. Changes reach every visitor within a minute. Input: mode, password?, allowIps?, countries?, ageGate?, message?, retryAfter?, indexable?, confirm?, dryRun?.
+
+### Org audit
+
+- `search_org_audit` · `GET /org-audit`: The organisation's activity across all its stores, newest first: store changes, collaborators and staff, transfers, support access, and the store trail's high-impact actions (keys, roles, webhooks, allowlists, GitHub sync). Names and who, never secret values. Pass nextBefore back as before for older ones. Input: orgId?, store?, action?, actor?, outcome?, from?, to?, before?, limit?, verify?.
+
+### Growth
+
+- `get_growth_program` · `GET /growth/programs/{kind}`: A programme's settings and whether it is on. loyalty: earnPoints per earnSpend paid, redeemPoints worth redeemMinor, minRedeem, maxPercent of goods, holdDays before earned points can be spent, stack, tiers [{ name, minPoints, earnBp (10000 = normal rate), perks }]. referral: cookieDays, minPaidOrders, friend { kind, value, minOrder }, referrer { type: points|code, rateBp or fixed, codeDays }, holdDays, monthlyCap. affiliate: cookieDays, rateBp, overrides { productId: rateBp }, reward { type, codeDays }, perOrderCap, monthlyCap, holdDays. Money is in minor units (paise). Input: kind.
+- `set_growth_program` · `PUT /growth/programs/{kind}`: Save a programme's settings and turn it on or off. Rewards are loyalty points or single-use coupons only: there is no cash payout. Points rewards need loyalty on. Input: kind, active, config?.
+- `get_loyalty_liability` · `GET /loyalty/liability`: Points owed and what they are worth at the current ratio, points pending, issued and redeemed, members, and the redemption rate. Counts only what the ledger records.
+- `list_loyalty_members` · `GET /loyalty/members`: Members with points: balance, lifetime points, tier, last activity. Most recent 500.
+- `get_loyalty_history` · `GET /loyalty/members/{email}`: One member's points balance and their ledger entries, newest first. Input: email, limit?.
+- `adjust_loyalty_points` ⚠️ confirm · `POST /loyalty/adjust`: Add or remove points by hand. The reason and the key or person are recorded in the ledger, which can't be edited. A balance can't go below 0. Input: email, points, reason.
+- `check_loyalty_ledger` · `GET /loyalty/check`: Verify the ledger: every balance equals the sum of its entries and every entry continues from the one before. Read only.
+- `list_growth_codes` · `GET /growth/codes`: Referral or affiliate codes with clicks, attributed orders, the revenue those customers paid (less refunds), and rewards released and pending. Input: kind.
+- `set_code_status` · `POST /growth/codes/status`: Approve an affiliate who applied, or suspend a code. An affiliate earns nothing until approved. Input: code, status.
+- `list_growth_rewards` · `GET /growth/rewards`: Referral and affiliate rewards: the order, the base they were worked out from, the value in minor units (and the points it becomes), status and why it was flagged. review: looked like a self-referral, waiting for you. Input: status?.
+- `review_growth_reward` · `POST /growth/rewards/{id}/review`: Decide a reward the checks flagged. Input: id, approve.
+- `release_growth_rewards` · `POST /growth/release`: Credit the rewards whose hold has ended, now: points to the ledger, or a single-use coupon emailed. A refunded order shrinks or cancels its reward; an open dispute waits. Done anyway as orders are paid and members look.
+- `get_growth_report` · `GET /growth/report`: Clicks, attributed orders, revenue customers paid, rewards released and pending, and the cost as a percent of that revenue. Input: kind.
+
+### Promotions
+
+- `list_promos` · `GET /promos`: On-site promotions: announcement bars, banners, popups, countdowns and free-shipping bars.
+- `create_promo` · `POST /promos`: Make a promotion. dryRun returns the checked promotion and which sample pages it would show on, and saves nothing. It starts off unless active is true. Input: kind, name, content, rules?, startsAt?, endsAt?, active?, dryRun?.
+- `update_promo` · `PATCH /promos/{id}`: Replace a promotion's settings (send the whole of it). Input: id, kind, name, content, rules?, startsAt?, endsAt?, active?.
+- `set_promo_active` · `POST /promos/{id}/active`: Show or hide a promotion. Input: id, active.
+- `delete_promo` ⚠️ confirm · `DELETE /promos/{id}`: Delete a promotion and its counts. Input: id.
+- `get_promo_stats` · `GET /promos/stats`: Counts per promotion: shown, closed, clicked, emails captured, and how many of its codes were used. Counts only; nothing about visitors. Input: id?.
+
+### Offers
+
+- `list_offers` · `GET /offers`: Checkout order bumps and cart upsells.
+- `create_offer` · `POST /offers`: Make an offer. The offered product joins the order as one extra line at its offer price when the buyer accepts. dryRun saves nothing and shows how many paid orders of the last 30 days it would have fitted. Not built: post-purchase one-click offers. Input: kind, name, productId, discountBp?, rules, active?, dryRun?.
+- `update_offer` · `PATCH /offers/{id}`: Replace an offer's settings (send the whole of it). Input: id, kind, name, productId, discountBp?, rules, active?.
+- `set_offer_active` · `POST /offers/{id}/active`: Turn an offer on or off. Input: id, active.
+- `delete_offer` ⚠️ confirm · `DELETE /offers/{id}`: Delete an offer and its counts. Input: id.
+- `get_offer_stats` · `GET /offers/stats`: Per offer: times shown, orders that took it, and revenue added (what buyers paid for the offered line after discounts, minor units, store currency not converted). Input: id?.
+
+### Costs and profit
+
+- `get_profit_report` · `GET /profit`: Profit and margin by month, channel or product for paid orders. Profit = what customers paid − GST − cost of goods − payment fees − shipping you paid − refunds. Orders with an item that has no recorded cost are counted apart and their profit is not guessed; estimate fills them from today's cost, labelled. Costs are in the store's currency: orders in another currency are never costed. Input: by, from?, to?, estimate?.
+- `list_low_margin_products` · `GET /margins/low`: Products whose margin over the period is under a percentage (default 20), lowest first. Only units with a recorded cost count. Input: below?, from?, to?, estimate?.
+- `list_costs` · `GET /costs`: The cost you recorded for each product or choice, beside its selling price. Admin only: costs are never in the storefront.
+- `set_costs` · `PUT /costs`: Record what items cost you, in minor units: { items: [{ id, cost }] } with id a product id or "product::choice" (a choice with none uses its product's), or csv with lines "id,cost" in major units. cost null removes it. New orders keep the cost they were sold at; old ones are never changed. dryRun lists the changes without saving. At most 1000. Input: items?, csv?, dryRun?.
+- `set_fee_rule` · `PUT /fee-rules/{provider}`: What a payment provider keeps from an order: pctBp basis points (200 = 2%) of the total plus fixed minor units. Used for orders where you haven't recorded the actual fee (set_order_costs). The rule is yours, not read from the provider: check it against a settlement. Input: provider, pctBp, fixed?.
+- `list_fee_rules` · `GET /fee-rules`: Your payment fee rules.
+- `delete_fee_rule` · `DELETE /fee-rules/{provider}`: Remove a fee rule: reports then treat that provider's fee as unknown. Input: provider.
+- `set_order_costs` · `PUT /orders/{order}/costs`: Record what an order really cost you beyond goods: the payment fee the provider kept (feeAmount) and what you paid the carrier (shippingCost), minor units. null clears. Input: order, feeAmount?, shippingCost?.
+
+### Accounting
+
+- `export_accounting` · `GET /accounting/export`: Files for your accountant from the invoices and credit notes already issued in the dates: tally (XML vouchers for Tally import), zoho (Zoho Books invoice and credit note CSVs), quickbooks (QuickBooks Online CSVs) or csv (one row per document). Returns files with their text. Ledger names can be changed with ledgers { sales, cgst, sgst, igst, other, roundOff }. Not a live sync, and the layouts are not yet checked against each product's own importer. Input: format, from, to, company?, ledgers?.
+- `check_accounting_period` · `GET /accounting/check`: What an export would miss: paid orders with no invoice number, refunds with no credit note, and the totals of the invoices and credit notes against what orders and refunds say, in the dates. Provider payouts are not matched (no settlement data is kept). Input: from, to.
+
+### Suppliers
+
+- `list_suppliers` · `GET /suppliers`: Suppliers with the items they supply and your price for each. Admin only.
+- `save_supplier` · `PUT /suppliers`: Add a supplier, or change one by id. active false hides it (a supplier with purchase orders is never deleted). Input: id?, name, email?, phone?, leadDays?, notes?, active?.
+- `set_supplier_item` · `PUT /suppliers/{supplierId}/items`: What a supplier calls an item (sku), your price from them (cost, minor units) and their minimum order quantity. cost null leaves no price. Input: supplierId, itemId, sku?, cost?, minQty?.
+- `suggest_reorders` · `GET /reorder-suggestions`: What to buy: for each counted item, the units sold per day over the last `days` days (a plain average of paid orders), times lead time plus coverDays, less what is on hand and already on order (sent purchase orders), at least the supplier's minimum. Lead time is the supplier's; items with no supplier are assumed 7 days and marked leadDaysAssumed. Input: days?, coverDays?.
+- `create_purchase_order` · `POST /purchase-orders`: Draft a purchase order to a supplier: { supplierId, lines: [{ id, qty, unitCost? }] }. unitCost defaults to the supplier's price for the item (minor units, store currency). dryRun shows it without saving. Input: supplierId, lines, expectedAt?, note?, dryRun?.
+- `list_purchase_orders` · `GET /purchase-orders`: Purchase orders, newest first, with their lines. Input: status?, supplierId?.
+- `set_purchase_order_status` · `PATCH /purchase-orders/{id}`: Mark a draft as sent to the supplier, or cancel an order that is not yet fully received. Receiving sets the other statuses. Input: id, status.
+- `receive_purchase_order` ⚠️ confirm · `POST /purchase-orders/{id}/receive`: Goods arrived: add what came to stock (counted items only; the stock ledger records it), set your cost from the price paid (costMethod last, or average weighted by what you hold), and move the order to partially_received or received. lines [{ id, qty }] says what came; leave it out for everything still due. key makes it safe to repeat: the same key never counts twice. Cost changes affect new orders only. Input: id, key, lines?, costMethod?.
+
+### Delivery
+
+- `save_delivery_area` · `PUT /delivery/areas`: A place you deliver to yourself: kind pincode (a list of pincodes) or radius (radiusKm around lat,lng, the shop; the buyer's coordinates are needed). fee and minOrder in minor units; leadMin is the least notice. Leave id out to add. Input: id?, kind, pincodes?, radiusKm?, lat?, lng?, fee, minOrder?, leadMin?, locationId?, active?.
+- `list_delivery_areas` · `GET /delivery/areas`: Your delivery areas, and the slot template.
+- `delete_delivery_area` ⚠️ confirm · `DELETE /delivery/areas/{id}`: Remove a delivery area. Input: id.
+- `set_delivery_slots` · `PUT /delivery/slots`: The weekly slot template: week { "1": [{ start: "14:00", end: "16:00", capacity: 10 }] } (0 is Sunday), blackout ["2026-12-25"], cutoffMin (a slot closes this many minutes before it starts) and daysAhead (0 to 60). Days already made keep their own capacity; change one with set_slot_capacity. dryRun checks it. Input: week, blackout?, cutoffMin?, daysAhead?, dryRun?.
+- `get_delivery_slots` · `GET /delivery/slots`: The slots of one day with places left and whether each is open. Input: day.
+- `set_slot_capacity` · `PUT /delivery/slots/capacity`: Change how many deliveries one slot takes on one day. It can't go below what is already booked. dryRun shows the result. Input: day, startMin, capacity, dryRun?.
+- `assign_order_slot` · `PUT /orders/{order}/slot`: Put an order in a delivery slot (it takes a place; the one it had is given back), with an optional note for the rider. Fails if the slot is full. Input: order, day, startMin, riderNote?.
+- `list_todays_deliveries` · `GET /delivery/run-sheet`: The run sheet for a day (default today): orders in slots, by time, with only what a rider needs: first name, area and pincode, phone, note, items. Not the email or full address. Input: day?.
+- `mark_ready_for_pickup` · `POST /orders/{order}/ready`: The order is ready to collect: makes a random 6-digit pickup code and emails it to the customer. Calling it again makes a new code. Input: order.
+- `complete_pickup` · `POST /orders/{order}/collected`: The customer collected: checks their code (it works once) and notes it on the order. Input: order, code.
+
+### Marketing
+
+- `list_pixels` · `GET /pixels`: Connected analytics and ad pixels. Secrets are never returned: hasSecret says whether one is saved.
+- `set_pixel` · `PUT /pixels`: Connect GA4 (measurementId G-…, apiSecret) or Meta (pixelId, accessToken for the Conversions API; testEventCode for its test tool). Once enabled, each new paid order's Purchase is sent from the server within a few minutes, with event id purchase_<orderId> so a browser event with the same id counts once. testMode: GA4 uses its validation server (nothing is recorded) and Meta adds the test code. Secrets are stored encrypted. dryRun only checks the ids. Input: id?, kind, measurementId?, apiSecret?, pixelId?, accessToken?, testEventCode?, enabled?, testMode?, dryRun?.
+- `delete_pixel` ⚠️ confirm · `DELETE /pixels/{id}`: Disconnect a pixel and forget its secret and send log. Input: id.
+- `get_pixel_events` · `GET /pixels/events`: The debug log: the latest server events, each pixel's reply status (200s are accepted; 0 means the request failed) and the start of its reply. Input: limit?.
+- `get_tracking_health` · `GET /pixels/health`: For each enabled pixel: paid orders since it was enabled that have no accepted Purchase, and failed sends. Browser events can't be seen from here, so a missing browser pixel (and thus deduplication) isn't checked.
+- `test_pixel` · `POST /pixels/{id}/test`: Send the store's latest paid order as a Purchase through one pixel now, and return its reply. In testMode nothing is recorded by GA4 and Meta shows it in its Test Events tool; otherwise it is a real event (and counted once for that order). Input: id.
+
+### Campaigns
+
+- `list_campaigns` · `GET /campaigns`: Every email campaign with its status and how many were sent, opened and clicked.
+- `get_campaign` · `GET /campaigns/{id}`: One campaign's content and audience. Input: id.
+- `create_campaign` · `POST /campaigns`: Write a campaign as a draft. Nothing is sent: scheduling is a separate step that needs confirmation. Input: name, subject, preheader?, blocks, audience, opens?.
+- `update_campaign` · `PUT /campaigns/{id}`: Change a draft. Send only what changes. Input: id, name?, subject?, preheader?, blocks?, audience?, opens?.
+- `delete_campaign` ⚠️ confirm · `DELETE /campaigns/{id}`: Delete a draft, cancelled or finished campaign with its recipient list and counts. Input: id.
+- `preview_campaign` · `GET /campaigns/{id}/preview`: The email as a recipient gets it (HTML and text), without sending. Input: id.
+- `preview_audience` · `GET /campaigns/audience`: How many people an audience reaches, how many were left out (unsubscribed or bounced) and three masked examples. Addresses are never listed. Input: kind, days?.
+- `send_campaign_test` · `POST /campaigns/{id}/test`: Email the campaign to the store owner only. Input: id.
+- `schedule_campaign` ⚠️ confirm · `POST /campaigns/{id}/schedule`: Send a draft to its audience, now or at a time. Sends can't be recalled. Needs your postal address in the email footer and a connected provider. dryRun says how many people it reaches. Sending is throttled and stops at the daily and monthly email limits; the rest waits. Input: id, at?, dryRun?.
+- `pause_campaign` · `POST /campaigns/{id}/pause`: Stop a scheduled or running campaign. What was already sent stays sent. Input: id.
+- `resume_campaign` · `POST /campaigns/{id}/resume`: Carry on a paused campaign. Input: id.
+- `cancel_campaign` ⚠️ confirm · `POST /campaigns/{id}/cancel`: Cancel a campaign for good: nobody still waiting will get it. Input: id.
+- `get_campaign_report` · `GET /campaigns/{id}/report`: Delivery and engagement: sent, failed, left out, opened, clicked; and orders that used a discount code shown in the campaign (they may have come another way). Addresses are masked. Input: id.
+- `get_campaign_sender` · `GET /campaigns/sender`: Which email provider campaigns go through. The key is never shown.
+- `set_campaign_sender` · `PUT /campaigns/sender`: Connect your own email provider for campaigns (Cloudflare's sender is for order emails only). The key is stored encrypted. Input: provider, apiKey?, from.
+
+### Email domain
+
+- `list_sender_domains` · `GET /email/domains`: The store's sending domains with their DNS records and status (pending, verified, failing).
+- `add_sender_domain` · `POST /email/domains`: Start sending store emails from your own domain. Returns the DNS records to publish (ownership proof, SPF, DKIM, suggested DMARC). Until it verifies, mail goes from the platform address. dryRun shows the records and saves nothing. Input: domain, from?, replyTo?, dryRun?.
+- `check_sender_domain` · `POST /email/domains/{id}/verify`: Look the DNS records up now (DNS over HTTPS) and update the status. Input: id.
+- `update_sender_domain` · `PATCH /email/domains/{id}`: Change the sender name before the @ or the reply-to address. Input: id, from?, replyTo?.
+- `remove_sender_domain` ⚠️ confirm · `DELETE /email/domains/{id}`: Stop sending from this domain: mail goes from the platform address at once. Input: id.
+- `get_email_health` · `GET /email/health`: Bounce and complaint rates over the last 7 days, which address mail goes from, and what needs attention. Campaigns pause by themselves when the rates are too high.
+
+### Memberships
+
+- `list_membership_plans` · `GET /membership/plans`: Membership plans: free, or paid by a product, with trial and grace days.
+- `create_membership_plan` · `POST /membership/plans`: Add a plan. A paid plan is a product of the store: a paid order for it grants access for the interval (extended by each new order). trialDays gives a first free period. Input: name, interval?, productId?, price?, currency?, trialDays?, graceDays?, active?.
+- `update_membership_plan` · `PUT /membership/plans/{id}`: Change a plan. Send only what changes. Input: id, name?, interval?, productId?, price?, currency?, trialDays?, graceDays?, active?.
+- `list_members_by_plan` · `GET /membership/members`: Who has which plan and its state (active, trial, past_due, cancelled, expired). Input: planId?.
+- `grant_membership` ⚠️ confirm · `POST /membership/grant`: Give someone a plan by hand (comp). A person who hasn't signed in yet is added; they prove their address at their first sign-in. dryRun shows what would happen. Input: email?, memberId?, planId, days?, dryRun?.
+- `revoke_membership` ⚠️ confirm · `POST /membership/revoke`: End someone's plan now. Input: email?, memberId?, planId.
+- `list_access_rules` · `GET /membership/rules`: Which pages, posts, collections, products and files are for members or a plan. Everything else is public.
+- `set_access_rules` ⚠️ confirm · `PUT /membership/rules`: Set who may read things, in bulk: [{ resource: page|post|collection|product|file, resourceId, rule: "public"|"members"|"plan:<id>", dripDays? }]. "public" removes a rule. Collections are enforced by the API and kept out of the deployed site; other resources are decided by GET /access/{resource}/{id}, which the website must ask. dryRun checks only. Input: rules, dryRun?.
+
+### Members
+
+- `get_member_auth_settings` · `GET /members/sign-in`: Which sign-in methods are on besides the emailed code (Google, passkeys), and which are coming soon (phone code, Apple).
+- `set_member_auth_settings` · `PUT /members/sign-in`: Turn Google or passkey sign-in on or off. Google needs the OAuth client id from your Google Cloud console. Members still need Sign in turned on in Members. Input: google?, googleClientId?, passkey?.
+
+### Checkout
+
+- `get_express_checkout` · `GET /checkout/express`: What the website may show for the store's payment provider: Buy now, UPI apps, Google Pay, Apple Pay.
+- `set_express_checkout` · `PUT /checkout/express`: Turn express checkout on or off, and keep the Apple Pay domain-association file your payment provider gave you (served by the website at /.well-known/apple-developer-merchantid-domain-association). Input: enabled?, applePayAssociation?.
+
+### Support
+
+- `list_tickets` · `GET /tickets`: Support tickets from chat, the contact form and email, newest first. Addresses are masked in the list. Input: status?, assignee?, q?.
+- `get_ticket` · `GET /tickets/{id}`: A ticket with its messages, notes and the customer's recent orders and member status. Input: id.
+- `update_ticket` · `PATCH /tickets/{id}`: Set status, assignee, priority or tags. Input: id, status?, assignee?, priority?, tags?.
+- `close_ticket` · `POST /tickets/{id}/close`: Close a ticket. A new message from the customer reopens it. Input: id.
+- `add_ticket_note` · `POST /tickets/{id}/notes`: An internal note. The customer never sees it. Input: id, body.
+- `summarize_ticket` · `GET /tickets/{id}/summary`: An AI summary of the conversation. Input: id.
+- `draft_reply` · `GET /tickets/{id}/draft`: An AI-written reply for you to read, grounded in the customer's orders and your policy pages; it lists the facts it used. It never sends. Input: id.
+- `send_reply` ⚠️ confirm · `POST /tickets/{id}/reply`: Email the customer a reply, from your verified sender domain. Counts toward your email allowance. Can't be recalled. Input: id, body.
+- `merge_tickets` ⚠️ confirm · `POST /tickets/{id}/merge`: Move one ticket's messages into another from the same customer. Input: id, into.
+- `get_support_report` · `GET /support/report`: Tickets, average first reply and resolution times, volume by channel and by tag. Input: days?.
+- `get_support_settings` · `GET /support/settings`: The support email address to route to this app, and the canned replies.
+- `set_canned_replies` · `PUT /support/canned`: Replace the canned replies: [{ name, text }], up to 50. Input: canned.
+
+### Experiments
+
+- `list_experiments` · `GET /experiments`: Every A/B test of the store with its status (draft, running, stopped), what it tests, its goal and how many visitors it has.
+- `plan_experiment_sample` · `GET /experiments/plan`: How many visitors each version needs to notice a lift: give today's conversion rate and the smallest relative improvement worth catching. Use the answer as sampleGoal. Input: baselineRate, relativeLift.
+- `create_experiment` · `POST /experiments`: Plan an A/B test on content the shopper sees: a headline, section, banner, offer text or page. The storefront asks /ab/assign for its key and shows the content of the version it gets; the original is the version called control. Prices, discounts and shipping fees can't be tested: nobody can be charged other than the price shown. It starts as a draft; start_experiment runs it. The split and versions can't change once it runs. A result is only given after every version has sampleGoal visitors (use plan_experiment_sample), so no early winner is called. Input: name, key, kind, goal, variants, controlWeight?, sampleGoal?, needsConsent?, startsAt?, endsAt?.
+- `start_experiment` · `POST /experiments/{id}/start`: Start a draft test. Visitors are assigned once and keep their version on every visit. Only one test per key runs at a time. Input: id.
+- `stop_experiment` ⚠️ confirm · `POST /experiments/{id}/stop`: Stop a running test: everyone sees the original again straight away. The numbers are kept; a stopped test can't be restarted. Input: id.
+- `get_experiment_results` · `GET /experiments/{id}/results`: Visitors, conversions and conversion rate (with a 95% range) for each version, and a verdict: collecting, winner, control_wins or no_difference. Before every version has reached sampleGoal visitors (and the test has 30 conversions) the verdict is always collecting and no p-value or winner is shown. Conversions are what the storefront reported. Input: id.
+- `delete_experiment` ⚠️ confirm · `DELETE /experiments/{id}`: Delete a test and all its numbers. Visitors see the original at once. Input: id.
 
 ## Public storefront endpoints
 
 No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 
 - `GET /`: Store name, tagline, currency, website and payment provider.
+- `GET /bookings/slots`: Open booking times: ?serviceId=&from=&to=&resource= (unix seconds; at most 31 days). Returns { service, slots: [{ resourceId, resource, startsAt }] }.
+- `POST /bookings`: Book a slot: { serviceId, resourceId, startsAt, name, phone?, email? }. 409 if it was just taken. Returns { id, status, token, startsAt }: keep the token, it is the only way to change the booking. Also makes a lead.
+- `GET /bookings/{token}`: A booking by its token: { service, startsAt, status, canChange }.
+- `POST /bookings/{token}/cancel`: Cancel a booking from its token, until 4 hours before it starts.
+- `POST /bookings/{token}/reschedule`: Move a booking: { startsAt }, to an open time, until 4 hours before it starts.
+- `GET /seo/page`: ?path=/repair/pune: { indexable, disabled, intro, faqs } for a generated leads page. Themes add noindex when indexable is false.
+- `GET /sitemap-services.xml`: Sitemap index of the indexable service-in-city pages, in shards of 500: /sitemap-services-1.xml and on.
+- `GET /{file}`: One page of a sitemap: sitemap-services-1.xml and on, for lead sites with many service-in-city pages.
 - `GET /products`: Every product. Prices in the currency's minor units.
 - `GET /products/{id}`: One product.
 - `GET /products/{id}/availability`: Whether a product and each of its choices can be bought now: { available, choices: [{ value, available }] }.
+- `POST /cart`: Price a cart: { items: [{ id, qty }], coupon?, ref? (the ent_ref cookie), points? (loyalty points to spend; needs Authorization: Bearer mt_…), offers? (accepted offer ids), buyer?: { email, state, city, pincode }, method?: "cod", shippingRate? }. Returns lines (each with its discount), discount, discounts (what each offer saved; delivery: true for free delivery), shipping, codFee, tax and total. Automatic discounts apply by themselves. With shipping zones: serviceable, shippingRates [{ id, name, amount, eta }], the shippingRate priced in and a shippingNote when none.
 - `POST /cart`: Price a cart: { items: [{ id, qty }], coupon?, buyer?: { email, state, city, pincode }, method?: "cod", shippingRate? }. Returns lines (each with its discount), discount, discounts (what each offer saved; delivery: true for free delivery), shipping, codFee, tax and total. Automatic discounts apply by themselves. With shipping zones: serviceable, shippingRates [{ id, name, amount, eta }], the shippingRate priced in and a shippingNote when none.
+- `GET /delivery/options`: Local delivery for a pincode: ?pincode=&subtotal=, and ?lat=&lng= for radius areas. Returns the areas that deliver there (fee, minimum order, notice needed) and the store's pickup options (shipping rates of kind pickup).
+- `GET /delivery/slots`: The delivery slots of one day: ?day=YYYY-MM-DD. Returns each slot's start, end, places left and whether it is open (cut-off and blackout days applied).
 - `POST /shipping/rates`: Delivery options for a cart and an address: { items, address: { country?, state?, pincode? }, coupon? }. Returns serviceable (false: not delivered there; null: more address needed), shippingRates, shippingRate and shippingNote.
 - `POST /cart/save`: Remember a cart for reminders: { email, items: [{ id, qty }], consent? }. Does nothing unless the store has cart reminders on.
 - `GET /cart/restore`: The link in a cart reminder; needs the signed ?token=. A browser is sent to checkout with the cart; otherwise returns it, priced now.
@@ -337,7 +639,7 @@ No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 - `GET /carts/{id}`: Headless: the cart, priced now. Needs the publishable key it was made with.
 - `PATCH /carts/{id}/lines`: Headless: set quantities { items: [{ id, qty }] } (qty 0 removes a line) and/or { coupon } (null clears it). Returns the priced cart.
 - `POST /carts/{id}/checkout`: Headless: place the order for the cart: { customer, method?: "cod", returnUrl?, shippingRate?, idempotencyKey? }. Items and coupon come from the cart, so a browser cannot change the price. Same answer as POST /checkout.
-- `POST /checkout`: Place an order: { items, customer, coupon?, method?: "cod", idempotencyKey?, returnUrl?, shippingRate? }. Online orders return what the payment provider's checkout needs.
+- `POST /checkout`: Place an order: { items, customer, coupon?, ref?, points?, offers?, method?: "cod", idempotencyKey?, returnUrl?, shippingRate? }. Online orders return what the payment provider's checkout needs.
 - `POST /checkout/verify`: Confirm an online payment: { orderId, paymentId?, signature? }.
 - `GET /orders/{ref}`: A buyer's own order; needs ?email= matching the order. Includes its parcels (carrier, tracking, items) and notes the store made visible.
 - `GET /pay/{token}`: The page behind a draft order's payment link: what is being paid, and a Pay button. Single-use: it stops working once paid, and expires after 7 days.
@@ -353,14 +655,31 @@ No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 - `GET /me/orders/{ref}/invoice.pdf`: A signed-in member's own invoice as a PDF (Authorization: Bearer mt_…).
 - `GET /orders/{ref}/packing-slip.pdf`: A packing slip, from the signed link get_packing_slip_link returns.
 - `GET /invoices/export.zip`: Every invoice and credit note of a period as PDFs with a register, from the signed link export_invoices returns.
+- `POST /access/unlock`: On the store's own domain, not under /api: the password page's form. Rate limited to 10 tries per address per 10 minutes; answers with a signed cookie. Always reachable while the store is closed, like /access/age and /webhooks.
+- `GET /r/{code}`: A customer's referral link on the store's own domain: counts a click, sets the first-party cookie ent_ref for the programme's days and redirects to the store. Send the cookie's value as `ref` with the cart and checkout.
+- `GET /a/{code}`: An affiliate's tracked link: the same as /r/{code} for an approved affiliate. Last click wins; one reward per order.
+- `GET /growth/me`: A signed-in member's points (balance, pending, available, tier, history), referral code and affiliate standing (Authorization: Bearer mt_…).
+- `POST /growth/me/{kind}`: Make the member's referral code (kind referral) or apply as an affiliate (kind affiliate; the owner approves). Needs Authorization: Bearer mt_…
+- `GET /promos`: Promotions to show now: ?path=&market=&visitor=new|returning&member=1&cart=<minor units>&device=. Cached a minute. Never returned for checkout pages. The browser keeps frequency and dismissal in its own cookie.
+- `POST /promos/{id}/event`: Count a promotion: { event: shown|closed|clicked }. Counts only.
+- `POST /promos/{id}/capture`: A popup's email box: { email }. Starts the confirmed newsletter signup and returns a single-use code for that address (one per address).
+- `GET /offers`: The checkout offer for a cart: ?placement=cart|checkout&items=<id>:<qty>,… . Rules run server side; one offer per placement, in stock. Accept it by sending its id in `offers` with the cart and checkout.
 - `POST /webhooks/{provider}`: Payment, refund and dispute events from razorpay, cashfree or stripe. Signed by the provider.
 - `POST /webhooks/github`: GitHub's push event for the store's connected repo: pulls the repo's changes. Signed with the webhook secret.
 - `GET /reviews`: Approved reviews of a product, 20 a page: ?productId=<id>&cursor=. Returns { reviews, rating: { count, average }, next }.
 - `POST /reviews`: Send a review for moderation: { product, name, rating, text, email? } as JSON, or multipart/form-data with up to 3 photos (JPEG, PNG or WebP, 5 MB each). The email that paid for the product gets a verified badge.
 - `GET /questions`: Approved questions and answers about a product: ?productId=<id>.
 - `POST /questions`: Ask about a product, held for the owner: { product, name, text }.
+- `POST /ab/assign`: A/B tests: { visitor, consent?, keys? }. visitor is a random id the storefront keeps (8 to 64 letters, digits, _ -; never an email). Returns { experiments: [{ key, experiment, variant, content, counted }] } for the running tests: show each content (variant control: the original). A visitor keeps their version. Without consent: true the original is returned and nothing is recorded.
+- `POST /ab/convert`: A/B tests: { visitor, goal: order_placed|add_to_cart|form_submitted|click, value? }. Counts the goal once for each running test the visitor was assigned to. value is minor units.
+- `GET /git/info/refs`: The store's own git remote (smart HTTP): git clone https://git:sk_…@host/api/v1/stores/{slug}/git. HTTP basic auth, a store key as the password: read-only keys fetch, full-access keys push.
+- `POST /git/git-upload-pack`: Git fetch and clone (smart HTTP). Store key as the basic-auth password.
+- `POST /git/git-receive-pack`: Git push (smart HTTP). Needs a full-access store key in live mode. Main is the live store; other branches are stored.
 - `POST /collect`: The storefront funnel beacon: { event: "product_view"|"add_to_cart"|"checkout_started" }. Send only with the shopper's consent where needed. Stores a daily count per country, nothing about the shopper.
 - `POST /leads`: Send an enquiry on a leads website.
+- `GET /forms/lead/{formSlug}`: A lead form's fields and thank-you settings, for a theme or app to draw it.
+- `POST /forms/lead/{formSlug}`: Submit one of the store's lead forms: its fields as JSON, plus optional utm_source, utm_medium, utm_campaign, referrer and path, and website: "" (a trap for bots). Checked against the form on the server. A browser's Origin must be the store's own site or on the form's allowed sites. Answers { ok, thanks?, redirect? }.
+- `GET /embed/form/{publicKey}`: Write the key with .js on the end (…/embed/form/<key>.js). A script that draws that lead form (with steps) on any page: <script src="…"></script>. Sends only to the form's allowed sites.
 - `POST /forms/{collection}`: Submit a collection's public form; held until the owner approves it.
 - `GET /collections/{collection}`: Published entries of a collection that is open to the API.
 - `POST /members/code`: Email a sign-in code to a store member.
@@ -368,6 +687,23 @@ No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 - `GET /members/me`: The signed-in member.
 - `POST /members/me`: Change the signed-in member's details.
 - `POST /members/logout`: End the member session.
+- `GET /c/{token}`: A tracked link in a campaign email: counts the click, then goes to a link written in that campaign (signed; anything else is refused).
+- `GET /o/{token}`: The open-tracking pixel of a campaign that has it on (signed). Always returns a 1x1 image.
+- `GET /members/methods`: Which sign-in methods the website may offer: the emailed code, Google (with its client id), passkeys; phone and Apple are coming soon.
+- `POST /members/oauth/google/options`: Start Google sign-in: returns the client id and a single-use nonce for the button.
+- `POST /members/oauth/google`: Finish Google sign-in: { idToken, nonce }. Checked against Google's keys; links by Google's verified email. Returns a member session like /members/verify.
+- `POST /members/passkey/options`: Start a passkey: { mode: "register" } (member signed in) or { mode: "authenticate" }. Returns the WebAuthn options and a challengeId, single use.
+- `POST /members/passkey/register`: Save a new passkey for the signed-in member: { challengeId, credentialId, publicKey, alg, clientDataJSON, authenticatorData, name? }.
+- `POST /members/passkey/authenticate`: Sign in with a passkey: { challengeId, credentialId, clientDataJSON, authenticatorData, signature }. Returns a member session.
+- `GET /me/identities`: The signed-in member's sign-in methods (Google, passkeys).
+- `DELETE /me/identities/{id}`: Remove one of the signed-in member's sign-in methods.
+- `GET /me/memberships`: The signed-in member's memberships (active, trial, past_due, cancelled, expired) and the plans they can join.
+- `POST /memberships/{planId}/join`: Join a free plan, or start a paid plan's free trial. A paid plan is bought as its product; the answer says which.
+- `GET /access/{resource}/{id}`: May this caller read it? 200 { allowed: true }, or 401 (sign in) / 402 (needs a plan) with a teaser. resource: page, post, collection, product, file. Optional ?title= and ?excerpt= are echoed in the teaser.
+- `GET /checkout/express`: What express checkout offers for the store's payment provider: Buy now, UPI apps, Google Pay, Apple Pay.
+- `POST /checkout/express`: Buy now: { items, wallet?, customer?, coupon?, method?, returnUrl?, idempotencyKey?, shippingRate? }. The wallet's name, phone and address fill the customer; the order is made as in POST /checkout. A refusal answers { express: false, fallback, error } with the normal checkout's address.
+- `GET /.well-known/apple-developer-merchantid-domain-association`: The Apple Pay domain file the owner saved; 404 when not set. The store's website serves it at the same path.
+- `POST /tickets`: Send a support message: { email, name?, subject?, message, channel?: "chat"|"form", website: "" (a trap for bots) }. Becomes a ticket in the owner's inbox.
 - `POST /newsletter`: Subscribe an email address; it must be confirmed from the email.
 - `GET /newsletter/confirm`: Confirm a subscription (link in the email).
 - `GET /newsletter/unsubscribe`: Unsubscribe (link in the email).

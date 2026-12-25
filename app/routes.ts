@@ -52,6 +52,8 @@ export default [
 	route("about", "routes/about.tsx"),
 	route("affiliates", "routes/affiliates.tsx"),
 	route("dashboards", "routes/dashboards.tsx"),
+	route("use-cases", "routes/use-cases-hub.tsx"),
+	route("use-cases/:slug", "routes/use-case.tsx"),
 	route("online-store-pricing-calculator", "routes/online-store-pricing-calculator.tsx"),
 	route("about.md", "routes/resources.ts", { id: "r-about-md" }),
 	route("legal/:doc", "routes/legal.tsx"),

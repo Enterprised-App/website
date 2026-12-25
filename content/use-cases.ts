@@ -1,0 +1,217 @@
+// Use-case pages at /use-cases/:slug. Every claim here follows the truth table the owner gave for this task and the website rule:
+// never promise what the app does not do. Anything unverified is marked [CONFIRM] in a comment, never on the page.
+// [CONFIRM] site.ts has BACKEND_LIVE = false (the comparison pages call our database "in development"); the owner's truth table lists
+//   backend projects (tables, records, live API, deploy a web app) as LIVE. The web-apps and internal-tools pages follow the truth table.
+// [CONFIRM] "Your agent or a developer can work on the project with developer tools" (web-apps): the truth table gives a git address for each store, not for backend projects.
+// [CONFIRM] Lead-inbox notifications to the owner's own mailbox, and notes on enquiries, are not in the truth table and are not claimed.
+// [CONFIRM] Prices and plan limits are deliberately not stated here; plans point to /pricing.
+
+export type UseCase = {
+	slug: string;
+	name: string;
+	h1: string;
+	metaTitle: string;
+	description: string;
+	forWho: string;
+	prompt: string;
+	promptNote: string;
+	result: [string, string][];
+	manage: [string, string][];
+	limits: string[];
+	faq: [string, string][];
+	related: [string, string][];
+	image?: { src: string; alt: string; caption: string; demoUrl: string };
+};
+
+const ALT = [
+	["Enterprised or Supabase", "/alternatives/supabase"],
+	["Enterprised or Convex", "/alternatives/convex"],
+	["Enterprised or Cloudflare", "/alternatives/cloudflare"],
+	["Enterprised or WordPress", "/alternatives/wordpress"],
+] as [string, string][];
+
+const AGENT_NOTE = "You type this to your own AI agent (Claude, Codex or another one) after connecting it to your Enterprised account. There is no built-in box on Enterprised that builds a site from a sentence yet.";
+
+export const useCases: UseCase[] = [
+	{
+		slug: "dashboards",
+		name: "Dashboards",
+		h1: "Dashboards that show your numbers, without a developer",
+		metaTitle: "Build a dashboard without code",
+		description: "Turn your orders, enquiries or any list you keep into a dashboard with charts and totals. Describe it to your AI agent and manage it from the admin.",
+		forWho: "Founders and small teams who keep their numbers in several places and want one screen that shows what changed today: sales, enquiries, sign-ups, stock or whatever else they track.",
+		prompt: "Make me a dashboard for my business. At the top, show enquiries this week, enquiries this month and how many are still waiting for a reply. Under that, a line chart of enquiries per day for the last 30 days and a list of the 10 newest ones. Use my 'Enquiries' collection as the data. Add a second tab for bookings with a count per week.",
+		promptNote: AGENT_NOTE,
+		result: [
+			["Number tiles and charts", "Totals, counts and charts (such as enquiries per day) made from the data in your collections. A collection is a list you keep on Enterprised, such as products, enquiries or bookings."],
+			["Saved as a file you can read", "The dashboard is defined in a file that your agent edits for you. You can copy it to another site or put it back the way it was."],
+			["Starts from a template", "You can begin with a ready-made dashboard and ask your agent to change it, instead of starting from a blank screen."],
+			["A live demo to look at first", "The demo dashboards are read-only with sample data, so you can see how one looks before you sign up."],
+		],
+		manage: [
+			["Rearrange it", "Add, remove, rename and reorder the tiles and charts from the admin, or ask your agent to do it."],
+			["Change the data behind it", "Add or edit the records in your collections. The numbers update."],
+			["Go back", "Releases and rollbacks let you return to an earlier version if a change made it worse."],
+			["Share access", "Give staff a role or give your agent a key, so each can see only what you allow."],
+		],
+		limits: [
+			"The data has to be in Enterprised collections. Connecting a dashboard to other tools you use, such as a spreadsheet or another database, is not something we promise today.",
+			"There is no drag-and-drop dashboard designer for any kind of data yet. Changes to the layout of custom dashboards go through your agent or the dashboard file.",
+			"Revenue figures count what customers paid. They are not profit, and tax or costs are not worked out for you.",
+		],
+		faq: [
+			["Do I need to know how to code?", "No. You describe the dashboard to your AI agent in normal sentences. Someone who can read a file can check the result, but you do not need to."],
+			["Where does the data come from?", "From collections on Enterprised: the lists you keep there, such as orders, enquiries or bookings. Importing from other tools is not promised today."],
+			["Can I try one first?", "Yes. The demo dashboards are read-only with sample data."],
+			["Can my team see it too?", "Yes, through the admin roles and keys that exist today. Detailed staff permissions beyond those are not available yet."],
+		],
+		related: [["Admin dashboards for each kind of site", "/dashboards"], ["Arrange a store dashboard", "/features/dashboard"], ["Customise your dashboard (guide)", "/docs/getting-started/customise-your-dashboard"], ["Connect your AI agent", "/docs/developers/ai-agents"], ...ALT],
+		image: { src: "/dashboards/leads.jpg", alt: "A demo dashboard with enquiries counted by status", caption: "A demo dashboard with sample data: enquiries counted by status.", demoUrl: "https://leads-demo.enterprised.app" },
+	},
+	{
+		slug: "internal-tools",
+		name: "Internal tools",
+		h1: "Internal tools for your own team, built by describing them",
+		metaTitle: "Build an internal tool without code",
+		description: "Make a private app for you and your team, such as a tracker or an approvals list, on tables and an admin screen, with an AI agent doing the building.",
+		forWho: "Business owners and small teams who run something on spreadsheets and messages, such as stock counts, supplier orders, job cards or approvals, and want a proper private app for it.",
+		prompt: "Build me a private tool to track supplier orders. Each order needs a supplier name, items, amount, expected delivery date and a status (placed, shipped, received). I want a page to add new orders, a list I can filter by status, and a highlight on anything late by more than 2 days. Only my team should be able to open it.",
+		promptNote: AGENT_NOTE,
+		result: [
+			["Tables for your records", "Your agent sets up the tables (like sheets with fixed columns) and the records in them, such as one row per supplier order."],
+			["An admin-style web app", "A web app on top of those tables: forms to add and edit, lists you can filter and search."],
+			["Ready for other software", "Every table can also be read and changed by other software, which is how your agent works with it."],
+			["Published for you", "The app is published from Enterprised. You do not set up servers."],
+		],
+		manage: [
+			["Look at and edit records", "Open the admin to read, change or delete rows, and download them."],
+			["Give limited access", "Give a teammate an admin role, or give a tool or agent an API key that can do only what you allow."],
+			["Releases and rollbacks", "Every change is published as a release. If it breaks, go back to the one before."],
+			["Keep going with your agent", "Ask for a new column, a new page or a new filter and it is added to the same app."],
+		],
+		limits: [
+			"Today an internal tool is an admin-style app built on tables or collections, used by you and the people you give an admin role or a key to.",
+			"There are no separate staff logins with their own pages and permissions beyond the admin and API-key roles that exist today. If every employee needs their own sign-in and their own view, this is not ready for that yet.",
+			"There is no automated move from other tools. Your agent can set up the tables, and you bring the records in.",
+			"Building from a sentence works through your own AI agent. There is no built-in prompt box yet.",
+		],
+		faq: [
+			["Is this like a spreadsheet?", "It starts like one: rows and columns. The difference is that it also gets forms, filters, an admin screen and a published web app."],
+			["Can my whole staff sign in?", "Not with their own logins and pages yet. Today the people you give an admin role, or a key, can use it."],
+			["What if my agent breaks something?", "Each change is a release, and you can roll back to the previous one."],
+			["Can I get my data out?", "Yes. You can export your data from the admin."],
+		],
+		related: [["Web apps", "/use-cases/web-apps"], ["Dashboards", "/use-cases/dashboards"], ["Staff roles and keys (guide)", "/docs/account-and-billing/staff-roles-and-2fa"], ["Export everything (guide)", "/docs/data-and-backups/export-everything"], ["Connect your AI agent", "/docs/developers/ai-agents"], ...ALT],
+	},
+	{
+		slug: "web-apps",
+		name: "Web apps",
+		h1: "Web apps with a database, built by your AI agent",
+		metaTitle: "Build and run a web app without writing code",
+		description: "Describe a web app to your AI agent and run it on Enterprised with a database, an admin screen and one-click publishing, rollbacks included.",
+		forWho: "Founders and freelancers with an app idea, such as a booking tool, a members area or a small product, who want it live without hiring someone or setting up servers.",
+		prompt: "Create a web app where clients of my yoga studio can pick a class, choose a time and book a spot. Each class has a name, a teacher, a time and a maximum number of people. Show 'Full' when a class has no spots left. I should be able to see all bookings in an admin page and download them as a spreadsheet.",
+		promptNote: AGENT_NOTE,
+		result: [
+			["A database with live records", "Tables and records for your app, such as classes and bookings, kept by Enterprised."],
+			["The web app itself", "Your agent writes the pages and publishes the app. It runs on top of the tables and records, through a live address the app talks to."],
+			["An admin panel", "A place for you to see and edit what the app collected."],
+			["Emails", "Emails are part of your plan, counted with requests, AI chat and storage."],
+		],
+		manage: [
+			["Edit records", "Add, change or remove records from the admin."],
+			["Publish and roll back", "Each version is a release. Go back to the last good one if something goes wrong."],
+			["Hand it to a developer", "Your agent or a developer can work on the project with developer tools."],
+			["Plans by use", "Plans are based on use: requests, AI chat, emails and storage. See the pricing page."],
+		],
+		limits: [
+			"The agent that builds the app is yours (Claude, Codex or another). There is no prompt box on Enterprised that builds the app for you yet.",
+			"Your own domain name is coming soon. Until then the app runs on an Enterprised address.",
+			"Custom sign-in for your app's own users, beyond the admin and key roles that exist today, is not something we promise yet.",
+			"Moving an existing app over is not automated.",
+		],
+		faq: [
+			["Do I need to code?", "No, but your agent writes code for you, and that code is real. Keep it checked by someone you trust if the app matters to your business."],
+			["Can I use my own domain?", "Custom domains are coming soon."],
+			["What happens if the agent makes a mistake?", "Roll back to the previous release from the admin."],
+			["How is it priced?", "By use: requests, AI chat, emails and storage. See the pricing page for the plans."],
+			["Can a developer take over later?", "Yes. A backend project can be managed with developer tools as well as by an AI agent."],
+		],
+		related: [["Internal tools", "/use-cases/internal-tools"], ["Developers: how agents connect", "/developers"], ["Connect your AI agent", "/docs/developers/ai-agents"], ["Plans and limits", "/pricing"], ...ALT],
+	},
+	{
+		slug: "business-websites",
+		name: "Business websites",
+		h1: "A website for your business that collects enquiries and bookings",
+		metaTitle: "Business website with enquiries and bookings, no code",
+		description: "A website for your business with an enquiry inbox, a simple pipeline, bookings and follow-up emails. Blogs and docs websites work the same way.",
+		forWho: "Service businesses, consultants, agencies and local businesses who need a good-looking site that brings in enquiries, and a place to follow them up.",
+		prompt: "Make a website for my interior design studio in Pune. Pages: home, services (full-home design, kitchens, wardrobes), recent projects, about and contact. The contact form should save enquiries to my inbox, and let visitors book a 30-minute call. When someone sends an enquiry, email them a thank-you with our phone number.",
+		promptNote: AGENT_NOTE,
+		result: [
+			["The website", "Pages, a blog if you want one, and a documentation section if you need it. Posts, collections and pages are all managed in the admin."],
+			["A lead inbox", "Enquiries from your forms land in an inbox with a simple pipeline (for example new, contacted, won)."],
+			["Bookings", "Visitors can book a time with you."],
+			["Follow-up emails", "A thank-you or follow-up email goes out after an enquiry or a booking."],
+		],
+		manage: [
+			["Work the inbox", "Move enquiries through the pipeline and see what is waiting."],
+			["Edit pages and posts", "Change text, add posts and update pages without a developer."],
+			["See a dashboard", "A leads dashboard counts enquiries by status. There is a live demo."],
+			["Publish and roll back", "Each change is a release. Go back to an earlier version if needed."],
+		],
+		limits: [
+			"Your own domain name is coming soon. Until then the site runs on an Enterprised address.",
+			"Email campaigns to a list (newsletters) and sending from your own domain are built but not switched on yet.",
+			"There is no automated move from WordPress or other website tools. You bring your pages and posts across yourself or ask your agent to.",
+			"Building from a sentence works through your own AI agent. There is no built-in prompt box yet.",
+		],
+		faq: [
+			["Where do enquiries go?", "Into your lead inbox in the admin. Follow-up emails can be sent to the person who asked."],
+			["Can I write a blog?", "Yes. Posts, collections and pages are part of it."],
+			["Can I use my own domain name?", "Not yet. Custom domains are coming soon."],
+			["Can I send newsletters?", "Not yet. Email campaigns are built and will be switched on later."],
+		],
+		related: [["Admin dashboards for each kind of site", "/dashboards"], ["Blog and pages", "/features/blog-and-pages"], ["Templates", "/templates"], ["Plans and limits", "/pricing"], ...ALT],
+		image: { src: "/dashboards/leads.jpg", alt: "The demo dashboard of a lead website, with enquiries counted by status", caption: "The admin of a demo lead website, with sample data.", demoUrl: "https://leads-demo.enterprised.app" },
+	},
+	{
+		slug: "online-stores",
+		name: "Online stores",
+		h1: "An online store with payments, GST and shipping, ready for India",
+		metaTitle: "Online store for Indian sellers: GST, UPI, COD and shipping",
+		description: "A store with themes, products, orders, GST invoices, UPI, cards and cash on delivery, and Delhivery shipping. Online stores are one use of Enterprised.",
+		forWho: "Sellers in India who want a real store: Instagram and WhatsApp sellers, small brands and shops that need GST invoices, UPI and cash on delivery.",
+		prompt: "Set up my store for handmade candles. Use a clean light theme. Add 12 products with names, descriptions, prices in rupees and 18% GST. Turn on UPI, cards and cash on delivery. Ship with Delhivery. Add a 10% welcome discount code and ask buyers for a review after delivery.",
+		promptNote: AGENT_NOTE + " You can also do all of this by hand in the admin.",
+		result: [
+			["A themed storefront", "Pick a theme, then add products and pages."],
+			["Checkout that takes payments", "UPI, cards and cash on delivery."],
+			["GST invoices", "Invoices with GST are made for orders."],
+			["Shipping", "Shipping with Delhivery."],
+			["Ways to sell more", "Discounts, reviews, loyalty points, referrals and promotions, in India-first form."],
+		],
+		manage: [
+			["Orders and products", "Run orders from paid to delivered, and manage products and stock from the admin."],
+			["A store dashboard", "Orders, revenue and top products on one screen, arranged your way."],
+			["Customers and emails", "See customers and the emails sent to them."],
+			["Releases and rollbacks", "Publish changes as releases and roll back a bad one. Each store also has a git address."],
+		],
+		limits: [
+			"Built India-first. If most of your buyers are outside India, check that the payments and couriers you need are supported.",
+			"Your own domain name is coming soon.",
+			"Email campaigns and sending from your own domain are built but not switched on yet.",
+			"There is no automated migration from other store platforms in this flow. See the Shopify migration guide for what exists.",
+		],
+		faq: [
+			["Do I pay a share of every sale?", "Plans are based on use, not a percentage of what you sell. See the pricing page for current plans."],
+			["Is GST handled?", "Invoices with GST are made for orders. Check your own filing needs with your accountant."],
+			["Can I use my own domain?", "Not yet. Custom domains are coming soon."],
+			["Is this only for stores?", "No. A store is one of the things you can run on Enterprised, next to websites, web apps, dashboards and internal tools."],
+		],
+		related: [["Store features", "/features"], ["Templates", "/templates"], ["Compare with other store builders", "/compare"], ["Move from Shopify", "/migrate-from-shopify"], ["Plans and limits", "/pricing"], ...ALT],
+		image: { src: "/dashboards/store.jpg", alt: "The demo store dashboard with products, orders, revenue and a setup checklist", caption: "The admin of a demo store, with sample data.", demoUrl: "https://admin-demo.enterprised.app/stores/enterprised-demo" },
+	},
+];
+
+export const useCaseBySlug = (slug: string) => useCases.find((u) => u.slug === slug);

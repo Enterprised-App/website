@@ -17,7 +17,7 @@ import { migrations } from "../../content/migrations";
 import { facts } from "../../content/facts";
 
 const origin = `https://${site.domain}`;
-const pages = ["", "/pricing", "/in", "/in/gst", "/ecommerce/templates", "/b2b-catalogue/templates", "/email-tools/templates", "/personal-website/templates", "/docs-website/templates", "/affiliates", "/online-store-pricing-calculator", "/templates", "/dashboards", "/integrations", "/developers", "/migrate", "/migrate-from-shopify", "/contact", "/about", "/legal/terms", "/legal/privacy", "/legal/refunds"];
+const pages = ["", "/pricing", "/in", "/in/gst", "/ecommerce/templates", "/b2b-catalogue/templates", "/email-tools/templates", "/personal-website/templates", "/docs-website/templates", "/affiliates", "/online-store-pricing-calculator", "/templates", "/dashboards", "/use-cases", "/use-cases/dashboards", "/use-cases/internal-tools", "/use-cases/web-apps", "/use-cases/business-websites", "/use-cases/online-stores", "/integrations", "/developers", "/migrate", "/migrate-from-shopify", "/contact", "/about", "/legal/terms", "/legal/privacy", "/legal/refunds"];
 const strip = (s: string) => s.replace(/[#>*`|[\]]/g, " ").replace(/\s+/g, " ");
 
 export function loader({ request }: Route.LoaderArgs) {

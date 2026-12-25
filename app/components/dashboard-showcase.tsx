@@ -68,7 +68,7 @@ export function DashboardShowcase() {
 			<div className="rounded-[28px] bg-[#3a14e0] p-3 sm:p-5 md:p-7">
 				<div className="grid gap-3 overflow-hidden rounded-[22px] bg-white p-3 md:grid-cols-[minmax(0,.85fr)_minmax(0,1.7fr)]" aria-hidden>
 					{/* the agent */}
-					<div className="flex min-h-[360px] flex-col gap-3 rounded-2xl bg-surface p-4">
+					<div className="flex h-[400px] min-h-0 flex-col gap-3 rounded-2xl bg-surface p-4 md:h-[640px]">
 						<div className="flex items-center gap-2 text-[15px] font-semibold"><span className="grid size-7 place-items-center rounded-full bg-white ring-1 ring-black/10"><img src="/claude.svg" alt="" width="16" height="16" /></span>Your agent</div>
 						<div className="flex flex-1 flex-col justify-end gap-3 overflow-hidden">
 							{s.msgs.map((m) => <Bubble key={m.text} me={m.me}>{m.text}</Bubble>)}
@@ -80,12 +80,12 @@ export function DashboardShowcase() {
 						</div>
 					</div>
 					{/* what it changes: the dashboard, or the site */}
-					<div className="min-w-0 overflow-hidden rounded-2xl ring-1 ring-black/10">
+					<div className="flex h-[660px] min-w-0 flex-col overflow-hidden rounded-2xl ring-1 ring-black/10 md:h-[640px]">
 						<div className="flex gap-1 border-b border-black/5 bg-white p-2 text-[13px]">
 							{[["dashboard", "Dashboard"], ["site", "Your site"]].map(([k, label]) => <span key={k} className={`rounded-full px-3.5 py-1 transition-colors duration-300 ${(view === "dashboard") === (k === "dashboard") ? "bg-brand text-white" : "text-muted"}`}>{label}</span>)}
 						</div>
 						{view === "dashboard" ? (
-							<div key="d" className="showcase-in grid min-h-[540px] md:grid-cols-[210px_minmax(0,1fr)]">
+							<div key="d" className="showcase-in grid min-h-0 flex-1 overflow-hidden md:grid-cols-[210px_minmax(0,1fr)]">
 								<div className="hidden flex-col border-r border-black/5 bg-white md:flex">
 									<div className="flex items-center gap-2.5 p-4 text-[14px] font-semibold"><span className="grid size-8 place-items-center rounded-lg bg-brand text-white">H</span>Hill Roast Coffee</div>
 									<div className="px-4 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wide text-muted">Your content</div>
@@ -133,7 +133,7 @@ export function DashboardShowcase() {
 								</div>
 							</div>
 						) : (
-							<div key={view} className="showcase-in min-h-[540px] bg-surface p-4 md:p-6">
+							<div key={view} className="showcase-in min-h-0 flex-1 overflow-hidden bg-surface p-4 md:p-6">
 								<div className="overflow-hidden rounded-xl bg-white ring-1 ring-black/10">
 									<div className="flex items-center gap-2 border-b border-black/5 px-3 py-2"><span className="flex gap-1.5">{[0, 1, 2].map((d) => <span key={d} className="size-2.5 rounded-full bg-black/10" />)}</span><span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-surface px-3 py-1 text-[12px] text-muted">enterprised-demo.stores.enterprised.app{view === "product" ? "/products/house-blend" : ""}</span></div>
 									<div className="flex items-center justify-between px-6 py-4 text-[14px]"><span className="font-semibold">Hill Roast Coffee</span><span className="flex gap-5 text-muted"><span>Shop</span><span>Cart</span></span></div>

@@ -120,11 +120,11 @@ export function Footer() {
 					{footerCols.map((c) => (
 						<div key={c.title}>
 							<h3 className="mb-3 text-[14px] font-medium text-[var(--fg)]/60">{c.title}</h3>
-							<ul className="space-y-1.5">
+							<ul className="md:space-y-1.5">
 								{c.links.map(([label, href]) => (
 									<li key={label}>{/^https?:/.test(href) ? <a href={href} className="hover:underline">{label}</a> : <Link to={href} className="hover:underline">{label}</Link>}</li>
 								))}
-								{c.title === "Product" && india && <li><Link to="/in/gst" className="hover:underline">GST and invoices (India)</Link></li>}
+								{c.title === "Product" && india && <li><Link to="/in/gst" className="inline-block py-1.5 hover:underline md:py-0">GST and invoices (India)</Link></li>}
 							</ul>
 						</div>
 					))}

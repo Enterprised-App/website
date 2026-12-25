@@ -57,7 +57,7 @@ const SAYS = ["open a store for my bakery", "build a dashboard for my orders", "
 export function AgentHeadline() {
 	const text = useTyping(SAYS);
 	return (
-		<h2 className="mb-6 text-center text-2xl font-medium md:text-4xl" aria-label="Ask your agent to build anything">
+		<h2 className="mb-6 grid min-h-[4rem] place-items-center text-center text-2xl font-medium md:min-h-[5rem] md:text-4xl lg:min-h-[2.5rem]" aria-label="Ask your agent to build anything">
 			<span aria-hidden>Ask your agent to <span className="text-[#cc3f00]">{text}<span className="animate-pulse">|</span></span></span>
 		</h2>
 	);

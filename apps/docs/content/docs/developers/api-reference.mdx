@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "All 550 endpoints: the owner API, the public storefront API and the platform."
+description: "All 552 endpoints: the owner API, the public storefront API and the platform."
 ---
 
 _Last reviewed 2026-12-25_
 
-All 550 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 552 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
 
@@ -446,8 +446,8 @@ Orders, newest first, with paymentStatus (pending, paid, due_on_delivery, partia
 
   - `slug` (string, in the path, required)
   - `unconfirmed` (boolean, query): Only cash on delivery orders still waiting for the buyer to confirm
-  - `status` (`pending` or `cod` or `paid` or `fulfilled` or `cancelled`, query)
-  - `paymentStatus` (`pending` or `voided` or `due_on_delivery` or `partially_paid` or `paid` or `partially_refunded` or `refunded`, query)
+  - `status` (`pending` or `cod` or `paid` or `fulfilled` or `cancelled` or `test`, query)
+  - `paymentStatus` (`test` or `pending` or `voided` or `due_on_delivery` or `partially_paid` or `paid` or `partially_refunded` or `refunded`, query)
   - `fulfilmentStatus` (`unfulfilled` or `partially_fulfilled` or `fulfilled`, query)
   - `tag` (string, query)
   - `q` (string, query): Name, email, phone or order number
@@ -4756,6 +4756,27 @@ Disconnect a domain. Visitors can no longer reach the store there, and the store
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Domain id (dom_…) from list_domains
+
+## Test mode
+
+### get_test_mode
+
+`GET /api/v1/stores/{slug}/admin/settings/test-mode` · full access key
+
+Whether the store is in test mode (checkout places practice orders: no payment, no stock change, no emails or webhooks, left out of reports) and the go-live checklist.
+
+  - `slug` (string, in the path, required)
+
+### set_test_mode
+
+`PUT /api/v1/stores/{slug}/admin/settings/test-mode` · full access key
+
+Turn test mode on or off. Turning it OFF makes the store take real payments: it needs confirmLive: true and a ready go-live checklist (live payment keys, a shipping rate and a placed test order). Both directions are recorded in the audit log.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `enabled` (boolean, required): true for test mode, false for live
+  - `confirmLive` (boolean): Required as true when enabled is false
 
 ## Storefront (public)
 

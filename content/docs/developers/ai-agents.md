@@ -616,6 +616,11 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `check_domain` · `POST /domains/{id}/check`: Ask Cloudflare again whether the DNS records and certificate are ready, and update the status. Domains still pending are also checked every few minutes. Input: id.
 - `remove_domain` ⚠️ confirm · `DELETE /domains/{id}`: Disconnect a domain. Visitors can no longer reach the store there, and the store's enterprised.dev address stops redirecting to it. The owner can then delete the DNS records at the domain company. Input: id.
 
+### Test mode
+
+- `get_test_mode` · `GET /settings/test-mode`: Whether the store is in test mode (checkout places practice orders: no payment, no stock change, no emails or webhooks, left out of reports) and the go-live checklist.
+- `set_test_mode` · `PUT /settings/test-mode`: Turn test mode on or off. Turning it OFF makes the store take real payments: it needs confirmLive: true and a ready go-live checklist (live payment keys, a shipping rate and a placed test order). Both directions are recorded in the audit log. Input: enabled, confirmLive?.
+
 ## Public storefront endpoints
 
 No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.

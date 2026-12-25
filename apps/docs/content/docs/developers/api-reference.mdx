@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "All 558 endpoints: the owner API, the public storefront API and the platform."
+description: "All 567 endpoints: the owner API, the public storefront API and the platform."
 ---
 
 _Last reviewed 2026-12-25_
 
-All 558 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 567 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
 
@@ -49,6 +49,40 @@ Developer sandbox: make this store a sandbox with sample products and cash on de
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
 
+## Projects
+
+### list_project_users
+
+`GET /api/v1/stores/{slug}/admin/projects/{project}/users` · full access key
+
+The people who signed in to a project's app with its built-in sign-in: email, whether disabled, when they joined and were last seen.
+
+  - `slug` (string, in the path, required)
+  - `project` (string, in the path, required): The project's address (slug), from list_projects
+
+### disable_project_user
+
+`POST /api/v1/stores/{slug}/admin/projects/{project}/users/{id}/disable` · full access key
+
+Stop a user of a project's app from signing in, and sign them out everywhere. Pass disabled false to let them back in.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `project` (string, in the path, required): The project's address (slug), from list_projects
+  - `id` (string, in the path, required): User id from list_project_users
+  - `disabled` (boolean): Default true
+
+### delete_project_user
+
+`DELETE /api/v1/stores/{slug}/admin/projects/{project}/users/{id}` · full access key · can't be undone
+
+Delete a user of a project's app and their sessions. They can sign up again with the same email.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `project` (string, in the path, required): The project's address (slug), from list_projects
+  - `id` (string, in the path, required): User id from list_project_users
+
 ## Store
 
 ### get_store
@@ -82,7 +116,7 @@ Change storefront details. Send only what changes. Live after deploy.
 
 `GET /api/v1/stores/{slug}/admin/themes` · full access key
 
-Themes the store can use.
+Themes a store can be created with or switched to: id, name, description. Pass an id to set_theme (or create_store).
 
   - `slug` (string, in the path, required)
 
@@ -140,7 +174,7 @@ Put an earlier release live again, from its stored build (no rebuild). Leave id 
 
 `GET /api/v1/stores/{slug}/admin/plan` · full access key
 
-The store's subscription plan.
+The store's plan (free, starter, growth, scale), billing currency and interval, status and when it is paid until. Use before suggesting an upgrade; changing plan is the owner's, in the dashboard.
 
   - `slug` (string, in the path, required)
 
@@ -194,6 +228,14 @@ The store's request limits per minute for each class (read: storefront reads; wr
 
   - `slug` (string, in the path, required)
 
+### get_context
+
+`GET /api/v1/stores/{slug}/admin/context` · full access key
+
+Start here. This store's plan, this month's use against it, request limits, connected integrations (names only), test mode, custom domains, and nextSteps: the operations worth doing next, worked out from what is missing. Over MCP, call it with no slug for who the token is and every store and project it reaches.
+
+  - `slug` (string, in the path, required)
+
 ### get_dashboard
 
 `GET /api/v1/stores/{slug}/admin/dashboard` · full access key
@@ -235,7 +277,7 @@ A report as columns, rows, totals and notes: sales (group by day, week or month;
 
 `GET /api/v1/stores/{slug}/admin/products` · full access key
 
-Every product with its price in paise.
+Every product with its id, name, price in paise (₹499 is 49900), stock and choices. Use the ids with get_product, update_product and set_stock; never guess one.
 
   - `slug` (string, in the path, required)
 
@@ -265,7 +307,7 @@ Add a product. Returns it with its new id. Live after deploy.
 
 `GET /api/v1/stores/{slug}/admin/products/{id}` · full access key
 
-One product.
+One product by id (from list_products): name, price in paise, stock, choices and image. Live data is what the storefront shows after the last deploy.
 
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
@@ -1008,22 +1050,22 @@ Create a coupon. Amounts here are in RUPEES. Lists are comma separated.
 
 `PATCH /api/v1/stores/{slug}/admin/coupons/{code}` · full access key
 
-Turn a coupon on or off.
+Turn a coupon on or off without deleting it (reversible, unlike delete_coupon). code is the code shoppers type, e.g. DIWALI10.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
-  - `code` (string, in the path, required)
-  - `active` (boolean, required)
+  - `code` (string, in the path, required): The coupon code shoppers type, e.g. DIWALI10, from list_coupons
+  - `active` (boolean, required): true: shoppers can use it; false: checkout rejects it
 
 ### delete_coupon
 
 `DELETE /api/v1/stores/{slug}/admin/coupons/{code}` · full access key · can't be undone
 
-Delete a coupon.
+Delete a coupon for good; orders that used it keep their discount. To pause it instead use set_coupon_active.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
-  - `code` (string, in the path, required)
+  - `code` (string, in the path, required): The coupon code, e.g. DIWALI10, from list_coupons
 
 ### set_referral_program
 
@@ -1229,10 +1271,10 @@ Book a Delhivery pickup. This creates a real shipment on the owner's account.
 
 `GET /api/v1/stores/{slug}/admin/posts` · full access key
 
-Blog posts or pages.
+List blog posts or standalone pages with their ids and status (draft or published). Read one in full with get_post.
 
   - `slug` (string, in the path, required)
-  - `type` (`post` or `page`, query, required)
+  - `type` (`post` or `page`, query, required): post: a dated blog article. page: a standalone page such as About
 
 ### create_post
 
@@ -1391,12 +1433,12 @@ Answer a question. The question and answer become public on the product.
 
 `PATCH /api/v1/stores/{slug}/admin/questions/{id}` · full access key
 
-Approve or reject a question.
+Approve (shows on the product page after deploy) or reject a shopper's question. id from list_questions.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
-  - `status` (`pending` or `approved` or `rejected`, required)
+  - `status` (`pending` or `approved` or `rejected`, required): approved: shown publicly; rejected: hidden
 
 ### delete_question
 
@@ -4572,15 +4614,15 @@ A ticket with its messages, notes and the customer's recent orders and member st
 
 `PATCH /api/v1/stores/{slug}/admin/tickets/{id}` · full access key
 
-Set status, assignee, priority or tags.
+Change a support ticket. Send only what changes. Example: \{ id, status: "waiting", priority: "high" \}. Tags replace the existing tags.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Ticket id from list_tickets
   - `status` (`open` or `waiting` or `closed`)
-  - `assignee` (string or null)
+  - `assignee` (string or null): A person's name; null to unassign
   - `priority` (`low` or `normal` or `high`)
-  - `tags` (array)
+  - `tags` (array): The full tag list; replaces the current tags
 
 ### close_ticket
 
@@ -4596,12 +4638,12 @@ Close a ticket. A new message from the customer reopens it.
 
 `POST /api/v1/stores/{slug}/admin/tickets/{id}/notes` · full access key
 
-An internal note. The customer never sees it.
+Add an internal note to a ticket. The customer never sees it.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Ticket id from list_tickets
-  - `body` (string, required)
+  - `body` (string, required): The note, plain text
 
 ### summarize_ticket
 
@@ -5768,13 +5810,13 @@ OAuth: exchange or refresh a token.
 
 `POST /oauth/device`
 
-The developer CLI: start a device-code login. Returns a code for the owner to approve at /cli/authorize.
+The developer CLI: start a device-code login. Returns a code for the owner to approve at /cli/authorize. Send kind "account" to get one account-level ent_ token instead of store keys.
 
 ### POST /oauth/device/token
 
 `POST /oauth/device/token`
 
-The developer CLI: collect the store keys once the owner approved (400 authorization_pending until then).
+The developer CLI: collect the store keys (or, for kind account, the ent_ token) once the owner approved (400 authorization_pending until then).
 
 ### GET /api/auth/*
 
@@ -5788,6 +5830,12 @@ Sign-in (Better Auth).
 
 Sign-in (Better Auth).
 
+### GET /api/whoami
+
+`GET /api/whoami`
+
+Who a token belongs to: email, token name and access (full or read). The CLI's `enterprised whoami`.
+
 ### POST /api/projects
 
 `POST /api/projects`
@@ -5799,6 +5847,38 @@ Create a project (the CLI).
 `POST /api/projects/{slug}/deploy`
 
 Deploy a project (the CLI).
+
+  - `slug` (string, in the path, required)
+
+### POST /p/\{slug\}/auth/request
+
+`POST /p/{slug}/auth/request`
+
+Built-in sign-in for a project's users: email a one-time code (\{ email \}).
+
+  - `slug` (string, in the path, required)
+
+### POST /p/\{slug\}/auth/verify
+
+`POST /p/{slug}/auth/verify`
+
+Built-in sign-in: exchange the code (\{ email, code \}) for a session token.
+
+  - `slug` (string, in the path, required)
+
+### POST /p/\{slug\}/auth/signout
+
+`POST /p/{slug}/auth/signout`
+
+Built-in sign-in: end the session in the Bearer token.
+
+  - `slug` (string, in the path, required)
+
+### GET /p/\{slug\}/auth/me
+
+`GET /p/{slug}/auth/me`
+
+Built-in sign-in: the signed-in user for the Bearer token. DELETE deletes their account.
 
   - `slug` (string, in the path, required)
 

@@ -45,23 +45,30 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `revoke_storefront_key` ⚠️ confirm · `DELETE /storefront-keys/{id}`: Revoke a publishable key at once; the carts made with it go with it. Input: id.
 - `reset_sandbox` ⚠️ confirm · `POST /sandbox/reset`: Developer sandbox: make this store a sandbox with sample products and cash on delivery only, or put an existing sandbox back to that, and start its 7 days again. It deletes the store's orders, customers, carts and stock, and the sandbox store is deleted when it expires. Refused for a store that has orders and is not already a sandbox. Make the store first with create_store.
 
+### Projects
+
+- `list_project_users` · `GET /projects/{project}/users`: The people who signed in to a project's app with its built-in sign-in: email, whether disabled, when they joined and were last seen. Input: project.
+- `disable_project_user` · `POST /projects/{project}/users/{id}/disable`: Stop a user of a project's app from signing in, and sign them out everywhere. Pass disabled false to let them back in. Input: project, id, disabled?.
+- `delete_project_user` ⚠️ confirm · `DELETE /projects/{project}/users/{id}`: Delete a user of a project's app and their sessions. They can sign up again with the same email. Input: project, id.
+
 ### Store
 
 - `get_store` · `GET /`: The store's settings: name, address, theme, currency, contact and storefront content.
 - `update_store` · `PATCH /`: Change storefront details. Send only what changes. Live after deploy. Input: name?, tagline?, intro?, heroImage?, currencies?, cart?, contact?, highlights?, faqs?, seo?.
-- `list_themes` · `GET /themes`: Themes the store can use.
+- `list_themes` · `GET /themes`: Themes a store can be created with or switched to: id, name, description. Pass an id to set_theme (or create_store).
 - `set_theme` ⚠️ confirm · `PUT /theme`: Switch the look. Products and settings stay. Live after deploy. Input: theme.
 - `deploy` · `POST /deploy`: Publish the store's current files as a release. It must pass its checks (store.json, build, a private preview, page tests, size) before it goes live, and the live store is untouched if any fails. Returns every step with its result; failedStep says which check failed. dryRun runs only the first two checks. If done is false, call get_release until it is. Input: message?, dryRun?.
 - `list_releases` · `GET /releases`: Past publishes, newest first, with status (queued, validating, previewing, ready, promoting, live, failed, superseded, rolled_back), who started them and each step's result. Input: cursor?, limit?.
 - `get_release` · `GET /releases/{id}`: One release: its status and every step's result. Poll this after deploy while done is false. Input: id.
 - `rollback_release` ⚠️ confirm · `POST /releases/rollback`: Put an earlier release live again, from its stored build (no rebuild). Leave id out for the release before the current one. Only the website goes back: orders, customers, members and stock are never changed, and products and content stay as they are now. Input: id?.
-- `get_plan` · `GET /plan`: The store's subscription plan.
+- `get_plan` · `GET /plan`: The store's plan (free, starter, growth, scale), billing currency and interval, status and when it is paid until. Use before suggesting an upgrade; changing plan is the owner's, in the dashboard.
 - `list_integrations` · `GET /integrations`: Connected services. Keys are never returned; the owner connects services in the dashboard.
 - `get_sales` · `GET /sales`: Paid orders, revenue after refunds (paise), customers, a daily revenue series, and prepaid and cash on delivery apart (with what is still to be collected). Input: period?.
 - `get_usage` · `GET /usage`: This month's use against the plan's allowance: requests that reached the store, AI chat tokens and emails sent (used), and what the plan includes (included). Requests lag by up to a minute.
 - `get_balance` · `GET /balance`: The owner's account balance in US$ cents (balanceCents) and its last 20 entries. The balance pays for usage beyond the plan's allowance. Only the owner adds to it, in the dashboard.
 - `get_traffic` · `GET /usage/hourly`: Requests, server errors (5xx) and API calls per hour for the last day (up to 168 hours), with totals, the error rate and any anomalies the platform flagged (an error rate of 20% or more, or a sudden jump in requests). Counted, not estimated; latency is not measured yet. Input: hours?.
 - `get_rate_limits` · `GET /usage/limits`: The store's request limits per minute for each class (read: storefront reads; write: cart, checkout and forms; admin: API-key calls), what this minute has used, how many requests were refused today, and the busiest API keys. Over a limit, a call gets 429 with Retry-After; every response carries X-RateLimit-Limit, -Remaining and -Reset. Check this to back off before a limit.
+- `get_context` · `GET /context`: Start here. This store's plan, this month's use against it, request limits, connected integrations (names only), test mode, custom domains, and nextSteps: the operations worth doing next, worked out from what is missing. Over MCP, call it with no slug for who the token is and every store and project it reaches.
 - `get_dashboard` · `GET /dashboard`: The dashboard as data: the store's widgets (stat, chart, top-products, recent-orders and the data-* ones) each with its computed value, daily series or rows, as the admin shows them. Money is in minor units of the store's currency. Setup widgets are left out.
 
 ### Reports
@@ -71,8 +78,8 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 
 ### Products
 
-- `list_products` · `GET /products`: Every product with its price in paise.
-- `get_product` · `GET /products/{id}`: One product. Input: id.
+- `list_products` · `GET /products`: Every product with its id, name, price in paise (₹499 is 49900), stock and choices. Use the ids with get_product, update_product and set_stock; never guess one.
+- `get_product` · `GET /products/{id}`: One product by id (from list_products): name, price in paise, stock, choices and image. Live data is what the storefront shows after the last deploy. Input: id.
 - `create_product` · `POST /products`: Add a product. Returns it with its new id. Live after deploy. Input: name, price, description?, image?, inStock?, choiceLabel?, choiceValues?, seoTitle?, seoDescription?, hsn?, gst?, weight?, shipsSeparately?.
 - `import_products` · `POST /products/import`: Add many products from an export file: Shopify or WooCommerce CSV, products.json, a WordPress XML export, or any spreadsheet with a name and a price column. Pass the file's text. Names already in the store are skipped. Returns how many were added and what was skipped, and why. Live after deploy. Input: content.
 - `update_product` · `PATCH /products/{id}`: Change some fields of a product. Live after deploy. Input: id, name?, price?, description?, image?, inStock?, choiceLabel?, choiceValues?, seoTitle?, seoDescription?, hsn?, gst?, weight?, shipsSeparately?.
@@ -158,8 +165,8 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 
 - `list_coupons` · `GET /coupons`: Coupons with their rules and uses, and the referral program. Amounts in paise.
 - `create_coupon` · `POST /coupons`: Create a coupon. Amounts here are in RUPEES. Lists are comma separated. Input: code, kind, value, maxDiscount?, minOrder?, products?, states?, cities?, pincodes?, firstOrderOnly?, usageLimit?, perCustomer?, startsAt?, endsAt?.
-- `set_coupon_active` · `PATCH /coupons/{code}`: Turn a coupon on or off. Input: code, active.
-- `delete_coupon` ⚠️ confirm · `DELETE /coupons/{code}`: Delete a coupon. Input: code.
+- `set_coupon_active` · `PATCH /coupons/{code}`: Turn a coupon on or off without deleting it (reversible, unlike delete_coupon). code is the code shoppers type, e.g. DIWALI10. Input: code, active.
+- `delete_coupon` ⚠️ confirm · `DELETE /coupons/{code}`: Delete a coupon for good; orders that used it keep their discount. To pause it instead use set_coupon_active. Input: code.
 - `set_referral_program` · `PUT /referrals`: Turn the referral program on or off and set both rewards. Amounts in RUPEES. Input: active, friendKind, friendValue, referrerKind, referrerValue, minOrder?.
 - `list_discounts` · `GET /discounts`: Automatic and code discounts beyond coupons, with rules and uses. Amounts in paise.
 - `create_discount` · `POST /discounts`: Create a discount that applies by itself (automatic) or with a code: percent, fixed, bxgy (buy X get Y), tiered or free shipping. Amounts in PAISE. Send dryRun first to see its effect on 5 sample carts without saving. Input: name, kind, method, code?, rules, stack?, priority?, startsAt?, endsAt?, usageLimit?, perCustomer?, dryRun?.
@@ -181,7 +188,7 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 
 ### Content
 
-- `list_posts` · `GET /posts`: Blog posts or pages. Input: type.
+- `list_posts` · `GET /posts`: List blog posts or standalone pages with their ids and status (draft or published). Read one in full with get_post. Input: type.
 - `get_post` · `GET /posts/{id}`: One post or page with its HTML. Input: id.
 - `create_post` · `POST /posts`: Write a blog post or page. A draft until status is published; live after deploy. Input: type, title, handle?, html?, excerpt?, status?, tags?, ogTitle?, ogDescription?, ogImage?, authorId?.
 - `update_post` · `PATCH /posts/{id}`: Change some fields of a post or page. Sending html replaces the whole body. Input: id, title?, handle?, html?, excerpt?, status?, tags?, ogTitle?, ogDescription?, ogImage?, authorId?.
@@ -194,7 +201,7 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `set_review_settings` · `PUT /review-settings`: Email buyers asking for a review this many days after their order is marked fulfilled (1 to 60; 0 sends none). Input: requestDays.
 - `list_questions` · `GET /questions`: Shoppers' questions about products. Input: status?.
 - `answer_question` · `PUT /questions/{id}/answer`: Answer a question. The question and answer become public on the product. Input: id, text.
-- `moderate_question` · `PATCH /questions/{id}`: Approve or reject a question. Input: id, status.
+- `moderate_question` · `PATCH /questions/{id}`: Approve (shows on the product page after deploy) or reject a shopper's question. id from list_questions. Input: id, status.
 - `delete_question` ⚠️ confirm · `DELETE /questions/{id}`: Delete a question. Input: id.
 - `delete_review` ⚠️ confirm · `DELETE /reviews/{id}`: Delete a review. Input: id.
 - `list_media` · `GET /media`: Uploaded images and videos with their URLs.
@@ -589,9 +596,9 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 
 - `list_tickets` · `GET /tickets`: Support tickets from chat, the contact form and email, newest first. Addresses are masked in the list. Input: status?, assignee?, q?.
 - `get_ticket` · `GET /tickets/{id}`: A ticket with its messages, notes and the customer's recent orders and member status. Input: id.
-- `update_ticket` · `PATCH /tickets/{id}`: Set status, assignee, priority or tags. Input: id, status?, assignee?, priority?, tags?.
+- `update_ticket` · `PATCH /tickets/{id}`: Change a support ticket. Send only what changes. Example: \{ id, status: "waiting", priority: "high" \}. Tags replace the existing tags. Input: id, status?, assignee?, priority?, tags?.
 - `close_ticket` · `POST /tickets/{id}/close`: Close a ticket. A new message from the customer reopens it. Input: id.
-- `add_ticket_note` · `POST /tickets/{id}/notes`: An internal note. The customer never sees it. Input: id, body.
+- `add_ticket_note` · `POST /tickets/{id}/notes`: Add an internal note to a ticket. The customer never sees it. Input: id, body.
 - `summarize_ticket` · `GET /tickets/{id}/summary`: An AI summary of the conversation. Input: id.
 - `draft_reply` · `GET /tickets/{id}/draft`: An AI-written reply for you to read, grounded in the customer's orders and your policy pages; it lists the facts it used. It never sends. Input: id.
 - `send_reply` ⚠️ confirm · `POST /tickets/{id}/reply`: Email the customer a reply, from your verified sender domain. Counts toward your email allowance. Can't be recalled. Input: id, body.
@@ -749,12 +756,17 @@ No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 - `POST /oauth/register`: OAuth: register a client.
 - `POST /internal/secret-scanning/report`: GitHub secret scanning partner reports: a signed list of tokens found in public repositories. A platform key in it is frozen and its owner told. Needs GitHub's signature; not for other callers.
 - `POST /oauth/token`: OAuth: exchange or refresh a token.
-- `POST /oauth/device`: The developer CLI: start a device-code login. Returns a code for the owner to approve at /cli/authorize.
-- `POST /oauth/device/token`: The developer CLI: collect the store keys once the owner approved (400 authorization_pending until then).
+- `POST /oauth/device`: The developer CLI: start a device-code login. Returns a code for the owner to approve at /cli/authorize. Send kind "account" to get one account-level ent_ token instead of store keys.
+- `POST /oauth/device/token`: The developer CLI: collect the store keys (or, for kind account, the ent_ token) once the owner approved (400 authorization_pending until then).
 - `GET /api/auth/*`: Sign-in (Better Auth).
 - `POST /api/auth/*`: Sign-in (Better Auth).
+- `GET /api/whoami`: Who a token belongs to: email, token name and access (full or read). The CLI's `enterprised whoami`.
 - `POST /api/projects`: Create a project (the CLI).
 - `POST /api/projects/{slug}/deploy`: Deploy a project (the CLI).
+- `POST /p/{slug}/auth/request`: Built-in sign-in for a project's users: email a one-time code (\{ email \}).
+- `POST /p/{slug}/auth/verify`: Built-in sign-in: exchange the code (\{ email, code \}) for a session token.
+- `POST /p/{slug}/auth/signout`: Built-in sign-in: end the session in the Bearer token.
+- `GET /p/{slug}/auth/me`: Built-in sign-in: the signed-in user for the Bearer token. DELETE deletes their account.
 - `GET /projects/{slug}/admin/api/live`: Live data for a project's dashboard.
 - `POST /api/app/device`: Register the owner's iPhone for notifications.
 - `POST /webhooks/billing`: Subscription payments, signed by Cashfree.

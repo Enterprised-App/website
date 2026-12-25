@@ -10,9 +10,8 @@ export const LABEL: Record<Cur, string> = { INR: "₹ INR", USD: "$ USD", EUR: "
 export const FX: Record<Exclude<Cur, "INR">, { rate: number; parity: number; locale: string }> = {
 	USD: { rate: 85, parity: 2, locale: "en-US" }, EUR: { rate: 92, parity: 2, locale: "en-IE" }, GBP: { rate: 108, parity: 2, locale: "en-GB" },
 };
-const EURO = "AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES".split(" ");
 
-export const curOf = (country?: string | null): Cur => (!country || country === "IN" ? "INR" : country === "GB" ? "GBP" : EURO.includes(country) ? "EUR" : "USD");
+export const curOf = (country?: string | null): Cur => (!country || country === "IN" ? "INR" : "USD"); // ₹ in India, US dollars everywhere else
 
 /** Whether to show India-only content (GST): the visitor is in India, or Cloudflare could not tell (like the currency default). */
 export const indiaOf = (request: Request) => { const c = (request as { cf?: { country?: string } }).cf?.country; return !c || c === "IN"; };

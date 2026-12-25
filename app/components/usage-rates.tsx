@@ -29,7 +29,7 @@ export function UsageRates() {
 					))}</tbody>
 				</table>
 			</div>
-			<p className="mt-2 text-sm text-muted">The same rate in every region. In rupees, euros and pounds it is converted at ₹85 to $1, with no price parity markup.</p>
+			<p className="mt-2 text-sm text-muted">The same rate in every region. Outside India it is billed in US dollars. In India it is converted at ₹85 to $1 (plus GST), with no price parity markup.</p>
 
 			<h2 className="mt-12 text-2xl font-medium">Object storage</h2>
 			<p className="mt-2 max-w-2xl text-muted">Images, files and uploads. Downloads are never charged for: there is no egress fee.</p>

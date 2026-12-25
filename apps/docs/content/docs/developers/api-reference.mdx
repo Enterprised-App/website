@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "All 552 endpoints: the owner API, the public storefront API and the platform."
+description: "All 553 endpoints: the owner API, the public storefront API and the platform."
 ---
 
 _Last reviewed 2026-12-25_
 
-All 552 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 553 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
 
@@ -1972,7 +1972,7 @@ Everything that happened in the store (orders, refunds, returns, products, stock
 
   - `slug` (string, in the path, required)
   - `after` (number, query): Cursor from the last call. Leave out to start from the oldest kept.
-  - `type` (`order.created` or `order.paid` or `order.updated` or `order.cancelled` or `order.fulfilled` or `order.refunded` or `refund.created` or `refund.processed` or `refund.failed` or `return.requested` or `return.approved` or `return.rejected` or `return.refunded` or `dispute.created` or `dispute.updated` or `cart.abandoned` or `product.created` or `product.updated` or `product.deleted` or `inventory.low` or `inventory.out` or `inventory.adjusted` or `customer.created` or `customer.updated` or `entry.created` or `lead.created` or `member.created` or `newsletter.subscribed` or `revision.created` or `email.bounced` or `email.sent` or `email.complained`, query)
+  - `type` (`order.created` or `order.paid` or `order.updated` or `order.cancelled` or `order.fulfilled` or `order.refunded` or `refund.created` or `refund.processed` or `refund.failed` or `return.requested` or `return.approved` or `return.rejected` or `return.refunded` or `dispute.created` or `dispute.updated` or `cart.abandoned` or `product.created` or `product.updated` or `product.deleted` or `inventory.low` or `inventory.out` or `inventory.adjusted` or `customer.created` or `customer.updated` or `entry.created` or `lead.created` or `member.created` or `newsletter.subscribed` or `release.live` or `release.failed` or `release.rolled_back` or `revision.created` or `email.bounced` or `email.sent` or `email.complained`, query)
   - `limit` (number, query): Default 100, at most 200
 
 ### replay_events
@@ -1986,6 +1986,16 @@ Send past events to webhooks again, e.g. after an outage or to fill a new integr
   - `from` (number, required): First seq
   - `to` (number): Last seq. Leave out for all since.
   - `webhook` (string): Only this webhook id
+
+### replay_event
+
+`POST /api/v1/stores/{slug}/admin/events/{id}/replay` · full access key · can't be undone
+
+Send one event to its subscribed webhooks again. Same event id, so receivers can skip it if they have it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Event id from list_events
 
 ### list_webhooks
 
@@ -2004,7 +2014,7 @@ Call an https URL when something happens. Returns the signing secret once.
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `url` (string, required)
-  - `events` (array, required): "*" for everything, or from: order.created, order.paid, order.updated, order.cancelled, order.fulfilled, order.refunded, refund.created, refund.processed, refund.failed, return.requested, return.approved, return.rejected, return.refunded, dispute.created, dispute.updated, cart.abandoned, product.created, product.updated, product.deleted, inventory.low, inventory.out, inventory.adjusted, customer.created, customer.updated, entry.created, lead.created, member.created, newsletter.subscribed, revision.created, email.bounced, email.sent, email.complained
+  - `events` (array, required): "*" for everything, or from: order.created, order.paid, order.updated, order.cancelled, order.fulfilled, order.refunded, refund.created, refund.processed, refund.failed, return.requested, return.approved, return.rejected, return.refunded, dispute.created, dispute.updated, cart.abandoned, product.created, product.updated, product.deleted, inventory.low, inventory.out, inventory.adjusted, customer.created, customer.updated, entry.created, lead.created, member.created, newsletter.subscribed, release.live, release.failed, release.rolled_back, revision.created, email.bounced, email.sent, email.complained
 
 ### update_webhook
 
@@ -2015,7 +2025,7 @@ Change a webhook's events, or pause it. A paused one holds its deliveries until 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from the matching list call
-  - `events` (array): "*" for everything, or from: order.created, order.paid, order.updated, order.cancelled, order.fulfilled, order.refunded, refund.created, refund.processed, refund.failed, return.requested, return.approved, return.rejected, return.refunded, dispute.created, dispute.updated, cart.abandoned, product.created, product.updated, product.deleted, inventory.low, inventory.out, inventory.adjusted, customer.created, customer.updated, entry.created, lead.created, member.created, newsletter.subscribed, revision.created, email.bounced, email.sent, email.complained
+  - `events` (array): "*" for everything, or from: order.created, order.paid, order.updated, order.cancelled, order.fulfilled, order.refunded, refund.created, refund.processed, refund.failed, return.requested, return.approved, return.rejected, return.refunded, dispute.created, dispute.updated, cart.abandoned, product.created, product.updated, product.deleted, inventory.low, inventory.out, inventory.adjusted, customer.created, customer.updated, entry.created, lead.created, member.created, newsletter.subscribed, release.live, release.failed, release.rolled_back, revision.created, email.bounced, email.sent, email.complained
   - `paused` (boolean)
 
 ### delete_webhook
@@ -2598,7 +2608,7 @@ A rule: when an event happens (trigger), and every condition holds, run the acti
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `name` (string, required)
-  - `trigger` (`order.created` or `order.paid` or `order.updated` or `order.cancelled` or `order.fulfilled` or `order.refunded` or `refund.created` or `refund.processed` or `refund.failed` or `return.requested` or `return.approved` or `return.rejected` or `return.refunded` or `dispute.created` or `dispute.updated` or `cart.abandoned` or `product.created` or `product.updated` or `product.deleted` or `inventory.low` or `inventory.out` or `inventory.adjusted` or `customer.created` or `customer.updated` or `entry.created` or `lead.created` or `member.created` or `newsletter.subscribed` or `revision.created` or `email.bounced` or `email.sent` or `email.complained`, required): An event type, as in list_events
+  - `trigger` (`order.created` or `order.paid` or `order.updated` or `order.cancelled` or `order.fulfilled` or `order.refunded` or `refund.created` or `refund.processed` or `refund.failed` or `return.requested` or `return.approved` or `return.rejected` or `return.refunded` or `dispute.created` or `dispute.updated` or `cart.abandoned` or `product.created` or `product.updated` or `product.deleted` or `inventory.low` or `inventory.out` or `inventory.adjusted` or `customer.created` or `customer.updated` or `entry.created` or `lead.created` or `member.created` or `newsletter.subscribed` or `release.live` or `release.failed` or `release.rolled_back` or `revision.created` or `email.bounced` or `email.sent` or `email.complained`, required): An event type, as in list_events
   - `conditions` (array): [\{ field, is, value \}]
   - `actions` (array, required): [\{ type, … \}] as described above
   - `maxPerHour` (number): 1 to 120, default 30

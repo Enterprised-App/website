@@ -264,6 +264,7 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 
 - `list_events` · `GET /events`: Everything that happened in the store (orders, refunds, returns, products, stock, customers, leads…), oldest first, kept 30 days. Pass the returned cursor as `after` next time to get only what is new: poll this and you miss nothing. Input: after?, type?, limit?.
 - `replay_events` ⚠️ confirm · `POST /events/replay`: Send past events to webhooks again, e.g. after an outage or to fill a new integration. from and to are event seq numbers from list_events. Event ids are unchanged, so receivers can skip ones they have. At most 1000 deliveries a call. Input: from, to?, webhook?.
+- `replay_event` ⚠️ confirm · `POST /events/{id}/replay`: Send one event to its subscribed webhooks again. Same event id, so receivers can skip it if they have it. Input: id.
 - `list_webhooks` · `GET /webhooks`: Webhooks and their recent deliveries. Secrets aren't returned.
 - `add_webhook` · `POST /webhooks`: Call an https URL when something happens. Returns the signing secret once. Input: url, events.
 - `update_webhook` · `PATCH /webhooks/{id}`: Change a webhook's events, or pause it. A paused one holds its deliveries until resumed. Input: id, events?, paused?.

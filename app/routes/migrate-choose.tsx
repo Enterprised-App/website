@@ -20,13 +20,13 @@ const EVERY: [string, string][] = [
 	["Build on a preview link", "Your old store keeps selling while you set up the new one."],
 	["Bring your data", "Products, customers and URLs come across; we help where there's no importer."],
 	["Keep your rankings", "You add 301 redirects from your old URLs (Shopify's redirect export can be imported), and you resubmit your sitemap."],
-	["Switch when ready", "Point your domain at Enterprised outside a sale. No downtime."],
+	["Switch when ready", "Switch your old store over outside a sale. Your own domain is coming soon; until then the store runs on an Enterprised subdomain."],
 ];
 const faq = [
 	{ q: "How long does a migration take?", a: "Setting up a small store takes an afternoon. Bigger catalogues, theme work and checking redirects take longer; plan a few days and switch outside a sale." },
 	{ q: "Will I lose my Google ranking?", a: "Redirects protect most of it, but no one can promise rankings. Follow the checklist on your platform's guide and watch Search Console after the switch." },
 	{ q: "Does my store go offline during the move?", a: "No. You build and test on a preview link and switch the domain only when ready." },
-	{ q: "Do I need to pay to try it?", a: "No. Start on the Free plan for up to 25 orders a month. Paid plans add your own domain." },
+	{ q: "Do I need to pay to try it?", a: "No. Start on the Free plan for up to 25 orders a month. Paid plans add more room, and your own domain once it launches (coming soon)." },
 	{ q: "Can someone help me move?", a: "Yes. Ask in our Discord community and share your store link." },
 ];
 

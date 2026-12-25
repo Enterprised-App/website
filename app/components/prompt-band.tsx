@@ -24,7 +24,7 @@ const row = (dot: string, title: string, sub: string) => (
 
 // `top` is how far down each tile sits (px): uneven on purpose.
 const TILES: Tile[] = [
-	{ w: 300, h: 200, top: 40, ground: SOLID_PURPLE, ask: "Open an online store on my own domain", dot: ORANGE, stickerAt: "bl", art: <>
+	{ w: 300, h: 200, top: 40, ground: SOLID_PURPLE, ask: "Open an online store for my bakery", dot: ORANGE, stickerAt: "bl", art: <>
 		<div className="flex items-center justify-between p-4 text-[12px] text-white/85"><span className="font-semibold text-white">Your store</span><span className="flex gap-3"><span>Shop</span><span>Cart</span></span></div>
 		<div className="absolute bottom-6 left-5"><p className="text-[24px] font-medium leading-tight text-white">New arrivals</p><span className="mt-3 inline-block rounded-full bg-white px-4 py-1.5 text-[12px] font-medium text-ink transition-colors hover:bg-[#fafafa]">Shop now</span></div></> },
 	{ w: 170, h: 120, top: 250, ask: "Show this month's enquiries", dot: PURPLE, stickerAt: "tl", art: <>

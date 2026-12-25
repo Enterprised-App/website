@@ -2,7 +2,7 @@ import { HomeLayout } from "fumadocs-ui/layouts/home";
 import { baseOptions } from "~/lib/layout.shared";
 
 export function meta() {
-	return [{ title: "Enterprised Docs | Guides for the online store builder" }, { name: "description", content: "Guides for Enterprised sellers: payments, GST, shipping, email, migration and more." }];
+	return [{ title: "Enterprised Docs | Guides for building and running anything without code" }, { name: "description", content: "Enterprised is a platform for building and running websites, web apps, dashboards, internal tools and online stores without writing code: you." }];
 }
 
 const cards = [

@@ -174,7 +174,7 @@ export default function Features() {
 				<IsoPages />
 			</div>
 			<OrderFlow />
-			<p className="mt-8 max-w-3xl text-lg leading-relaxed md:text-xl">Enterprised is an online store builder for Indian sellers. Every store comes with the things you would otherwise buy as apps or hire someone to set up: a sitemap and Product schema so Google can read your pages, a free Google Shopping feed, files that help ChatGPT and other AI assistants recommend your products, coupons by pincode or state, payments straight to your own Razorpay or Cashfree account, and Delhivery shipping. You pay per order through your plan, never a percentage of the order value.</p>
+			<p className="mt-8 max-w-3xl text-lg leading-relaxed md:text-xl">Enterprised is a platform for building websites, web apps, dashboards, internal tools and online stores without code. Every store comes with the things you would otherwise buy as apps or hire someone to set up: a sitemap and Product schema so Google can read your pages, a free Google Shopping feed, files that help ChatGPT and other AI assistants recommend your products, coupons by pincode or state, payments straight to your own Razorpay or Cashfree account, and Delhivery shipping. You pay per order through your plan, never a percentage of the order value.</p>
 			<MoneyChat />
 			<RibbonGrid><ul className="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
 				{features.map((f, i) => (
@@ -185,7 +185,7 @@ export default function Features() {
 				))}
 			</ul></RibbonGrid>
 		</section>
-		<RibbonEnd title="Every feature, on every store" text="Start free on a subdomain. Bring your own domain on any paid plan. Charged per order, never a % of your sales.">
+		<RibbonEnd title="Every feature, on every store" text="Start free on a subdomain. Your own domain on paid plans is coming soon. Charged per order, never a % of your sales.">
 			<Button href={site.signupUrl} size="lg">Start free</Button><Button href="/pricing" variant="secondary" size="lg">See pricing</Button>
 		</RibbonEnd>
 		</>

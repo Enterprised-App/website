@@ -7,6 +7,8 @@ lastReviewed: 2026-12-18
 tags: [developers, mcp, claude, ai]
 ---
 
+Enterprised is a platform for building and running websites, web apps, dashboards, internal tools and online stores without writing code: you describe what you want to Claude, Codex or another AI agent, or use the built-in admin, and the database, admin panel, emails and publishing are included.
+
 Enterprised runs a [Model Context Protocol](https://modelcontextprotocol.io) server. Connect it to Claude Code, or any MCP client, and your agent can list your stores, read and change each store's code, and publish it.
 
 ## What you need

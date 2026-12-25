@@ -5,10 +5,10 @@ import { plans, inr } from "../config/plans";
 import { Eyebrow } from "../components/bits";
 import { Heading, Card as Box, Th, Td } from "../components/compare-ui";
 import { Button, Card, TextLink } from "../components/ui";
-import { JsonLd } from "../lib/seo";
+import { JsonLd, breadcrumbLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `About ${site.name} | Online store builder for Indian sellers` },
+	{ title: `About ${site.name} | Build and run anything without code` },
 	{ name: "description", content: facts.oneLine.slice(0, 155) },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/about` },
 ];
@@ -22,7 +22,7 @@ export default function About() {
 	] };
 	return (
 		<article className="mx-auto max-w-[720px] px-4 py-10 md:py-16">
-			<JsonLd data={ld} />
+			<JsonLd data={ld} /><JsonLd data={breadcrumbLd(site.domain, [["Home", "/"], ["About", "/about"]])} />
 			<Eyebrow>About</Eyebrow>
 			<h1 className="text-3xl font-semibold tracking-tight md:text-4xl">About {site.name}</h1>
 			<p className="mt-4 text-lg">{facts.oneLine}</p>
@@ -36,7 +36,7 @@ export default function About() {
 			<Heading title="How payments work" />
 			<p>{facts.payments}</p>
 
-			<Heading title="Pricing at a glance" sub="Priced per order, never a percentage of the order value. Prices exclude 18% GST." />
+			<Heading title="Pricing at a glance" sub="Every plan includes a monthly allowance for any project. Online stores also get an order allowance, priced per order, never a percentage of sales. Prices exclude 18% GST." />
 			<Box><table className="w-full border-collapse">
 				<thead><tr><Th>Plan</Th><Th>Price</Th><Th>For</Th></tr></thead>
 				<tbody>{plans.map((p) => <tr key={p.id}><Td className="font-medium">{p.name}</Td><Td className="tabular">{p.monthly === 0 ? "₹0" : `${inr(p.monthly)} a month`}, up to {p.orders.toLocaleString("en-IN")} orders</Td><Td className="text-sm">{p.tagline}</Td></tr>)}</tbody>

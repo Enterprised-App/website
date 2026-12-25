@@ -7,20 +7,35 @@ import { AgentSetup } from "../components/agent-setup";
 import { AgentStack, Cabinet } from "../components/agent-stack";
 import { DashboardShowcase } from "../components/dashboard-showcase";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
-import { JsonLd } from "../lib/seo";
+import { JsonLd, appLd, orgLd } from "../lib/seo";
 import { track } from "../lib/analytics";
 import { useMoney } from "../lib/currency";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `${site.name} | Agentic platform for everyone, admin and CMS` },
-	{ name: "description", content: "An agentic platform for everyone: an admin panel, CMS and backend that also builds your online store, personal website with a blog or B2B lead website." },
+	{ title: `${site.name}: build and run websites, apps, dashboards and stores without code` },
+	{ name: "description", content: "Describe what you want to Claude, Codex or another AI agent. Enterprised gives you the site or app, database, admin panel, emails and publishing, without needing a developer." },
+	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/` },
+	{ property: "og:title", content: `${site.name}: build and run anything without code` },
+	{ property: "og:description", content: facts.oneLine },
+	{ property: "og:url", content: `https://${site.domain}/` },
 ];
+
+// Example builds. [CONFIRM] These are example prompts for what an owner could ask their AI agent, not customer builds; the dashboard has a real live demo.
+const examples = [
+	{ kind: "Dashboard", tone: "purple", ask: "Show this month's enquiries and sales by city, and email me a summary every Monday.", note: "Live demo available", href: "/use-cases/dashboards", demo: true },
+	{ kind: "Internal tool", tone: "gray", ask: "A tracker for my team's supplier orders, with a list, filters and a CSV download.", note: "Example prompt", href: "/use-cases/internal-tools" },
+	{ kind: "Booking app", tone: "sand", ask: "A booking page for my salon with services, a request form and an inbox for new bookings.", note: "Example prompt", href: "/use-cases/business-websites" },
+	{ kind: "Content site", tone: "orange", ask: "A blog and a few pages I can edit myself, with posts, categories and a contact form.", note: "Example prompt", href: "/use-cases/business-websites" },
+	{ kind: "Web app", tone: "gray", ask: "A members-only app where clients log in, see their projects and send me requests.", note: "Example prompt", href: "/use-cases/web-apps" },
+	{ kind: "Online store", tone: "sand", ask: "A store for my bakery with products, checkout, orders and GST invoices.", note: "Example prompt", href: "/use-cases/online-stores" },
+] as const;
+const rivals = [["Supabase", "/alternatives/supabase"], ["Convex", "/alternatives/convex"], ["Cloudflare", "/alternatives/cloudflare"], ["WordPress", "/alternatives/wordpress"]] as const;
 
 const cta = (loc: string) => () => track("cta_click", { location: loc });
 
 export default function Home() {
 	const money = useMoney();
-	const org = { "@context": "https://schema.org", "@graph": [{ "@type": "Organization", name: site.name, legalName: site.legalName, url: `https://${site.domain}`, logo: `https://${site.domain}/logo.svg`, description: facts.oneLine, areaServed: "IN" }, { "@type": "WebSite", name: site.name, url: `https://${site.domain}` }] };
+	const org = { "@context": "https://schema.org", "@graph": [orgLd(site, facts.oneLine), { "@type": "WebSite", name: site.name, url: `https://${site.domain}` }, appLd(site, facts.oneLine)] };
 	return (
 		<>
 			<JsonLd data={org} />
@@ -38,8 +53,9 @@ export default function Home() {
 			<div className="mt-10 max-md:order-3 md:mt-24"><DashboardShowcase /></div>
 			<div className="max-md:order-1">
 			<section className="wrap mt-10 text-center md:mt-24">
-				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Reactive Agentic Platform for Everyone</h1>
-				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Enterprised is an admin panel, CMS and backend for your website, and it builds the site too: an online store, a personal website with a blog, or a B2B lead website, on your own domain. You, Claude, Codex and your own agents all run it from the same admin.</p>
+				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Build and run anything, without code</h1>
+				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Websites, web apps, dashboards, internal tools and online stores, from one place. Everything you'd need Supabase, Cloudflare and WordPress for, without needing a developer.</p>
+				<p className="mx-auto mt-4 max-w-2xl text-base text-muted">{facts.oneLine}</p>
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<span onClick={cta("hero")}><Button href={site.signupUrl} size="lg">
 						{/* white discs: the Codex mark is near black and the button is too */}
@@ -54,7 +70,7 @@ export default function Home() {
 			<div className="ribbon-zone ribbon-fade max-md:order-4">
 			<RibbonArt />
 
-			<MeetPanel name={site.name} line="Your counterpart for selling" text="Selling online means fees, apps and paperwork. Enterprised gives you a tax-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account." />
+			<MeetPanel name={site.name} line="Your counterpart for building" text="Building online usually means a developer, a database, hosting, an admin panel and email, all bought separately. Enterprised puts them in one place. If you sell, it also gives you a tax-ready store, with payments going straight to your own Razorpay or Cashfree account." />
 			</div>
 			</div>
 
@@ -77,6 +93,27 @@ export default function Home() {
   --header "Authorization: Bearer ent_…"`}</code></pre>
 						<div className="mt-auto pt-4"><Button href="https://docs.enterprised.app/docs/developers/mcp-server">Set up MCP</Button></div>
 					</Card>
+				</div>
+			</Section>
+
+			<Section id="examples" eyebrow="What you can build" title="One platform, many kinds of project" lead="These are examples of what you could ask your AI agent to build. They are example prompts, not customer stories.">
+				<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+					{examples.map((e) => (
+						<Card key={e.kind} tone={e.tone} className="flex flex-col items-start gap-2">
+							<span className="text-sm text-muted">{e.note}{"demo" in e ? <> · <a className="underline underline-offset-2" href={site.demoUrl}>Open the demo</a></> : null}</span>
+							<h3 className="text-[20px] font-medium">{e.kind}</h3>
+							<p className="text-muted">"{e.ask}"</p>
+							<div className="mt-auto pt-4"><Button href={e.href}>See how it works</Button></div>
+						</Card>
+					))}
+				</div>
+				<p className="mt-6 text-center text-muted"><a className="underline underline-offset-2 hover:text-ink" href="/use-cases">See all use cases</a>. Based in India and open to customers elsewhere. Billed in rupees in India and US dollars elsewhere.</p>
+			</Section>
+
+			<Section id="compare" eyebrow="Compared with" title="Looking for a Supabase, Convex, Cloudflare or WordPress alternative?" lead="Those are strong tools, built for developers. Enterprised is for people who want the finished site or app as well, without managing the parts themselves.">
+				<div className="flex flex-wrap justify-center gap-3">
+					{rivals.map(([n, h]) => <Button key={h} href={h} variant="secondary">{n} alternative</Button>)}
+					<Button href="/alternatives" variant="secondary">All alternatives</Button>
 				</div>
 			</Section>
 

@@ -12,7 +12,7 @@ const PROMPT = `Set up Enterprised for me.
 2. Connect the Enterprised MCP server at ${MCP} with the header "Authorization: Bearer <token>". In Claude Code: ${COMMAND}
 3. List my stores, then ask me what I want to build or change.
 Docs: ${DOCS}`;
-const ASKS = ["Open a store for my bakery on my own domain", "Add a page for every city we serve", "Show this month's enquiries", "Change my theme colours to match my logo", "Draft replies to the new quote requests"];
+const ASKS = ["Open a store for my bakery", "Add a page for every city we serve", "Show this month's enquiries", "Change my theme colours to match my logo", "Draft replies to the new quote requests"];
 
 const INK = "#111111", LINE = "#e6dfdb", SAND = "#f3efec", MUTED = "#6b6460";
 

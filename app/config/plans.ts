@@ -17,7 +17,7 @@ const leadMonthly = { 0: 0, 599: 299, 1499: 749, 3749: 1875 } as const;
 // Lead websites have no orders, so their cards list what a lead site gets. [CONFIRM] Growth and Scale have no extra limits for lead sites yet.
 export const leadBullets: Record<string, string[]> = {
 	free: ["Enquiry inbox", "Services and cities pages", "Subdomain only"],
-	starter: ["Your own domain", "Unlimited services and cities", "Built-in AI assistant", "DDoS mitigation on Cloudflare's network", "99.99% uptime target", "SEO and AEO friendly: built to get found and cited by AI assistants"],
+	starter: ["Your own domain (coming soon)", "Unlimited services and cities", "Built-in AI assistant", "DDoS mitigation on Cloudflare's network", "99.99% uptime target", "SEO and AEO friendly: built to get found and cited by AI assistants"],
 	growth: ["Everything in Starter", "For lead sites that want room to grow"],
 	scale: ["Everything in Growth", "For agencies and busy lead sites"],
 };
@@ -28,7 +28,7 @@ export const plans = [
 	{ id: "free", name: "Free", tagline: "Try it on a subdomain", monthly: 0, orders: 25,
 	  bullets: ["Up to 25 orders a month", "Up to 50 products", "1 staff account", "Subdomain only", "Fully customizable checkout"] },
 	{ id: "starter", name: "Starter", tagline: "For sellers just starting out", monthly: 599, orders: 300, perOrder: "₹2",
-	  bullets: ["Up to 300 orders a month", "Unlimited products and staff", "Your own domain", "Tailor your store by region", "Fully customizable checkout", "Built-in commerce AI", "AI shopping chat on your store: 1 million tokens a month, or your own Gemini or OpenRouter key (coming soon)", "Voice ordering with your own Sarvam key (coming soon)", "Agent-ready store: MCP server and llms.txt for every store you open", "Automatic lossless image optimization to AVIF or WebP (coming soon)", "DDoS mitigation on Cloudflare's network", "99.99% uptime target", "SEO and AEO friendly: built to get found and cited by AI assistants"] },
+	  bullets: ["Up to 300 orders a month", "Unlimited products and staff", "Your own domain (coming soon)", "Tailor your store by region", "Fully customizable checkout", "Built-in commerce AI", "AI shopping chat on your store: 1 million tokens a month, or your own Gemini or OpenRouter key (coming soon)", "Voice ordering with your own Sarvam key (coming soon)", "Agent-ready store: MCP server and llms.txt for every store you open", "Automatic lossless image optimization to AVIF or WebP (coming soon)", "DDoS mitigation on Cloudflare's network", "99.99% uptime target", "SEO and AEO friendly: built to get found and cited by AI assistants"] },
 	{ id: "growth", name: "Growth", tagline: "For brands selling every day", monthly: 1499, orders: 1000, perOrder: "₹1.50",
 	  includes: "Starter", bullets: ["Up to 1,000 orders a month", "In-person sales (POS): 2 locations free, then ₹1,500 a month each", "Blog", "AI shopping chat: 2 million tokens a month, or your own key (coming soon)"] },
 	{ id: "scale", name: "Scale", tagline: "For busy stores", monthly: 3749, orders: 3000, perOrder: "₹1.25",

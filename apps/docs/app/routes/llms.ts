@@ -3,5 +3,5 @@ import { DOCS } from "~/lib/layout.shared";
 
 export function loader() {
 	const lines = source.getPages().map((p) => `- [${p.data.title}](${DOCS}${p.url}.md): ${p.data.description ?? ""}`);
-	return new Response(`# Enterprised Docs\n\n> Guides for Enterprised sellers. Online store builder for India, priced per order, never a percentage of sales.\n\nEach page is Markdown at its link; drop .md for the web page.\n\n## Pages\n${lines.join("\n")}\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
+	return new Response(`# Enterprised Docs\n\n> Enterprised is a platform for building and running websites, web apps, dashboards, internal tools and online stores without writing code: you describe what you want to Claude, Codex or another AI agent, or use the built-in admin, and the database, admin panel, emails and publishing are included.\n\nEach page is Markdown at its link; drop .md for the web page.\n\n## Pages\n${lines.join("\n")}\n`, { headers: { "content-type": "text/plain; charset=utf-8" } });
 }

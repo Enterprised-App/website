@@ -8,11 +8,11 @@ import { UsageRates } from "../components/usage-rates";
 import { en } from "../../content/en";
 import { Accordion, Button, TextLink } from "../components/ui";
 import { NoFeeSection, RibbonEnd } from "../components/bits";
-import { JsonLd, faqLd } from "../lib/seo";
+import { JsonLd, breadcrumbLd, faqLd } from "../lib/seo";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `Pricing | ${site.name} online store builder, from ₹0` },
-	{ name: "description", content: "Free to start, then ₹599 a month for up to 300 orders. Unlimited products and staff on paid plans. Charged per order, never a percentage of the order value. Prices exclude GST." },
+	{ title: `Pricing | ${site.name}: build and run anything without code, from ₹0` },
+	{ name: "description", content: "Free to start. Every plan includes a monthly allowance of requests, emails, storage and AI chat for any website, app, dashboard or tool. Online stores also get an order allowance, from ₹599 a month for 300 orders. Never a percentage of sales. Prices exclude GST." },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/pricing` },
 ];
 
@@ -231,14 +231,14 @@ export default function Pricing() {
 	};
 	return (
 		<>
-			<JsonLd data={ld} /><JsonLd data={faqLd(en.pricingFaq)} />
-			<div className="wrap flex justify-center pt-8"><Switch label="Pricing" value={tab} onChange={setTab} options={[["usage", "Pay per usage"], ["ecommerce", "E-commerce"]]} /></div>
+			<JsonLd data={ld} /><JsonLd data={faqLd(en.pricingFaq)} /><JsonLd data={breadcrumbLd(site.domain, [["Home", "/"], ["Pricing", "/pricing"]])} />
+			<div className="wrap flex justify-center pt-8"><Switch label="Pricing" value={tab} onChange={setTab} options={[["usage", "Usage for any project"], ["ecommerce", "Plans for online stores"]]} /></div>
 			{tab === "usage" ? <UsageRates /> : <>
 			<section className="section wrap">
 				<div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
 					<div>
-						<h1 className="text-4xl font-medium md:text-5xl">Pay for orders, not for apps</h1>
-						<p className="mt-4 max-w-xl text-lg leading-relaxed text-muted md:text-xl">Start free. Then {money(plans[1].monthly)} a month for up to 300 orders, with unlimited products and staff, and a price that grows gently with your orders. We charge per order, never a percentage of the order value. Prices exclude {GST_PERCENT}% GST.</p>
+						<h1 className="text-4xl font-medium md:text-5xl">Online store plans: pay for orders, not for apps</h1>
+						<p className="mt-4 max-w-xl text-lg leading-relaxed text-muted md:text-xl">These plans are for online stores. Building a website, web app, dashboard or internal tool? The usage tab shows what every plan allows for any project. For stores, start free, then {money(plans[1].monthly)} a month for up to 300 orders, with unlimited products and staff. We charge per order, never a percentage of the order value. Prices exclude {GST_PERCENT}% GST.</p>
 					</div>
 					<div className="mx-auto w-full max-w-[460px]"><OrderMeter page={page} /></div>
 				</div>
@@ -292,7 +292,7 @@ export default function Pricing() {
 				<h2 className="mb-6 text-3xl font-medium">Pricing questions</h2>
 				<Accordion items={en.pricingFaq.map((f) => ({ q: f.q, a: <p>{f.a}{f.q.startsWith("What are your refund") && <> <TextLink href="/legal/refunds">Refund terms</TextLink></>}</p> }))} />
 			</section>
-			<RibbonEnd title="Start free. Pay as you grow." text={`${money(0)} while you set up and sell your first orders. ${money(plans[1].monthly)} a month for up to 300 orders after that. Per order, never a % of the order value.`}>
+			<RibbonEnd title="Start free. Pay as you grow." text={`${money(0)} while you set up and sell your first orders. ${money(plans[1].monthly)} a month after that, with an order allowance if you run a store. Never a % of the order value.`}>
 				<Button href={site.signupUrl} size="lg">Start free</Button><Button href="/features" variant="secondary" size="lg">See every feature</Button>
 			</RibbonEnd>
 		</>

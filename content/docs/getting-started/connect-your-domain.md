@@ -1,13 +1,13 @@
 ---
 title: Connect your domain
-description: Connect your domain for your store. Draft page, steps to be confirmed.
+description: "Connecting your own domain is coming soon. Until then every store runs on an Enterprised subdomain."
 group: Getting started
 order: 4
 lastReviewed: 2026-12-02
 tags: [getting-started]
 ---
 
-[DRAFT] [CONFIRM LABELS WITH PRODUCT]
+Coming soon. Your own domain is not supported yet. [DRAFT] [CONFIRM LABELS WITH PRODUCT]
 
 ## What you will do
 

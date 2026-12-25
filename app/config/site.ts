@@ -16,6 +16,8 @@ export const site = {
 
 export const nav = [
 	{ label: "Features", href: "/features" },
+	{ label: "Use cases", href: "/use-cases" },
+	{ label: "Alternatives", href: "/alternatives" },
 	{ label: "Integrations", href: "/integrations" },
 	{ label: "Templates", href: "/templates" },
 	{ label: "Dashboards", href: "/dashboards" },
@@ -24,7 +26,7 @@ export const nav = [
 ];
 
 export const footerCols = [
-	{ title: "Product", links: [["Features", "/features"], ["SEO", "/features/seo"], ["Google Shopping feed", "/features/google-shopping-feed"], ["Pricing", "/pricing"], ["Templates", "/templates"], ["Compare", "/compare"], ["Alternatives", "/alternatives"], ["Integrations", "/integrations"], ["Developers", "/developers"], ["MCP server", "https://docs.enterprised.app/docs/developers/mcp-server"], ["Docs", "https://docs.enterprised.app/docs"]] },
+	{ title: "Product", links: [["Features", "/features"], ["SEO", "/features/seo"], ["Google Shopping feed", "/features/google-shopping-feed"], ["Pricing", "/pricing"], ["Templates", "/templates"], ["Compare", "/compare"], ["Alternatives", "/alternatives"], ["Supabase alternative", "/alternatives/supabase"], ["Convex alternative", "/alternatives/convex"], ["Cloudflare alternative", "/alternatives/cloudflare"], ["WordPress alternative", "/alternatives/wordpress"], ["Use cases", "/use-cases"], ["Integrations", "/integrations"], ["Developers", "/developers"], ["MCP server", "https://docs.enterprised.app/docs/developers/mcp-server"], ["Docs", "https://docs.enterprised.app/docs"]] },
 	{ title: "Switch", links: [["How to migrate", "/migrate"], ["Migrate from Shopify", "/migrate-from-shopify"], ["Discord community", site.discordUrl]] },
 	{ title: "Company", links: [["About", "/about"], ["Affiliate program", "/affiliates"], ["Blog", "/blog"], ["Glossary", "/learn"], ["Contact", "/contact"]] },
 	{ title: "Legal", links: [["Terms", "/legal/terms"], ["Privacy", "/legal/privacy"], ["Refunds", "/legal/refunds"]] },

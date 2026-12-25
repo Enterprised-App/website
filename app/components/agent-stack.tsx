@@ -483,8 +483,8 @@ function Block({ x, d, z, w, deep, h, color }: { x: number; d: number; z: number
 // Keys on the floor around the case, each cabled into it. x, d: where the key's shell starts; w: its width.
 const KD = 110, BASE = 36, CAP = 32, IN = 16;
 // marks: [file, x, width, height] on the cap. A key whose marks are wordmarks shows no text of its own.
-type Mark = [src: string, x: number, w: number, h: number];
-type Key = { name: string; marks?: Mark[]; wordmarks?: boolean; color: string; x: number; d: number; w: number; wire: Pt[] };
+type LogoMark = [src: string, x: number, w: number, h: number];
+type Key = { name: string; marks?: LogoMark[]; wordmarks?: boolean; color: string; x: number; d: number; w: number; wire: Pt[] };
 
 /** An agent's key, left of the case: the cable leaves to the right and turns into the case's side. */
 const agent = (name: string, color: string, i: number, logo?: string): Key => {
@@ -492,7 +492,7 @@ const agent = (name: string, color: string, i: number, logo?: string): Key => {
 	return { name, color, x, d, w, marks: logo ? [[logo, 16, 40, 40]] : undefined, wire: [nas(x + w, mid, 12), nas(lane, mid, 12), nas(lane, port, 12), nas(0, port, 12), nas(0, port, 45)] };
 };
 /** A payment key, right of the case: the cable runs back towards the case, then into its front at x = plug. */
-const pay = (name: string, i: number, plug: number, mark: Mark): Key => {
+const pay = (name: string, i: number, plug: number, mark: LogoMark): Key => {
 	const x = 780, w = 190, d = -560 + i * 145, mid = d + KD / 2;
 	return { name, color: GREEN, x, d, w, marks: [mark], wordmarks: true, wire: [nas(x, mid, 12), nas(plug, mid, 12), nas(plug, 0, 12)] };
 };

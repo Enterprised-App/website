@@ -81,6 +81,7 @@ export default function Themes() {
 				<div>
 					<h1 className="text-4xl font-medium md:text-5xl">Free online store templates</h1>
 					<p className="mt-4 max-w-xl text-lg leading-relaxed text-muted md:text-xl">Mobile-first templates built for Indian checkout. Switch templates any time: your products, prices, orders and checkout stay exactly as they are. Try one, then make it yours.</p>
+					<p className="mt-3 max-w-xl text-base leading-relaxed text-muted">Every shop template shows your promotions, checkout offers, loyalty points and referral links, and supports grouped, external, made-to-order and personalised products, plus Google and passkey sign-in for shoppers.</p>
 				</div>
 				<ThemeStack />
 			</div>

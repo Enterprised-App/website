@@ -3,6 +3,7 @@ import { site } from "../config/site";
 import { facts } from "../../content/facts";
 import { Button, Card } from "../components/ui";
 import { AgentHeadline } from "../components/agent-setup";
+import { BlueprintFeatures } from "../components/blueprint-features";
 import { PromptBand } from "../components/prompt-band";
 import { AgentSetup } from "../components/agent-setup";
 import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
@@ -50,6 +51,7 @@ export default function Home() {
 				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
 			</section>
 			<div className="mt-10 order-4 md:mt-24"><DashboardShowcase /></div>
+			<div className="order-4"><BlueprintFeatures /></div>
 			<div className="order-1">
 			{/* the cabinet drawing leads the page, above the heading */}
 			<div className="relative mx-auto mt-4 w-full max-w-[900px] md:mt-8">

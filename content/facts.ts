@@ -22,7 +22,7 @@ export const facts = {
 		"GST invoices: HSN codes, CGST, SGST and IGST split, sequential invoices, credit notes and monthly GSTR-1 figures",
 		"Checkout for India: UPI first, then cards, netbanking and wallets, plus cash on delivery with fees, order limits and pincode rules",
 		"Shipping with Delhivery: pincode checks, shipments, labels and tracking",
-		"A subdomain on every plan. Your own domain with SSL on paid plans is coming soon",
+		"A subdomain on every plan. Paid plans can connect their own domain (Starter 1, Growth up to 3, Scale up to 10), with HTTPS", // [CONFIRM tested with a real domain]
 		"Unlimited products and staff accounts on every paid plan, and a blog on Growth and Scale",
 		"Free themes with product pages, a cart, Buy now and an Indian checkout, each a Cloudflare Worker you can edit",
 		"A Shopify importer that brings products, variants, collections, customers and orders, with redirects for old URLs",
@@ -40,7 +40,7 @@ export const facts = {
 		"Agent-friendly stores: Markdown pages, llms.txt, AGENTS.md and an MCP for your store",
 	],
 	payments: "Customers pay straight into the seller's own Razorpay or Cashfree account. Enterprised never holds, collects or settles customer money. The payment gateway still charges its own fee (Razorpay's standard domestic rate is 2% plus GST).",
-	notYet: ["Your own custom domain (coming soon)", "Email campaigns and custom sender domains (coming soon)", "A built-in prompt box for building by describing (use your own AI agent for now)", "Automated migration from tools other than Shopify", "No app store of thousands of apps", "No custom-code apps"],
+	notYet: ["Email campaigns and custom sender domains (coming soon)", "A built-in prompt box for building by describing (use your own AI agent for now)", "Automated migration from tools other than Shopify", "No app store of thousands of apps", "No custom-code apps"],
 	pricingLine: () => plans.map((p) => `${p.name} ${p.monthly === 0 ? "₹0" : `${inr(p.monthly)} a month`} for up to ${p.orders.toLocaleString("en-IN")} orders`).join(", ") + ". Above 3,000 orders, Scale plus ₹1 for each extra order. Unlimited products and staff on paid plans. Prices exclude 18% GST.",
 	links: { site: "https://enterprised.app", app: "https://app.enterprised.app", docs: "https://docs.enterprised.app", blog: "https://enterprised.app/blog", compare: "https://enterprised.app/compare", glossary: "https://enterprised.app/learn", llms: "https://enterprised.app/llms.txt", agents: "https://enterprised.app/AGENTS.md" },
 };

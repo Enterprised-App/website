@@ -34,7 +34,7 @@ export default function MigratePlatform({ loaderData }: Route.ComponentProps) {
 		["Connect payments", "Connect your own Razorpay or Cashfree account and send a ₹1 test payment."],
 		["Set up GST and shipping", "Add your GSTIN and HSN codes, COD rules and Delhivery."],
 		["Check redirects and test", "Make sure every old URL redirects to its new page, and place test orders with UPI and COD."],
-		["Switch over", "Switch outside a sale, then submit the new sitemap in Search Console. Your own domain is coming soon; until then the store runs on an Enterprised subdomain."],
+		["Switch over", "Switch outside a sale, then submit the new sitemap in Search Console. Connect your own domain from the Domains page on a paid plan; the Enterprised subdomain keeps working until it is active."],
 	];
 	const steps = [...m.exportSteps, ...move];
 	const faq = m.faq.map(([q, a]) => ({ q, a }));

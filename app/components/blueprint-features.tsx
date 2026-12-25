@@ -11,7 +11,7 @@ const PARTS: { name: string; text: string; color: string; tag?: string }[] = [
 	{ name: "Payments", text: "Razorpay, Cashfree or Stripe, paid straight into your own account.", color: "#4caf50" },
 	{ name: "Publishing", text: "Every change is a release. Go back to the last good one in a click.", color: "#4fb3e8" },
 	{ name: "Agent control", text: "Claude, Codex and other agents can do all of this through one connection.", color: "#dd4a77" },
-	{ name: "Your own domain", text: "Connect a domain you already own.", color: "#d9a21f", tag: "Coming soon" },
+	{ name: "Your own domain", text: "Connect a domain you already own.", color: "#d9a21f" },
 ];
 
 const Handle = ({ pos }: { pos: string }) => <i aria-hidden className={`absolute size-2 border bg-white ${pos}`} style={{ borderColor: "var(--c)" }} />;

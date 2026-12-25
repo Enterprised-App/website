@@ -185,7 +185,7 @@ export default function Features() {
 				))}
 			</ul></RibbonGrid>
 		</section>
-		<RibbonEnd title="Every feature, on every store" text="Start free on a subdomain. Your own domain on paid plans is coming soon. Charged per order, never a % of your sales.">
+		<RibbonEnd title="Every feature, on every store" text="Start free on a subdomain. Connect your own domain on paid plans. Charged per order, never a % of your sales.">
 			<Button href={site.signupUrl} size="lg">Start free</Button><Button href="/pricing" variant="secondary" size="lg">See pricing</Button>
 		</RibbonEnd>
 		</>

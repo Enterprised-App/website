@@ -128,13 +128,12 @@ export const useCases: UseCase[] = [
 		limits: [
 			"Hosting apps and databases for your own projects is in development. Stores, lead sites and blogs are live today. Do not rely on a custom app for your business yet.",
 			"The agent that builds the app is yours (Claude, Codex or another). There is no prompt box on Enterprised that builds the app for you yet.",
-			"Your own domain name is coming soon. Until then the app runs on an Enterprised address.",
 			"Custom sign-in for your app's own users, beyond the admin and key roles that exist today, is not something we promise yet.",
 			"Moving an existing app over is not automated.",
 		],
 		faq: [
 			["Do I need to code?", "No, but your agent writes code for you, and that code is real. Keep it checked by someone you trust if the app matters to your business."],
-			["Can I use my own domain?", "Custom domains are coming soon."],
+			["Can I use my own domain?", "Yes, on a paid plan. Free is subdomain only."],
 			["What happens if the agent makes a mistake?", "Roll back to the previous release from the admin."],
 			["How is it priced?", "By use: requests, AI chat, emails and storage. See the pricing page for the plans."],
 			["Can a developer take over later?", "Yes. A backend project can be managed with developer tools as well as by an AI agent."],
@@ -163,7 +162,6 @@ export const useCases: UseCase[] = [
 			["Publish and roll back", "Each change is a release. Go back to an earlier version if needed."],
 		],
 		limits: [
-			"Your own domain name is coming soon. Until then the site runs on an Enterprised address.",
 			"Email campaigns to a list (newsletters) and sending from your own domain are built but not switched on yet.",
 			"There is no automated move from WordPress or other website tools. You bring your pages and posts across yourself or ask your agent to.",
 			"Building from a sentence works through your own AI agent. There is no built-in prompt box yet.",
@@ -171,7 +169,7 @@ export const useCases: UseCase[] = [
 		faq: [
 			["Where do enquiries go?", "Into your lead inbox in the admin. Follow-up emails can be sent to the person who asked."],
 			["Can I write a blog?", "Yes. Posts, collections and pages are part of it."],
-			["Can I use my own domain name?", "Not yet. Custom domains are coming soon."],
+			["Can I use my own domain name?", "Yes, on a paid plan. Free is subdomain only."],
 			["Can I send newsletters?", "Not yet. Email campaigns are built and will be switched on later."],
 		],
 		related: [["Admin dashboards for each kind of site", "/dashboards"], ["Blog and pages", "/features/blog-and-pages"], ["Templates", "/templates"], ["Plans and limits", "/pricing"], ...ALT],
@@ -201,14 +199,13 @@ export const useCases: UseCase[] = [
 		],
 		limits: [
 			"Built India-first. If most of your buyers are outside India, check that the payments and couriers you need are supported.",
-			"Your own domain name is coming soon.",
 			"Email campaigns and sending from your own domain are built but not switched on yet.",
 			"There is no automated migration from other store platforms in this flow. See the Shopify migration guide for what exists.",
 		],
 		faq: [
 			["Do I pay a share of every sale?", "Plans are based on use, not a percentage of what you sell. See the pricing page for current plans."],
 			["Is GST handled?", "Invoices with GST are made for orders. Check your own filing needs with your accountant."],
-			["Can I use my own domain?", "Not yet. Custom domains are coming soon."],
+			["Can I use my own domain?", "Yes, on a paid plan. Free is subdomain only."],
 			["Is this only for stores?", "No. A store is one of the things you can run on Enterprised, next to websites, web apps, dashboards and internal tools."],
 		],
 		related: [["Store features", "/features"], ["Templates", "/templates"], ["Compare with other store builders", "/compare"], ["Move from Shopify", "/migrate-from-shopify"], ["Plans and limits", "/pricing"], ...ALT],

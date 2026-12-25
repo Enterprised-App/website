@@ -1,12 +1,15 @@
 {
   "title": "Developers",
   "pages": [
+    "quickstart",
     "mcp-server",
     "claude-in-your-admin",
     "shopper-agents",
     "ai-agents",
     "api-overview",
     "api-reference",
+    "storefront-api",
+    "javascript-sdk",
     "authentication-and-scopes",
     "webhooks",
     "rate-limits",

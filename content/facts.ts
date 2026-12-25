@@ -5,7 +5,7 @@ import { plans, inr } from "../app/config/plans";
 export const facts = {
 	name: "Enterprised",
 	legalName: "Gray Cup Enterprises Private Limited",
-	oneLine: "Enterprised is an online store builder for Indian sellers: a tax-ready store on your own domain, with payments going straight to your own Razorpay or Cashfree account and pricing per order, never a percentage of the order value.",
+	oneLine: "Enterprised is a platform for building and running websites, web apps, dashboards, internal tools and online stores without writing code: you describe what you want to Claude, Codex or another AI agent, or use the built-in admin, and the database, admin panel, emails and publishing are included.",
 	audience: [
 		"Instagram and WhatsApp sellers who want a real store",
 		"D2C brand founders who are tired of percentage fees and app costs",

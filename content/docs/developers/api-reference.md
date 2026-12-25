@@ -2622,12 +2622,13 @@ Record the setup step the owner is on (products, payments, publish, first-order,
 
 `POST /api/v1/stores/{slug}/admin/automations` · full access key
 
-A rule: when an event happens (trigger), and every condition holds, run the actions. It only acts on events after it is made. Event data is as list_events returns it. Conditions: [{ field: "total", is: "gte", value: 1000000 }]; field is a path into the event data (customer.email), is is one of eq, ne, gt, gte, lt, lte, contains, in, exists; all must hold. Actions: { type: "op", name: "tag_orders", args: {...} } calls any operation that can be undone (not automations); { type: "webhook", url } posts the event to an https address; { type: "email_owner", subject, body } emails the store owner. {{field}} in args, subject and body is filled from the event. At most 5 actions (stops at the first failure), maxPerHour runs an hour (default 30), and an event the rule's own actions cause is not run again. Use test_automation to see what it would have done.
+A rule: when an event happens (trigger), and every condition holds, run the actions. Or on a clock: give schedule instead of trigger, e.g. { kind: "daily", at: "09:00" }, { kind: "weekly", days: ["fri"], at: "18:00" }, { kind: "monthly", day: 1, at: "10:00" } or { kind: "interval", minutes: 15 } (at least 5), in timezone (default Asia/Kolkata). A scheduled rule has no conditions, runs once if it was late (never a backlog), at most 10 per store, and {{scheduledFor}}, {{ranAt}} and {{store}} fill in its actions. test_automation lists its next five times. It only acts on events after it is made. Event data is as list_events returns it. Conditions: [{ field: "total", is: "gte", value: 1000000 }]; field is a path into the event data (customer.email), is is one of eq, ne, gt, gte, lt, lte, contains, in, exists; all must hold. Actions: { type: "op", name: "tag_orders", args: {...} } calls any operation that can be undone (not automations); { type: "webhook", url } posts the event to an https address; { type: "email_owner", subject, body } emails the store owner. {{field}} in args, subject and body is filled from the event. At most 5 actions (stops at the first failure), maxPerHour runs an hour (default 30), and an event the rule's own actions cause is not run again. Use test_automation to see what it would have done.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `name` (string, required)
-  - `trigger` (`order.created` or `order.paid` or `order.updated` or `order.cancelled` or `order.fulfilled` or `order.refunded` or `refund.created` or `refund.processed` or `refund.failed` or `return.requested` or `return.approved` or `return.rejected` or `return.refunded` or `dispute.created` or `dispute.updated` or `cart.abandoned` or `product.created` or `product.updated` or `product.deleted` or `inventory.low` or `inventory.out` or `inventory.adjusted` or `customer.created` or `customer.updated` or `entry.created` or `lead.created` or `member.created` or `newsletter.subscribed` or `release.live` or `release.failed` or `release.rolled_back` or `revision.created` or `email.bounced` or `email.sent` or `email.complained`, required): An event type, as in list_events
+  - `trigger` (`order.created` or `order.paid` or `order.updated` or `order.cancelled` or `order.fulfilled` or `order.refunded` or `refund.created` or `refund.processed` or `refund.failed` or `return.requested` or `return.approved` or `return.rejected` or `return.refunded` or `dispute.created` or `dispute.updated` or `cart.abandoned` or `product.created` or `product.updated` or `product.deleted` or `inventory.low` or `inventory.out` or `inventory.adjusted` or `customer.created` or `customer.updated` or `entry.created` or `lead.created` or `member.created` or `newsletter.subscribed` or `release.live` or `release.failed` or `release.rolled_back` or `revision.created` or `email.bounced` or `email.sent` or `email.complained`): An event type, as in list_events. Leave out when using schedule
+  - `schedule` (object): { kind: interval, minutes } | { kind: daily, at: HH:MM } | { kind: weekly, days: [0-6 or mon..sun], at } | { kind: monthly, day: 1-31, at }, plus optional timezone
   - `conditions` (array): [{ field, is, value }]
   - `actions` (array, required): [{ type, … }] as described above
   - `maxPerHour` (number): 1 to 120, default 30
@@ -2637,7 +2638,7 @@ A rule: when an event happens (trigger), and every condition holds, run the acti
 
 `GET /api/v1/stores/{slug}/admin/automations` · full access key
 
-Automation rules with whether they are on, when they last ran and how often today.
+Automation rules with whether they are on, when they last ran, how often today, and for scheduled rules the schedule and nextRunAt (unix seconds).
 
   - `slug` (string, in the path, required)
 

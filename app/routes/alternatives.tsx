@@ -10,7 +10,7 @@ import { companyPath } from "../../content/compare-hub";
 export const meta = (_: Route.MetaArgs) => [
 	{ title: `${site.name} alternatives: Shopify, Dukaan, WooCommerce and more compared | ${site.name}` },
 	{ name: "description", content: `How ${site.name} compares with Shopify, Dukaan, Instamojo, WooCommerce, Squarespace, Wix and other ecommerce platforms for Indian sellers: pricing, fees, payments, GST and SEO.` },
-	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/alternatives` },
+	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/alternatives/ecommerce` },
 ];
 
 // Ghost-style alternatives hub: overview table, honest "we're not the best fit if…" sections, and links to every vs page.

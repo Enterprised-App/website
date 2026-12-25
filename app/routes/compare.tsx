@@ -58,7 +58,7 @@ export default function Compare() {
 					</li>
 				))}
 			</ul>
-			<p className="mx-auto mt-4 max-w-[1200px] text-xs text-muted">Facts about other companies come from their own websites, checked on {COMPETITORS_CHECKED_ON}. Looking for a one-page summary? See <Link to="/alternatives" className="underline">{site.name} alternatives</Link>.</p>
+			<p className="mx-auto mt-4 max-w-[1200px] text-xs text-muted">Facts about other companies come from their own websites, checked on {COMPETITORS_CHECKED_ON}. Looking for a one-page summary? See <Link to="/alternatives/ecommerce" className="underline">{site.name} alternatives</Link>.</p>
 			<div className="mx-auto max-w-[1200px]"><PostCta>Try {site.name} free</PostCta></div>
 		</section>
 	);

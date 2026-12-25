@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "All 553 endpoints: the owner API, the public storefront API and the platform."
+description: "All 558 endpoints: the owner API, the public storefront API and the platform."
 ---
 
 _Last reviewed 2026-12-25_
 
-All 553 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 558 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
 
@@ -174,6 +174,23 @@ This month's use against the plan's allowance: requests that reached the store, 
 `GET /api/v1/stores/{slug}/admin/balance` · full access key
 
 The owner's account balance in US$ cents (balanceCents) and its last 20 entries. The balance pays for usage beyond the plan's allowance. Only the owner adds to it, in the dashboard.
+
+  - `slug` (string, in the path, required)
+
+### get_traffic
+
+`GET /api/v1/stores/{slug}/admin/usage/hourly` · full access key
+
+Requests, server errors (5xx) and API calls per hour for the last day (up to 168 hours), with totals, the error rate and any anomalies the platform flagged (an error rate of 20% or more, or a sudden jump in requests). Counted, not estimated; latency is not measured yet.
+
+  - `slug` (string, in the path, required)
+  - `hours` (number, query): How many hours back. Default 24, at most 168.
+
+### get_rate_limits
+
+`GET /api/v1/stores/{slug}/admin/usage/limits` · full access key
+
+The store's request limits per minute for each class (read: storefront reads; write: cart, checkout and forms; admin: API-key calls), what this minute has used, how many requests were refused today, and the busiest API keys. Over a limit, a call gets 429 with Retry-After; every response carries X-RateLimit-Limit, -Remaining and -Reset. Check this to back off before a limit.
 
   - `slug` (string, in the path, required)
 
@@ -3238,7 +3255,7 @@ What browsers reported the policy would block (or did): directive, blocked addre
 
 `POST /api/v1/stores/{slug}/admin/security/scan` · full access key
 
-Look for keys and tokens in the store's files and its last 200 webhook responses. A platform key found is frozen at once; every finding adds a notice. Findings keep a fingerprint and the place, never the secret. Pages, posts and other logs are not scanned yet.
+Look for keys and tokens in the store's files and its last 200 webhook responses. A platform key found is frozen at once; every finding adds a notice. Findings keep a fingerprint and the place, never the secret. Pages and posts are checked when saved (a secret in them refuses the save). Other logs are not scanned yet.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
@@ -3266,11 +3283,12 @@ Mark a finding resolved once the secret is removed and rotated.
 
 `POST /api/v1/stores/{slug}/admin/keys/{id}/rotate` · full access key
 
-Make a new key with the same access as a REST or CLI key. The new key is shown once. The old key keeps working until you delete it in Settings, so tools can switch first.
+Make a new key with the same access as a REST or CLI key. The new key is shown once, over the REST API or dashboard only: an MCP client sees it cut to its last 4 characters. The old key keeps working for the overlap (24 hours unless overlapHours says otherwise; 0 stops it now), so tools can switch first. Use dryRun to check first.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Key id from list_key_safety
+  - `overlapHours` (number): How long the old key keeps working: 0 to 720, default 24
 
 ### list_log_drains
 
@@ -3284,24 +3302,26 @@ Log drains: places the audit log is sent, with the last success, the last error 
 
 `POST /api/v1/stores/{slug}/admin/log-drains` · full access key
 
-Send the audit log (from now on, a batch a minute) to https JSON lines (signed with x-enterprised-signature; the signing secret is returned once), Splunk HEC or Datadog (give their token). https addresses only, no IP addresses. Up to 3. Only the audit log is sent so far; request logs and other sources are coming soon. IPs are already shortened to a prefix.
+Send the audit log (from now on, a batch a minute) to https JSON lines (signed with x-enterprised-signature; the signing secret is returned once), Splunk HEC or Datadog (give their token). https addresses only, no IP addresses. Up to 3. sources (default audit): audit (the hash-chained trail), security (security notices) and release (release.live, release.failed, release.rolled_back). Request logs, webhook deliveries, Elastic, Loki and S3/R2 are not available yet. Test-mode orders never reach a drain. IPs are already shortened to a prefix.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `kind` (`https` or `splunk` or `datadog`, required)
   - `url` (string, required): https:// address of the destination
   - `token` (string): Splunk HEC or Datadog API token (not needed for https)
+  - `sources` (array): What to send; default ["audit"]
 
 ### set_log_drain
 
 `PATCH /api/v1/stores/{slug}/admin/log-drains/{id}` · full access key
 
-Turn a drain on or off. Turning it on clears its failure count.
+Turn a drain on or off (turning it on clears its failure count) and/or change its sources. A source added now sends from now on, not the past.
 
   - `dryRun` (boolean, query)
   - `slug` (string, in the path, required)
   - `id` (string, in the path, required): Id from list_log_drains
-  - `active` (boolean, required)
+  - `active` (boolean)
+  - `sources` (array)
 
 ### delete_log_drain
 
@@ -4788,6 +4808,26 @@ Turn test mode on or off. Turning it OFF makes the store take real payments: it 
   - `enabled` (boolean, required): true for test mode, false for live
   - `confirmLive` (boolean): Required as true when enabled is false
 
+## Data health
+
+### get_data_health
+
+`GET /api/v1/stores/{slug}/admin/data-health` · full access key
+
+Problems the nightly data checks found in this store (order totals, stock, refunds, rows pointing at the wrong store), in plain language with example ids, and when it last ran. Practice orders are left out. Nothing is fixed automatically.
+
+  - `slug` (string, in the path, required)
+
+### run_data_check
+
+`POST /api/v1/stores/{slug}/admin/data-health/run` · full access key
+
+Check this store's data now: every check, or one. Updates get_data_health. Reads only; changes nothing.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `check` (`order.total` or `order.lines` or `order.negative` or `order.paid_no_time` or `order.unpaid_with_payment` or `order.over_refunded` or `refund.over_captured` or `order.no_lines` or `stock.negative` or `stock.ledger` or `fulfilment.over_ordered` or `refund.orphan` or `fulfilment.orphan` or `refund.cross_store` or `fulfilment.cross_store` or `orderEvent.cross_store` or `order.cross_store_customer`): One check id. Leave out to run all.
+
 ## Storefront (public)
 
 ### GET /
@@ -5710,6 +5750,12 @@ OAuth: server metadata.
 `POST /oauth/register`
 
 OAuth: register a client.
+
+### POST /internal/secret-scanning/report
+
+`POST /internal/secret-scanning/report`
+
+GitHub secret scanning partner reports: a signed list of tokens found in public repositories. A platform key in it is frozen and its owner told. Needs GitHub's signature; not for other callers.
 
 ### POST /oauth/token
 

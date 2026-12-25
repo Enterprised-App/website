@@ -60,6 +60,8 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `get_sales` · `GET /sales`: Paid orders, revenue after refunds (paise), customers, a daily revenue series, and prepaid and cash on delivery apart (with what is still to be collected). Input: period?.
 - `get_usage` · `GET /usage`: This month's use against the plan's allowance: requests that reached the store, AI chat tokens and emails sent (used), and what the plan includes (included). Requests lag by up to a minute.
 - `get_balance` · `GET /balance`: The owner's account balance in US$ cents (balanceCents) and its last 20 entries. The balance pays for usage beyond the plan's allowance. Only the owner adds to it, in the dashboard.
+- `get_traffic` · `GET /usage/hourly`: Requests, server errors (5xx) and API calls per hour for the last day (up to 168 hours), with totals, the error rate and any anomalies the platform flagged (an error rate of 20% or more, or a sudden jump in requests). Counted, not estimated; latency is not measured yet. Input: hours?.
+- `get_rate_limits` · `GET /usage/limits`: The store's request limits per minute for each class (read: storefront reads; write: cart, checkout and forms; admin: API-key calls), what this minute has used, how many requests were refused today, and the busiest API keys. Over a limit, a call gets 429 with Retry-After; every response carries X-RateLimit-Limit, -Remaining and -Reset. Check this to back off before a limit.
 - `get_dashboard` · `GET /dashboard`: The dashboard as data: the store's widgets (stat, chart, top-products, recent-orders and the data-* ones) each with its computed value, daily series or rows, as the admin shows them. Money is in minor units of the store's currency. Setup widgets are left out.
 
 ### Reports
@@ -416,13 +418,13 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `get_csp_settings` · `GET /security/csp`: The Content Security Policy of the store's pages: mode (report: only reports violations, the default; enforce: the browser blocks them; off) and the extra hosts allowed for scripts, frames and connections. The store's own host, its payment provider and Turnstile are always allowed. Every page also gets nosniff, a referrer policy, a permissions policy and HSTS.
 - `set_csp_settings` · `PUT /security/csp`: Change the policy mode and/or the extra hosts (https://host, no path; replaces the list). Start in report, read list_csp_reports, then enforce: enforcing can block a third-party script the page needs. Input: mode?, hosts?.
 - `list_csp_reports` · `GET /security/csp/reports`: What browsers reported the policy would block (or did): directive, blocked address, page and how many times.
-- `scan_for_secrets` · `POST /security/scan`: Look for keys and tokens in the store's files and its last 200 webhook responses. A platform key found is frozen at once; every finding adds a notice. Findings keep a fingerprint and the place, never the secret. Pages, posts and other logs are not scanned yet.
+- `scan_for_secrets` · `POST /security/scan`: Look for keys and tokens in the store's files and its last 200 webhook responses. A platform key found is frozen at once; every finding adds a notice. Findings keep a fingerprint and the place, never the secret. Pages and posts are checked when saved (a secret in them refuses the save). Other logs are not scanned yet.
 - `list_secret_findings` · `GET /security/findings`: Secrets found by scan_for_secrets: kind, where (file:line), status. Input: status?.
 - `resolve_secret_finding` · `POST /security/findings/{id}/resolve`: Mark a finding resolved once the secret is removed and rotated. Input: id.
-- `rotate_key` · `POST /keys/{id}/rotate`: Make a new key with the same access as a REST or CLI key. The new key is shown once. The old key keeps working until you delete it in Settings, so tools can switch first. Input: id.
+- `rotate_key` · `POST /keys/{id}/rotate`: Make a new key with the same access as a REST or CLI key. The new key is shown once, over the REST API or dashboard only: an MCP client sees it cut to its last 4 characters. The old key keeps working for the overlap (24 hours unless overlapHours says otherwise; 0 stops it now), so tools can switch first. Use dryRun to check first. Input: id, overlapHours?.
 - `list_log_drains` · `GET /log-drains`: Log drains: places the audit log is sent, with the last success, the last error and failures in a row. A drain pauses itself after 5 failures in a row.
-- `create_log_drain` · `POST /log-drains`: Send the audit log (from now on, a batch a minute) to https JSON lines (signed with x-enterprised-signature; the signing secret is returned once), Splunk HEC or Datadog (give their token). https addresses only, no IP addresses. Up to 3. Only the audit log is sent so far; request logs and other sources are coming soon. IPs are already shortened to a prefix. Input: kind, url, token?.
-- `set_log_drain` · `PATCH /log-drains/{id}`: Turn a drain on or off. Turning it on clears its failure count. Input: id, active.
+- `create_log_drain` · `POST /log-drains`: Send the audit log (from now on, a batch a minute) to https JSON lines (signed with x-enterprised-signature; the signing secret is returned once), Splunk HEC or Datadog (give their token). https addresses only, no IP addresses. Up to 3. sources (default audit): audit (the hash-chained trail), security (security notices) and release (release.live, release.failed, release.rolled_back). Request logs, webhook deliveries, Elastic, Loki and S3/R2 are not available yet. Test-mode orders never reach a drain. IPs are already shortened to a prefix. Input: kind, url, token?, sources?.
+- `set_log_drain` · `PATCH /log-drains/{id}`: Turn a drain on or off (turning it on clears its failure count) and/or change its sources. A source added now sends from now on, not the past. Input: id, active?, sources?.
 - `delete_log_drain` ⚠️ confirm · `DELETE /log-drains/{id}`: Remove a drain and its delivery list. Nothing already sent is recalled. Input: id.
 - `test_log_drain` · `POST /log-drains/{id}/test`: Send one test line now and report what the destination answered. Input: id.
 - `list_log_drain_deliveries` · `GET /log-drains/{id}/deliveries`: The last 50 batches of a drain: when, how many lines, the status and any error. Input: id.
@@ -620,6 +622,11 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `get_test_mode` · `GET /settings/test-mode`: Whether the store is in test mode (checkout places practice orders: no payment, no stock change, no emails or webhooks, left out of reports) and the go-live checklist.
 - `set_test_mode` · `PUT /settings/test-mode`: Turn test mode on or off. Turning it OFF makes the store take real payments: it needs confirmLive: true and a ready go-live checklist (live payment keys, a shipping rate and a placed test order). Both directions are recorded in the audit log. Input: enabled, confirmLive?.
 
+### Data health
+
+- `get_data_health` · `GET /data-health`: Problems the nightly data checks found in this store (order totals, stock, refunds, rows pointing at the wrong store), in plain language with example ids, and when it last ran. Practice orders are left out. Nothing is fixed automatically.
+- `run_data_check` · `POST /data-health/run`: Check this store's data now: every check, or one. Updates get_data_health. Reads only; changes nothing. Input: check?.
+
 ## Public storefront endpoints
 
 No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
@@ -740,6 +747,7 @@ No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 - `GET /.well-known/oauth-protected-resource/mcp`: OAuth: protected resource metadata for /mcp.
 - `GET /.well-known/oauth-authorization-server`: OAuth: server metadata.
 - `POST /oauth/register`: OAuth: register a client.
+- `POST /internal/secret-scanning/report`: GitHub secret scanning partner reports: a signed list of tokens found in public repositories. A platform key in it is frozen and its owner told. Needs GitHub's signature; not for other callers.
 - `POST /oauth/token`: OAuth: exchange or refresh a token.
 - `POST /oauth/device`: The developer CLI: start a device-code login. Returns a code for the owner to approve at /cli/authorize.
 - `POST /oauth/device/token`: The developer CLI: collect the store keys once the owner approved (400 authorization_pending until then).

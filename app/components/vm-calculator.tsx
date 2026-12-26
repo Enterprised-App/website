@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { bareMetal, BARE_METAL_FROM_USD, families, HOURS_PER_MONTH, usdMoney, VM_PRICES_CHECKED_ON, VM_REGION, vms } from "../config/vms";
+import { bareMetal, BARE_METAL_FROM_USD, cheapest, families, HOURS_PER_MONTH, stopOf, usdMoney, VM_PRICES_CHECKED_ON, VM_REGION } from "../config/vms";
 import { GST_PERCENT } from "../config/plans";
 import { FX, useCurrency } from "../lib/currency";
 import { Button } from "./ui";
@@ -7,7 +7,7 @@ import { Button } from "./ui";
 /** AWS prices are in dollars. Visitors in India see rupees at the site's rate (like the rest of this page, with GST on top); everyone else sees dollars. */
 function useVmMoney() {
 	const { cur } = useCurrency();
-	return (usd: number, digits = 2) => cur === "INR" ? `₹${(usd * FX.USD.rate).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : usdMoney(usd, digits);
+	return (usd: number, digits = 2) => cur === "INR" ? `₹${(usd * FX.USD.rate).toLocaleString("en-IN", { minimumFractionDigits: usd * FX.USD.rate < 1 ? 4 : 2, maximumFractionDigits: usd * FX.USD.rate < 1 ? 4 : 2 })}` : usdMoney(usd, digits);
 }
 
 const TAX = `Amounts exclude GST; Indian bills add ${GST_PERCENT}%, and rupees are worked out at ₹${FX.USD.rate} to the dollar. Storage and data transfer are not in these prices: tell us what you need when you ask.`;
@@ -20,8 +20,8 @@ const pill = (on: boolean) => `cursor-pointer rounded-full border px-4 py-1.5 te
 export function VmCalculator() {
 	const money = useVmMoney();
 	const { cur } = useCurrency();
-	const [f, setF] = useState(0), [i, setI] = useState(1), [count, setCount] = useState(1);
-	const list = families[f].vms, vm = list[i];
+	const [f, setF] = useState(2), [i, setI] = useState(1), [count, setCount] = useState(1);
+	const list = families[f].vms, vm = list[Math.min(i, list.length - 1)];
 	const month = vm.perHour * HOURS_PER_MONTH * count;
 	return (
 		<section id="virtual-machines" aria-labelledby="vm-h" className="scroll-mt-24">
@@ -29,14 +29,13 @@ export function VmCalculator() {
 			<p className="mt-2 max-w-2xl text-muted">Serverless is the default, and it suits most projects. If your backend needs a server that stays on, 24 hours a day, ask for a virtual machine. They are for backends, not for your website's pages. Available on request.</p>
 			<div className="mt-4 rounded-card border border-line bg-white p-5 md:p-6">
 				<div role="group" aria-label="Type of server" className="flex flex-wrap gap-2">
-					{families.map((x, n) => <button key={x.id} type="button" aria-pressed={n === f} onClick={() => setF(n)} className={pill(n === f)}>{x.label}</button>)}
+					{families.map((x, n) => <button key={x.id} type="button" aria-pressed={n === f} onClick={() => { setF(n); setI((v) => Math.min(v, families[n].vms.length - 1)); }} className={pill(n === f)}>{x.label}</button>)}
 				</div>
 				<p className="mt-2 text-sm text-muted">{families[f].note}</p>
 
-				<label htmlFor="vm-size" className="mt-5 block text-sm font-medium">Size: {vm.vcpu} vCPU, {vm.ramGb} GB memory</label>
-				<input id="vm-size" type="range" min={0} max={list.length - 1} step={1} value={i} onChange={(e) => setI(+e.target.value)} className="mt-3 block w-full cursor-pointer accent-brand" aria-valuetext={`${vm.vcpu} vCPU, ${vm.ramGb} GB memory`} />
-				<div aria-hidden className="mt-1 flex justify-between text-xs text-muted tabular">{vms.map((v, n) => <span key={v.vcpu} className={n === i ? "font-medium text-ink" : ""}>{v.vcpu}</span>)}</div>
-				<p aria-hidden className="mt-0.5 text-xs text-muted">vCPU</p>
+				<label htmlFor="vm-size" className="mt-5 block text-sm font-medium">Size: {vm.vcpu} vCPU, {vm.ramGb} GB memory{vm.gpu ? `, ${vm.gpu} GPU` : ""}</label>
+				<input id="vm-size" type="range" min={0} max={list.length - 1} step={1} value={list.indexOf(vm)} onChange={(e) => setI(+e.target.value)} className="mt-3 block w-full cursor-pointer accent-brand" aria-valuetext={`${vm.vcpu} vCPU, ${vm.ramGb} GB memory${vm.gpu ? `, ${vm.gpu} GPU` : ""}`} />
+				<div aria-hidden className="mt-1 flex justify-between text-xs text-muted tabular">{list.map((v) => <span key={v.name} className={v === vm ? "font-medium text-ink" : ""}>{stopOf(v.name)}</span>)}</div>
 
 				<div className="mt-5 flex items-center gap-3">
 					<label htmlFor="vm-count" className="text-sm font-medium">Servers</label>
@@ -73,7 +72,7 @@ export function VmCalculator() {
 /** A short card for the landing page and the store plans tab. */
 export function VmCard({ href = "/pricing#virtual-machines", onClick }: { href?: string; onClick?: () => void }) {
 	const money = useVmMoney();
-	const from = vms[0];
+	const from = cheapest;
 	return (
 		<div className="flex flex-col items-start gap-2 rounded-card bg-surface p-6 md:p-8">
 			<span className="text-sm text-muted">For backends · available on request</span>

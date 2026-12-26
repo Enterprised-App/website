@@ -61,7 +61,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 	const url = new URL(request.url);
 	switch (url.pathname) {
 		case "/.well-known/api-catalog":
-			return json("application/linkset+json", { linkset: [{ anchor: MCP_URL, "service-doc": [{ href: MCP_DOCS, type: "text/html" }] }] });
+			return json("application/linkset+json", { linkset: [{ anchor: MCP_URL, "service-doc": [{ href: MCP_DOCS, type: "text/html" }] }, { anchor: "https://app.enterprised.app/api/v1", "service-desc": [{ href: "https://app.enterprised.app/api/v1/openapi.json", type: "application/json" }], "service-doc": [{ href: "https://docs.enterprised.app/docs/developers/api-reference", type: "text/html" }] }] });
 		case "/.well-known/mcp/server-card.json":
 			return json("application/json", {
 				serverInfo: { name: "enterprised", title: site.name, version: "1.0.0" },

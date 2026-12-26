@@ -794,7 +794,7 @@ export function AgentStack({ letters = true, prompt = false }: { letters?: boole
 	return (
 		<section className={`relative ${prompt ? "xl:overflow-x-visible " : ""}overflow-x-clip px-4 pt-4 pb-10 select-none md:pt-6 md:pb-14`}>
 			<div className="relative">
-				<h2 className="sr-only">Your web app and dashboard, made by agents</h2>
+				<p className="sr-only">Your web app and dashboard, made by agents</p>
 				<div className="relative mx-auto max-w-[800px]">
 					{prompt && <PromptFace x={(PROMPT_AT[0] + 440) / 1790} y={(PROMPT_AT[1] + 835) / 1125} />}
 					<svg ref={rack} viewBox="-440 -835 1790 1125" className="block w-full overflow-visible" onPointerMove={extra.onPointerMove} onPointerUp={extra.onPointerUp} onPointerCancel={extra.onPointerUp} role="group" aria-label="A NAS drive with a bay for your online store, blog, enquiries, payments and analytics, cabled to your domain names, payment gateways and agents">

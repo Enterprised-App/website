@@ -102,6 +102,12 @@ app.post("/api/form", async (c) => {
 const MARKDOWN_PAGES: Record<string, string> = { "/": "/index.md", "/about": "/about.md" };
 const LINKS = '</.well-known/api-catalog>; rel="api-catalog", <https://docs.enterprised.app/docs/developers/mcp-server>; rel="service-doc", </llms.txt>; rel="describedby"; type="text/plain"';
 
+// The owner API's OpenAPI spec, served here too so agents that look for /openapi.json on this domain find it. The spec itself lives on the app.
+app.get("/openapi.json", async () => {
+	const res = await fetch("https://app.enterprised.app/api/v1/openapi.json", { cf: { cacheTtl: 3600, cacheEverything: true } });
+	return new Response(res.body, { status: res.status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
+});
+
 app.get("*", async (c, next) => {
 	const { pathname } = new URL(c.req.url);
 	const md = MARKDOWN_PAGES[pathname];
@@ -111,6 +117,12 @@ app.get("*", async (c, next) => {
 		return new Response(text, { status: res.status, headers: { "content-type": "text/markdown; charset=utf-8", vary: "Accept", "x-markdown-tokens": String(Math.ceil(text.length / 4)), link: LINKS } });
 	}
 	await next();
+	// A missing page asked for as Markdown gets a short Markdown explanation, still with status 404.
+	if (c.res.status === 404 && /text\/markdown/.test(c.req.header("accept") ?? "") && !/^text\/html/.test(c.req.header("accept") ?? "")) {
+		const origin = new URL(c.req.url).origin;
+		c.res = new Response(`# 404: page not found\n\nThere is nothing at \`${pathname}\` on Enterprised. Try the [home page](${origin}/), the [docs](https://docs.enterprised.app/docs), the [sitemap](${origin}/sitemap.xml) or [llms.txt](${origin}/llms.txt).\n`, { status: 404, headers: { "content-type": "text/markdown; charset=utf-8", vary: "Accept", link: LINKS } });
+		return;
+	}
 	if (c.res.headers.get("content-type")?.startsWith("text/html")) { c.res.headers.append("Link", LINKS); c.res.headers.append("Vary", "Accept"); }
 });
 

@@ -11,6 +11,8 @@ export const site = {
 	legalName: "Gray Cup Enterprises Private Limited",
 	gstin: "07AAMCG4985H1Z2",
 	address: "4th Floor, 13/29 E-Block, Harsha Bhawan, Middle Circle, Connaught Place, New Delhi, Delhi 110001",
+	// The same address, split for structured data. Keep the two in step.
+	addressLd: { "@type": "PostalAddress", streetAddress: "4th Floor, 13/29 E-Block, Harsha Bhawan, Middle Circle, Connaught Place", addressLocality: "New Delhi", addressRegion: "Delhi", postalCode: "110001", addressCountry: "IN" },
 	supportEmail: "support@example.com", // [CONFIRM]
 };
 

@@ -9,6 +9,7 @@ import { AgentSetup } from "../components/agent-setup";
 import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
 import { HeroBuild } from "../components/hero-build";
 import { DashboardShowcase } from "../components/dashboard-showcase";
+import { Faces } from "../components/faces";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd, appLd, orgLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -126,6 +127,7 @@ export default function Home() {
 				</div>
 			</Section>
 
+			<Faces />
 			</div>
 		</>
 	);

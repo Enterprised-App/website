@@ -349,3 +349,11 @@ img, svg { -webkit-user-drag: none; user-select: none; }
 .showcase-flash { animation: showcase-flash 1.6s ease-out; }
 .showcase-in { animation: showcase-in .5s ease-out both; }
 .showcase-dot { animation: showcase-dots 1s infinite; }
+
+/* Faces above the footer: a slow sway, 9s a loop, no bounce (DESIGN.md, Motion). Reduced motion is handled by the rule above. */
+.face { transform-origin: 50% 100%; animation: face-sway 9s ease-in-out infinite; }
+@keyframes face-sway {
+	0%, 100% { rotate: -3deg; margin-bottom: 0; }
+	50% { rotate: 3deg; margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .face { animation: none; } }

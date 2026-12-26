@@ -18,10 +18,13 @@ export const families = [
 ] as const;
 export const vms = families[0].vms;
 
+/** The smallest bare metal servers start at this many US dollars a month. Specs are on request. */
+export const BARE_METAL_FROM_USD = 5;
+
 /** A whole physical server, on demand. */
 export const bareMetal: Vm[] = [
-	{ name: "m7i.metal-24xl", vcpu: 96, ramGb: 384, perHour: 5.0904 },
-	{ name: "m7i.metal-48xl", vcpu: 192, ramGb: 768, perHour: 10.1808 },
+	{ name: "Large", vcpu: 96, ramGb: 384, perHour: 5.0904 },
+	{ name: "Extra large", vcpu: 192, ramGb: 768, perHour: 10.1808 },
 ];
 
 export const usdMoney = (v: number, digits = 2) => `$${v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;

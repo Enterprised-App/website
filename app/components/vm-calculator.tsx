@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { bareMetal, families, HOURS_PER_MONTH, usdMoney, VM_PRICES_CHECKED_ON, VM_REGION, vms } from "../config/vms";
+import { bareMetal, BARE_METAL_FROM_USD, families, HOURS_PER_MONTH, usdMoney, VM_PRICES_CHECKED_ON, VM_REGION, vms } from "../config/vms";
 import { GST_PERCENT } from "../config/plans";
 import { FX, useCurrency } from "../lib/currency";
 import { Button } from "./ui";
@@ -10,7 +10,9 @@ function useVmMoney() {
 	return (usd: number, digits = 2) => cur === "INR" ? `₹${(usd * FX.USD.rate).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : usdMoney(usd, digits);
 }
 
-const BASIS = `Priced at AWS's own on-demand rate for Linux in ${VM_REGION}, checked ${VM_PRICES_CHECKED_ON}. Amounts exclude GST; Indian bills add ${GST_PERCENT}%, and rupees are worked out at ₹${FX.USD.rate} to the dollar. Storage and data transfer are not in these prices: tell us what you need when you ask.`;
+const TAX = `Amounts exclude GST; Indian bills add ${GST_PERCENT}%, and rupees are worked out at ₹${FX.USD.rate} to the dollar. Storage and data transfer are not in these prices: tell us what you need when you ask.`;
+const BASIS = `Virtual machines are priced at AWS's own on-demand rate for Linux in ${VM_REGION}, checked ${VM_PRICES_CHECKED_ON}. ${TAX}`;
+const BARE_BASIS = `On-demand servers are priced by the hour, and a month is ${HOURS_PER_MONTH} hours. ${TAX}`;
 
 const pill = (on: boolean) => `cursor-pointer rounded-full border px-4 py-1.5 text-sm transition-colors ${on ? "border-ink bg-ink text-white" : "border-line bg-white text-muted hover:text-ink"}`;
 
@@ -50,18 +52,19 @@ export function VmCalculator() {
 					<div><p className="text-sm text-muted">Per hour{count > 1 ? `, for ${count} servers` : ""}</p><p className="text-4xl font-medium tabular">{money(vm.perHour * count, 4)}</p></div>
 				</div>
 				<p className="mt-4 text-sm text-muted">{count > 1 ? `${money(vm.perHour * HOURS_PER_MONTH)} a month each. ` : ""}A month is {HOURS_PER_MONTH} hours. {cur === "INR" ? `Plus ${GST_PERCENT}% GST. ` : ""}AWS size {vm.name}.</p>
+				<p className="mt-3 text-sm text-muted">{BASIS}</p>
 				<div className="mt-4"><Button href="/contact">Ask for a virtual machine</Button></div>
 			</div>
 
 			<h3 className="mt-8 text-xl font-medium">Bare metal, on demand</h3>
-			<p className="mt-2 max-w-2xl text-muted">Need a whole physical server to yourself? We can set one up on demand.</p>
+			<p className="mt-2 max-w-2xl text-muted">Need a whole physical server to yourself? We can set one up on demand, from small servers at {money(BARE_METAL_FROM_USD)} a month to very large ones.</p>
 			<div className="mt-3 overflow-x-auto rounded-card border border-line bg-white">
 				<table className="w-full min-w-[520px] border-collapse text-left text-sm sm:text-base">
 					<thead className="bg-surface"><tr>{["Server", "vCPU", "Memory", "Per hour", "Per month"].map((h) => <th key={h} className="border-b border-line px-4 py-3 font-medium">{h}</th>)}</tr></thead>
-					<tbody>{bareMetal.map((b) => <tr key={b.name}><th className="border-b border-line px-4 py-3 font-medium">{b.name}</th><td className="border-b border-line px-4 py-3 tabular">{b.vcpu}</td><td className="border-b border-line px-4 py-3 tabular">{b.ramGb} GB</td><td className="border-b border-line px-4 py-3 tabular">{money(b.perHour)}</td><td className="border-b border-line px-4 py-3 tabular">{money(b.perHour * HOURS_PER_MONTH)}</td></tr>)}</tbody>
+					<tbody><tr><th className="border-b border-line px-4 py-3 font-medium">Starter</th><td className="border-b border-line px-4 py-3 text-muted" colSpan={2}>Ask us for the current options</td><td className="border-b border-line px-4 py-3 text-muted">Monthly</td><td className="border-b border-line px-4 py-3 tabular">From {money(BARE_METAL_FROM_USD)}</td></tr>{bareMetal.map((b) => <tr key={b.name}><th className="border-b border-line px-4 py-3 font-medium">{b.name}</th><td className="border-b border-line px-4 py-3 tabular">{b.vcpu}</td><td className="border-b border-line px-4 py-3 tabular">{b.ramGb} GB</td><td className="border-b border-line px-4 py-3 tabular">{money(b.perHour)}</td><td className="border-b border-line px-4 py-3 tabular">{money(b.perHour * HOURS_PER_MONTH)}</td></tr>)}</tbody>
 				</table>
 			</div>
-			<p className="mt-2 text-sm text-muted">{BASIS}</p>
+			<p className="mt-2 text-sm text-muted">{BARE_BASIS}</p>
 			<div className="mt-4"><Button href="/contact">Ask for a bare metal server</Button></div>
 		</section>
 	);
@@ -75,7 +78,7 @@ export function VmCard({ href = "/pricing#virtual-machines", onClick }: { href?:
 		<div className="flex flex-col items-start gap-2 rounded-card bg-surface p-6 md:p-8">
 			<span className="text-sm text-muted">For backends · available on request</span>
 			<h3 className="text-[22px] font-medium">Want a server that stays on, instead of serverless?</h3>
-			<p className="max-w-2xl text-muted">Ask for a virtual machine that runs 24/7, or a whole bare metal server on demand. Priced at AWS's own rate: from {money(from.perHour * HOURS_PER_MONTH)} a month for {from.vcpu} vCPU and {from.ramGb} GB, with a calculator on the pricing page to work out your size.</p>
+			<p className="max-w-2xl text-muted">Ask for a virtual machine that runs 24/7, priced at AWS's own rate: from {money(from.perHour * HOURS_PER_MONTH)} a month for {from.vcpu} vCPU and {from.ramGb} GB, with a calculator on the pricing page to work out your size. Or ask for a bare metal server, from {money(BARE_METAL_FROM_USD)} a month.</p>
 			<div className="pt-3">{onClick ? <button type="button" onClick={onClick} className="btn btn-dark cursor-pointer">Work out the price</button> : <Button href={href}>Work out the price</Button>}</div>
 		</div>
 	);

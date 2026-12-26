@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LINES } from "./blueprint-letters";
 import { PREFIX, WORDS } from "./hero-words";
+import { PromptFace } from "./faces";
 
 const PURPLE = "#5b1cf0", GREEN = "#3fd06b", CYAN = "#3cc4ee", YELLOW = "#f2b522", PINK = "#ee3a78";
 const PALETTE = [PURPLE, GREEN, CYAN, YELLOW, PINK];
@@ -606,6 +607,22 @@ function playPress() {
 	noise(now + 0.11, 0.012, 0.7, 3400);
 }
 
+// The prompt face at the top right is plugged into the top of the cabinet: up, along the case, then down and right to the face.
+const PROMPT_COLOR = "#ff5000";
+const PROMPT_WIRE: Pt[] = [nas(NW - 90, 160, NH), nas(NW - 90, 160, 400), nas(838, 160, 400), nas(838, -576, 400)];
+/** Where the face sits, in the drawing's own units. */
+export const PROMPT_AT = PROMPT_WIRE[3];
+function PromptWire() {
+	const points = poly(...PROMPT_WIRE), [px, py] = PROMPT_WIRE[0];
+	return (
+		<g fill="none" strokeLinecap="round" strokeLinejoin="round" className="max-md:hidden" aria-hidden>
+			<polyline points={points} stroke={PROMPT_COLOR} strokeWidth="6" />
+			<polyline points={points} stroke="#fff" strokeWidth="2" strokeDasharray="6 18" className="stack-flow" />
+			<circle cx={px} cy={py} r="10" style={{ fill: tint(PROMPT_COLOR, 35) }} stroke={PROMPT_COLOR} strokeWidth="3" />
+		</g>
+	);
+}
+
 /** The cables, painted before the drives so a drive pulled out passes over them. */
 function Cables({ shocks }: { shocks: number[] }) {
 	return (
@@ -769,21 +786,23 @@ function useNewDrive(rack: React.RefObject<SVGSVGElement | null>, open: boolean,
 	return { node, behind, target: busy, onPointerMove, onPointerUp };
 }
 
-export function AgentStack({ letters = true }: { letters?: boolean } = {}) {
+export function AgentStack({ letters = true, prompt = false }: { letters?: boolean; prompt?: boolean } = {}) {
 	const { rack, open, active, setActive, hover, handle, paused } = useRack(1, () => 14, 240);
 	const extra = useNewDrive(rack, open, setActive);
 	// Presses so far, per key. A new number restarts that cable's shock.
 	const [shocks, setShocks] = useState(KEYS.map(() => 0));
 	return (
-		<section className="relative overflow-x-clip px-4 pt-4 pb-10 select-none md:pt-6 md:pb-14">
+		<section className={`relative ${prompt ? "xl:overflow-x-visible " : ""}overflow-x-clip px-4 pt-4 pb-10 select-none md:pt-6 md:pb-14`}>
 			<div className="relative">
 				<h2 className="sr-only">Your web app and dashboard, made by agents</h2>
-				<div className="mx-auto max-w-[800px]">
+				<div className="relative mx-auto max-w-[800px]">
+					{prompt && <PromptFace x={(PROMPT_AT[0] + 440) / 1790} y={(PROMPT_AT[1] + 835) / 1125} />}
 					<svg ref={rack} viewBox="-440 -835 1790 1125" className="block w-full overflow-visible" onPointerMove={extra.onPointerMove} onPointerUp={extra.onPointerUp} onPointerCancel={extra.onPointerUp} role="group" aria-label="A NAS drive with a bay for your online store, blog, enquiries, payments and analytics, cabled to your domain names, payment gateways and agents">
 							<NasCase target={extra.target} />
 							<BayClip bay={NEW_BAY} />
 							{/* seated, the new drive is drawn first: every other drive is in front of it */}
 							<Cables shocks={shocks} />
+							{prompt && <PromptWire />}
 							<g ref={extra.behind} />
 						{/* right to left, so a drive covers the one behind it; the online store sits in the first bay */}
 						{DRAWERS.map(({ label, color }, i) => {

@@ -9,7 +9,7 @@ import { AgentSetup } from "../components/agent-setup";
 import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
 import { HeroBuild } from "../components/hero-build";
 import { DashboardShowcase } from "../components/dashboard-showcase";
-import { CornerFaces, Faces, PromptFace, SideFaces } from "../components/faces";
+import { CornerFaces, Faces, SideFaces } from "../components/faces";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd, appLd, orgLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -57,8 +57,7 @@ export default function Home() {
 			{/* the cabinet drawing leads the page, above the heading */}
 			<div className="relative mx-auto mt-4 w-full max-w-[900px] md:mt-8">
 				<div className="md:hidden"><Rail /></div>
-				<AgentStack letters={false} />
-				<PromptFace />
+				<AgentStack letters={false} prompt />
 			</div>
 			<section className="wrap relative mt-4 text-center md:mt-10">
 				<SideFaces />

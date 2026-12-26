@@ -49,7 +49,7 @@ const TALK: [string, string][] = [
 ];
 
 /** A face sending prompts and getting replies, top right of the drawing. A fixed box, so the page never moves. */
-export function PromptFace() {
+export function PromptFace({ x, y }: { x: number; y: number }) {
 	const [i, setI] = useState(0), [typed, setTyped] = useState(TALK[0][0].length), [replied, setReplied] = useState(true);
 	useEffect(() => {
 		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -63,12 +63,12 @@ export function PromptFace() {
 		return () => clearTimeout(t);
 	}, []);
 	return (
-		<div aria-hidden className="pointer-events-none absolute right-2 top-2 hidden h-[132px] w-[270px] md:block lg:right-4">
-			<div className="flex items-start justify-end gap-2">
-				<div className="max-w-[210px] rounded-2xl bg-brand px-3.5 py-2 text-[13px] leading-snug text-white">{TALK[i][0].slice(0, typed) || "\u00a0"}</div>
-				<img {...sway(2, 2)} className="face size-9 shrink-0 rounded-full" />
+		<div aria-hidden className="pointer-events-none absolute hidden size-9 -translate-x-1/2 -translate-y-1/2 md:block" style={{ left: `${x * 100}%`, top: `${y * 100}%` }}>
+			<img {...sway(2, 2)} className="face size-9 rounded-full" />
+			<div className="absolute left-full top-1/2 ml-3 hidden w-[190px] -translate-y-1/2 flex-col items-start gap-2 xl:flex">
+				<div className="max-w-full rounded-2xl bg-brand px-3.5 py-2 text-[13px] leading-snug text-white">{TALK[i][0].slice(0, typed) || "\u00a0"}</div>
+				<div className={`max-w-full rounded-2xl bg-white px-3.5 py-2 text-[13px] leading-snug text-ink ring-1 ring-black/5 transition-opacity duration-500 ${replied ? "opacity-100" : "opacity-0"}`}>{TALK[i][1]}</div>
 			</div>
-			<div className={`mt-2 w-fit max-w-[220px] rounded-2xl bg-white px-3.5 py-2 text-[13px] leading-snug text-ink ring-1 ring-black/5 transition-opacity duration-500 ${replied ? "opacity-100" : "opacity-0"}`}>{TALK[i][1]}</div>
 		</div>
 	);
 }

@@ -45,7 +45,7 @@ export const en = {
 		{ q: "Can I sell in person?", a: "Yes, on Growth and Scale. In-person sales (POS) include 2 locations; each extra location is ₹1,500 a month." },
 		{ q: "Do you charge GST?", a: "Yes. Prices on this page exclude 18% GST, which is added at checkout. You get a GST invoice for your subscription." },
 		{ q: "Do you take a cut of my sales?", a: "No. We charge per order through your plan, never a percentage of the order value, and there is no setup fee. Customers pay into your own Razorpay or Cashfree account, which charges its own fee." },
-		{ q: "What are your refund terms?", a: "[CONFIRM REFUND TERMS] See the full terms on the refunds page." },
+		{ q: "What are your refund terms?", a: "You can get a refund of a paid plan within 3 days of paying, if you have used no more than 5% of the compute. After 3 days, or beyond 5%, we do not refund the fee. The Free plan costs nothing, so there is nothing to refund. See the full terms on the refunds page." },
 	],
 	migrateSteps: [["Export", "Export your data from Shopify, or give us read access."], ["Import", "Run the importer. We bring products, customers and orders across."], ["Preview", "Check the new store on a preview link. Nothing changes for your customers yet."], ["Switch DNS", "Point your domain to the new store when you are ready. Old URLs redirect."]],
 	migrateMoves: [["Products and variants", "Moves"], ["Collections", "Moves"], ["Customers", "Moves"], ["Past orders", "Moves"], ["Old URLs", "Redirected (301) by you, one by one or from a CSV"], ["Theme design", "Rebuilt in a theme here, by you or with our help (₹4,999 assisted migration)"], ["Third-party apps", "Rebuilt by hand. Not every app has an equivalent"], ["Email flows", "Rebuilt by hand"]],

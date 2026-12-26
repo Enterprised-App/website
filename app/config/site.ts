@@ -13,6 +13,9 @@ export const site = {
 	// The same address, split for structured data. Keep the two in step.
 	addressLd: { "@type": "PostalAddress", streetAddress: "4th Floor, 13/29 E-Block, Harsha Bhawan, Middle Circle, Connaught Place", addressLocality: "New Delhi", addressRegion: "Delhi", postalCode: "110001", addressCountry: "IN" },
 	supportEmail: "arjun@enterprised.app",
+	// Profiles confirmed to be ours. Add the X, LinkedIn and Instagram pages here once the exact addresses are known.
+	sameAs: ["https://github.com/Enterprised-App", "https://discord.gg/DUxdcCmG73"],
+	alternateName: ["Enterprised App", "Enterprised website builder"],
 };
 
 export const nav = [

@@ -17,8 +17,8 @@ import { track } from "../lib/analytics";
 import { useMoney } from "../lib/currency";
 
 export const meta = (_: Route.MetaArgs) => [
-	{ title: `${site.name}: build and run websites, apps, dashboards and stores without code` },
-	{ name: "description", content: "Describe what you want to Claude, Codex or another AI agent. Enterprised gives you the site or app, database, admin panel, emails and publishing, without needing a developer." },
+	{ title: `${site.name}: website builder for sites, apps, dashboards and stores, no code` },
+	{ name: "description", content: "Enterprised is a website builder you run with your own AI agent. Describe what you want to Claude, Codex or another agent, and get the site or app, database, admin panel, emails and publishing, without needing a developer." },
 	{ tagName: "link", rel: "canonical", href: `https://${site.domain}/` },
 	{ property: "og:title", content: `${site.name}: build and run anything without code` },
 	{ property: "og:description", content: facts.oneLine },

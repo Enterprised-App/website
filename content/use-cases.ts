@@ -398,6 +398,52 @@ export const useCases: UseCase[] = [
 		related: [["Business websites", "/use-cases/business-websites"], ["Web apps", "/use-cases/web-apps"], ["Anvil template", "/templates/anvil"], ["Nudge template", "/templates/nudge"], ["Blog and pages", "/features/blog-and-pages"], ["Free website builder for small business", "/blog/free-website-builder-for-small-business"], ["Meta titles and descriptions", "/blog/how-to-write-product-titles-and-meta-descriptions"], ["Plans and limits", "/pricing"], ["Apple App Review Guidelines (checked 26 December 2026)", "https://developer.apple.com/app-store/review/guidelines/"], ["Google Play: Prepare your app for review (checked 26 December 2026)", "https://support.google.com/googleplay/android-developer/answer/9859455"]],
 		image: { src: "/themes/anvil-home.jpg", alt: "The Anvil template: a dark home page with a headline and a demo form", caption: "The Anvil template with sample text. Nudge is the light version.", demoUrl: "https://anvil.enterprised.app" },
 	},
+	{
+		slug: "documentation-sites",
+		themes: ["manual"],
+		name: "Documentation sites",
+		resultTitle: "What the Manual template gives your documentation site",
+		h1: "Documentation website builder for help pages and guides",
+		metaTitle: "Documentation website builder: sidebar and search",
+		description: "A documentation website builder with a sidebar, search and a table of contents. Start from the free Manual template and publish guides in minutes.",
+		whoHeading: "Who a documentation website builder is for",
+		forWho: "A documentation website builder is for people who publish guides: a product's help pages, developer docs, an open source project's manual or a team handbook. Enterprised has a free documentation template, Manual, with a sidebar, search and a table of contents. This is for writing and publishing pages. It is not for selling.",
+		prompt: "Set up my documentation site using the Manual template. Name it 'Acme Help'. Make three chapters: Get started, Guides and Reference. Move 'Install' and 'First steps' into Get started. Replace the sample articles with mine, and put the pages in that order.",
+		promptNote: AGENT_NOTE + " You can also write and edit every page in the admin's editor.",
+		result: [
+			["A sidebar with chapters", "Pages are grouped into chapters in the sidebar. A page's first tag decides its chapter."],
+			["Search on every page", "A search box (⌘ K on a keyboard) is in the header. Manual builds its search from your pages, so a new page can be found after you publish it."],
+			["A table of contents", "Each page shows an outline of its headings, with links to each section. Previous and next links lead the reader on."],
+			["Light and dark modes", "The template is built on Fumadocs and has both. It works on a phone as well as a laptop."],
+		],
+		sections: [
+			["Structure: chapters, order and addresses", "Each guide has its own address, /docs/ followed by its slug. You choose the chapters through the tags and set the page order in one setting, docs.nav. Pages you do not list still show in their chapter, sorted by title."],
+			["Search: readers find a page by a word in it", "The Manual demo has a search box in the header, and it finds pages by what they contain. We checked this on the demo on 26 December 2026. Your own pages are searchable after you publish them."],
+			["Own domain: put the docs on your address", "Every site gets an Enterprised subdomain. A paid plan can connect a domain of your own, such as docs.yourproduct.com: Starter 1 domain, Growth up to 3, Scale up to 10. Docs sites have no orders, so see the pricing page for what a plan costs."],
+		],
+		image: { src: "/themes/manual-page.jpg?v=20261209", alt: "Manual documentation page with sidebar, code example and table of contents", caption: "The Manual template: sidebar, a code example and a table of contents.", demoUrl: "https://manual.enterprised.app" },
+		manage: [
+			["Write and edit pages", "Use the admin's editor, or ask your own AI agent to draft and edit pages."],
+			["Reorder chapters", "Change the order of chapters and pages in one setting."],
+			["Publish and roll back", "Each change is a release. Go back to an earlier version if an edit goes wrong."],
+			["Change the template", "Every component and page is in the template, so Claude or Codex can change anything."],
+		],
+		limits: [
+			"Manual has no cart, checkout or payments. It is for documentation, not selling.",
+			"The demo has no Markdown or llms.txt address for AI tools. We do not claim your Manual site offers one.",
+			"Search works from the pages on your own site. It does not search other sites or a separate help desk.",
+			"The demo articles are sample text about Manual itself. Replace them with your own before you go live.",
+			"Building from a sentence works through your own AI agent. There is no built-in prompt box yet.",
+		],
+		faq: [
+			["Is the Manual template free?", "Yes. Manual is a free template and the Free plan starts at ₹0 on an Enterprised subdomain. A domain of your own needs a paid plan, before 18% GST."],
+			["Does the documentation site have search?", "Yes. Manual has a search box in the header that finds pages by what they contain. Check it on the live demo first."],
+			["Can I use my own domain for my docs?", "Yes, on a paid plan. Free is subdomain only."],
+			["Do I need to code?", "No. Write pages in the admin's editor, or describe changes to your own AI agent."],
+			["How is this different from docs.enterprised.app?", "Our own docs site is built separately. Manual is the template you get, and its features are the ones listed on this page."],
+		],
+		related: [["Manual template", "/templates/manual"], ["All documentation templates", "/docs-website/templates"], ["Business websites", "/use-cases/business-websites"], ["Blog and pages", "/features/blog-and-pages"], ["Choose and edit a theme (guide)", "/docs/getting-started/choose-and-edit-a-theme"], ["Connect your own domain (guide)", "/docs/getting-started/connect-your-domain"], ["Enterprised docs", "https://docs.enterprised.app/docs"], ["Plans and limits", "/pricing"]],
+	},
 ];
 
 export const useCaseBySlug = (slug: string) => useCases.find((u) => u.slug === slug);

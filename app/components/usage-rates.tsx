@@ -10,7 +10,8 @@ export function UsageRates() {
 	const req = usageRates[0];
 	const ours = req.perMillion;
 	return (
-		<section className="section wrap" aria-labelledby="usage">
+		<section className="section wrap relative" aria-labelledby="usage">
+			<img src="/faces/7.svg" alt="" aria-hidden width="288" height="288" draggable={false} className="face mb-5 size-28 rounded-full xl:absolute xl:right-6 xl:top-10 xl:mb-0 xl:size-72" />
 			<h1 id="usage" className="text-4xl font-medium md:text-5xl">Pay per million, not per seat</h1>
 			<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Websites, web apps, dashboards, internal tools and stores all run on the same meter. Every plan includes a monthly allowance of requests, emails, storage and AI chat, whatever you build. Orders are an extra allowance that only applies to online stores. Beyond it, these are the rates. Prices are in US dollars. A store billed in rupees, euros or pounds pays the equivalent, and Indian bills add GST.</p>
 			<p className="mt-3 max-w-2xl rounded-card border border-line bg-white px-4 py-3 text-sm text-muted">Your usage is counted for each store and shown under Billing in your dashboard. Add dollars to your account balance, or turn on autopay, and anything beyond the allowance is billed at these rates the next month, with amounts under $0.10 waived. With neither, a store stops at its allowance. AI chat always stops at its allowance. Object storage is counted once a day and billed on the month's average. Coming soon: metering for writes, lists and reads, which for now are included in fair use.</p>

@@ -43,6 +43,7 @@ const index = (): Hit[] => [
 	...backendCompetitors.map((c) => ({ title: `${c.name} vs ${site.name} (backend, ${backendStatus().toLowerCase()})`, url: `${origin}${backendPath(c.slug)}`, text: `${c.kind} ${c.tagline} ${c.pricing}` })),
 	{ title: "Compare auth providers", url: `${origin}/compare/auth`, text: `Clerk, Auth0, Supabase Auth and Firebase Authentication compared for signing in your app's users, against ${site.name}.` },
 	...authCompetitors.map((c) => ({ title: `${c.name} vs ${site.name}`, url: `${origin}/compare/auth/${c.slug}`, text: `${c.name} alternative for app sign-in (auth). ${c.kind} ${c.pricing}` })),
+	{ title: "Lead generation website builder for service businesses", url: `${origin}/lead-generation-website-builder`, text: "Lead generation website for service businesses: enquiry form, lead inbox with a pipeline (new, contacted, won), bookings, follow-up emails and a leads dashboard demo. Does not sell lead lists." },
 	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
 ];
 

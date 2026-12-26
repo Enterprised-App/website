@@ -172,7 +172,7 @@ export const useCases: UseCase[] = [
 			["Can I use my own domain name?", "Yes, on a paid plan. Free is subdomain only."],
 			["Can I send newsletters?", "Not yet. Email campaigns are built and will be switched on later."],
 		],
-		related: [["Admin dashboards for each kind of site", "/dashboards"], ["Blog and pages", "/features/blog-and-pages"], ["Templates", "/templates"], ["Plans and limits", "/pricing"], ...ALT],
+		related: [["Lead generation website builder", "/lead-generation-website-builder"], ["Admin dashboards for each kind of site", "/dashboards"], ["Blog and pages", "/features/blog-and-pages"], ["Templates", "/templates"], ["Plans and limits", "/pricing"], ...ALT],
 		image: { src: "/dashboards/leads.jpg", alt: "The demo dashboard of a lead website, with enquiries counted by status", caption: "The admin of a demo lead website, with sample data.", demoUrl: "https://leads-demo.enterprised.app" },
 	},
 	{

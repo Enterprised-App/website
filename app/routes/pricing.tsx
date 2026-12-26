@@ -5,6 +5,7 @@ import { BADGE_DISCOUNT, CREDIT_PRICE, type Interval, type Kind, customPrice, fe
 import { useCurrency, useMoney } from "../lib/currency";
 import { PlanCards, useTaxNote } from "../components/pricing";
 import { UsageRates } from "../components/usage-rates";
+import { VmCard } from "../components/vm-calculator";
 import { en } from "../../content/en";
 import { Accordion, Button, TextLink } from "../components/ui";
 import { NoFeeSection, RibbonEnd } from "../components/bits";
@@ -287,6 +288,8 @@ export default function Pricing() {
 			</section>
 			<NoFeeSection points={en.noFee} />
 			</>}
+
+			<section className="wrap"><VmCard onClick={() => { setTab("usage"); setTimeout(() => document.getElementById("virtual-machines")?.scrollIntoView({ behavior: "smooth" }), 50); }} /></section>
 
 			<section className="section wrap prose-w">
 				<h2 className="mb-6 text-3xl font-medium">Pricing questions</h2>

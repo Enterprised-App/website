@@ -1,3 +1,4 @@
+import { VmCalculator } from "./vm-calculator";
 import { allowances, plans, storageRates, usageRates } from "../config/plans";
 
 const n = (v: number) => v.toLocaleString("en-IN");
@@ -57,6 +58,8 @@ export function UsageRates() {
 				</table>
 			</div>
 			<p className="mt-2 text-sm text-muted">A lead website gets half of each. Allowances are per store, per month.</p>
+
+			<VmCalculator />
 
 			<h2 className="mt-12 text-2xl font-medium">Add dollars to your account</h2>
 			<p className="mt-2 max-w-2xl text-muted">Put $5 to $500 on your account balance under Billing, whenever you like. Usage beyond your allowance is taken from it the month after, and your store keeps running past the allowance while the balance lasts. Prefer not to top up? Turn on autopay instead. Rupee bills add GST.</p>

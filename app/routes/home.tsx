@@ -10,6 +10,7 @@ import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
 import { HeroBuild } from "../components/hero-build";
 import { DashboardShowcase } from "../components/dashboard-showcase";
 import { CornerFaces, Faces, SideFaces } from "../components/faces";
+import { VmCard } from "../components/vm-calculator";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd, appLd, orgLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -120,6 +121,8 @@ export default function Home() {
 				</div>
 				<p className="mt-6 text-center text-muted"><a className="underline underline-offset-2 hover:text-ink" href="/use-cases">See all use cases</a>. Based in India and open to customers elsewhere. Billed in rupees in India and US dollars elsewhere.</p>
 			</Section>
+
+			<div className="wrap mx-auto mt-10 max-w-[960px] md:mt-14"><VmCard /></div>
 
 			<Section id="compare" eyebrow="Compared with" title="Looking for a Supabase, Convex, Cloudflare or WordPress alternative?" lead="Those are strong tools, built for developers. Enterprised is for people who want the finished site or app as well, without managing the parts themselves.">
 				<div className="flex flex-wrap justify-center gap-3">

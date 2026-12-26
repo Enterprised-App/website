@@ -61,6 +61,7 @@ export default [
 	route("lead-generation-website-builder", "routes/lead-generation-website-builder.tsx"),
 	route("online-store-pricing-calculator", "routes/online-store-pricing-calculator.tsx"),
 	route("free-online-store-builder", "routes/free-online-store-builder.tsx"),
+	route("online-store/clothing", "routes/online-store-clothing.tsx"),
 	route("about.md", "routes/resources.ts", { id: "r-about-md" }),
 	route("legal/:doc", "routes/legal.tsx"),
 ] satisfies RouteConfig;

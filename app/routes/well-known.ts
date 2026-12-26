@@ -49,6 +49,7 @@ const index = (): Hit[] => [
 	{ title: "Compare auth providers", url: `${origin}/compare/auth`, text: `Clerk, Auth0, Supabase Auth and Firebase Authentication compared for signing in your app's users, against ${site.name}.` },
 	...authCompetitors.map((c) => ({ title: `${c.name} vs ${site.name}`, url: `${origin}/compare/auth/${c.slug}`, text: `${c.name} alternative for app sign-in (auth). ${c.kind} ${c.pricing}` })),
 	{ title: "Free online store builder for India", url: `${origin}/free-online-store-builder`, text: `Start a free online store: up to ${plans[0].orders} orders a month and 50 products on a subdomain, with UPI, COD and GST invoices. What is free and when to upgrade.` },
+	{ title: "COD loss calculator", url: `${origin}/tools/cod-loss-calculator`, text: "Free COD loss calculator: enter your own orders, COD share, return rate, shipping and packaging cost to see your monthly COD return cost and the loss on each delivered order." },
 	{ title: "Lead generation website builder for service businesses", url: `${origin}/lead-generation-website-builder`, text: "Lead generation website for service businesses: enquiry form, lead inbox with a pipeline (new, contacted, won), bookings, follow-up emails and a leads dashboard demo. Does not sell lead lists." },
 	...useCases.map((u) => ({ title: u.name, url: `${origin}/use-cases/${u.slug}`, text: `${u.description} ${u.forWho}` })),
 	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),

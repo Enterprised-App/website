@@ -19,6 +19,8 @@ Many Indian shoppers still prefer to pay when the parcel arrives, especially on 
 - **Slower cash.** Your courier collects the cash and remits it later, so money reaches you after the delivery, not at checkout.
 - **Courier charges.** Many couriers charge a fee for cash collection.
 
+To see what returns cost you each month, enter your own numbers in the [COD loss calculator](/tools/cod-loss-calculator).
+
 ## Rules that protect your margin
 
 1. **Add a COD fee.** A small fee covers the collection charge and nudges buyers to prepay.

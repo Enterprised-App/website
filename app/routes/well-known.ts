@@ -7,6 +7,7 @@ import { docs } from "../lib/docs.server";
 import { posts } from "../lib/blog.server";
 import { guides } from "../lib/guides.server";
 import { features } from "../../content/features";
+import { useCases } from "../../content/use-cases";
 import { themes } from "../lib/themes";
 import { plans } from "../config/plans";
 import { competitors } from "../../content/competitors";
@@ -48,6 +49,7 @@ const index = (): Hit[] => [
 	...authCompetitors.map((c) => ({ title: `${c.name} vs ${site.name}`, url: `${origin}/compare/auth/${c.slug}`, text: `${c.name} alternative for app sign-in (auth). ${c.kind} ${c.pricing}` })),
 	{ title: "Free online store builder for India", url: `${origin}/free-online-store-builder`, text: `Start a free online store: up to ${plans[0].orders} orders a month and 50 products on a subdomain, with UPI, COD and GST invoices. What is free and when to upgrade.` },
 	{ title: "Lead generation website builder for service businesses", url: `${origin}/lead-generation-website-builder`, text: "Lead generation website for service businesses: enquiry form, lead inbox with a pipeline (new, contacted, won), bookings, follow-up emails and a leads dashboard demo. Does not sell lead lists." },
+	...useCases.map((u) => ({ title: u.name, url: `${origin}/use-cases/${u.slug}`, text: `${u.description} ${u.forWho}` })),
 	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
 ];
 

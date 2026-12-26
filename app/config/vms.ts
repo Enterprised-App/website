@@ -7,17 +7,16 @@ export const HOURS_PER_MONTH = 730;
 
 export type Vm = { name: string; vcpu: number; ramGb: number; perHour: number };
 
-/** General purpose, one step per slider stop. perHour is US dollars. */
-export const vms: Vm[] = [
-	{ name: "m7i.large", vcpu: 2, ramGb: 8, perHour: 0.10605 },
-	{ name: "m7i.xlarge", vcpu: 4, ramGb: 16, perHour: 0.2121 },
-	{ name: "m7i.2xlarge", vcpu: 8, ramGb: 32, perHour: 0.4242 },
-	{ name: "m7i.4xlarge", vcpu: 16, ramGb: 64, perHour: 0.8484 },
-	{ name: "m7i.8xlarge", vcpu: 32, ramGb: 128, perHour: 1.6968 },
-	{ name: "m7i.12xlarge", vcpu: 48, ramGb: 192, perHour: 2.5452 },
-	{ name: "m7i.16xlarge", vcpu: 64, ramGb: 256, perHour: 3.3936 },
-	{ name: "m7i.24xlarge", vcpu: 96, ramGb: 384, perHour: 5.0904 },
-];
+/** One slider stop per size. perHour is US dollars. The three families use the same sizes, so the slider keeps its place when you switch. */
+const sizes = ["large", "xlarge", "2xlarge", "4xlarge", "8xlarge", "12xlarge", "16xlarge", "24xlarge"];
+const vcpus = [2, 4, 8, 16, 32, 48, 64, 96];
+const family = (prefix: string, gbPerVcpu: number, rates: number[]): Vm[] => sizes.map((z, i) => ({ name: `${prefix}.${z}`, vcpu: vcpus[i], ramGb: vcpus[i] * gbPerVcpu, perHour: rates[i] }));
+export const families = [
+	{ id: "general", label: "General purpose", note: "4 GB of memory for each vCPU", vms: family("m7i", 4, [0.10605, 0.2121, 0.4242, 0.8484, 1.6968, 2.5452, 3.3936, 5.0904]) },
+	{ id: "compute", label: "Compute", note: "2 GB for each vCPU, for busy CPUs", vms: family("c7i", 2, [0.08925, 0.1785, 0.357, 0.714, 1.428, 2.142, 2.856, 4.284]) },
+	{ id: "memory", label: "Memory", note: "8 GB for each vCPU, for big datasets", vms: family("r6i", 8, [0.13, 0.26, 0.52, 1.04, 2.08, 3.12, 4.16, 6.24]) },
+] as const;
+export const vms = families[0].vms;
 
 /** A whole physical server, on demand. */
 export const bareMetal: Vm[] = [
@@ -25,4 +24,4 @@ export const bareMetal: Vm[] = [
 	{ name: "m7i.metal-48xl", vcpu: 192, ramGb: 768, perHour: 10.1808 },
 ];
 
-export const usdMoney = (v: number) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const usdMoney = (v: number, digits = 2) => `$${v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;

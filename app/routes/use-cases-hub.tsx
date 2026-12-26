@@ -29,7 +29,7 @@ export default function UseCasesHub() {
 			<ul className="mt-8 grid gap-4 sm:grid-cols-2">
 				{useCases.map((u, i) => (
 					<li key={u.slug}>
-						<Card tone={tones[i]} className="relative h-full transition-shadow hover:shadow-md">
+						<Card tone={tones[i % tones.length]} className="relative h-full transition-shadow hover:shadow-md">
 							<h2 className="text-xl font-medium"><Link to={`/use-cases/${u.slug}`} className="after:absolute after:inset-0">{u.name}</Link></h2>
 							<p className="mt-2 text-sm text-muted">{u.description}</p>
 						</Card>

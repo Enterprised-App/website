@@ -46,7 +46,7 @@ export default function UseCase({ loaderData }: Route.ComponentProps) {
 			<blockquote className="rounded-card border border-line bg-surface p-4 text-lg sm:p-6">{u.prompt}</blockquote>
 			<p className="mt-3 text-sm text-muted">{u.promptNote}</p>
 
-			<Heading title="What you get" />
+			<Heading title={u.resultTitle ?? "What you get"} />
 			<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
 				{u.result.map(([t, d], i) => <li key={t}><Card tone={tones[i % 4]} className="h-full"><h3 className="font-medium">{t}</h3><p className="mt-1 text-sm text-muted">{d}</p></Card></li>)}
 			</ul>

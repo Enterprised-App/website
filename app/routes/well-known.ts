@@ -6,6 +6,7 @@ import { backendCompetitors, backendPath } from "../../content/backend-competito
 import { docs } from "../lib/docs.server";
 import { posts } from "../lib/blog.server";
 import { features } from "../../content/features";
+import { useCases } from "../../content/use-cases";
 import { themes } from "../lib/themes";
 import { competitors } from "../../content/competitors";
 import { authCompetitors } from "../../content/auth-competitors";
@@ -44,6 +45,7 @@ const index = (): Hit[] => [
 	{ title: "Compare auth providers", url: `${origin}/compare/auth`, text: `Clerk, Auth0, Supabase Auth and Firebase Authentication compared for signing in your app's users, against ${site.name}.` },
 	...authCompetitors.map((c) => ({ title: `${c.name} vs ${site.name}`, url: `${origin}/compare/auth/${c.slug}`, text: `${c.name} alternative for app sign-in (auth). ${c.kind} ${c.pricing}` })),
 	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
+	...useCases.map((u) => ({ title: u.name, url: `${origin}/use-cases/${u.slug}`, text: `${u.description} ${u.forWho}` })),
 ];
 
 function search(q: string) {

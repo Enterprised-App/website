@@ -8,6 +8,7 @@
 
 export type UseCase = {
 	slug: string;
+	resultTitle?: string; // overrides the "What you get" heading, for the page's keyword
 	name: string;
 	h1: string;
 	metaTitle: string;
@@ -210,6 +211,50 @@ export const useCases: UseCase[] = [
 		],
 		related: [["Store features", "/features"], ["Templates", "/templates"], ["Compare with other store builders", "/compare"], ["Move from Shopify", "/migrate-from-shopify"], ["Plans and limits", "/pricing"], ...ALT],
 		image: { src: "/dashboards/store.jpg", alt: "The demo store dashboard with products, orders, revenue and a setup checklist", caption: "The admin of a demo store, with sample data.", demoUrl: "https://admin-demo.enterprised.app/stores/enterprised-demo" },
+	},
+	{
+		slug: "app-landing-pages",
+		name: "App landing pages",
+		resultTitle: "What you get on your app landing page",
+		h1: "An app landing page: a website for your app, with the pages app stores ask for",
+		metaTitle: "App landing page with privacy policy and support page",
+		description: "An app landing page for your Android or iOS app: a ready template, a privacy policy page, a support page and a form for launch interest.",
+		forWho: "People making a mobile app who need a website for it: a page to explain the app, a privacy policy and a support page to give Apple and Google, and a form to hear from people before and after launch. This is a website for your app. It is not a backend inside your app.",
+		prompt: "Make a website for my budgeting app. Start from the Nudge template. Headline: 'Know where your money went.' Add a page for each of three features: bill reminders, monthly summary and shared budgets. Reword the form to 'Join the launch list', asking for name and email. Add a Privacy page and a Support page with my email address. Add an FAQ.",
+		promptNote: AGENT_NOTE + " You can also edit the pages by hand in the admin.",
+		result: [
+			["A template to start from", "Anvil (dark) or Nudge (light). Both have a headline with a form, trust points, a page for each feature and an FAQ. They were made for software products that book demos, so you change the words to fit your app. The demo sites use sample text."],
+			["A privacy policy page", "The templates come with a Privacy page at its own web address, with a short sample line about the form. Replace it with a policy for your app. Apple and Google both ask for a link to one (see below)."],
+			["A support page", "Pages are managed in the admin, so you can add a Support page with your email address and answers to common questions. The templates show a contact email in the footer, which you replace with yours."],
+			["A form for launch interest", "Whatever visitors send in the form lands in your enquiries inbox. Use it for people who want to hear when the app is out, or who need help. There is no separate waitlist tool."],
+			["Updates", "A blog is part of the Growth and Scale plans, if you want to post release notes. See pricing."],
+			["Apple: a privacy policy link", "Apple's App Review Guidelines (5.1.1) say all apps must link to their privacy policy in the App Store Connect metadata and inside the app. Checked 26 December 2026."],
+			["Apple: a Support URL", "Apple's guidelines (1.5) ask that your app and its Support URL include an easy way to contact you. Checked 26 December 2026."],
+			["Google Play: a privacy policy link", "Google asks for a link to a privacy policy on your store listing and inside your app. The page must be public, on https, not a PDF and not behind a login. Checked 26 December 2026."],
+		],
+		manage: [
+			["Edit pages and posts", "Change text, add pages and update the policy without a developer, in the admin or through your agent."],
+			["See who wrote in", "Enquiries from your form arrive in the inbox with a simple pipeline."],
+			["Use your own domain", "Paid plans can connect a domain of your own. The Free plan uses a subdomain. See pricing."],
+			["Publish and roll back", "Each change is a release. Go back to an earlier version if an edit goes wrong."],
+		],
+		limits: [
+			"The templates have no App Store or Google Play buttons, and no screenshot gallery built in. Anvil and Nudge are made for software products that book demos, so you add or change these yourself.",
+			"This is a website for your app, not a backend. Enterprised does not give your app user sign-in, push notifications, an iOS or Android SDK or offline sync.",
+			"There is no waitlist tool and no launch email to everyone on your list. Email campaigns are built but not switched on yet.",
+			"The sample Privacy page only mentions the form. Write a policy that covers what your app collects, and have someone qualified check it. Apple and Google can review it. This page is not legal advice.",
+			"Apple's and Google's rules change. Read their pages before you submit: Apple's App Review Guidelines and Google's \"Prepare your app for review\" (linked below).",
+			"Building from a sentence works through your own AI agent. There is no built-in prompt box yet.",
+		],
+		faq: [
+			["Do I need an app landing page to publish on the App Store or Google Play?", "Not a landing page as such, but both stores ask for a privacy policy link, and Apple asks for a Support URL. A small website with a Privacy page and a Support page covers those links."],
+			["Which template should I choose?", "Nudge is light and Anvil is dark. Both are made for software products and have the same parts. Open the two live demos and pick the look you prefer."],
+			["Can I put my app's users and data on Enterprised?", "Not as a mobile backend. This page is about the website for your app. There is no user sign-in, push notifications, SDK or offline sync for your app."],
+			["What does it cost?", "Free is ₹0 on an Enterprised subdomain. A lead website on Starter is ₹299 a month, before 18% GST, and lets you connect one domain of your own. Check the pricing page for current prices."],
+			["Can visitors join a waitlist?", "They can send their details in the form, and you see them in your inbox. There is no separate waitlist tool, and no email to the whole list yet."],
+		],
+		related: [["Business websites", "/use-cases/business-websites"], ["Web apps", "/use-cases/web-apps"], ["Anvil template", "/templates/anvil"], ["Nudge template", "/templates/nudge"], ["Blog and pages", "/features/blog-and-pages"], ["Free website builder for small business", "/blog/free-website-builder-for-small-business"], ["Meta titles and descriptions", "/blog/how-to-write-product-titles-and-meta-descriptions"], ["Plans and limits", "/pricing"], ["Apple App Review Guidelines (checked 26 December 2026)", "https://developer.apple.com/app-store/review/guidelines/"], ["Google Play: Prepare your app for review (checked 26 December 2026)", "https://support.google.com/googleplay/android-developer/answer/9859455"]],
+		image: { src: "/themes/anvil-home.jpg", alt: "The Anvil template: a dark home page with a headline and a demo form", caption: "The Anvil template with sample text. Nudge is the light version.", demoUrl: "https://anvil.enterprised.app" },
 	},
 ];
 

@@ -41,7 +41,7 @@ export const en = {
 		{ q: "What counts as an order?", a: "Every paid order placed on your store in a calendar month. Cancelled and unpaid orders don't count." },
 		{ q: "What happens if I go over my plan's orders?", a: "Your store keeps taking orders. Each order over your plan's limit costs ₹1, or you can move up a plan." },
 		{ q: "What if I sell more than 3,000 orders a month?", a: "Stay on Scale and pay ₹1 for each order above 3,000. For example, 10,000 orders a month is ₹3,749 + ₹7,000 = ₹10,749, plus GST. Top up your balance from the admin so orders never stop." },
-		{ q: "Is the Free plan limited?", a: "Free covers up to 25 orders and 50 products a month, with one staff account and a subdomain. Paid plans have unlimited products and staff, and your own domain." },
+		{ q: "Is the Free plan limited?", a: "Free covers up to 25 orders and 50 products a month, with one staff account and a subdomain. After 25 orders in a month the backend stops taking orders: your storefront still shows, but ordering is switched off until you upgrade. GST invoices work on Free. Paid plans have unlimited products and staff, and your own domain." },
 		{ q: "Can I sell in person?", a: "Yes, on Growth and Scale. In-person sales (POS) include 2 locations; each extra location is ₹1,500 a month." },
 		{ q: "Do you charge GST?", a: "Yes. Prices on this page exclude 18% GST, which is added at checkout. You get a GST invoice for your subscription." },
 		{ q: "Do you take a cut of my sales?", a: "No. We charge per order through your plan, never a percentage of the order value, and there is no setup fee. Customers pay into your own Razorpay or Cashfree account, which charges its own fee." },

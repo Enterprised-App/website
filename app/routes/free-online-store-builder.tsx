@@ -28,6 +28,8 @@ const faq: [string, string][] = [
 	["Can I use my own domain on the free plan?", `No. Free stays on a ${site.name} subdomain. Your own domain starts on Starter (${inr(starter.monthly)} a month plus ${GST_PERCENT}% GST), which lets you connect 1 domain. We do not sell domains, so you bring your own.`],
 	["Do you take a percentage of my sales?", "No. We charge per order through your plan, never a percentage of the order value. A ₹200 order and a ₹20,000 order cost the same. Customers pay straight into your own Razorpay or Cashfree account, which charges its own fee."],
 	["What counts as an order on the free plan?", `Every paid order placed on your store in a calendar month. Cancelled and unpaid orders don't count. Free covers up to ${free.orders} of them a month.`],
+	["What happens after 25 orders on the free plan?", "After 25 orders in a month the backend stops taking orders: your storefront still shows, but ordering is switched off until you upgrade. Upgrading to a paid plan switches it back on."],
+	["Do GST invoices work on the free plan?", "Yes. GST invoices work on the Free plan, with HSN codes, the CGST, SGST and IGST split, and sequential numbering."],
 	["Can I take cash on delivery on a free store?", "Cash on delivery is part of the store's checkout, with fees, order limits and pincode rules you set. The pricing page lists no plan restriction on it. Shipping is through Delhivery only."],
 ];
 
@@ -112,7 +114,7 @@ export default function FreeOnlineStoreBuilder() {
 			<Heading title="Not included: honest limits" />
 			<Callout variant="warning">
 				<ul className="mt-1 list-disc space-y-1 pl-5">
-					<li>Free is limited to {free.orders} orders a month, 50 products, one staff account and a subdomain.</li>
+					<li>Free is limited to {free.orders} orders a month, 50 products, one staff account and a subdomain. After {free.orders} orders the backend stops taking orders: the storefront still shows, but ordering is off until you upgrade.</li>
 					<li>Shipping is Delhivery only. PayU, Stripe and PayPal are not available yet.</li>
 					<li>No app store, and no custom-code apps.</li>
 					<li>Email campaigns and your own sender domain are not switched on yet.</li>

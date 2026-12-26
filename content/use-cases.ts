@@ -250,7 +250,7 @@ export const useCases: UseCase[] = [
 			["Can buyers pay or order on this website?", "No. The Trade template has no cart, checkout or payments. Buyers send a quote request, and you reply with a written quote."],
 			["Where do quote requests go?", "Into the enquiries inbox in your admin. You can move each one from new to contacted to won, and follow up by phone, WhatsApp or email."],
 			["Does it work for exporters and for the UAE?", "The template is a quote form, a catalogue and your contact details, so you can write them for any market. The demo shows Indian cities and a GST answer. We have not built anything UAE-specific, such as VAT invoices."],
-			["What does it cost?", "The Trade template is free to use. A lead website can start on the Free plan, on a subdomain, at ₹0. Connecting your own domain needs a paid plan, which starts at ₹299 a month for a lead website before 18% GST. See the pricing page."],
+			["What does it cost?", "The Trade template is free to use. A lead website can start on the Free plan, on a subdomain, at ₹0. Connecting your own domain needs a paid plan. See the pricing page for the current prices, which are before 18% GST."],
 			["How is this different from a B2B online store?", "This site collects quote requests. A B2B store takes orders online. This template does not."],
 		],
 		related: [["Trade template", "/templates/trade"], ["Business websites with bookings", "/use-cases/business-websites"], ["How to build a B2B e-commerce website in India", "/blog/b2b-ecommerce-website-india"], ["Free website builder for a small business", "/blog/free-website-builder-for-small-business"], ["Connect your domain (guide)", "/docs/getting-started/connect-your-domain"], ["Plans and limits", "/pricing"]],

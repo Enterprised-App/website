@@ -7,7 +7,7 @@ import { Button, Card } from "../components/ui";
 import { JsonLd, breadcrumbLd } from "../lib/seo";
 
 const title = `What you can build on ${site.name}: dashboards, apps, websites and stores`;
-const description = "Five things people run on Enterprised without writing code: dashboards, internal tools, web apps, business websites and online stores.";
+const description = "What people run on Enterprised without writing code: dashboards, internal tools, web apps, business websites, online stores, consultant and local service sites, B2B catalogues and app landing pages.";
 export const meta = (_: Route.MetaArgs) => [
 	{ title },
 	{ name: "description", content: description },

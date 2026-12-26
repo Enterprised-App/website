@@ -57,6 +57,7 @@ export default [
 	route("dashboards", "routes/dashboards.tsx"),
 	route("use-cases", "routes/use-cases-hub.tsx"),
 	route("use-cases/:slug", "routes/use-case.tsx"),
+	route("lead-generation-website-builder", "routes/lead-generation-website-builder.tsx"),
 	route("online-store-pricing-calculator", "routes/online-store-pricing-calculator.tsx"),
 	route("free-online-store-builder", "routes/free-online-store-builder.tsx"),
 	route("about.md", "routes/resources.ts", { id: "r-about-md" }),

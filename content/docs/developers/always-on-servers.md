@@ -152,6 +152,7 @@ It runs on ARM processors, which cost less. Your software has to run on ARM.
 
 ## Related
 
+- [Serverless or an always-on server: which does your backend need?](/guides/serverless-vs-always-on-server)
 - [Plans and limits](/docs/account-and-billing/plans-and-limits)
 - [Build apps with the CLI](/docs/developers/build-apps-with-the-cli)
 - [Connect services to a project](/docs/developers/connect-services-to-a-project)

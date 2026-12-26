@@ -5,6 +5,7 @@ import { backendStatus, site } from "../config/site";
 import { backendCompetitors, backendPath } from "../../content/backend-competitors";
 import { docs } from "../lib/docs.server";
 import { posts } from "../lib/blog.server";
+import { guides } from "../lib/guides.server";
 import { features } from "../../content/features";
 import { themes } from "../lib/themes";
 import { competitors } from "../../content/competitors";
@@ -38,6 +39,7 @@ type Hit = { title: string; url: string; text: string };
 const index = (): Hit[] => [
 	...docs.map((d) => ({ title: d.title, url: `https://docs.enterprised.app/docs/${d.slug}`, text: `${d.description} ${d.body}` })),
 	...posts.map((p) => ({ title: p.title, url: `${origin}/blog/${p.slug}`, text: `${p.description} ${p.body}` })),
+	...guides.map((g) => ({ title: g.title, url: `${origin}/guides/${g.slug}`, text: `${g.description} ${g.body}` })),
 	...features.map((f) => ({ title: f.name, url: `${origin}/features/${f.slug}`, text: `${f.description} ${f.intro}` })),
 	...competitors.map((c) => ({ title: `${c.name} vs ${site.name}`, url: `${origin}/compare/ecommerce/${c.slug}`, text: `${c.kind} ${c.tagline} ${c.pricing} ${c.feeModel}` })),
 	...backendCompetitors.map((c) => ({ title: `${c.name} vs ${site.name} (backend, ${backendStatus().toLowerCase()})`, url: `${origin}${backendPath(c.slug)}`, text: `${c.kind} ${c.tagline} ${c.pricing}` })),

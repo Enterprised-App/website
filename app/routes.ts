@@ -10,6 +10,7 @@ export default [
 	route("learn", "routes/learn.tsx"),
 	route("learn/:slug", "routes/learn-page.tsx"),
 	route("blog/:slug", "routes/blog-post.tsx"),
+	route("guides/:slug", "routes/guide.tsx"),
 	route("compare", "routes/compare.tsx"),
 	route("compare/ecommerce", "routes/compare-ecommerce.tsx"),
 	route("compare/ecommerce/:slug", "routes/compare-company.tsx"),

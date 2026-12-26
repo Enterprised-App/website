@@ -57,6 +57,8 @@ export default function UseCase({ loaderData }: Route.ComponentProps) {
 				</figure>
 			)}
 
+			{u.sections?.map(([t, d]) => <section key={t}><Heading title={t} /><p className="max-w-2xl">{d}</p></section>)}
+
 			<Heading title="What you can manage afterwards" />
 			<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
 				{u.manage.map(([t, d], i) => <li key={t}><Card tone={tones[(i + 2) % 4]} className="h-full"><h3 className="font-medium">{t}</h3><p className="mt-1 text-sm text-muted">{d}</p></Card></li>)}

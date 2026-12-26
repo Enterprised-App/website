@@ -20,6 +20,7 @@ export type UseCase = {
 	limits: string[];
 	faq: [string, string][];
 	related: [string, string][];
+	sections?: [string, string][];
 	image?: { src: string; alt: string; caption: string; demoUrl: string };
 };
 
@@ -210,6 +211,94 @@ export const useCases: UseCase[] = [
 		],
 		related: [["Store features", "/features"], ["Templates", "/templates"], ["Compare with other store builders", "/compare"], ["Move from Shopify", "/migrate-from-shopify"], ["Plans and limits", "/pricing"], ...ALT],
 		image: { src: "/dashboards/store.jpg", alt: "The demo store dashboard with products, orders, revenue and a setup checklist", caption: "The admin of a demo store, with sample data.", demoUrl: "https://admin-demo.enterprised.app/stores/enterprised-demo" },
+	},
+	{
+		slug: "consultant-websites",
+		name: "Consultant websites",
+		h1: "A consultant website that brings in enquiries and bookings",
+		metaTitle: "Consultant website with bookings and enquiries",
+		description: "A consultant website lists your services and credentials, takes bookings and sends every enquiry to one inbox. Practice and Keyforce templates, free to start.",
+		forWho: "Independent consultants, accountants, advisers and small consulting firms who sell their time or fixed-scope projects, and want clients to read what they do, trust them and get in touch, without a cart or online payment.",
+		prompt: "Make a consultant website for me, a GST and income tax consultant in Pune. Use the Practice template. Services: GST registration, income tax filing, bookkeeping. Add an About page with my qualifications and years of practice, and a 'Book a consultation' form that saves to my enquiries inbox. Show my phone number at the top.",
+		promptNote: AGENT_NOTE + " You can also pick a template and edit the text yourself in the admin.",
+		result: [
+			["Services pages", "Practice has a page for each service and an enquiry form on the home page. Keyforce has services, pricing plans with a comparison table set in the admin, a blog and an About page with team and company story."],
+			["An enquiry inbox", "The form on either template saves to the enquiries inbox in the admin, where you can move each enquiry through a simple pipeline such as new, contacted and won."],
+			["A 'Book a consultation' button", "In the Practice demo the button opens an enquiry form and the firm calls back to fix a time. Keyforce has 'Book a call' and 'Book a free audit' buttons. Visitors booking a time is also part of Enterprised business websites."],
+			["Click to call", "Practice shows a phone number that opens the dialler on a phone, plus a WhatsApp button that opens a chat from your own number."],
+		],
+		sections: [
+			["Services: what a consultant website should say", "Give each service its own page, in plain words. Practice lists services such as GST registration, income tax filing and bookkeeping. Keyforce can show fixed-scope pricing plans, which you set in the admin. Prices on the template demos are sample text: put your own, in ₹, and say that GST is extra if it is."],
+			["Credentials: put your proof where clients look first", "Add your qualifications, registrations, years in practice and client names you have permission to show. Practice has a trust points block on the home page and an About page; Keyforce has an About page with team and company story. These are blank spaces for your facts. Enterprised does not check or certify a credential for you."],
+			["Bookings and enquiries: one inbox", "Every form submission lands in the lead inbox. Follow-up emails can go to the person who asked, from Enterprised. Sending from your own email domain and newsletters are not switched on yet."],
+			["Example: see both templates live", "Practice (https://practice.enterprised.app) is a sample accounting and tax firm. Keyforce (https://keyforce.enterprised.app) is a sample AI consulting firm. Both are demos with sample names, phone numbers and prices, not real customers."],
+		],
+		image: { src: "/themes/practice-home.jpg", alt: "Practice template home page: consultation form, services and trust points for a sample accounting firm", caption: "The Practice template, for a sample accounting and tax firm.", demoUrl: "https://practice.enterprised.app" },
+		manage: [
+			["Work the inbox", "Move enquiries from new to contacted to won, and see what is waiting."],
+			["Edit pages and posts", "Change services, About text and blog posts without a developer. Keyforce includes a blog."],
+			["Use your own domain", "On a paid plan. Free is subdomain only. Lead websites start free; Starter is ₹299 a month before 18% GST."],
+			["Publish and roll back", "Each change is a release. Go back to an earlier version if needed."],
+		],
+		limits: [
+			"No online payment or cart: both templates take enquiries and calls, not fees. You collect fees yourself.",
+			"A calendar that shows free slots and confirms a time on its own is not what the demos show. The Practice button opens an enquiry form and you call back.",
+			"Newsletters and sending email from your own domain are built but not switched on yet. WhatsApp is a button that opens a chat. Enterprised does not send WhatsApp messages for you.",
+			"There is no automated move from WordPress or other website tools.",
+			"Professional rules on advertising differ by profession. Check what your own regulator allows you to say.",
+		],
+		faq: [
+			["Which template should a consultant pick?", "Practice if you are an accountant, lawyer or adviser who wants a calm page with a consultation form and phone number. Keyforce if you sell fixed-scope projects or monthly retainers and want pricing plans, a blog and a bolder look."],
+			["Can clients book a time?", "Visitors can book a time with you on Enterprised business websites. In the Practice demo the booking button opens an enquiry form and you call back to fix the time."],
+			["Where do the enquiries go?", "Into the enquiries inbox in your admin. Follow-up emails can be sent to the person who asked."],
+			["Can I take payment for a consultation on the site?", "Not with these templates. They have no cart, checkout or payments. Online payments exist for Enterprised stores, not for these two templates."],
+			["Do I need to code?", "No. Pick a template and edit the text in the admin, or describe changes to your own AI agent."],
+		],
+		related: [["Practice template", "/templates/practice"], ["Keyforce template", "/templates/keyforce"], ["Business websites with enquiries and bookings", "/use-cases/business-websites"], ["Free website builder for small business (article)", "/blog/free-website-builder-for-small-business"], ["Choose and edit a theme (guide)", "/docs/getting-started/choose-and-edit-a-theme"], ["Connect your own domain (guide)", "/docs/getting-started/connect-your-domain"], ["Blog and pages", "/features/blog-and-pages"], ["Plans and limits", "/pricing"]],
+	},
+	{
+		slug: "local-service-websites",
+		name: "Local service websites",
+		h1: "A local business website that gets you calls and quote requests",
+		metaTitle: "Local business website: click to call, quotes",
+		description: "A local business website shows your services and areas, lets people call with one tap and sends quote requests to one inbox. Fixit template, free to start.",
+		forWho: "Repair shops, home-service providers and other local businesses that win work through phone calls and quote requests in the area they serve, not through online payment.",
+		prompt: "Make a local business website for my laptop repair shop in Pune, using the Fixit template. Services: laptop repair, desktop repair, data recovery. Areas: Kothrud, Baner and Wakad. Show my phone number at the top so people can tap to call, and save the quote form to my enquiries inbox.",
+		promptNote: AGENT_NOTE + " You can also pick the template and edit the text yourself in the admin.",
+		result: [
+			["Service pages and area pages", "Fixit has a page for each service and each place you list. Its demo has four services and five cities, such as Fixit Computer Repair in Pune."],
+			["Click to call", "The phone number is a link that opens the dialler on a phone. A WhatsApp button, bottom right, opens a chat from your own number."],
+			["A quote form that saves", "The form asks for name, phone, the service and the place, and saves to the enquiries inbox in the admin."],
+			["Your business details on every page", "The footer carries your name, phone, email and address, and the pages carry LocalBusiness structured data, so search engines can read the same details a visitor sees."],
+		],
+		sections: [
+			["Services and area: what a local business website needs", "List your services and the places you serve once, and Fixit makes a page for each. Add only the areas you really cover. Keep it to one site: Enterprised does not need a separate website for each city."],
+			["Click to call: a phone number that dials", "Most local customers want to speak to someone. On a phone, tapping the number starts the call, and the 'Get a free quote' button takes them to the form. The Fixit demo shows both at the top of every page."],
+			["Enquiries: every quote request in one place", "Each quote request saves to the lead inbox in the admin. Move it from new to contacted to won, so no request is lost in a chat thread."],
+			["Google Business Profile: keep the details the same", "Enterprised does not connect to, read or change your Google Business Profile. What Fixit gives you is a site with the same name, phone number and address in the footer and in its LocalBusiness data. Use identical details in both places. The demo does not show an embedded map or opening hours."],
+		],
+		image: { src: "/themes/fixit-home.jpg?v=20261209", alt: "Fixit template home page: quote form and repair services for a sample computer repair business", caption: "The Fixit template, for a sample computer repair business.", demoUrl: "https://fixit.enterprised.app" },
+		manage: [
+			["Work the inbox", "See each quote request, move it from new to contacted to won."],
+			["Edit pages and posts", "Change text and update pages without a developer."],
+			["Use your own domain", "On a paid plan. Free is subdomain only. Lead websites start free; Starter is ₹299 a month before 18% GST."],
+			["Publish and roll back", "Each change is a release. Go back to an earlier version if needed."],
+		],
+		limits: [
+			"No cart, checkout or online payment: Fixit takes calls and quote requests. You collect payment yourself.",
+			"No link to your Google Business Profile: no posting, reviews or listing edits from Enterprised, and no map or opening hours block in the demo.",
+			"WhatsApp is a button that opens a chat. Enterprised does not send WhatsApp messages for you.",
+			"Newsletters and sending email from your own domain are built but not switched on yet.",
+			"The demo name, phone number and address are samples. Replace them with your own before you go live.",
+		],
+		faq: [
+			["Do I need a separate website for each city?", "No. One site holds all your services and the areas you serve. Fixit makes a page for each service and place you list."],
+			["Can customers call me from the site?", "Yes. The phone number is a tap-to-call link on a phone, on every page."],
+			["Does it manage my Google Business Profile?", "No. Enterprised does not connect to Google Business Profile. Keep your name, phone and address the same on the site and on your profile."],
+			["Can I take online payments?", "Not with Fixit. It has no cart, checkout or payments. If you also sell products, see online stores."],
+			["Can I use my own domain?", "Yes, on a paid plan. Free is subdomain only."],
+		],
+		related: [["Fixit template", "/templates/fixit"], ["Business websites with enquiries and bookings", "/use-cases/business-websites"], ["Free website builder for small business (article)", "/blog/free-website-builder-for-small-business"], ["Choose and edit a theme (guide)", "/docs/getting-started/choose-and-edit-a-theme"], ["Connect your own domain (guide)", "/docs/getting-started/connect-your-domain"], ["Plans and limits", "/pricing"]],
 	},
 ];
 

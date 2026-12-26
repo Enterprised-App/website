@@ -22,8 +22,13 @@ const curve = (v: number[], w: number, h: number) => {
 	const pts = v.map((y, i): [number, number] => [(i / (v.length - 1)) * w, h - (y / 100) * h]);
 	return pts.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [px, py] = pts[i - 1], mx = (px + x) / 2; return `C${mx} ${py} ${mx} ${y} ${x} ${y}`; }).join("");
 };
-const Bubble = ({ me, children }: { me?: boolean; children: React.ReactNode }) => (
-	<div className={`showcase-in max-w-[88%] rounded-2xl px-4 py-2.5 text-[14px] leading-snug ${me ? "ml-auto bg-brand text-white" : "bg-white text-ink ring-1 ring-black/5"}`}>{children}</div>
+const Bubble = ({ me, children }: { me?: boolean; children: React.ReactNode }) => me ? (
+	<div className="showcase-in flex items-end justify-end gap-2">
+		<div className="max-w-[calc(100%-2.25rem)] rounded-2xl bg-brand px-4 py-2.5 text-[14px] leading-snug text-white">{children}</div>
+		<img src="/faces/2.svg" alt="" width="28" height="28" className="size-7 shrink-0 rounded-full" />
+	</div>
+) : (
+	<div className="showcase-in max-w-[88%] rounded-2xl bg-white px-4 py-2.5 text-[14px] leading-snug text-ink ring-1 ring-black/5">{children}</div>
 );
 
 export function DashboardShowcase() {

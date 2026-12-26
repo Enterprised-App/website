@@ -9,7 +9,7 @@ import { AgentSetup } from "../components/agent-setup";
 import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
 import { HeroBuild } from "../components/hero-build";
 import { DashboardShowcase } from "../components/dashboard-showcase";
-import { Faces } from "../components/faces";
+import { CornerFaces, Faces, PromptFace, SideFaces } from "../components/faces";
 import { MeetPanel, Rail, RibbonArt, Section } from "../components/bits";
 import { JsonLd, appLd, orgLd } from "../lib/seo";
 import { track } from "../lib/analytics";
@@ -58,8 +58,10 @@ export default function Home() {
 			<div className="relative mx-auto mt-4 w-full max-w-[900px] md:mt-8">
 				<div className="md:hidden"><Rail /></div>
 				<AgentStack letters={false} />
+				<PromptFace />
 			</div>
-			<section className="wrap mt-4 text-center md:mt-10">
+			<section className="wrap relative mt-4 text-center md:mt-10">
+				<SideFaces />
 				<h1 className="mx-auto max-w-4xl text-balance text-3xl font-medium sm:text-4xl md:text-5xl">Build and run anything, without code</h1>
 				<p className="mx-auto mt-5 max-w-xl text-lg text-muted">Websites, web apps, dashboards, internal tools and online stores, from one place. Everything you'd need Supabase, Cloudflare and WordPress for, without needing a developer.</p>
 				<p className="mx-auto mt-4 max-w-2xl text-base text-muted">{facts.oneLine}</p>
@@ -74,7 +76,7 @@ export default function Home() {
 			</section>
 			<HeroBuild />
 			{/* the big blueprint lettering, below the prompt and dashboard */}
-			<div className="relative z-10 mt-10 md:mt-14"><Letters /></div>
+			<div className="relative z-10 mt-10 md:mt-14"><CornerFaces /><Letters /></div>
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
 			</div>
 			<div className="ribbon-zone ribbon-fade order-5">

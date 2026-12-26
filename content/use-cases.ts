@@ -24,6 +24,8 @@ export type UseCase = {
 	related: [string, string][];
 	sections?: [string, string][];
 	image?: { src: string; alt: string; caption: string; demoUrl: string };
+	cost?: "shop" | "leads"; // show the "What it will cost" estimate, starting on this plan type
+	themes?: string[]; // theme slugs shown as free templates to start from
 };
 
 const ALT = [
@@ -216,6 +218,7 @@ export const useCases: UseCase[] = [
 	},
 	{
 		slug: "b2b-lead-website",
+		cost: "leads", themes: ["trade"],
 		name: "B2B lead website",
 		h1: "B2B lead generation websites: a product catalogue that brings in quote requests",
 		metaTitle: "B2B lead generation websites with a quote form",
@@ -260,6 +263,7 @@ export const useCases: UseCase[] = [
 	},
 	{
 		slug: "consultant-websites",
+		cost: "leads", themes: ["practice", "keyforce"],
 		name: "Consultant websites",
 		h1: "A consultant website that brings in enquiries and bookings",
 		metaTitle: "Consultant website with bookings and enquiries",
@@ -304,6 +308,7 @@ export const useCases: UseCase[] = [
 	},
 	{
 		slug: "local-service-websites",
+		cost: "leads", themes: ["fixit"],
 		name: "Local service websites",
 		h1: "A local business website that gets you calls and quote requests",
 		metaTitle: "Local business website: click to call, quotes",
@@ -348,6 +353,7 @@ export const useCases: UseCase[] = [
 	},
 	{
 		slug: "app-landing-pages",
+		cost: "leads", themes: ["anvil", "nudge"],
 		name: "App landing pages",
 		resultTitle: "What you get on your app landing page",
 		h1: "An app landing page: a website for your app, with the pages app stores ask for",

@@ -3,6 +3,8 @@ import { site } from "../config/site";
 import { Accordion, Button, Callout, Card, TextLink } from "../components/ui";
 import { Heading } from "../components/compare-ui";
 import { JsonLd, breadcrumbLd, faqLd } from "../lib/seo";
+import { CostEstimate } from "../components/cost-estimate";
+import { FreeThemes } from "../components/free-themes";
 
 const TITLE = `Lead Generation Website Builder for Service Businesses | ${site.name}`;
 const DESC = "Build a lead generation website for your service business: enquiry form, lead inbox with a simple pipeline, bookings and follow-up emails. Free plan.";
@@ -82,6 +84,12 @@ export default function LeadGenerationWebsiteBuilder() {
 
 				<Heading title="What you pay" />
 				<p className="max-w-2xl">There is a free plan on a subdomain. To use your own domain you need a paid plan. Prices are on the <TextLink href="/pricing">pricing page</TextLink> and exclude 18% GST. Payments are not part of a lead site, so we never hold your customers' money.</p>
+
+				<Heading title="Free templates to start from" sub="Every template is free to use." />
+				<FreeThemes slugs={["practice", "fixit", "keyforce", "anvil"]} />
+
+				<Heading title="What it will cost" sub="Lead websites start free. This uses the same prices as the pricing page." />
+				<CostEstimate kind="leads" />
 
 				<Heading title="What isn't included" />
 				<Callout variant="warning">

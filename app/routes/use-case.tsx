@@ -5,6 +5,8 @@ import { useCaseBySlug, useCases } from "../../content/use-cases";
 import { Heading } from "../components/compare-ui";
 import { Accordion, Button, Callout, Card } from "../components/ui";
 import { JsonLd, breadcrumbLd, faqLd } from "../lib/seo";
+import { CostEstimate } from "../components/cost-estimate";
+import { FreeThemes } from "../components/free-themes";
 
 export function loader({ params }: Route.LoaderArgs) {
 	if (!useCaseBySlug(params.slug)) throw data("Not found", { status: 404 });
@@ -63,6 +65,9 @@ export default function UseCase({ loaderData }: Route.ComponentProps) {
 			<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
 				{u.manage.map(([t, d], i) => <li key={t}><Card tone={tones[(i + 2) % 4]} className="h-full"><h3 className="font-medium">{t}</h3><p className="mt-1 text-sm text-muted">{d}</p></Card></li>)}
 			</ul>
+
+			{u.themes && <><Heading title="Free templates to start from" sub="Pick one, then change it by describing what you want to your own AI agent, or in the admin." /><FreeThemes slugs={u.themes} /></>}
+			{u.cost && <><Heading title="What it will cost" sub="Move the slider or switch plan type. This uses the same prices as the pricing page." /><CostEstimate kind={u.cost} /></>}
 
 			<Heading title="What is not supported yet" />
 			<Callout variant="warning">

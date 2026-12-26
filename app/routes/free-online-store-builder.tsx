@@ -5,6 +5,8 @@ import { plans, inr, GST_PERCENT } from "../config/plans";
 import { Heading } from "../components/compare-ui";
 import { Accordion, Button, Callout, Card, ComparisonTable } from "../components/ui";
 import { JsonLd, breadcrumbLd, faqLd } from "../lib/seo";
+import { CostEstimate } from "../components/cost-estimate";
+import { FreeThemes } from "../components/free-themes";
 
 const url = `https://${site.domain}/free-online-store-builder`;
 const title = `Free Online Store Builder for India | ${site.name}`;
@@ -100,6 +102,12 @@ export default function FreeOnlineStoreBuilder() {
 				["How you're charged", "Per order through your plan, not by order value", "A monthly plan, plus a fee on payments made through an outside provider (2%, 1% or 0.6% by plan, per our check)"],
 			]} />
 			<p className="mt-3 max-w-2xl"><strong>Choose Shopify if</strong> you rely on a large app store: {site.name} has none, and no custom-code apps. <strong>Choose {site.name} if</strong> you sell in India and want UPI, COD, GST invoices and Delhivery built in, and a ₹0 start. More in <Link to="/alternatives/ecommerce" className="underline">Shopify and other store builders</Link> and <Link to="/migrate-from-shopify" className="underline">moving from Shopify</Link>.</p>
+
+			<Heading title="Free store templates to start from" sub="Every template is free to use." />
+			<FreeThemes slugs={["halo", "noir", "enterprised", "bloom", "orbit", "linen"]} />
+
+			<Heading title="What it will cost as you grow" sub="Move the slider to your orders a month." />
+			<CostEstimate kind="shop" />
 
 			<Heading title="Not included: honest limits" />
 			<Callout variant="warning">

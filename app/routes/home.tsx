@@ -47,13 +47,7 @@ export default function Home() {
 			{/* Same order on every screen:
 			    heading with the drawing, set-up panel, showcase, Meet. */}
 			<div className="flex flex-col">
-			<section className="wrap mt-10 w-full max-w-[920px] order-3 md:mt-14">
-				<AgentHeadline />
-				<AgentSetup />
-				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
-			</section>
-			<div className="mt-10 order-4 md:mt-24"><DashboardShowcase /></div>
-			<div className="order-4"><BlueprintFeatures /></div>
+			{/* first in the page source, so the h1 is the first heading; the order-* classes keep the on-screen order */}
 			<div className="order-1">
 			{/* the cabinet drawing leads the page, above the heading */}
 			<div className="relative mx-auto mt-4 w-full max-w-[900px] md:mt-8">
@@ -79,6 +73,13 @@ export default function Home() {
 			<div className="relative z-10 mt-10 md:mt-14"><CornerFaces /><Letters /></div>
 			<div className="mt-8 md:mt-10"><PromptBand /></div>
 			</div>
+			<section className="wrap mt-10 w-full max-w-[920px] order-3 md:mt-14">
+				<AgentHeadline />
+				<AgentSetup />
+				<p className="mt-3 text-center text-[14.5px] text-muted">Building on Enterprised? <a className="underline underline-offset-2 hover:text-ink" href="/developers">See what developers can use</a>.</p>
+			</section>
+			<div className="mt-10 order-4 md:mt-24"><DashboardShowcase /></div>
+			<div className="order-4"><BlueprintFeatures /></div>
 			<div className="ribbon-zone ribbon-fade order-5">
 			<RibbonArt />
 

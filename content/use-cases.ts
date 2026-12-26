@@ -13,6 +13,7 @@ export type UseCase = {
 	metaTitle: string;
 	description: string;
 	forWho: string;
+	whoHeading?: string;
 	prompt: string;
 	promptNote: string;
 	result: [string, string][];
@@ -210,6 +211,50 @@ export const useCases: UseCase[] = [
 		],
 		related: [["Store features", "/features"], ["Templates", "/templates"], ["Compare with other store builders", "/compare"], ["Move from Shopify", "/migrate-from-shopify"], ["Plans and limits", "/pricing"], ...ALT],
 		image: { src: "/dashboards/store.jpg", alt: "The demo store dashboard with products, orders, revenue and a setup checklist", caption: "The admin of a demo store, with sample data.", demoUrl: "https://admin-demo.enterprised.app/stores/enterprised-demo" },
+	},
+	{
+		slug: "b2b-lead-website",
+		name: "B2B lead website",
+		h1: "B2B lead generation websites: a product catalogue that brings in quote requests",
+		metaTitle: "B2B lead generation websites with a quote form",
+		description: "B2B lead generation websites for manufacturers, wholesalers and exporters: a product catalogue, a quote request form and an enquiries inbox. No cart or payments.",
+		forWho: "Manufacturers, wholesalers, exporters and distributors whose buyers ask for a price before they order: factories, workshops and procurement teams that send a part number and a quantity, not add to a cart. This page is about products and quotes. If you sell services and take bookings, see business websites.",
+		whoHeading: "Who B2B lead generation websites are for",
+		prompt: "Set up the Trade template for my fastener and bearing business in Pune. Product lines: bolts and nuts, bearings, power tools and safety equipment. The quote form should ask for name, phone, company, what they need and the city. Put my phone number and a WhatsApp button on every page. List the cities we serve.",
+		promptNote: AGENT_NOTE + " You can also set up the Trade template by hand in the admin.",
+		result: [
+			["A catalogue by product line", "The Trade template lists your product lines, such as fasteners, bearings, power tools and safety equipment, each with its own page. Its demo shows four product lines."],
+			["A specification checklist", "Next to the form, a short list tells the buyer what to send for an accurate quote: part number or size, material and grade, quantity and delivery place, and any certificates."],
+			["A quote request form", "Name, phone, company, what they need, city and a message. The demo form asks for the product line and the city from lists you set."],
+			["Click-to-call and a WhatsApp button", "Your phone number can be called with one tap, and a WhatsApp button sits at the bottom right. It opens a chat on your own number."],
+			["Why no cart", "A B2B buyer often needs a written quote first: price by quantity, grade, delivery. So this template has no cart, checkout or payments. The buyer asks, you quote, and you agree the order outside the site."],
+			["Pages for the places you serve", "The demo has an area page and a list for five Indian cities. The area names and the phone number are your own details. The demo is sample content."],
+		],
+		manage: [
+			["Quote requests in an inbox", "Each form goes to the enquiries inbox in the admin, where you move it through a simple pipeline (for example new, contacted, won)."],
+			["Following up", "Phone or WhatsApp the buyer yourself. A follow-up email can also go to the person who asked."],
+			["Edit your catalogue", "Change product lines, text, phone number and cities from the admin, or ask your agent."],
+			["Your own domain", "Free is a subdomain only. A paid plan lets you connect your own domain."],
+			["Count enquiries", "A leads dashboard counts enquiries by status. There is a live demo of it."],
+			["Publish and roll back", "Each change is a release. Go back to an earlier version if needed."],
+		],
+		limits: [
+			"The Trade template has no cart, checkout or payments. Nobody can pay on this site, and Enterprised does not hold any money for you. Agree prices, terms and payment with the buyer yourself.",
+			"It is a catalogue of product lines with a quote form. It does not have buyer logins, price lists by customer, minimum order rules or invoicing on credit. If you want wholesale ordering online, that is a different kind of site, and it is not what this page offers.",
+			"The WhatsApp button opens a chat on your number. Enterprised does not send WhatsApp messages for you.",
+			"Email newsletters and sending from your own domain are not switched on yet.",
+			"The demo is written for India: Indian cities, a GST invoice answer and a +91 number. Nothing in the template is specific to the UAE, so any UAE details are text you write yourself.",
+			"Building from a sentence works through your own AI agent. There is no built-in prompt box yet.",
+		],
+		faq: [
+			["Can buyers pay or order on this website?", "No. The Trade template has no cart, checkout or payments. Buyers send a quote request, and you reply with a written quote."],
+			["Where do quote requests go?", "Into the enquiries inbox in your admin. You can move each one from new to contacted to won, and follow up by phone, WhatsApp or email."],
+			["Does it work for exporters and for the UAE?", "The template is a quote form, a catalogue and your contact details, so you can write them for any market. The demo shows Indian cities and a GST answer. We have not built anything UAE-specific, such as VAT invoices."],
+			["What does it cost?", "The Trade template is free to use. A lead website can start on the Free plan, on a subdomain, at ₹0. Connecting your own domain needs a paid plan, which starts at ₹299 a month for a lead website before 18% GST. See the pricing page."],
+			["How is this different from a B2B online store?", "This site collects quote requests. A B2B store takes orders online. This template does not."],
+		],
+		related: [["Trade template", "/templates/trade"], ["Business websites with bookings", "/use-cases/business-websites"], ["How to build a B2B e-commerce website in India", "/blog/b2b-ecommerce-website-india"], ["Free website builder for a small business", "/blog/free-website-builder-for-small-business"], ["Connect your domain (guide)", "/docs/getting-started/connect-your-domain"], ["Plans and limits", "/pricing"]],
+		image: { src: "/themes/trade-home.jpg", alt: "The Trade demo website for an industrial supplier, with a request-a-quote button and product lines", caption: "The Trade demo website, with sample content.", demoUrl: "https://trade.enterprised.app" },
 	},
 ];
 

@@ -39,7 +39,7 @@ export default function UseCase({ loaderData }: Route.ComponentProps) {
 			<p className="mt-4 max-w-2xl text-lg text-muted">{u.description}</p>
 			<div className="mt-6 flex flex-wrap gap-3"><Button href={site.signupUrl} size="lg">Start free</Button><Button href="/pricing" variant="secondary" size="lg">See pricing</Button></div>
 
-			<Heading title="Who this is for" />
+			<Heading title={u.whoHeading ?? "Who this is for"} />
 			<p className="max-w-2xl">{u.forWho}</p>
 
 			<Heading title="What you would type" sub="A real example, in plain words." />
@@ -67,12 +67,13 @@ export default function UseCase({ loaderData }: Route.ComponentProps) {
 				<ul className="mt-1 list-disc space-y-1 pl-5">{u.limits.map((l) => <li key={l}>{l}</li>)}</ul>
 			</Callout>
 
-			<Heading title="Questions" />
+			<Heading title="Frequently asked questions" />
 			<Accordion items={faq.map((q) => ({ q: q.q, a: <p>{q.a}</p> }))} />
 
 			<Heading title="Keep reading" />
 			<ul className="flex flex-wrap gap-2">{u.related.map(([label, href]) => <li key={href}><Link to={href} className="inline-block rounded-full bg-surface px-4 py-2 hover:bg-black/5">{label}</Link></li>)}</ul>
 			<p className="mt-6 text-sm text-muted">Other uses: {useCases.filter((x) => x.slug !== u.slug).map((x, i) => <span key={x.slug}>{i ? ", " : ""}<Link to={`/use-cases/${x.slug}`} className="underline">{x.name}</Link></span>)}.</p>
+			<div className="mt-8 flex flex-wrap gap-3"><Button href={site.signupUrl} size="lg">Start free</Button><Button href="/pricing" variant="secondary" size="lg">See pricing</Button></div>
 		</article>
 	);
 }

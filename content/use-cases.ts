@@ -237,7 +237,7 @@ export const useCases: UseCase[] = [
 		manage: [
 			["Work the inbox", "Move enquiries from new to contacted to won, and see what is waiting."],
 			["Edit pages and posts", "Change services, About text and blog posts without a developer. Keyforce includes a blog."],
-			["Use your own domain", "On a paid plan. Free is subdomain only. Lead websites start free; Starter is ₹299 a month before 18% GST."],
+			["Use your own domain", "On a paid plan. Free is subdomain only. Lead websites start free. See the pricing page for paid plans, which are before 18% GST."],
 			["Publish and roll back", "Each change is a release. Go back to an earlier version if needed."],
 		],
 		limits: [
@@ -281,7 +281,7 @@ export const useCases: UseCase[] = [
 		manage: [
 			["Work the inbox", "See each quote request, move it from new to contacted to won."],
 			["Edit pages and posts", "Change text and update pages without a developer."],
-			["Use your own domain", "On a paid plan. Free is subdomain only. Lead websites start free; Starter is ₹299 a month before 18% GST."],
+			["Use your own domain", "On a paid plan. Free is subdomain only. Lead websites start free. See the pricing page for paid plans, which are before 18% GST."],
 			["Publish and roll back", "Each change is a release. Go back to an earlier version if needed."],
 		],
 		limits: [

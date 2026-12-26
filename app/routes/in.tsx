@@ -22,6 +22,7 @@ export default function India({ loaderData: { articles } }: Route.ComponentProps
 			<p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">Guides for Indian businesses and customers. Everything here is about GST and how things work in India. The rest of the site is for everyone.</p>
 			<ul className="mt-10 grid gap-8 md:grid-cols-3">
 				<li className="relative"><h2 className="text-xl font-medium leading-snug"><Link to="/in/gst" className="after:absolute after:inset-0">GST invoices for online stores</Link></h2><p className="mt-2 text-muted">HSN codes, the CGST, SGST and IGST split, credit notes and GSTR-1.</p></li>
+				<li className="relative"><h2 className="text-xl font-medium leading-snug"><Link to="/in/online-store-starter-kit" className="after:absolute after:inset-0">How to start an online store in India</Link></h2><p className="mt-2 text-muted">The guides in the order a new seller needs them, with a printable checklist.</p></li>
 				{articles.map((a) => <li key={a.slug} className="relative"><h2 className="text-xl font-medium leading-snug"><Link to={`/blog/${a.slug}`} className="after:absolute after:inset-0">{a.title}</Link></h2><p className="mt-2 line-clamp-3 text-muted">{a.description}</p></li>)}
 			</ul>
 			<div className="mt-10 flex flex-wrap gap-3">

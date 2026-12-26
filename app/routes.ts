@@ -5,6 +5,7 @@ export default [
 	route("gst", "routes/gst-redirect.ts"),
 	route("in", "routes/in.tsx"),
 	route("in/gst", "routes/gst.tsx"),
+	route("in/online-store-starter-kit", "routes/online-store-starter-kit.tsx"),
 	route("blog/rss.xml", "routes/resources.ts", { id: "r-blog-rss" }),
 	route("blog", "routes/blog.tsx"),
 	route("learn", "routes/learn.tsx"),

@@ -7,6 +7,7 @@ import { docs } from "../lib/docs.server";
 import { posts } from "../lib/blog.server";
 import { features } from "../../content/features";
 import { themes } from "../lib/themes";
+import { plans } from "../config/plans";
 import { competitors } from "../../content/competitors";
 import { authCompetitors } from "../../content/auth-competitors";
 
@@ -43,6 +44,7 @@ const index = (): Hit[] => [
 	...backendCompetitors.map((c) => ({ title: `${c.name} vs ${site.name} (backend, ${backendStatus().toLowerCase()})`, url: `${origin}${backendPath(c.slug)}`, text: `${c.kind} ${c.tagline} ${c.pricing}` })),
 	{ title: "Compare auth providers", url: `${origin}/compare/auth`, text: `Clerk, Auth0, Supabase Auth and Firebase Authentication compared for signing in your app's users, against ${site.name}.` },
 	...authCompetitors.map((c) => ({ title: `${c.name} vs ${site.name}`, url: `${origin}/compare/auth/${c.slug}`, text: `${c.name} alternative for app sign-in (auth). ${c.kind} ${c.pricing}` })),
+	{ title: "Free online store builder for India", url: `${origin}/free-online-store-builder`, text: `Start a free online store: up to ${plans[0].orders} orders a month and 50 products on a subdomain, with UPI, COD and GST invoices. What is free and when to upgrade.` },
 	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
 ];
 

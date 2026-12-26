@@ -58,6 +58,7 @@ export default [
 	route("use-cases", "routes/use-cases-hub.tsx"),
 	route("use-cases/:slug", "routes/use-case.tsx"),
 	route("online-store-pricing-calculator", "routes/online-store-pricing-calculator.tsx"),
+	route("free-online-store-builder", "routes/free-online-store-builder.tsx"),
 	route("about.md", "routes/resources.ts", { id: "r-about-md" }),
 	route("legal/:doc", "routes/legal.tsx"),
 ] satisfies RouteConfig;

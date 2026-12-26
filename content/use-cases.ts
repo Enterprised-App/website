@@ -208,7 +208,7 @@ export const useCases: UseCase[] = [
 			["Can I use my own domain?", "Yes, on a paid plan. Free is subdomain only."],
 			["Is this only for stores?", "No. A store is one of the things you can run on Enterprised, next to websites, web apps, dashboards and internal tools."],
 		],
-		related: [["Store features", "/features"], ["Templates", "/templates"], ["Compare with other store builders", "/compare"], ["Move from Shopify", "/migrate-from-shopify"], ["Plans and limits", "/pricing"], ...ALT],
+		related: [["Free online store builder", "/free-online-store-builder"], ["Store features", "/features"], ["Templates", "/templates"], ["Compare with other store builders", "/compare"], ["Move from Shopify", "/migrate-from-shopify"], ["Plans and limits", "/pricing"], ...ALT],
 		image: { src: "/dashboards/store.jpg", alt: "The demo store dashboard with products, orders, revenue and a setup checklist", caption: "The admin of a demo store, with sample data.", demoUrl: "https://admin-demo.enterprised.app/stores/enterprised-demo" },
 	},
 ];

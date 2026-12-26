@@ -52,6 +52,7 @@ const index = (): Hit[] => [
 	{ title: "Lead generation website builder for service businesses", url: `${origin}/lead-generation-website-builder`, text: "Lead generation website for service businesses: enquiry form, lead inbox with a pipeline (new, contacted, won), bookings, follow-up emails and a leads dashboard demo. Does not sell lead lists." },
 	...useCases.map((u) => ({ title: u.name, url: `${origin}/use-cases/${u.slug}`, text: `${u.description} ${u.forWho}` })),
 	...themes.map((t) => ({ title: `${t.name} template`, url: `${origin}/templates/${t.slug}`, text: `${t.tagline} ${t.bestFor} ${t.tags.join(" ")}` })),
+	...useCases.map((u) => ({ title: u.name, url: `${origin}/use-cases/${u.slug}`, text: `${u.description} ${u.forWho}` })),
 ];
 
 function search(q: string) {

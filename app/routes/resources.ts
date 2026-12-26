@@ -20,7 +20,7 @@ import { migrations } from "../../content/migrations";
 import { facts } from "../../content/facts";
 
 const origin = `https://${site.domain}`;
-const newPages = ["/alternatives", "/alternatives/supabase", "/alternatives/convex", "/alternatives/cloudflare", "/alternatives/wordpress", "/alternatives/ecommerce", "/use-cases", "/use-cases/dashboards", "/use-cases/internal-tools", "/use-cases/web-apps", "/use-cases/business-websites", "/use-cases/online-stores", "/use-cases/consultant-websites", "/use-cases/local-service-websites", "/use-cases/b2b-lead-website"];
+const newPages = ["/alternatives", "/alternatives/supabase", "/alternatives/convex", "/alternatives/cloudflare", "/alternatives/wordpress", "/alternatives/ecommerce", "/use-cases", "/use-cases/dashboards", "/use-cases/internal-tools", "/use-cases/web-apps", "/use-cases/business-websites", "/use-cases/online-stores", "/use-cases/app-landing-pages", "/use-cases/consultant-websites", "/use-cases/local-service-websites", "/use-cases/b2b-lead-website"];
 const pages = ["", "/pricing", "/in", "/in/gst", "/ecommerce/templates", "/b2b-catalogue/templates", "/email-tools/templates", "/personal-website/templates", "/docs-website/templates", "/affiliates", "/online-store-pricing-calculator", "/free-online-store-builder", "/lead-generation-website-builder", "/templates", "/dashboards", "/integrations", "/developers", "/migrate", "/migrate-from-shopify", "/contact", "/about", "/legal/terms", "/legal/privacy", "/legal/refunds"];
 const strip = (s: string) => s.replace(/[#>*`|[\]]/g, " ").replace(/\s+/g, " ");
 

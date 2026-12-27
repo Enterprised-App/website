@@ -27,6 +27,12 @@ export const meta = (_: Route.MetaArgs) => [
 	{ property: "og:url", content: `https://${site.domain}/` },
 ];
 
+// The same choices the app's setup offers (app/routes/start.tsx in the app repo); each link opens setup with it picked.
+const BUILDS = [
+	["Websites", [["shop", "Online store", "Products and payments"], ["leads", "Leads website", "Enquiries by form and WhatsApp"], ["portfolio", "Personal website", "Your work and a blog"], ["docs", "Docs website", "Sidebar and search"], ["dashboard", "Dashboard", "Contacts and deals"]]],
+	["Apps and code", [["bot", "Bot", "Webhooks and scheduled runs"], ["fullstack", "Full-stack app", "Frontend, tables and sign-in"], ["backend", "Backend server", "Serverless functions and cron jobs"], ["frontend", "Frontend", "A site you have built"]]],
+] as const;
+
 const rivals = [["Supabase", "/alternatives/supabase"], ["Convex", "/alternatives/convex"], ["Cloudflare", "/alternatives/cloudflare"], ["WordPress", "/alternatives/wordpress"]] as const;
 
 const cta = (loc: string) => () => track("cta_click", { location: loc });
@@ -82,6 +88,27 @@ export default function Home() {
 			</div>
 
 			<div className="relative"><Rail />
+
+			<Section id="build" eyebrow="What you can build" title="Start with a site, or bring your code" lead="Pick one to begin. Sites start from a theme; apps, bots and backends run as projects your agent or the command line deploys.">
+				<div className="mx-auto max-w-[800px] space-y-6">
+					{BUILDS.map(([group, items]) => (
+						<div key={group}>
+							<h3 className="mb-2 text-[14px] font-medium">{group}</h3>
+							<ul className="grid grid-cols-2 gap-2 md:grid-cols-3">
+								{items.map(([kind, title, text]) => (
+									<li key={kind}>
+										<a href={`${site.signupUrl}?next=${encodeURIComponent(`/start?kind=${kind}`)}`} onClick={() => track("cta_click", { place: "build", kind })}
+											className="block h-full rounded-xl bg-[#f4f2f0] px-4 py-3 ring-[#ad54ff] transition hover:bg-[#f8f1ff] hover:ring-2 focus-visible:ring-2 active:scale-[.97]">
+											<span className="block text-[15px] font-medium">{title}</span>
+											<span className="mt-0.5 block text-[13px] leading-snug text-muted">{text}</span>
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))}
+				</div>
+			</Section>
 
 			<Section id="claude" eyebrow="Claude and Codex" title="An admin your agents can run" lead="Ask Claude or Codex about your business, or have it change your site and content. From your admin, or from the tools you already use.">
 				<Cabinet />

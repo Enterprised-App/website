@@ -1,0 +1,1 @@
+enterprised: { file: 'enterprised.svg', padding: '.1em' },

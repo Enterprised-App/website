@@ -63,6 +63,26 @@ export function AgentHeadline() {
 	);
 }
 
+// The one line someone pastes into their coding agent. public/SKILL.md is what the agent then reads.
+const SKILL_LINE = "Deploy this project with enterprised.app/SKILL.md";
+
+export function SkillLine() {
+	const { done, copy } = useCopy();
+	return (
+		<div className="mt-8">
+			<p className="text-[15px] font-medium" style={{ color: INK }}>Your software factory: ship things really fast.</p>
+			<button type="button" onClick={() => copy("skill", SKILL_LINE)} aria-label="Copy the line for your agent"
+				className="mx-auto mt-3 flex max-w-full cursor-pointer items-center gap-4 rounded-xl px-5 py-4 text-left font-mono text-[13px] transition-colors hover:bg-[#ebe5e1] md:text-[16px]" style={{ background: SAND, color: INK, boxShadow: `inset 0 0 0 1px ${LINE}` }}>
+				<span>{SKILL_LINE}</span>
+				<span className="shrink-0" style={{ color: MUTED }}><CopyIcon done={done === "skill"} /></span>
+			</button>
+			<p className="mt-2 text-[13px]" style={{ color: MUTED }} aria-live="polite">
+				{done === "skill" ? "Copied. Paste it into your agent." : "Paste it into Claude Code, Codex or any coding agent."}
+			</p>
+		</div>
+	);
+}
+
 export function AgentSetup() {
 	const { done, copy } = useCopy();
 	const typed = useTyping(ASKS);

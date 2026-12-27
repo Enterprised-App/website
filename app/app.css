@@ -357,3 +357,8 @@ img, svg { -webkit-user-drag: none; user-select: none; }
 	50% { rotate: 3deg; margin-bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .face { animation: none; } }
+
+/* AgentFlow: a row, card or toast fading in. */
+@keyframes flow-in { from { opacity: 0; } }
+.flow-in { animation: flow-in .4s ease; }
+@media (prefers-reduced-motion: reduce) { .flow-in { animation: none; } }

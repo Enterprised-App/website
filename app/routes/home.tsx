@@ -5,7 +5,8 @@ import { Button, Card } from "../components/ui";
 import { AgentHeadline } from "../components/agent-setup";
 import { BlueprintFeatures } from "../components/blueprint-features";
 import { PromptBand } from "../components/prompt-band";
-import { AgentSetup } from "../components/agent-setup";
+import { AgentSetup, SkillLine } from "../components/agent-setup";
+import { AgentFlow } from "../components/agent-flow";
 import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
 import { HeroBuild } from "../components/hero-build";
 import { DashboardShowcase } from "../components/dashboard-showcase";
@@ -67,6 +68,7 @@ export default function Home() {
 					</Button></span>
 					<Button href={site.demoUrl} variant="secondary" size="lg">See the live demo</Button>
 				</div>
+				<SkillLine />
 			</section>
 			<HeroBuild />
 			{/* the big blueprint lettering, below the prompt and dashboard */}
@@ -130,6 +132,10 @@ export default function Home() {
 					{rivals.map(([n, h]) => <Button key={h} href={h} variant="secondary">{n} alternative</Button>)}
 					<Button href="/alternatives" variant="secondary">All alternatives</Button>
 				</div>
+			</Section>
+
+			<Section eyebrow="Software factory" title="Agents build. You approve." lead="Give an agent a draft key and it proposes changes instead of making them. Each one waits in your admin until you approve or reject it.">
+				<div className="mx-auto max-w-[640px]"><AgentFlow /></div>
 			</Section>
 
 			<Faces />

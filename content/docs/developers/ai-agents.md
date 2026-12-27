@@ -3,7 +3,7 @@ title: Building with AI agents
 description: What an AI agent needs to manage a store: how to connect, the rules, common jobs and every operation.
 group: Developers
 order: 1
-lastReviewed: 2026-12-25
+lastReviewed: 2026-12-27
 tags: [developers, api, ai]
 ---
 
@@ -52,6 +52,16 @@ Enterprised runs online stores for Indian sellers. You can manage a whole store 
 - `list_project_users` · `GET /projects/{project}/users`: The people who signed in to a project's app with its built-in sign-in: email, whether disabled, when they joined and were last seen. Input: project.
 - `disable_project_user` · `POST /projects/{project}/users/{id}/disable`: Stop a user of a project's app from signing in, and sign them out everywhere. Pass disabled false to let them back in. Input: project, id, disabled?.
 - `delete_project_user` ⚠️ confirm · `DELETE /projects/{project}/users/{id}`: Delete a user of a project's app and their sessions. They can sign up again with the same email. Input: project, id.
+
+### Branches
+
+- `list_branches` · `GET /branches`: Branches and pull requests with their status: open, review (waiting for the owner), changes (sent back: read note, push a fix, open it again), merged, closed. Input: status?.
+- `list_branch_activity` · `GET /branch-activity`: What happened on branches, newest first: started, pushed, ready for review, accepted, sent back, closed. Input: limit?.
+- `get_branch` · `GET /branches/{id}`: One branch: the owner's note if it was sent back, check results, and each file's line diff, with conflict true if main changed it since. Input: id.
+- `create_branch` · `POST /branches`: Start a branch to work on the store's files without touching the store. Then push_to_branch and open_pull_request. Input: name.
+- `push_to_branch` · `POST /branches/{id}/push`: Put files on a branch. files maps a path to its whole new content; remove lists paths to delete. message says what you did. Nothing changes in the store. Input: id, files?, remove?, message?.
+- `open_pull_request` · `POST /branches/{id}/pull-request`: Ask the owner to review a branch. Runs the release checks. Say in description what changes for the shopper, in plain words. Only the owner can accept it. Input: id, title?, description?.
+- `close_branch` · `POST /branches/{id}/close`: Give up a branch without merging it. Input: id.
 
 ### Store
 
@@ -765,6 +775,9 @@ No key. Under `https://app.enterprised.app/api/v1/stores/{slug}`.
 - `GET /api/whoami`: Who a token belongs to: email, token name and access (full or read). The CLI's `enterprised whoami`.
 - `POST /api/projects`: Create a project (the CLI).
 - `POST /api/projects/{slug}/deploy`: Deploy a project (the CLI).
+- `POST /api/sites`: Publish a static site, like an Astro build: creates the project on the first deploy and replaces its files after (the CLI).
+- `GET /api/assistant`: The stores a token can chat about, and whether Enterprised AI is on (the CLI).
+- `POST /api/assistant`: Chat with Enterprised AI about a store, streamed as server-sent events; Build mode changes its files (the CLI).
 - `POST /p/{slug}/auth/request`: Built-in sign-in for a project's users: email a one-time code ({ email }).
 - `POST /p/{slug}/auth/verify`: Built-in sign-in: exchange the code ({ email, code }) for a session token.
 - `POST /p/{slug}/auth/signout`: Built-in sign-in: end the session in the Bearer token.

@@ -1,13 +1,13 @@
 ---
 title: MCP tools reference
-description: All 466 tools of the Enterprised MCP server: what each does, its arguments, whether it can be undone, and what to call next.
+description: All 473 tools of the Enterprised MCP server: what each does, its arguments, whether it can be undone, and what to call next.
 group: Developers
 order: 0.2
-lastReviewed: 2026-12-26
+lastReviewed: 2026-12-27
 tags: [developers, mcp, ai, agents, reference]
 ---
 
-Every tool the Enterprised MCP server offers, 466 in all, with what each one does, its arguments and what to do next. This page is generated from the server's own tool list, so it is the same list an agent gets from `tools/list`.
+Every tool the Enterprised MCP server offers, 473 in all, with what each one does, its arguments and what to do next. This page is generated from the server's own tool list, so it is the same list an agent gets from `tools/list`.
 
 ## How the server behaves
 
@@ -63,9 +63,9 @@ The server also offers ready-made prompts an agent or person can start from:
 
 ## All tools by effect
 
-**Read** (200): `read_docs`, `list_projects`, `list_tables`, `list_documents`, `get_project_access`, `get_project_jobs`, `get_project_logs`, `get_project_env`, `list_project_integrations`, `list_project_users`, `list_stores`, `list_themes`, `get_context`, `list_storefront_keys`, `get_store`, `list_releases`, `get_release`, `get_plan`, `list_integrations`, `get_sales`, `compare_periods`, `get_report`, `list_products`, `get_product`, `list_stock`, `list_stock_moves`, `list_channels`, `get_feed_report`, `list_channel_products`, `list_orders`, `get_order`, `list_disputes`, `get_dispute_evidence`, `list_return_requests`, `list_customers`, `list_draft_orders`, `list_abandoned_carts`, `get_recovery_settings`, `list_email_templates`, `list_email_log`, `get_checkout_settings`, `list_invoices`, `get_invoice_link`, `get_packing_slip_link`, `export_invoices`, `get_gst_summary`, `list_coupons`, `list_discounts`, `list_shipping_zones`, `check_pincode`, `list_shipments`, `list_posts`, `get_post`, `list_reviews`, `list_questions`, `list_media`, `list_redirects`, `list_404s`, `get_collections`, `list_entries`, `list_members`, `list_events`, `list_webhooks`, `list_failed_deliveries`, `list_activity`, `list_files`, `read_file`, `get_snapshot`, `get_bundle`, `list_history`, `get_revision`, `diff_revisions`, `list_pending_changes`, `describe_change`, `get_approval_rules`, `get_usage`, `get_balance`, `list_templates`, `list_roles`, `check_access`, `simulate_role`, `get_access_review`, `get_access_policy`, `search_store`, `get_home_summary`, `list_notifications`, `get_onboarding_status`, `list_automations`, `list_automation_runs`, `list_connector_triggers`, `poll_trigger`, `list_connector_hooks`, `list_followup_templates`, `list_followup_flows`, `preview_followup_flow`, `list_followup_runs`, `list_booking_setup`, `get_availability`, `list_bookings`, `get_lead_report`, `best_sources`, `weekly_summary`, `get_lead_access_log`, `get_retention_policy`, `list_seo_urls`, `list_key_safety`, `search_audit_log`, `get_audit_event`, `verify_audit_chain`, `get_security_posture`, `list_security_notices`, `get_csp_settings`, `list_csp_reports`, `list_secret_findings`, `list_log_drains`, `list_log_drain_deliveries`, `list_orgs`, `get_org_report`, `list_store_templates`, `list_collaborators`, `list_support_access`, `get_access_mode`, `search_org_audit`, `list_leads`, `get_lead`, `list_spam_leads`, `list_stages`, `list_lost_reasons`, `get_stage_times`, `list_contacts`, `find_contact`, `get_contact`, `list_tasks`, `list_overdue_leads`, `get_sla_report`, `get_routing`, `list_lead_forms`, `get_growth_program`, `get_loyalty_liability`, `list_loyalty_members`, `get_loyalty_history`, `check_loyalty_ledger`, `list_growth_codes`, `list_growth_rewards`, `get_growth_report`, `list_promos`, `get_promo_stats`, `list_offers`, `get_offer_stats`, `get_profit_report`, `list_low_margin_products`, `list_costs`, `list_fee_rules`, `export_accounting`, `check_accounting_period`, `list_suppliers`, `suggest_reorders`, `list_purchase_orders`, `list_production`, `list_delivery_areas`, `get_delivery_slots`, `list_todays_deliveries`, `list_pixels`, `get_pixel_events`, `get_tracking_health`, `list_campaigns`, `get_campaign`, `preview_campaign`, `preview_audience`, `get_campaign_report`, `get_campaign_sender`, `list_sender_domains`, `get_email_health`, `list_membership_plans`, `list_members_by_plan`, `list_access_rules`, `get_member_auth_settings`, `get_express_checkout`, `list_tickets`, `get_ticket`, `summarize_ticket`, `draft_reply`, `get_support_report`, `get_support_settings`, `get_git_remote`, `list_git_pushes`, `list_experiments`, `plan_experiment_sample`, `get_experiment_results`, `list_github_events`, `get_email_status`, `list_domains`, `get_test_mode`, `get_traffic`, `get_data_health`, `get_rate_limits`, `get_dashboard`, `describe_store`, `get_connection`, `search_api`
+**Read** (203): `read_docs`, `list_projects`, `list_tables`, `list_documents`, `get_project_access`, `get_project_jobs`, `get_project_logs`, `get_project_env`, `list_project_integrations`, `list_project_users`, `list_stores`, `list_themes`, `get_context`, `list_storefront_keys`, `list_branches`, `list_branch_activity`, `get_branch`, `get_store`, `list_releases`, `get_release`, `get_plan`, `list_integrations`, `get_sales`, `compare_periods`, `get_report`, `list_products`, `get_product`, `list_stock`, `list_stock_moves`, `list_channels`, `get_feed_report`, `list_channel_products`, `list_orders`, `get_order`, `list_disputes`, `get_dispute_evidence`, `list_return_requests`, `list_customers`, `list_draft_orders`, `list_abandoned_carts`, `get_recovery_settings`, `list_email_templates`, `list_email_log`, `get_checkout_settings`, `list_invoices`, `get_invoice_link`, `get_packing_slip_link`, `export_invoices`, `get_gst_summary`, `list_coupons`, `list_discounts`, `list_shipping_zones`, `check_pincode`, `list_shipments`, `list_posts`, `get_post`, `list_reviews`, `list_questions`, `list_media`, `list_redirects`, `list_404s`, `get_collections`, `list_entries`, `list_members`, `list_events`, `list_webhooks`, `list_failed_deliveries`, `list_activity`, `list_files`, `read_file`, `get_snapshot`, `get_bundle`, `list_history`, `get_revision`, `diff_revisions`, `list_pending_changes`, `describe_change`, `get_approval_rules`, `get_usage`, `get_balance`, `list_templates`, `list_roles`, `check_access`, `simulate_role`, `get_access_review`, `get_access_policy`, `search_store`, `get_home_summary`, `list_notifications`, `get_onboarding_status`, `list_automations`, `list_automation_runs`, `list_connector_triggers`, `poll_trigger`, `list_connector_hooks`, `list_followup_templates`, `list_followup_flows`, `preview_followup_flow`, `list_followup_runs`, `list_booking_setup`, `get_availability`, `list_bookings`, `get_lead_report`, `best_sources`, `weekly_summary`, `get_lead_access_log`, `get_retention_policy`, `list_seo_urls`, `list_key_safety`, `search_audit_log`, `get_audit_event`, `verify_audit_chain`, `get_security_posture`, `list_security_notices`, `get_csp_settings`, `list_csp_reports`, `list_secret_findings`, `list_log_drains`, `list_log_drain_deliveries`, `list_orgs`, `get_org_report`, `list_store_templates`, `list_collaborators`, `list_support_access`, `get_access_mode`, `search_org_audit`, `list_leads`, `get_lead`, `list_spam_leads`, `list_stages`, `list_lost_reasons`, `get_stage_times`, `list_contacts`, `find_contact`, `get_contact`, `list_tasks`, `list_overdue_leads`, `get_sla_report`, `get_routing`, `list_lead_forms`, `get_growth_program`, `get_loyalty_liability`, `list_loyalty_members`, `get_loyalty_history`, `check_loyalty_ledger`, `list_growth_codes`, `list_growth_rewards`, `get_growth_report`, `list_promos`, `get_promo_stats`, `list_offers`, `get_offer_stats`, `get_profit_report`, `list_low_margin_products`, `list_costs`, `list_fee_rules`, `export_accounting`, `check_accounting_period`, `list_suppliers`, `suggest_reorders`, `list_purchase_orders`, `list_production`, `list_delivery_areas`, `get_delivery_slots`, `list_todays_deliveries`, `list_pixels`, `get_pixel_events`, `get_tracking_health`, `list_campaigns`, `get_campaign`, `preview_campaign`, `preview_audience`, `get_campaign_report`, `get_campaign_sender`, `list_sender_domains`, `get_email_health`, `list_membership_plans`, `list_members_by_plan`, `list_access_rules`, `get_member_auth_settings`, `get_express_checkout`, `list_tickets`, `get_ticket`, `summarize_ticket`, `draft_reply`, `get_support_report`, `get_support_settings`, `get_git_remote`, `list_git_pushes`, `list_experiments`, `plan_experiment_sample`, `get_experiment_results`, `list_github_events`, `get_email_status`, `list_domains`, `get_test_mode`, `get_traffic`, `get_data_health`, `get_rate_limits`, `get_dashboard`, `describe_store`, `get_connection`, `search_api`
 
-**Write** (184): `create_project`, `define_table`, `add_document`, `update_document`, `set_project_access`, `run_function`, `deploy_site`, `connect_project_integration`, `test_project_integration`, `disable_project_user`, `create_store`, `create_storefront_key`, `update_store`, `deploy`, `create_product`, `import_products`, `update_product`, `set_stock`, `adjust_stock`, `update_channel`, `refresh_feed`, `set_channel_products`, `fulfil_order`, `update_fulfilment`, `add_order_note`, `tag_orders`, `confirm_order`, `approve_return`, `reject_return`, `create_draft_order`, `send_draft_payment_link`, `set_recovery_sequence`, `set_email_branding`, `send_test_email`, `allow_email_address`, `create_coupon`, `set_coupon_active`, `set_referral_program`, `create_discount`, `disable_discount`, `test_shipping`, `create_post`, `update_post`, `moderate_review`, `moderate_reviews`, `reply_to_review`, `import_reviews`, `set_review_settings`, `answer_question`, `moderate_question`, `create_redirects`, `import_redirects`, `create_entry`, `update_entry`, `approve_entry`, `set_member_settings`, `set_member_status`, `add_webhook`, `update_webhook`, `replay_delivery`, `test_webhook`, `write_file`, `check_files`, `push_files`, `restore_revision`, `set_approval_rules`, `apply_template`, `create_role`, `update_role`, `assign_role`, `set_key_allowlist`, `mark_notifications_read`, `complete_onboarding_step`, `github_pull`, `create_automation`, `set_automation_enabled`, `test_automation`, `subscribe_hook`, `create_followup_flow`, `set_followup_flow_active`, `test_followup_flow`, `record_marketing_consent`, `save_booking_service`, `save_booking_resource`, `create_booking`, `set_booking_status`, `block_time`, `unblock_time`, `set_lead_spend`, `export_leads`, `reveal_lead`, `set_lead_scope`, `create_lead`, `count_seo_urls`, `audit_seo_pages`, `set_page_content`, `set_key_limits`, `freeze_key`, `mark_security_notices_read`, `set_csp_settings`, `scan_for_secrets`, `resolve_secret_finding`, `rotate_key`, `create_log_drain`, `set_log_drain`, `test_log_drain`, `create_org`, `add_store_to_org`, `remove_store_from_org`, `invite_org_staff`, `clone_store`, `create_store_template`, `invite_collaborator`, `cancel_store_transfer`, `grant_support_access`, `revoke_support_access`, `set_access_mode`, `update_lead`, `add_lead_note`, `tag_lead`, `assign_lead`, `mark_not_spam`, `save_stages`, `save_lost_reasons`, `move_lead`, `bulk_move_leads`, `create_task`, `update_task`, `set_routing`, `create_lead_form`, `update_lead_form`, `set_growth_program`, `set_code_status`, `review_growth_reward`, `release_growth_rewards`, `create_promo`, `update_promo`, `set_promo_active`, `create_offer`, `update_offer`, `set_offer_active`, `set_costs`, `set_fee_rule`, `delete_fee_rule`, `set_order_costs`, `save_supplier`, `set_supplier_item`, `create_purchase_order`, `set_purchase_order_status`, `set_product_type`, `update_production_status`, `save_delivery_area`, `set_delivery_slots`, `set_slot_capacity`, `assign_order_slot`, `mark_ready_for_pickup`, `complete_pickup`, `set_pixel`, `test_pixel`, `create_campaign`, `update_campaign`, `send_campaign_test`, `pause_campaign`, `resume_campaign`, `set_campaign_sender`, `add_sender_domain`, `check_sender_domain`, `update_sender_domain`, `create_membership_plan`, `update_membership_plan`, `set_member_auth_settings`, `set_express_checkout`, `update_ticket`, `close_ticket`, `add_ticket_note`, `set_canned_replies`, `create_experiment`, `start_experiment`, `send_transactional_email`, `add_domain`, `check_domain`, `set_test_mode`, `run_data_check`, `call_api`
+**Write** (188): `create_project`, `define_table`, `add_document`, `update_document`, `set_project_access`, `run_function`, `deploy_site`, `connect_project_integration`, `test_project_integration`, `disable_project_user`, `create_store`, `create_storefront_key`, `create_branch`, `push_to_branch`, `open_pull_request`, `close_branch`, `update_store`, `deploy`, `create_product`, `import_products`, `update_product`, `set_stock`, `adjust_stock`, `update_channel`, `refresh_feed`, `set_channel_products`, `fulfil_order`, `update_fulfilment`, `add_order_note`, `tag_orders`, `confirm_order`, `approve_return`, `reject_return`, `create_draft_order`, `send_draft_payment_link`, `set_recovery_sequence`, `set_email_branding`, `send_test_email`, `allow_email_address`, `create_coupon`, `set_coupon_active`, `set_referral_program`, `create_discount`, `disable_discount`, `test_shipping`, `create_post`, `update_post`, `moderate_review`, `moderate_reviews`, `reply_to_review`, `import_reviews`, `set_review_settings`, `answer_question`, `moderate_question`, `create_redirects`, `import_redirects`, `create_entry`, `update_entry`, `approve_entry`, `set_member_settings`, `set_member_status`, `add_webhook`, `update_webhook`, `replay_delivery`, `test_webhook`, `write_file`, `check_files`, `push_files`, `restore_revision`, `set_approval_rules`, `apply_template`, `create_role`, `update_role`, `assign_role`, `set_key_allowlist`, `mark_notifications_read`, `complete_onboarding_step`, `github_pull`, `create_automation`, `set_automation_enabled`, `test_automation`, `subscribe_hook`, `create_followup_flow`, `set_followup_flow_active`, `test_followup_flow`, `record_marketing_consent`, `save_booking_service`, `save_booking_resource`, `create_booking`, `set_booking_status`, `block_time`, `unblock_time`, `set_lead_spend`, `export_leads`, `reveal_lead`, `set_lead_scope`, `create_lead`, `count_seo_urls`, `audit_seo_pages`, `set_page_content`, `set_key_limits`, `freeze_key`, `mark_security_notices_read`, `set_csp_settings`, `scan_for_secrets`, `resolve_secret_finding`, `rotate_key`, `create_log_drain`, `set_log_drain`, `test_log_drain`, `create_org`, `add_store_to_org`, `remove_store_from_org`, `invite_org_staff`, `clone_store`, `create_store_template`, `invite_collaborator`, `cancel_store_transfer`, `grant_support_access`, `revoke_support_access`, `set_access_mode`, `update_lead`, `add_lead_note`, `tag_lead`, `assign_lead`, `mark_not_spam`, `save_stages`, `save_lost_reasons`, `move_lead`, `bulk_move_leads`, `create_task`, `update_task`, `set_routing`, `create_lead_form`, `update_lead_form`, `set_growth_program`, `set_code_status`, `review_growth_reward`, `release_growth_rewards`, `create_promo`, `update_promo`, `set_promo_active`, `create_offer`, `update_offer`, `set_offer_active`, `set_costs`, `set_fee_rule`, `delete_fee_rule`, `set_order_costs`, `save_supplier`, `set_supplier_item`, `create_purchase_order`, `set_purchase_order_status`, `set_product_type`, `update_production_status`, `save_delivery_area`, `set_delivery_slots`, `set_slot_capacity`, `assign_order_slot`, `mark_ready_for_pickup`, `complete_pickup`, `set_pixel`, `test_pixel`, `create_campaign`, `update_campaign`, `send_campaign_test`, `pause_campaign`, `resume_campaign`, `set_campaign_sender`, `add_sender_domain`, `check_sender_domain`, `update_sender_domain`, `create_membership_plan`, `update_membership_plan`, `set_member_auth_settings`, `set_express_checkout`, `update_ticket`, `close_ticket`, `add_ticket_note`, `set_canned_replies`, `create_experiment`, `start_experiment`, `send_transactional_email`, `add_domain`, `check_domain`, `set_test_mode`, `run_data_check`, `call_api`
 
 **Destructive** (82): `drop_table`, `delete_document`, `cancel_project_job`, `set_project_env`, `disconnect_project_integration`, `delete_project_user`, `revoke_storefront_key`, `reset_sandbox`, `set_theme`, `rollback_release`, `delete_product`, `connect_channel`, `revoke_channel_feed`, `edit_order`, `set_order_status`, `refund_order`, `refund_return`, `mark_draft_paid`, `delete_draft_order`, `send_recovery`, `update_email_template`, `send_invoice_email`, `update_checkout_settings`, `regenerate_invoice`, `delete_coupon`, `create_shipping_zone`, `update_shipping_zone`, `delete_shipping_zone`, `create_shipping_rate`, `update_shipping_rate`, `delete_shipping_rate`, `create_shipment`, `delete_post`, `delete_question`, `delete_review`, `delete_media`, `delete_redirect`, `set_redirect_hosts`, `set_collections`, `delete_entry`, `delete_member`, `replay_events`, `replay_event`, `rotate_webhook_secret`, `delete_webhook`, `delete_file`, `delete_role`, `set_dashboard_allowlist`, `github_push`, `delete_automation`, `unsubscribe_hook`, `delete_followup_flow`, `set_retention_policy`, `erase_lead`, `prune_pages`, `freeze_all_keys`, `delete_log_drain`, `delete_store_template`, `revoke_collaborator`, `start_store_transfer`, `delete_lead`, `merge_contacts`, `delete_lead_form`, `adjust_loyalty_points`, `delete_promo`, `delete_offer`, `receive_purchase_order`, `delete_delivery_area`, `delete_pixel`, `delete_campaign`, `schedule_campaign`, `cancel_campaign`, `remove_sender_domain`, `grant_membership`, `revoke_membership`, `set_access_rules`, `send_reply`, `merge_tickets`, `delete_git_branch`, `stop_experiment`, `delete_experiment`, `remove_domain`
 
@@ -489,6 +489,96 @@ Arguments:
   - `slug` (string, required): Store slug
   - `dryRun` (boolean): true: check and show what would change, without doing it
   - `confirm` (boolean): Set to true only after the user has agreed to this change. It can't be undone.
+
+### list_branches
+
+read: reads only.
+
+Branches and pull requests with their status: open, review (waiting for the owner), changes (sent back: read note, push a fix, open it again), merged, closed.
+
+Arguments:
+
+  - `slug` (string, required): Store slug
+  - `status` (`open` or `review` or `changes` or `merged` or `closed`)
+  - `cursor` (string): page.nextCursor from the last answer
+  - `pageSize` (number): Default 50, at most 200
+
+### list_branch_activity
+
+read: reads only.
+
+What happened on branches, newest first: started, pushed, ready for review, accepted, sent back, closed.
+
+Arguments:
+
+  - `slug` (string, required): Store slug
+  - `limit` (number): Default 100, at most 300
+  - `cursor` (string): page.nextCursor from the last answer
+  - `pageSize` (number): Default 50, at most 200
+
+### get_branch
+
+read: reads only.
+
+One branch: the owner's note if it was sent back, check results, and each file's line diff, with conflict true if main changed it since.
+
+Arguments:
+
+  - `slug` (string, required): Store slug
+  - `id` (string, required): Branch id from list_branches or create_branch
+
+### create_branch
+
+write: changes something.
+
+Start a branch to work on the store's files without touching the store. Then push_to_branch and open_pull_request.
+
+Arguments:
+
+  - `slug` (string, required): Store slug
+  - `name` (string, required): e.g. Dark mode
+  - `dryRun` (boolean): true: check and show what would change, without doing it
+
+### push_to_branch
+
+write: changes something.
+
+Put files on a branch. files maps a path to its whole new content; remove lists paths to delete. message says what you did. Nothing changes in the store.
+
+Arguments:
+
+  - `slug` (string, required): Store slug
+  - `id` (string, required): Branch id from list_branches or create_branch
+  - `files` (object): { path: content }
+  - `remove` (array): Paths to delete
+  - `message` (string)
+  - `dryRun` (boolean): true: check and show what would change, without doing it
+
+### open_pull_request
+
+write: changes something.
+
+Ask the owner to review a branch. Runs the release checks. Say in description what changes for the shopper, in plain words. Only the owner can accept it.
+
+Arguments:
+
+  - `slug` (string, required): Store slug
+  - `id` (string, required): Branch id from list_branches or create_branch
+  - `title` (string)
+  - `description` (string)
+  - `dryRun` (boolean): true: check and show what would change, without doing it
+
+### close_branch
+
+write: changes something.
+
+Give up a branch without merging it.
+
+Arguments:
+
+  - `slug` (string, required): Store slug
+  - `id` (string, required): Branch id from list_branches or create_branch
+  - `dryRun` (boolean): true: check and show what would change, without doing it
 
 ### get_store
 

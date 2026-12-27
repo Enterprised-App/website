@@ -136,7 +136,7 @@ export default function Home() {
 
 			<Section eyebrow="Software factory" title="Agents build. You approve." lead="Give an agent a draft key and it proposes changes instead of making them. Each one waits in your admin until you approve or reject it.">
 				<div className="mx-auto max-w-[720px]"><AgentFlow /></div>
-				<p className="mt-4 text-center text-[14px] text-muted">Illustration with sample data. Reviewing branches and pull requests like this is coming soon; approving what your agents propose works today.</p>
+				<p className="mt-4 text-center text-[14px] text-muted">Illustration with sample data. In your admin, agents work on branches of your store's files and open pull requests; only you can accept them or send them back.</p>
 			</Section>
 
 			<Faces />

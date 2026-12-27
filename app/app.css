@@ -358,7 +358,11 @@ img, svg { -webkit-user-drag: none; user-select: none; }
 }
 @media (prefers-reduced-motion: reduce) { .face { animation: none; } }
 
-/* AgentFlow: a row, card or toast fading in. */
+/* AgentFlow: things fading in, the review card unrolling, an accepted branch drawing up into main. */
+@keyframes flow-open { from { clip-path: inset(0 0 75% 0 round 14px); opacity: .4; } to { clip-path: inset(0 round 14px); } }
+.flow-open { animation: flow-open .35s ease-out; }
+@keyframes flow-draw { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+.flow-draw { animation: flow-draw .7s ease-in-out; }
 @keyframes flow-in { from { opacity: 0; } }
 .flow-in { animation: flow-in .4s ease; }
 @media (prefers-reduced-motion: reduce) { .flow-in { animation: none; } }

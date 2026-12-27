@@ -6,6 +6,7 @@ import { AgentHeadline } from "../components/agent-setup";
 import { BlueprintFeatures } from "../components/blueprint-features";
 import { PromptBand } from "../components/prompt-band";
 import { AgentSetup, SkillLine } from "../components/agent-setup";
+import { AdminDemo, TerminalDemo } from "../components/agent-demos";
 import { AgentFlow } from "../components/agent-flow";
 import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
 import { HeroBuild } from "../components/hero-build";
@@ -84,21 +85,24 @@ export default function Home() {
 
 			<Section id="claude" eyebrow="Claude and Codex" title="An admin your agents can run" lead="Ask Claude or Codex about your business, or have it change your site and content. From your admin, or from the tools you already use.">
 				<Cabinet />
-				<div className="grid gap-4 md:grid-cols-2">
-					<Card tone="sand" className="flex flex-col items-start gap-2">
-						<span className="mb-2 flex gap-2"><img src="/claude.svg" alt="" width="32" height="32" /><img src="/codex.svg" alt="" width="32" height="32" /></span>
-						<h3 className="text-[20px] font-medium">Claude and Codex in your admin</h3>
-						<p className="text-muted">Every site has an Assistant page. Connect Claude or Codex with your own key, ask questions in Ask mode, or let Build mode edit your site. Replies stream in as they are written.</p>
-						<div className="mt-auto pt-4"><Button href="https://docs.enterprised.app/docs/developers/claude-in-your-admin">How it works</Button></div>
-					</Card>
-					<Card tone="gray" className="flex min-w-0 flex-col items-start gap-2">
-						<h3 className="text-[20px] font-medium">MCP server</h3>
-						<p className="text-muted">One command connects Claude Code, Cursor or any MCP client to all your sites. Your agent reads the code, makes the change and publishes it.</p>
-						<pre className="mt-2 w-full overflow-x-auto rounded-2xl bg-[#27272a] p-4 text-[12px] leading-relaxed text-white"><code>{`claude mcp add --transport http enterprised \\
-  https://app.enterprised.app/mcp \\
-  --header "Authorization: Bearer ent_…"`}</code></pre>
-						<div className="mt-auto pt-4"><Button href="https://docs.enterprised.app/docs/developers/mcp-server">Set up MCP</Button></div>
-					</Card>
+				<div className="mx-auto max-w-[720px] space-y-14">
+					<div>
+						<AdminDemo />
+						<div className="mt-5 flex flex-col items-center gap-2 text-center">
+							<span className="flex gap-2"><img src="/claude.svg" alt="" width="28" height="28" /><img src="/codex.svg" alt="" width="28" height="28" /></span>
+							<h3 className="text-[20px] font-medium">Claude and Codex in your admin</h3>
+							<p className="max-w-xl text-muted">Every site has an Assistant page. Connect Claude or Codex with your own key, ask questions in Ask mode, or let Build mode edit your site. Replies stream in as they are written.</p>
+							<div className="pt-2"><Button href="https://docs.enterprised.app/docs/developers/claude-in-your-admin">How it works</Button></div>
+						</div>
+					</div>
+					<div>
+						<TerminalDemo />
+						<div className="mt-5 flex flex-col items-center gap-2 text-center">
+							<h3 className="text-[20px] font-medium">MCP server</h3>
+							<p className="max-w-xl text-muted">One command connects Claude Code, Cursor or any MCP client to all your sites. Your agent reads the code, makes the change and publishes it.</p>
+							<div className="pt-2"><Button href="https://docs.enterprised.app/docs/developers/mcp-server">Set up MCP</Button></div>
+						</div>
+					</div>
 				</div>
 			</Section>
 

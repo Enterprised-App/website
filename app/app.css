@@ -366,3 +366,9 @@ img, svg { -webkit-user-drag: none; user-select: none; }
 @keyframes flow-in { from { opacity: 0; } }
 .flow-in { animation: flow-in .4s ease; }
 @media (prefers-reduced-motion: reduce) { .flow-in { animation: none; } }
+
+/* Agent demos: a click ripple and a banner growing into place. */
+@keyframes ui-ripple { from { scale: 0.2; opacity: 0.55; } to { scale: 1.4; opacity: 0; } }
+.ui-ripple { animation: ui-ripple 0.45s ease-out both; }
+@keyframes ui-grow { from { height: 0; padding-block: 0; opacity: 0; } }
+.ui-grow { animation: ui-grow 0.5s ease-out; overflow: hidden; }

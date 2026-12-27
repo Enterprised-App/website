@@ -26,15 +26,6 @@ export const meta = (_: Route.MetaArgs) => [
 	{ property: "og:url", content: `https://${site.domain}/` },
 ];
 
-// Example builds. [CONFIRM] These are example prompts for what an owner could ask their AI agent, not customer builds; the dashboard has a real live demo.
-const examples = [
-	{ kind: "Dashboard", tone: "purple", ask: "Show this month's enquiries and sales by city, and email me a summary every Monday.", note: "Live demo available", href: "/use-cases/dashboards", demo: true },
-	{ kind: "Internal tool", tone: "gray", ask: "A tracker for my team's supplier orders, with a list, filters and a CSV download.", note: "Example prompt", href: "/use-cases/internal-tools" },
-	{ kind: "Booking app", tone: "sand", ask: "A booking page for my salon with services, a request form and an inbox for new bookings.", note: "Example prompt", href: "/use-cases/business-websites" },
-	{ kind: "Content site", tone: "orange", ask: "A blog and a few pages I can edit myself, with posts, categories and a contact form.", note: "Example prompt", href: "/use-cases/business-websites" },
-	{ kind: "Web app", tone: "gray", ask: "A members-only app where clients log in, see their projects and send me requests.", note: "Example prompt", href: "/use-cases/web-apps" },
-	{ kind: "Online store", tone: "sand", ask: "A store for my bakery with products, checkout, orders and GST invoices.", note: "Example prompt", href: "/use-cases/online-stores" },
-] as const;
 const rivals = [["Supabase", "/alternatives/supabase"], ["Convex", "/alternatives/convex"], ["Cloudflare", "/alternatives/cloudflare"], ["WordPress", "/alternatives/wordpress"]] as const;
 
 const cta = (loc: string) => () => track("cta_click", { location: loc });
@@ -111,18 +102,9 @@ export default function Home() {
 				</div>
 			</Section>
 
-			<Section id="examples" eyebrow="What you can build" title="One platform, many kinds of project" lead="These are examples of what you could ask your AI agent to build. They are example prompts, not customer stories.">
-				<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-					{examples.map((e) => (
-						<Card key={e.kind} tone={e.tone} className="flex flex-col items-start gap-2">
-							<span className="text-sm text-muted">{e.note}{"demo" in e ? <> · <a className="underline underline-offset-2" href={site.demoUrl}>Open the demo</a></> : null}</span>
-							<h3 className="text-[20px] font-medium">{e.kind}</h3>
-							<p className="text-muted">"{e.ask}"</p>
-							<div className="mt-auto pt-4"><Button href={e.href}>See how it works</Button></div>
-						</Card>
-					))}
-				</div>
-				<p className="mt-6 text-center text-muted"><a className="underline underline-offset-2 hover:text-ink" href="/use-cases">See all use cases</a>. Based in India and open to customers elsewhere. Billed in rupees in India and US dollars elsewhere.</p>
+			<Section eyebrow="Software factory" title="Agents build. You approve." lead="Give an agent a draft key and it proposes changes instead of making them. Each one waits in your admin until you approve or reject it.">
+				<div className="mx-auto max-w-[720px]"><AgentFlow /></div>
+				<p className="mt-4 text-center text-[14px] text-muted">Illustration with sample data. In your admin, agents work on branches of your store's files and open pull requests; only you can accept them or send them back.</p>
 			</Section>
 
 			<div className="wrap mx-auto mt-10 max-w-[960px] md:mt-14"><VmCard /></div>
@@ -132,11 +114,6 @@ export default function Home() {
 					{rivals.map(([n, h]) => <Button key={h} href={h} variant="secondary">{n} alternative</Button>)}
 					<Button href="/alternatives" variant="secondary">All alternatives</Button>
 				</div>
-			</Section>
-
-			<Section eyebrow="Software factory" title="Agents build. You approve." lead="Give an agent a draft key and it proposes changes instead of making them. Each one waits in your admin until you approve or reject it.">
-				<div className="mx-auto max-w-[720px]"><AgentFlow /></div>
-				<p className="mt-4 text-center text-[14px] text-muted">Illustration with sample data. In your admin, agents work on branches of your store's files and open pull requests; only you can accept them or send them back.</p>
 			</Section>
 
 			<Faces />

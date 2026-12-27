@@ -3,6 +3,7 @@
   "pages": [
     "quickstart",
     "mcp-server",
+    "mcp-tools-reference",
     "claude-in-your-admin",
     "shopper-agents",
     "ai-agents",
@@ -11,6 +12,7 @@
     "storefront-api",
     "javascript-sdk",
     "build-apps-with-the-cli",
+    "cli-reference",
     "sign-in-for-your-apps",
     "connect-services-to-a-project",
     "social-app-template",

@@ -1,6 +1,6 @@
 // A branch timeline that reviews itself: work lands on branches, pull requests are read, accepted or sent back, and merged
-// into main. A 26.5s loop, drawn at 720×630 and scaled to fit. Everything in it is sample content, and reviewing branches
-// is not in the product yet (the home page says so under it). It plays only while on screen; with reduced motion it holds
+// into main. A 26.5s loop, drawn at 720×630 and scaled to fit. Everything in it is sample content, the admin's Branches page is
+// the real, plainer version (the home page says which is which). It plays only while on screen; with reduced motion it holds
 // the first frame.
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
@@ -17,26 +17,9 @@ const BRANCH = {
 } as const;
 type Branch = keyof typeof BRANCH;
 
-const PEOPLE: Record<string, [bg: string, skin: string, hair: string, shirt: string, long?: boolean]> = {
-	Tomas: ["#e8a4a4", "#e3b08c", "#3b2418", "#2b2b30"],
-	Maya: ["#ddd6d0", "#d9a27e", "#2a1a14", "#f4f1ee", true],
-	Leo: ["#d9dde0", "#8d5a3b", "#17100c", "#3f4750"],
-	Ines: ["#c9d8d4", "#e8b896", "#8a5a30", "#5b6b73", true],
-	Jonas: ["#24494d", "#e6b795", "#c8a27a", "#dfe7ea"],
-	Noah: ["#e7d9cf", "#dfa985", "#5a3a22", "#f1f1f1"],
-};
-function Face({ who, size }: { who: string; size: number }) {
-	const [bg, skin, hair, shirt, long] = PEOPLE[who];
-	return (
-		<svg width={size} height={size} viewBox="0 0 32 32" className="block rounded-full">
-			<rect width="32" height="32" fill={bg} />
-			{long && <path d="M8 26V13a8 8 0 0 1 16 0v13z" fill={hair} />}
-			<path d="M4 32c1-7 6-9 12-9s11 2 12 9z" fill={shirt} />
-			<circle cx="16" cy="14.5" r="6.8" fill={skin} />
-			<path d="M9 13c0-5 3-7.5 7-7.5s7 2.500 7 7.5c-3 0-6-1-8-3.5-1.500 2-3.500 3.200-6 3.500z" fill={hair} />
-		</svg>
-	);
-}
+// The same generated faces as the rest of the site and the app's accounts (public/faces, scripts/gen-faces.mjs).
+const FACES: Record<string, number> = { Tomas: 1, Maya: 2, Leo: 3, Ines: 4, Jonas: 5, Noah: 6 };
+const Face = ({ who, size }: { who: string; size: number }) => <img src={`/faces/${FACES[who]}.svg`} alt="" width={size} height={size} className="block rounded-full" style={{ width: size, height: size }} draggable={false} />;
 
 type Pr = { id: string; title: string; who: string; color: string; time: string; line: string; asked: string; body: string; files: [string, number, number][]; commits: number; team: string };
 const PR: Record<"bikes" | "pay" | "dark", Pr> = {

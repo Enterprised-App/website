@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "All 567 endpoints: the owner API, the public storefront API and the platform."
+description: "All 577 endpoints: the owner API, the public storefront API and the platform."
 ---
 
-_Last reviewed 2026-12-25_
+_Last reviewed 2026-12-27_
 
-All 567 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
+All 577 endpoints, at `https://app.enterprised.app`. The same list as [OpenAPI](https://app.enterprised.app/api/v1/openapi.json). Money is in paise unless a field says rupees.
 
 Owner operations need `Authorization: Bearer sk_…`. See [authentication](/docs/developers/authentication-and-scopes).
 
@@ -82,6 +82,80 @@ Delete a user of a project's app and their sessions. They can sign up again with
   - `slug` (string, in the path, required)
   - `project` (string, in the path, required): The project's address (slug), from list_projects
   - `id` (string, in the path, required): User id from list_project_users
+
+## Branches
+
+### list_branches
+
+`GET /api/v1/stores/{slug}/admin/branches` · full access key
+
+Branches and pull requests with their status: open, review (waiting for the owner), changes (sent back: read note, push a fix, open it again), merged, closed.
+
+  - `slug` (string, in the path, required)
+  - `status` (`open` or `review` or `changes` or `merged` or `closed`, query)
+
+### create_branch
+
+`POST /api/v1/stores/{slug}/admin/branches` · full access key
+
+Start a branch to work on the store's files without touching the store. Then push_to_branch and open_pull_request.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `name` (string, required): e.g. Dark mode
+
+### list_branch_activity
+
+`GET /api/v1/stores/{slug}/admin/branch-activity` · full access key
+
+What happened on branches, newest first: started, pushed, ready for review, accepted, sent back, closed.
+
+  - `slug` (string, in the path, required)
+  - `limit` (number, query): Default 100, at most 300
+
+### get_branch
+
+`GET /api/v1/stores/{slug}/admin/branches/{id}` · full access key
+
+One branch: the owner's note if it was sent back, check results, and each file's line diff, with conflict true if main changed it since.
+
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Branch id from list_branches or create_branch
+
+### push_to_branch
+
+`POST /api/v1/stores/{slug}/admin/branches/{id}/push` · full access key
+
+Put files on a branch. files maps a path to its whole new content; remove lists paths to delete. message says what you did. Nothing changes in the store.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Branch id from list_branches or create_branch
+  - `files` (object): \{ path: content \}
+  - `remove` (array): Paths to delete
+  - `message` (string)
+
+### open_pull_request
+
+`POST /api/v1/stores/{slug}/admin/branches/{id}/pull-request` · full access key
+
+Ask the owner to review a branch. Runs the release checks. Say in description what changes for the shopper, in plain words. Only the owner can accept it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Branch id from list_branches or create_branch
+  - `title` (string)
+  - `description` (string)
+
+### close_branch
+
+`POST /api/v1/stores/{slug}/admin/branches/{id}/close` · full access key
+
+Give up a branch without merging it.
+
+  - `dryRun` (boolean, query)
+  - `slug` (string, in the path, required)
+  - `id` (string, in the path, required): Branch id from list_branches or create_branch
 
 ## Store
 
@@ -5849,6 +5923,24 @@ Create a project (the CLI).
 Deploy a project (the CLI).
 
   - `slug` (string, in the path, required)
+
+### POST /api/sites
+
+`POST /api/sites`
+
+Publish a static site, like an Astro build: creates the project on the first deploy and replaces its files after (the CLI).
+
+### GET /api/assistant
+
+`GET /api/assistant`
+
+The stores a token can chat about, and whether Enterprised AI is on (the CLI).
+
+### POST /api/assistant
+
+`POST /api/assistant`
+
+Chat with Enterprised AI about a store, streamed as server-sent events; Build mode changes its files (the CLI).
 
 ### POST /p/\{slug\}/auth/request
 

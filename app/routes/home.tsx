@@ -8,6 +8,7 @@ import { PromptBand } from "../components/prompt-band";
 import { AgentSetup, SkillLine } from "../components/agent-setup";
 import { AdminDemo, TerminalDemo } from "../components/agent-demos";
 import { AgentFlow } from "../components/agent-flow";
+import { AgentMap } from "../components/agent-map";
 import { AgentStack, Cabinet, Letters } from "../components/agent-stack";
 import { HeroBuild } from "../components/hero-build";
 import { DashboardShowcase } from "../components/dashboard-showcase";
@@ -134,6 +135,7 @@ export default function Home() {
 			</Section>
 
 			<Section eyebrow="Software factory" title="Agents build. You approve." lead="Give an agent a draft key and it proposes changes instead of making them. Each one waits in your admin until you approve or reject it.">
+				<div className="mx-auto mb-6 max-w-[860px]"><AgentMap /></div>
 				<div className="mx-auto max-w-[720px]"><AgentFlow /></div>
 				<p className="mt-4 text-center text-[14px] text-muted">Illustration with sample data. In your admin, agents work on branches of your store's files and open pull requests; only you can accept them or send them back.</p>
 			</Section>

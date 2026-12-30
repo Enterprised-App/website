@@ -255,6 +255,43 @@ export const features: Feature[] = [
 		faq: [["Which plans include the blog?", "Growth and Scale."]],
 		posts: ["how-to-write-product-titles-and-meta-descriptions"],
 	},
+	{
+		slug: "launchpad",
+		name: "Launchpad",
+		h1: "Build and run your websites by chatting",
+		metaTitle: "Build a website by chatting with an AI assistant",
+		description: "Launchpad is one chat for your whole Enterprised account: ask it to create a website or backend, change one, or tell you what you have.",
+		intro: "Launchpad is a chat inside app.enterprised.app that works across all your websites. Describe what you want and it does the work with the same tools a coding agent gets.",
+		points: [
+			["One chat for everything", "Create websites and backends, change them and ask about them without choosing one first."],
+			["Preview in place", "Open a website or picture from the reply in a preview, without leaving the chat."],
+			["It asks before deleting", "A destructive change is described first and runs only after you agree."],
+			["Use your own assistant", "Add your Claude or Codex API key, or use the AI chat included in a paid plan."],
+		],
+		steps: ["Open Launchpad in app.enterprised.app.", "Add a website first if you want to use your own API key, then connect it.", "Say what you want to make or change."],
+		faq: [
+			["Can I use my Claude subscription in Launchpad?", "No. The chat needs a Claude or Codex API key, or a paid plan's AI chat. Your Claude subscription works in Claude Code, which you can connect to Enterprised."],
+			["Is it free?", "The Free plan includes no AI chat tokens, so on it you add your own API key, and your AI provider bills you for it."],
+		],
+		posts: [],
+	},
+	{
+		slug: "team",
+		name: "Team",
+		h1: "Invite your team to a project",
+		metaTitle: "Invite developers and managers to your website projects",
+		description: "Invite people by email to an Enterprised project as a developer or a manager. They can open every website in it, without your password.",
+		intro: "The Team page in app.enterprised.app lists everyone on your projects and lets you invite or remove them.",
+		points: [
+			["By email", "They sign in with the address you invite. No shared passwords."],
+			["Developer", "Sees content, data and code, and can change what your live sites run."],
+			["Manager", "Sees content, orders and data, including refunds."],
+			["You keep control", "Billing, settings, payment keys and deleting stay with you."],
+		],
+		steps: ["Open Team in app.enterprised.app.", "Enter an email address, choose a project and a role.", "Press Invite."],
+		faq: [["How many people can a project have?", "Up to 20."]],
+		posts: [],
+	},
 ];
 
 export const featureBySlug = (slug?: string) => features.find((f) => f.slug === slug);
